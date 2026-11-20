@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f8f4">
+  <meta name="description" content="Английский с нуля до A2. Карточки с озвучкой и персональное расписание повторений.">
+  <title>Little by Little — английский A0–A2</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Боковая панель">
+      <a class="brand" href="#today" aria-label="Little by Little, на главную"><span class="logo-mark" aria-hidden="true"><i></i><i></i></span><span>little<span class="brand-by"> by </span>little<span class="brand-dot">.</span></span></a>
+      <div class="nav-label">МЕНЮ</div>
+      <nav id="nav" aria-label="Основное меню"></nav>
+      <div class="sidebar-bottom">
+        <a class="method-link" href="#method"><span class="icon" aria-hidden="true">info</span> Как это работает</a>
+        <div class="course-label"><span class="course-icon">EN</span><span><strong>Английский</strong><small>Курс A0–A2</small></span></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <a class="brand mobile-brand" href="#today" aria-label="Little by Little, на главную"><span class="logo-mark" aria-hidden="true"><i></i><i></i></span><span>little<span class="brand-by"> by </span>little<span class="brand-dot">.</span></span></a>
+        <p class="breadcrumb"><span>Мой английский</span><span class="icon" aria-hidden="true">chevron_right</span><strong id="page-label">Сегодня</strong></p>
+        <div class="header-controls"><a class="streak" href="#progress" id="header-streak" aria-label="Серия занятий"></a><a class="settings-button" href="#settings" aria-label="Настройки"><span class="icon" aria-hidden="true">settings</span></a></div>
+      </header>
+      <main id="main" tabindex="-1"></main>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Основное меню"></nav>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
