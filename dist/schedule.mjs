@@ -4,10 +4,12 @@ export { Rating };
 export const MINUTE = 60_000;
 export const DAY = 24 * 60 * MINUTE;
 export const SESSION_LIMIT = 20;
-export const DEFAULT_SETTINGS = { dailyLimit: 12, accent: 'en-US' };
+export const MAX_REVIEW_INTERVAL = 3650;
+export const DEFAULT_SETTINGS = { dailyLimit: 12, explanationLanguage: 'ru' };
 
 const engine = fsrs({
   request_retention: 0.9,
+  maximum_interval: MAX_REVIEW_INTERVAL,
   enable_short_term: true,
   learning_steps: ['1m', '10m'],
   relearning_steps: ['10m'],
@@ -69,4 +71,23 @@ export function normalize(value) {
     .replace(/[’‘`´]/g, "'")
     .replace(/[.!?,:;"“”«»]/g, '')
     .replace(/\s+/g, ' ').trim();
+}
+
+function shiftMonth(date, offset) {
+  const month = new Date(date.getFullYear(), date.getMonth() + offset, 1);
+  const lastDay = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+  month.setDate(Math.min(date.getDate(), lastDay));
+  return month;
+}
+
+export function scheduledYear(dueDates, now) {
+  const months = Array.from({ length: 12 }, (_, index) => ({
+    from: shiftMonth(now, index), until: shiftMonth(now, index + 1), count: 0,
+  }));
+  for (const value of dueDates) {
+    const due = timeOf(value);
+    const month = months.find(({ from, until }) => due > +now && due >= +from && due < +until);
+    if (month) month.count += 1;
+  }
+  return months;
 }

@@ -1,7 +1,7 @@
 import { stages, stageById, words, dialogues, topics, dialogueById, cardsByStage,
   allCards, cardById, dialogueCardIds } from './course.mjs';
 import { Rating, DEFAULT_SETTINGS, SESSION_LIMIT, dayKey, shiftDay, streakFrom,
-  dueCards, timeOf, intervalText, normalize, reviewChoices } from './schedule.mjs';
+  dueCards, timeOf, intervalText, normalize, reviewChoices, scheduledYear } from './schedule.mjs';
 
 const KEY = 'little-by-little:v2';
 const destinations = [
@@ -14,6 +14,7 @@ const pageNames = { ...Object.fromEntries(destinations.map(([id, label]) => [id,
   method: 'Как это работает', settings: 'Настройки', dialogue: 'Диалог', session: 'Тренировка' };
 const dateFormatter = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', weekday: 'long' });
 const nextFormatter = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const shortDate = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' });
 const weekdayFormatter = new Intl.DateTimeFormat('ru-RU', { weekday: 'short' });
 const number = value => value.toLocaleString('ru-RU');
 const main = document.querySelector('#main');
@@ -23,13 +24,17 @@ let state = getSaved() || { cards: {}, passed: {}, days: {}, settings: { ...DEFA
 let session;
 let toastTimer;
 let renderedMinute = -1;
+let speech;
 
 function getSaved() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
     if (!saved || !saved.cards || !saved.passed || !saved.days) return null;
     return { cards: saved.cards, passed: saved.passed, days: saved.days,
-      settings: { ...DEFAULT_SETTINGS, ...saved.settings } };
+      settings: {
+        dailyLimit: saved.settings?.dailyLimit ?? DEFAULT_SETTINGS.dailyLimit,
+        explanationLanguage: saved.settings?.explanationLanguage === 'en' ? 'en' : DEFAULT_SETTINGS.explanationLanguage,
+      } };
   } catch {
     storageUnavailable = true;
     return null;
@@ -63,7 +68,7 @@ function esc(value) {
 
 const icon = name => `<span class="icon" aria-hidden="true">${name}</span>`;
 const pill = (label, tone) => `<span class="pill tone-${tone}">${label}</span>`;
-const aud = (ref, label = 'Прослушать') => `<button type="button" class="audio" data-audio="${ref}" aria-label="${label}">${icon('volume_up')}</button>`;
+const aud = (ref, label = 'Прослушать произношение') => `<button type="button" class="audio" data-audio="${ref}" aria-label="${label}" aria-pressed="false">${icon('volume_up')}</button>`;
 const button = (label, action, extra = '', kind = '') => `<button type="button" class="btn ${kind}" data-action="${action}" ${extra}>${label}</button>`;
 const link = (label, href, kind = '') => `<a class="btn ${kind}" href="#${href}">${label}</a>`;
 const back = (label, href) => `<a class="back" href="#${href}">${icon('chevron_left')} ${label}</a>`;
@@ -212,12 +217,13 @@ function wordPage(stage, section, now, active) {
   const recognition = stage.id === 'read';
   return back('Все этапы', 'course') + heading(stage.title, stage.description) + stageControls(stage, now, active) +
     `<section class="panel dictionary">
-      <div class="section-heading"><h2>Слова ${offset + 1}–${offset + pool.length}</h2>
+      <div class="section-heading"><h2 class="level-title">Слова ${offset + 1}–${offset + pool.length} ${pill(pool[0].level, 'lime')}</h2>
       ${button('Свободная практика', 'start', `data-mode="practice-words" data-id="${stage.id}" data-section="${page}"`, 'light')}</div>
       <ol class="word-list indexed-words" start="${offset + 1}">${pool.map(word => `<li>
         <span class="word-rank" aria-hidden="true">${word.rank}</span>
-        <span><strong lang="${recognition ? 'en' : 'ru'}">${esc(recognition ? word.en : word.ru)}</strong><small lang="${recognition ? 'ru' : 'en'}">${esc(recognition ? word.ru : word.en)}</small></span>
-        ${aud('word:' + word.rank)}${state.passed[stage.id + '-' + word.rank] ? `<span class="word-check" title="Ответ вспомнили">${icon('check')}</span>` : '<span></span>'}
+        <span><strong lang="${recognition ? 'en-GB' : 'ru'}">${esc(recognition ? word.en : word.ru)}</strong><small lang="${recognition ? 'ru' : 'en-GB'}">${esc(recognition ? word.ru : word.en)}</small></span>
+        ${aud('word:' + word.rank, 'Прослушать английское слово')}${state.passed[stage.id + '-' + word.rank] ? `<span class="word-check" title="Ответ вспомнили">${icon('check')}</span>` : '<span></span>'}
+        <details class="word-details"><summary>Пример и пояснение</summary>${examplePanel(word)}</details>
         </li>`).join('')}</ol>
       <nav class="pagination" aria-label="Страницы слов">
         ${page > 1 ? link('Назад', base + (page - 1), 'light') : '<span></span>'}
@@ -243,7 +249,7 @@ function dialogueCatalog(stage, section, now, active) {
 function transcript(dialogue, upto = dialogue.turns.length, translations = true) {
   return `<ol class="transcript" aria-label="Реплики диалога">${dialogue.turns.slice(0, upto).map((turn, index) => `<li>
     <span class="speaker tone-${index % 2 ? 'lilac' : 'lime'}">${index % 2 ? 'Б' : 'А'}</span>
-    <span><strong lang="en">${esc(turn.en)}</strong>${translations ? `<small>${esc(turn.ru)}</small>` : ''}</span>
+    <span><strong lang="en-GB">${esc(turn.en)}</strong>${translations ? `<small>${esc(turn.ru)}</small>` : ''}</span>
     ${aud('dialogue:' + dialogue.id + ':' + index, 'Прослушать реплику ' + (index + 1))}
   </li>`).join('')}</ol>`;
 }
@@ -272,6 +278,19 @@ function nextDue(now, pool = allCards) {
     .map(card => timeOf(card.due)).sort((a, b) => a - b)[0];
 }
 
+function yearPlan(now, future) {
+  const months = scheduledYear(future.map(card => state.cards[card.id].due), now);
+  const max = Math.max(...months.map(month => month.count));
+  return `<section class="panel year-plan">
+    <h2>Следующие 12 месяцев</h2>
+    <p class="muted">${max ? 'Здесь видны уже назначенные повторения. После каждого ответа расписание обновляется.' :
+      'На этот период пока нет назначенных повторений.'}</p>
+    ${max ? `<ul class="year-grid">${months.map(({ from, until, count }) => `<li><strong>${number(count)}</strong>
+      <div class="year-meter" aria-hidden="true"><span style="width:${100 * count / max}%"></span></div>
+      <span>${shortDate.formatRange(from, shiftDay(until, -1))}</span></li>`).join('')}</ul>` : ''}
+  </section>`;
+}
+
 function reviewPage(now, due) {
   const future = allCards.filter(c => state.cards[c.id] && timeOf(state.cards[c.id].due) > +now);
   const upcoming = new Map();
@@ -290,7 +309,7 @@ function reviewPage(now, due) {
       <ul class="word-list">${[...upcoming].sort().slice(0, 7).map(([key, count]) => {
         const [year, month, day] = key.split('-').map(Number);
         return `<li><strong>${dateFormatter.format(new Date(year, month - 1, day))}</strong><span>${cardCount(count)}</span></li>`;
-      }).join('')}</ul></section>` : '');
+      }).join('')}</ul></section>` : '') + yearPlan(now, future);
 }
 
 function progressPage(now, due) {
@@ -327,10 +346,13 @@ function settingsPage() {
         <p>Лимит действует на текущем этапе. Для повторений дневного лимита нет.</p>
         <select id="dailyLimit" data-setting="dailyLimit">${[0, 4, 8, 12, 16, 24, 32].map(value =>
           `<option value="${value}" ${value === state.settings.dailyLimit ? 'selected' : ''}>${value ? cardCount(value) : '0 · только повторение'}</option>`).join('')}</select></div>
-      <div class="settings-row"><label for="accent">Произношение</label>
-        <p>Используется доступный английский голос браузера.</p>
-        <select id="accent" data-setting="accent">${[['en-US', 'Американское'], ['en-GB', 'Британское']].map(([value, label]) =>
-          `<option value="${value}" ${value === state.settings.accent ? 'selected' : ''}>${label}</option>`).join('')}</select></div>
+      <div class="settings-row"><label for="explanationLanguage">Язык пояснений</label>
+        <select id="explanationLanguage" data-setting="explanationLanguage">
+          <option value="ru" ${state.settings.explanationLanguage === 'ru' ? 'selected' : ''}>Русский</option>
+          <option lang="en" value="en" ${state.settings.explanationLanguage === 'en' ? 'selected' : ''}>English</option>
+        </select></div>
+      <div class="settings-row"><h2 class="setting-title">Произношение</h2>
+        <p>Встроенная озвучка слов, предложений и диалогов на британском английском.</p></div>
     </section></div>`;
 }
 
@@ -343,7 +365,12 @@ function methodPage() {
       </section>
       <section class="panel"><h2>Вспомните, проверьте, оцените</h2>
         <p>Сначала попробуйте ответить по памяти. Затем откройте образец и оцените, как легко вспомнился ответ. Если вы ответили иначе, но смысл и грамматика верны, можете засчитать ответ.</p>
-        <p>FSRS 6 рассчитывает интервал для каждой карточки по вашим оценкам и времени повторений. Цель модели — 90% прогнозируемой вероятности вспомнить карточку к следующему повторению. Свободная практика не меняет расписание.</p>
+        <p>FSRS 6 рассчитывает интервалы по вашим ответам, от нескольких минут до нескольких лет. Цель модели — 90% прогнозируемой вероятности вспомнить карточку к следующему повторению. В расписании видны назначения на ближайшие 12 месяцев.</p>
+        <p>Свободная практика не меняет расписание.</p>
+      </section>
+      <section class="panel"><h2>Озвучка и примеры</h2>
+        <p>У каждого слова есть предложение с переводом. Пояснения можно читать на русском или английском. Уровень у карточки показывает глубину объяснения. На A0 оно короткое, на A1 добавляется полезное сочетание, а на A2 — дополнительный оттенок или способ употребления. Слова, предложения и диалоги озвучены британским синтетическим голосом Cori.</p>
+        <ul class="sources"><li><a href="https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_GB/cori/high/MODEL_CARD" target="_blank" rel="noopener">Голос Cori для Piper</a></li></ul>
       </section>
       <section class="panel"><h2>Откуда взялись слова</h2>
         <p>Порядок определён по числу употреблений в субтитрах SUBTLEX-US. Из списка убраны имена собственные и обрывки сокращений. Частые формы вроде go, went и going считаются отдельными позициями. Разговорные и грубые слова снабжены пометками.</p>
@@ -450,36 +477,76 @@ function sessionPage(now, active) {
     ${bar(completed, session.total, 'Прогресс тренировки')}
   </div>
   <section class="panel session-card" aria-label="Текущая карточка">
-    <header>${pill('Этап ' + courseStage.number, courseStage.color)}<span class="muted">${card.dialogue ? card.dialogue.title : courseStage.title}</span></header>
+    <header>${pill('Этап ' + courseStage.number, courseStage.color)}<span class="muted">${card.dialogue ? card.dialogue.title : courseStage.title}</span>
+      ${card.word ? pill(card.word.level, 'lime') : ''}</header>
     ${stage === 'intro' ? introCard(card) : stage === 'answer' ? shownAnswer(card) : promptCard(card)}
   </section>
   ${stage === 'answer' ? (practice ? `<div class="lesson-actions centered">${button('Дальше', 'next-practice')}</div>` : ratings(card, now)) : ''}
   </div>`;
 }
 
+
+function examplePanel(word) {
+  const { sentence, translation, usageRu, usageEn, scene, extra } = word.example;
+  const language = state.settings.explanationLanguage;
+  const pattern = new RegExp('\\b(' + word.en + ')\\b', 'gi');
+  const highlighted = sentence.split(pattern).map((part, index) =>
+    index % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join('');
+  return `<figure class="word-example" aria-label="Пример употребления">
+    <div class="example-art">
+      <img src="assets/scenes/${scene}.webp" alt="" width="280" height="280" loading="lazy">
+      <div class="example-bubble"><p lang="en-GB">${highlighted}</p>
+        ${aud('example:' + word.rank, 'Прослушать предложение')}
+      </div>
+    </div>
+    <figcaption class="example-caption">
+      <p class="example-label">Перевод</p>
+      <p class="example-copy">${esc(translation)}</p>
+      <div class="example-usage">
+        <div class="example-controls"><p class="example-label">Как употребляется</p>
+          <div class="language-toggle" role="group" aria-label="Язык пояснения">
+            <button type="button" data-explanation-language="ru" aria-pressed="${language === 'ru'}">Русский</button>
+            <button type="button" lang="en" data-explanation-language="en" aria-pressed="${language === 'en'}">English</button>
+          </div>
+        </div>
+        <p class="example-copy" lang="ru" data-explanation-copy="ru" ${language === 'ru' ? '' : 'hidden'}>${esc(usageRu)}</p>
+        <p class="example-copy" lang="en-GB" data-explanation-copy="en" ${language === 'en' ? '' : 'hidden'}>${esc(usageEn)}</p>
+      </div>
+      ${extra ? `<div class="example-extra">
+        <p class="example-label">${word.level === 'A1' ? 'Полезное сочетание' : 'Ещё один вариант употребления'}</p>
+        <p class="example-phrase" lang="en-GB">${esc(extra.phrase)}</p>
+        <p class="example-copy" lang="ru" data-explanation-copy="ru" ${language === 'ru' ? '' : 'hidden'}>${esc(extra.ru)}</p>
+        <p class="example-copy" lang="en-GB" data-explanation-copy="en" ${language === 'en' ? '' : 'hidden'}>${esc(extra.en)}</p>
+      </div>` : ''}
+    </figcaption>
+  </figure>`;
+}
+
 function model(card) {
   if (card.dialogue) {
-    return `<div class="answer-item"><div class="answer-title"><h3 lang="en">${esc(card.answers[0])}</h3>
+    return `<div class="answer-item"><div class="answer-title"><h3 lang="en-GB">${esc(card.answers[0])}</h3>
       ${aud('dialogue:' + card.dialogue.id + ':' + card.turn)}</div></div>${transcript(card.dialogue)}`;
   }
   const { en, ru, rank } = card.word;
   const recognition = card.lang === 'ru';
-  return `<div class="answer-item"><div class="answer-title"><h3 lang="${card.lang}">${esc(recognition ? ru : en)}</h3>
+  return `<div class="answer-item"><div class="answer-title"><h3 lang="${card.lang === 'en' ? 'en-GB' : 'ru'}">${esc(recognition ? ru : en)}</h3>
     ${aud('word:' + rank, 'Прослушать английское слово')}</div>
-    <p class="muted" lang="${recognition ? 'en' : 'ru'}">${esc(recognition ? en : ru)}</p></div>`;
+    <p class="muted" lang="${recognition ? 'en-GB' : 'ru'}">${esc(recognition ? en : ru)}</p></div>
+    ${examplePanel(card.word)}`;
 }
 
 function introCard(card) {
-  return `<p class="eyebrow">Новая карточка</p><h2 class="session-prompt" lang="${card.lang === 'ru' ? 'en' : 'ru'}">${esc(card.prompt)}</h2>${model(card)}
+  return `<p class="eyebrow">Новая карточка</p><h2 class="session-prompt" lang="${card.lang === 'ru' ? 'en-GB' : 'ru'}">${esc(card.prompt)}</h2>${model(card)}
     <div class="lesson-actions centered">${button('Дальше', 'next-intro')}</div>`;
 }
 
 function promptCard(card) {
   const label = card.dialogue ? 'Ответьте по-английски' : card.lang === 'ru' ? 'Что значит это слово?' : 'Как это по-английски?';
   return `${card.dialogue ? transcript(card.dialogue, card.turn, false) : ''}
-    <p class="eyebrow">${label}</p><h2 class="session-prompt" id="prompt" lang="${card.lang === 'ru' ? 'en' : 'ru'}">${esc(card.prompt)}</h2>
+    <p class="eyebrow">${label}</p><div class="recall-cue"><h2 class="session-prompt" id="prompt" lang="${card.lang === 'ru' ? 'en-GB' : 'ru'}">${esc(card.prompt)}</h2>
+    ${card.lang === 'ru' ? aud('word:' + card.word.rank, 'Прослушать английское слово') : ''}</div>
     <form class="response" id="response">
-    <input type="text" name="answer" aria-label="Ответ ${card.lang === 'ru' ? 'на русском' : 'на английском'}" aria-describedby="prompt" placeholder="Ваш ответ" lang="${card.lang}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="250">
+    <input type="text" name="answer" aria-label="Ответ ${card.lang === 'ru' ? 'на русском' : 'на английском'}" aria-describedby="prompt" placeholder="Ваш ответ" lang="${card.lang === 'en' ? 'en-GB' : 'ru'}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="250">
     <button type="submit" class="btn">Проверить</button></form>
     <button type="button" class="text-link reveal-action" data-action="reveal">Показать ответ</button>`;
 }
@@ -489,7 +556,7 @@ function shownAnswer(card) {
   const accepted = new Set(card.answers.map(normalize));
   const correct = typed && (accepted.has(typed) || (card.lang === 'ru' &&
     session.typed.split(/[,;/]+/).map(normalize).filter(Boolean).every(value => accepted.has(value))));
-  return `<p class="eyebrow">Ответ</p><h2 class="session-prompt" tabindex="-1" lang="${card.lang === 'ru' ? 'en' : 'ru'}">${esc(card.prompt)}</h2>
+  return `<p class="eyebrow">Ответ</p><h2 class="session-prompt" tabindex="-1" lang="${card.lang === 'ru' ? 'en-GB' : 'ru'}">${esc(card.prompt)}</h2>
     ${model(card)}
     ${typed ? `<p class="feedback${correct ? ' correct' : ''}" role="status">${correct ? 'Совпало!' : 'Ваш вариант · ' + esc(session.typed) + '. Сверьте смысл с образцом.'}</p>` : ''}`;
 }
@@ -545,32 +612,37 @@ function renderSessionStep() {
   else main.focus({ preventScroll: true });
 }
 
-function playSpeech(ref) {
-  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-    tell('Озвучка недоступна в этом браузере.');
+function stopSpeech() {
+  if (!speech) return;
+  const { player, button } = speech;
+  speech = null;
+  player.pause();
+  button.setAttribute('aria-pressed', 'false');
+}
+
+function playSpeech(button) {
+  if (speech?.button === button) {
+    stopSpeech();
     return;
   }
-  const [kind, id, index] = ref.split(':');
-  const word = kind === 'word' ? words[Number(id) - 1]?.en : null;
-  const speech = word || dialogueById.get(id)?.turns[Number(index)]?.en;
-  if (!speech) return;
-  const synthesis = window.speechSynthesis;
-  const utterance = new SpeechSynthesisUtterance(word === 'a' ? 'The word a.' : speech);
-  const accent = state.settings.accent;
-  utterance.lang = accent;
-  utterance.rate = kind === 'dialogue' ? 0.9 : 0.85;
-  const voices = synthesis.getVoices();
-  const english = voices.find(voice => voice.lang.replace('_', '-').toLowerCase() === accent.toLowerCase()) ||
-    voices.find(voice => /^en(?:[-_]|$)/i.test(voice.lang));
-  if (english) utterance.voice = english;
-  utterance.onerror = event => {
-    if (event.error !== 'interrupted' && event.error !== 'canceled') tell('Озвучка не запустилась. Проверьте, доступен ли английский голос.');
+  stopSpeech();
+  const [kind, id, index] = button.dataset.audio.split(':');
+  const filename = kind === 'dialogue' ? id + '-' + index : id;
+  const player = new Audio('assets/audio-gb/' + kind + '/' + filename + '.mp3');
+  speech = { player, button };
+  button.setAttribute('aria-pressed', 'true');
+  const finish = error => {
+    if (speech?.player !== player) return;
+    stopSpeech();
+    if (error) tell('Озвучка не загрузилась. Попробуйте ещё раз.');
   };
-  synthesis.cancel();
-  synthesis.speak(utterance);
+  player.addEventListener('ended', () => finish(false), { once: true });
+  player.addEventListener('error', () => finish(true), { once: true });
+  player.play().catch(() => finish(true));
 }
 
 function render() {
+  stopSpeech();
   const [page, id, section] = route();
   const now = new Date();
   renderedMinute = Math.floor(+now / 60000);
@@ -604,11 +676,30 @@ function updateProgress(callback) {
   }
 }
 
+function setExplanationLanguage(language) {
+  if (language !== 'ru' && language !== 'en') return;
+  updateProgress(() => {
+    readLatest();
+    state.settings.explanationLanguage = language;
+    persist();
+    for (const button of main.querySelectorAll('[data-explanation-language]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.explanationLanguage === language));
+    }
+    for (const copy of main.querySelectorAll('[data-explanation-copy]')) {
+      copy.hidden = copy.dataset.explanationCopy !== language;
+    }
+  });
+}
+
 main.addEventListener('click', event => {
   const action = event.target.closest('button');
   if (!action) return;
   if (action.dataset.audio) {
-    playSpeech(action.dataset.audio);
+    playSpeech(action);
+    return;
+  }
+  if (action.dataset.explanationLanguage) {
+    setExplanationLanguage(action.dataset.explanationLanguage);
     return;
   }
   const now = new Date();
@@ -654,9 +745,13 @@ main.addEventListener('change', event => {
   const { setting } = event.target.dataset;
   if (!Object.hasOwn(DEFAULT_SETTINGS, setting)) return;
   const value = event.target.value;
+  if (setting === 'explanationLanguage') {
+    setExplanationLanguage(value);
+    return;
+  }
   updateProgress(() => {
     readLatest();
-    state.settings[setting] = setting === 'dailyLimit' ? Number(value) : value;
+    state.settings.dailyLimit = Number(value);
     persist();
     if (!storageUnavailable) tell('Настройки сохранены.');
   });
@@ -664,7 +759,6 @@ main.addEventListener('change', event => {
 
 window.addEventListener('hashchange', () => {
   if (route()[0] !== 'session') session = null;
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   readLatest();
   render();
   window.scrollTo(0, 0);
@@ -681,7 +775,7 @@ function refreshTime() {
   const [page] = route();
   if (['today', 'review', 'course', 'dialogue', 'progress'].includes(page) &&
     Math.floor(Date.now() / 60000) !== renderedMinute &&
-    !document.activeElement?.matches('a, button, input, select')) render();
+    !document.activeElement?.matches('a, button, input, select, summary')) render();
 }
 
 setInterval(refreshTime, 15000);
