@@ -4,7 +4,7 @@ export { Rating };
 export const MINUTE = 60_000;
 export const DAY = 24 * 60 * MINUTE;
 export const SESSION_LIMIT = 20;
-export const DEFAULT_SETTINGS = { dailyLimit: 8, level: 'auto', accent: 'en-GB' };
+export const DEFAULT_SETTINGS = { dailyLimit: 12, accent: 'en-US' };
 
 const engine = fsrs({
   request_retention: 0.9,
@@ -65,7 +65,7 @@ export function intervalText(now, due) {
 }
 
 export function normalize(value) {
-  return value.toLowerCase().normalize('NFKC')
+  return value.toLowerCase().normalize('NFKC').replace(/ё/g, 'е')
     .replace(/[’‘`´]/g, "'")
     .replace(/[.!?,:;"“”«»]/g, '')
     .replace(/\s+/g, ' ').trim();
