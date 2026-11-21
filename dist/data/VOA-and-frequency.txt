@@ -1,0 +1,42 @@
+Course blocks and vocabulary sources
+
+1. Frequency foundation, 1,000 distinct word forms from SUBTLEX-US.
+2. VOA Special English, 945 headwords from the VOA Learning English
+   Word Book and 55 additional words attested in archived VOA
+   Special English program scripts. The course words in the second
+   block exclude all word forms in the first.
+3. Spoken English, 620 additional high-frequency word forms from
+   SUBTLEX-US. The two preceding word lists are excluded before selection.
+
+VOA Learning English Word Book:
+https://learningenglish.voanews.com/a/voa-word-book/6607229.html
+Official PDF:
+https://docs.voanews.eu/en-us-learn/2022/06/07/c4dbd6af-5f63-4f28-bc42-0bd175f4e4b4.pdf
+VOA Learning English public-domain content notice:
+https://learningenglish.voanews.com/p/6861.html
+Frequency table derived from archived VOA Special English broadcasts:
+https://www.manythings.org/voa/frequency.htm
+Archive method:
+https://www.manythings.org/voa/sentences.htm
+
+The Word Book extraction used standalone headwords in its main
+definitions section. Main headwords were ordered by observed script
+counts, breaking ties alphabetically. The 55 attached script words
+are a teaching selection of attested words and are kept after the
+Word Book selection. Sample sentences, notes, and dialogues in Little
+by Little are original teaching material.
+
+SUBTLEX-US frequency order is descending FREQcount. For the third
+block the selection excludes obvious proper names, subtitle fragments,
+explicit slurs, matching spellings and selected clear dialect spelling
+or inflection duplicates. The retained corpus forms are at raw ranks
+1084 through 2666. The frequency-derived lists are CC BY-SA 4.0.
+https://doi.org/10.3758/BRM.41.4.977
+https://openlexicon.fr/datasets-info/SUBTLEX-US/README-SUBTLEXus.html
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Block vocabulary sets are pairwise disjoint. First-block dialogue
+tokens belong to its vocabulary. For blocks 2 and 3, each token belongs
+to the current word list or occurs in an English turn of the immediately
+preceding dialogue set. Audio repetition events are counted separately
+from FSRS word ratings.

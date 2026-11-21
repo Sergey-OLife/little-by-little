@@ -1,4 +1,4 @@
-import { stages, stageById, words, dialogues, topics, dialogueById, cardsByStage,
+import { blocks, blockById, stages, stageById, dialogueById, cardsByStage,
   allCards, cardById, dialogueCardIds } from './course.mjs';
 import { Rating, DEFAULT_SETTINGS, SESSION_LIMIT, dayKey, shiftDay, streakFrom,
   dueCards, timeOf, intervalText, normalize, reviewChoices, scheduledYear } from './schedule.mjs';
@@ -69,6 +69,7 @@ function esc(value) {
 const icon = name => `<span class="icon" aria-hidden="true">${name}</span>`;
 const pill = (label, tone) => `<span class="pill tone-${tone}">${label}</span>`;
 const aud = (ref, label = 'Прослушать произношение') => `<button type="button" class="audio" data-audio="${ref}" aria-label="${label}" aria-pressed="false">${icon('volume_up')}</button>`;
+const ipa = (text, label) => `<span class="phonetics" aria-label="${label}">[${esc(text)}]</span>`;
 const button = (label, action, extra = '', kind = '') => `<button type="button" class="btn ${kind}" data-action="${action}" ${extra}>${label}</button>`;
 const link = (label, href, kind = '') => `<a class="btn ${kind}" href="#${href}">${label}</a>`;
 const back = (label, href) => `<a class="back" href="#${href}">${icon('chevron_left')} ${label}</a>`;
@@ -83,6 +84,7 @@ function countText(n, singular, few, many) {
 
 const cardCount = n => countText(n, 'карточка', 'карточки', 'карточек');
 const dayCount = n => countText(n, 'день', 'дня', 'дней');
+const stageCount = stage => number(stage.size) + ' ' + stage.unit;
 
 function route() {
   const [page, id, section] = (location.hash.slice(1) || 'today').split('/');
@@ -103,13 +105,11 @@ function updateNavigation(page, count, now) {
 }
 
 function stageProgress(stage) {
-  if (stage.id !== 'dialogues') {
-    return { done: cardsByStage[stage.id].filter(card => state.passed[card.id]).length, total: words.length };
-  }
-  return {
-    done: dialogues.filter(dialogue => dialogueCardIds(dialogue.id).every(id => state.passed[id])).length,
-    total: dialogues.length,
-  };
+  const block = blockById.get(stage.blockId);
+  const done = stage.kind === 'dialogues' ?
+    block.dialogues.filter(dialogue => dialogueCardIds(dialogue.id).every(id => state.passed[id])).length :
+    cardsByStage[stage.id].filter(card => state.passed[card.id]).length;
+  return { done, total: stage.size };
 }
 
 function currentStage() {
@@ -120,7 +120,7 @@ function currentStage() {
 }
 
 function statusOf(stage, active) {
-  if (!active || stage.number < active.number) return 'done';
+  if (!active || stage.position < active.position) return 'done';
   return stage === active ? 'active' : 'locked';
 }
 
@@ -144,8 +144,20 @@ function stageTile(stage, active) {
   return `<a class="lesson-tile stage-tile ${status}" href="#course/${stage.id}">
     <div class="tile-top"><span class="tile-icon tone-${stage.color}">${icon(stage.icon)}</span>${pill('Этап ' + stage.number, stage.color)}</div>
     <h3>${stage.title}</h3><p>${stage.description}</p>
-    <div class="tile-bottom"><span>${stage.total}</span><span class="tile-status">${label}</span></div>
+    <div class="tile-bottom"><span>${stageCount(stage)}</span><span class="tile-status">${label}</span></div>
     ${status !== 'locked' ? bar(done, total, 'Пройдено на этапе') : ''}
+  </a>`;
+}
+
+function blockTile(block, active) {
+  const complete = block.stages.filter(stage => statusOf(stage, active) === 'done').length;
+  const current = active?.blockId === block.id;
+  const label = complete === block.stages.length ? 'Пройден' : current ? 'Текущий блок' : 'Закрыт';
+  return `<a class="lesson-tile stage-tile ${current ? 'active' : complete ? 'done' : 'locked'}" href="#course/${block.id}">
+    <div class="tile-top"><span class="tile-icon tone-${block.color}">${icon(block.icon)}</span>${pill('Блок ' + block.number, block.color)}</div>
+    <h3>${block.title}</h3><p>${block.description}</p>
+    <div class="tile-bottom"><span>${number(block.size)} слов</span><span class="tile-status">${label}</span></div>
+    ${current || complete ? bar(complete, block.stages.length, 'Пройдено этапов блока') : ''}
   </a>`;
 }
 
@@ -155,10 +167,10 @@ function dashboard(now, due, active) {
   const heroTitle = due.length ? 'Время повторить' : upcoming.length ? active.title : 'На сегодня всё';
   const heroBody = due.length ? 'Сначала вспомните карточки, для которых подошёл срок повторения.' :
     upcoming.length ? active.description : active ?
-      'Загляните в расписание, чтобы увидеть ближайшие повторения.' : 'Все три этапа пройдены. Возвращайтесь к карточкам по расписанию.';
+      'Загляните в расписание, чтобы увидеть ближайшие повторения.' : 'Все три блока пройдены. Возвращайтесь к карточкам по расписанию.';
   return `<header class="page-heading today-heading"><div><h1>План на сегодня</h1><p>Сначала повторение, затем новые карточки.</p></div><time class="date" datetime="${dayKey(now)}">${icon('calendar_today')}${dateFormatter.format(now)}</time></header>
     <section class="hero" aria-label="Тренировка на сегодня">
-      <div class="hero-content"><div class="hero-tag">${icon('stacked_cards')} ${due.length ? 'Повторение' : upcoming.length ? 'Этап ' + active.number + ' · ' + active.total : 'План выполнен'}</div>
+      <div class="hero-content"><div class="hero-tag">${icon('stacked_cards')} ${due.length ? 'Повторение' : upcoming.length ? blockById.get(active.blockId).title + ' · ' + stageCount(active) : 'План выполнен'}</div>
         <h2>${heroTitle}</h2><p>${heroBody}</p>
         ${canStudy ? button(icon('play_arrow') + ' Начать тренировку', 'start', 'data-mode="today"') : link('Открыть расписание', 'review')}
       </div>
@@ -170,23 +182,29 @@ function dashboard(now, due, active) {
       ${stat('local_fire_department', 'peach', dayCount(streakFrom(state.days, now)), 'Серия занятий')}
     </section>
     <section><div class="section-heading"><h2>Маршрут курса</h2><a class="text-link" href="#course">Весь курс</a></div>
-      <div class="lesson-grid">${stages.map(stage => stageTile(stage, active)).join('')}</div>
+      <div class="lesson-grid">${blocks.map(block => blockTile(block, active)).join('')}</div>
     </section>
     <div class="course-tip">${icon('info')}<span>Сначала вспомните ответ, затем проверьте себя.</span><a class="text-link" href="#method">О методе</a></div>`;
 }
 
 function coursePage(active) {
-  return heading('Курс A0–A2', 'Начните со значений слов, затем переходите к диалогам и переводу на английский.') +
-    `<div class="lesson-grid">${stages.map(stage => stageTile(stage, active)).join('')}</div>`;
+  return heading('Курс английского', '2 620 слов в трёх блоках. В каждом — запоминание, диалоги на слух и перевод в актив.') +
+    `<div class="lesson-grid">${blocks.map(block => blockTile(block, active)).join('')}</div>`;
+}
+
+function blockPage(block, active) {
+  return back('Все блоки', 'course') + heading(block.title, block.description) +
+    `<div class="lesson-grid">${block.stages.map(stage => stageTile(stage, active)).join('')}</div>`;
 }
 
 function lockedPage(stage, active) {
-  const previous = stages[stage.number - 2];
+  const previous = stages[stage.position - 1];
   const { done, total } = stageProgress(active);
-  return heading(stage.title, stage.description) +
+  const title = blockById.get(stage.blockId).title;
+  return back(title, 'course/' + stage.blockId) + heading(stage.title, stage.description) +
     `<section class="panel empty"><span class="stat-icon empty-icon tone-${stage.color}">${icon(stage.icon)}</span>
-    <h2>Этап пока закрыт</h2><p class="muted">Этот этап откроется после завершения этапа «${previous.title}».</p>
-    <p class="muted">На текущем этапе «${active.title}» пройдено ${number(done)} из ${number(total)}.</p>
+    <h2>Этап пока закрыт</h2><p class="muted">Он откроется после этапа «${previous.title}» в блоке «${blockById.get(previous.blockId).title}».</p>
+    <p class="muted">Сейчас открыт этап «${active.title}». Пройдено ${number(done)} из ${number(total)}.</p>
     <div class="lesson-actions">${link('К текущему этапу', 'course/' + active.id)}</div></section>`;
 }
 
@@ -203,25 +221,26 @@ function stageControls(stage, now, active) {
   const fresh = newCards(now, active, pool).length;
   const { done, total } = stageProgress(stage);
   return `<section class="panel stage-summary"><div>
-    <div class="level-progress"><p><span>Пройдено ${stage.unit}</span><strong>${number(done)} / ${number(total)}</strong></p>${bar(done, total, 'Прогресс этапа')}</div>
+    <div class="level-progress"><p><span>${stage.kind === 'dialogues' ? 'Понято диалогов' : 'Пройдено слов'}</span><strong>${number(done)} / ${number(total)}</strong></p>${bar(done, total, 'Прогресс этапа')}</div>
     <p class="muted stage-counts">К повторению · ${number(due)} <span>Новых сегодня · ${number(fresh)}</span></p>
     </div>${due || fresh ? button(icon('play_arrow') + ' Начать тренировку', 'start', `data-mode="stage" data-id="${stage.id}"`) : link('К расписанию', 'review', 'light')}</section>`;
 }
 
 function wordPage(stage, section, now, active) {
-  const pages = Math.ceil(words.length / PAGE_SIZE);
+  const block = blockById.get(stage.blockId);
+  const pages = Math.ceil(block.words.length / PAGE_SIZE);
   const page = countPage(section, pages);
   const offset = (page - 1) * PAGE_SIZE;
-  const pool = words.slice(offset, offset + PAGE_SIZE);
+  const pool = block.words.slice(offset, offset + PAGE_SIZE);
   const base = 'course/' + stage.id + '/';
-  const recognition = stage.id === 'read';
-  return back('Все этапы', 'course') + heading(stage.title, stage.description) + stageControls(stage, now, active) +
+  const recognition = stage.kind === 'read';
+  return back(block.title, 'course/' + block.id) + heading(stage.title, stage.description) + stageControls(stage, now, active) +
     `<section class="panel dictionary">
       <div class="section-heading"><h2 class="level-title">Слова ${offset + 1}–${offset + pool.length} ${pill(pool[0].level, 'lime')}</h2>
       ${button('Свободная практика', 'start', `data-mode="practice-words" data-id="${stage.id}" data-section="${page}"`, 'light')}</div>
       <ol class="word-list indexed-words" start="${offset + 1}">${pool.map(word => `<li>
-        <span class="word-rank" aria-hidden="true">${word.rank}</span>
-        <span><strong lang="${recognition ? 'en-GB' : 'ru'}">${esc(recognition ? word.en : word.ru)}</strong><small lang="${recognition ? 'ru' : 'en-GB'}">${esc(recognition ? word.ru : word.en)}</small></span>
+        <span class="word-rank" aria-hidden="true">${word.blockRank}</span>
+        <span><strong lang="${recognition ? 'en-GB' : 'ru'}">${esc(recognition ? word.en : word.ru)}</strong>${recognition ? ipa(word.details[0], 'Транскрипция слова') : ''}<small lang="${recognition ? 'ru' : 'en-GB'}">${esc(recognition ? word.ru : word.en)}</small>${recognition ? '' : ipa(word.details[0], 'Транскрипция слова')}</span>
         ${aud('word:' + word.rank, 'Прослушать английское слово')}${state.passed[stage.id + '-' + word.rank] ? `<span class="word-check" title="Ответ вспомнили">${icon('check')}</span>` : '<span></span>'}
         <details class="word-details"><summary>Пример и пояснение</summary>${examplePanel(word)}</details>
         </li>`).join('')}</ol>
@@ -234,43 +253,52 @@ function wordPage(stage, section, now, active) {
 }
 
 function dialogueCatalog(stage, section, now, active) {
-  const tab = countPage(section, topics.length) - 1;
-  return back('Все этапы', 'course') + heading(stage.title, stage.description) + stageControls(stage, now, active) +
-    `<nav class="tabs" aria-label="Темы диалогов">${topics.map((topic, index) =>
-      `<a class="tab${tab === index ? ' active' : ''}" href="#course/dialogues/${index + 1}" ${tab === index ? 'aria-current="page"' : ''}>${topic}</a>`).join('')}</nav>
-    <div class="lesson-grid">${dialogues.filter(dialogue => dialogue.topic === topics[tab]).map(dialogue => {
+  const block = blockById.get(stage.blockId);
+  const tab = countPage(section, block.topics.length) - 1;
+  return back(block.title, 'course/' + block.id) + heading(stage.title, stage.description) + stageControls(stage, now, active) +
+    `<nav class="tabs" aria-label="Темы диалогов">${block.topics.map((topic, index) =>
+      `<a class="tab${tab === index ? ' active' : ''}" href="#course/${stage.id}/${index + 1}" ${tab === index ? 'aria-current="page"' : ''}>${topic}</a>`).join('')}</nav>
+    <div class="lesson-grid">${block.dialogues.filter(dialogue => dialogue.topic === block.topics[tab]).map(dialogue => {
       const progress = dialogueCardIds(dialogue.id).filter(id => state.passed[id]).length;
       return `<a class="lesson-tile dialogue-tile" href="#dialogue/${dialogue.id}"><div class="tile-top">
-        <span class="tile-icon tone-lilac">${icon('handshake')}</span></div><h3>${dialogue.title}</h3>
+        <span class="tile-icon tone-lilac">${icon('volume_up')}</span></div><h3>${dialogue.title}</h3>
         <div class="tile-bottom"><span>${progress} из 2 реплик</span>${icon('chevron_right')}</div></a>`;
     }).join('')}</div>`;
 }
 
+const listen = (id, line, label) =>
+  `<button type="button" class="btn listen-btn" data-audio="sequence:${id}:${line}" aria-pressed="false">
+    ${icon('volume_up')} <span>${label}</span></button>`;
+
 function transcript(dialogue, upto = dialogue.turns.length, translations = true) {
   return `<ol class="transcript" aria-label="Реплики диалога">${dialogue.turns.slice(0, upto).map((turn, index) => `<li>
     <span class="speaker tone-${index % 2 ? 'lilac' : 'lime'}">${index % 2 ? 'Б' : 'А'}</span>
-    <span><strong lang="en-GB">${esc(turn.en)}</strong>${translations ? `<small>${esc(turn.ru)}</small>` : ''}</span>
+    <span><strong lang="en-GB">${esc(turn.en)}</strong>${turn.keyword ? `<small class="dialogue-keyword" lang="en-GB">${esc(turn.keyword)}</small>` : ''}${translations ? `<small>${esc(turn.ru)}</small>` : ''}</span>
     ${aud('dialogue:' + dialogue.id + ':' + index, 'Прослушать реплику ' + (index + 1))}
   </li>`).join('')}</ol>`;
 }
 
 function dialoguePage(id, now, active) {
-  const stage = stageById.get('dialogues');
-  if (statusOf(stage, active) === 'locked') return lockedPage(stage, active);
   const dialogue = dialogueById.get(id);
-  if (!dialogue) return dialogueCatalog(stage, 1, now, active);
+  if (!dialogue) return coursePage(active);
+  const stage = stageById.get(dialogue.stageId);
+  if (statusOf(stage, active) === 'locked') return lockedPage(stage, active);
+  const block = blockById.get(dialogue.blockId);
   const pool = dialogueCardIds(id).map(id => cardById.get(id));
   const due = dueCards(pool, state.cards, now).length;
   const fresh = newCards(now, active, pool).length;
   const progress = pool.filter(card => state.passed[card.id]).length;
-  return back('К диалогам', 'course/dialogues/' + (topics.indexOf(dialogue.topic) + 1)) +
+  return back('К диалогам', 'course/' + stage.id + '/' + (block.topics.indexOf(dialogue.topic) + 1)) +
     heading(dialogue.title, dialogue.topic) + `<div class="lesson-layout"><section class="panel">
-    <h2>Вспомните две реплики</h2><p class="muted">У каждой реплики своё расписание повторений.</p>
+    <h2>Поймите две реплики на слух</h2><p class="muted">Сначала послушайте диалог целиком, затем проверьте себя в тренировке.</p>
     <div class="level-progress"><p><span>Пройдено</span><strong>${progress} из 2</strong></p>${bar(progress, 2, 'Пройдено реплик')}</div>
     <div class="lesson-actions">
-      ${due || fresh ? button(icon('play_arrow') + ' Тренировать реплики', 'start', `data-mode="dialogue" data-id="${id}"`) : ''}
+      ${due || fresh ? button(icon('play_arrow') + ' Начать тренировку', 'start', `data-mode="dialogue" data-id="${id}"`) : ''}
       ${button('Свободная практика', 'start', `data-mode="practice-dialogue" data-id="${id}"`, 'light')}
-    </div></section><section class="panel"><h2>Диалог</h2>${transcript(dialogue)}</section></div>`;
+    </div></section><section class="panel"><h2>Послушайте</h2>
+      ${listen(dialogue.id, dialogue.turns.length - 1, 'Слушать весь диалог')}
+      <details class="dialogue-script"><summary>Текст и перевод</summary>${transcript(dialogue)}</details>
+    </section></div>`;
 }
 
 function nextDue(now, pool = allCards) {
@@ -317,11 +345,16 @@ function progressPage(now, due) {
   const max = Math.max(1, ...week.map(d => state.days[dayKey(d)]?.answers || 0));
   const passed = allCards.filter(card => state.passed[card.id]).length;
   const answers = Object.values(state.days).reduce((total, day) => total + day.answers, 0);
-  return heading('Прогресс', 'Здесь видны пройденные этапы и регулярность занятий.') +
+  const heard = new Set(Object.values(state.days).flatMap(day => day.heard || []));
+  const heardToday = state.days[dayKey(now)]?.heard?.length || 0;
+  return heading('Прогресс', 'Здесь видны пройденные блоки и регулярность занятий.') +
     `<section class="stats" aria-label="Прогресс курса">
       ${stat('check', 'lime', number(passed), 'Карточек вспомнили')}
       ${stat('stacked_cards', 'lilac', number(answers), 'Ответов за всё время')}
       ${stat('repeat', 'peach', due.length, 'К повторению')}
+    </section>
+    <section class="panel heard-summary"><h2>Повторено на слух</h2>
+      <p class="muted">Знакомые слова из диалогов предыдущего блока. Сегодня · ${number(heardToday)}. За всё время · ${number(heard.size)}.</p>
     </section>
     <div class="progress-grid"><section class="panel"><h2>Последние 7 дней</h2><p class="muted">Ответы в запланированных тренировках.</p>
       <div class="week" role="list">${week.map((d, i) => {
@@ -331,11 +364,11 @@ function progressPage(now, due) {
       }).join('')}</div>
     </section>
     <section class="panel"><h2>Этапы курса</h2><p class="muted">Для диалога учитываются обе ответные реплики.</p>
-      ${stages.map(stage => {
+      ${blocks.map(block => `<section class="progress-block"><h3>${block.title}</h3>${block.stages.map(stage => {
         const { done, total } = stageProgress(stage);
         return `<div class="level-progress"><p><span>${stage.title}</span><strong>${number(done)} / ${number(total)}</strong></p>
           ${bar(done, total, 'Пройдено на этапе «' + stage.title + '»')}</div>`;
-      }).join('')}
+      }).join('')}</section>`).join('')}
     </section></div>`;
 }
 
@@ -359,8 +392,8 @@ function settingsPage() {
 function methodPage() {
   return heading('Как это работает') +
     `<div class="method-layout">
-      <section class="panel"><h2>Три этапа</h2>
-        <p>Сначала вспоминайте значения 1 000 английских слов и форм. Затем тренируйте две ответные реплики в каждом из 70 диалогов. На третьем этапе вспоминайте те же английские слова по русским значениям.</p>
+      <section class="panel"><h2>Три словарных блока</h2>
+        <p>Сначала 1 000 слов частотной основы, затем 1 000 новых слов по материалам VOA Special English, потом ещё 620 частотных слов. В каждом блоке три этапа: запомнить значения, понять реплики на слух и перевести знакомые слова с русского на английский.</p>
         <p>Следующий этап открывается, когда вы хотя бы раз вспомнили ответ на каждую карточку текущего этапа. Карточки предыдущих этапов возвращаются в общую очередь по расписанию.</p>
       </section>
       <section class="panel"><h2>Вспомните, проверьте, оцените</h2>
@@ -369,15 +402,17 @@ function methodPage() {
         <p>Свободная практика не меняет расписание.</p>
       </section>
       <section class="panel"><h2>Озвучка и примеры</h2>
-        <p>У каждого слова есть предложение с переводом. Пояснения можно читать на русском или английском. Уровень у карточки показывает глубину объяснения. На A0 оно короткое, на A1 добавляется полезное сочетание, а на A2 — дополнительный оттенок или способ употребления. Слова, предложения и диалоги озвучены британским синтетическим голосом Cori.</p>
+        <p>У каждого слова есть пример с переводом, британская транскрипция слова и примера, а также разбор порядка слов. Пояснения можно читать на русском или английском. Уровень у карточки показывает глубину объяснения. На A0 оно короткое, на A1 добавляется полезное сочетание, а на A2 — дополнительный оттенок или способ употребления. Слова, предложения и диалоги озвучены британским синтетическим голосом Cori.</p>
         <ul class="sources"><li><a href="https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_GB/cori/high/MODEL_CARD" target="_blank" rel="noopener">Голос Cori для Piper</a></li></ul>
       </section>
       <section class="panel"><h2>Откуда взялись слова</h2>
         <p>Порядок определён по числу употреблений в субтитрах SUBTLEX-US. Из списка убраны имена собственные и обрывки сокращений. Частые формы вроде go, went и going считаются отдельными позициями. Разговорные и грубые слова снабжены пометками.</p>
-        <p>Каждое английское слово в 280 репликах входит в этот список. В диалогах используются полные формы, если сокращения нет в словаре.</p>
+        <p>Словарные списки не пересекаются. В диалогах используются слова текущего блока и слова, которые уже звучали в диалогах предыдущего блока. Дослушанные знакомые слова отмечаются в прогрессе. Карточки с оценкой ответа рассчитываются отдельно.</p>
         <ul class="sources">
           <li><a href="https://doi.org/10.3758/BRM.41.4.977" target="_blank" rel="noopener">Brysbaert и New, 2009</a></li>
           <li><a href="data/SUBTLEX-US.txt">Данные и лицензия SUBTLEX-US</a></li>
+          <li><a href="https://learningenglish.voanews.com/a/voa-word-book/6607229.html" target="_blank" rel="noopener">VOA Learning English Word Book</a></li>
+          <li><a href="data/VOA-and-frequency.txt">Как собраны дополнительные списки</a></li>
         </ul>
       </section>
       <section class="panel"><h2>Исследования повторения</h2>
@@ -402,12 +437,13 @@ function start({ mode, id, section }) {
     if (!stage || statusOf(stage, active) === 'locked') return;
     pool = cardsByStage[id];
     if (mode === 'practice-words') {
-      const offset = (countPage(section, Math.ceil(words.length / PAGE_SIZE)) - 1) * PAGE_SIZE;
+      const offset = (countPage(section, Math.ceil(pool.length / PAGE_SIZE)) - 1) * PAGE_SIZE;
       pool = pool.slice(offset, offset + PAGE_SIZE);
     }
   }
   if (mode === 'dialogue' || mode === 'practice-dialogue') {
-    if (!dialogueById.has(id) || statusOf(stageById.get('dialogues'), active) === 'locked') return;
+    const dialogue = dialogueById.get(id);
+    if (!dialogue || statusOf(stageById.get(dialogue.stageId), active) === 'locked') return;
     pool = dialogueCardIds(id).map(cardId => cardById.get(cardId));
   }
 
@@ -463,7 +499,7 @@ function sessionPage(now, active) {
     return `<div class="session"><section class="panel empty">
       <span class="stat-icon empty-icon tone-lime">${icon('check')}</span><h2>${nextStage ? 'Открылся следующий этап' : 'Тренировка завершена'}</h2>
       <p class="muted">Ответов — ${session.answered}.${session.started ? ' Новых карточек — ' + session.started + '.' : ''}${session.skipped ? ' Пропущено — ' + session.skipped + '.' : ''}</p>
-      ${practice ? '<p class="muted">Расписание не изменилось.</p>' : nextStage ? '<p class="muted">' + nextStage.title + '</p>' :
+      ${practice ? '<p class="muted">Расписание не изменилось.</p>' : nextStage ? '<p class="muted">' + blockById.get(nextStage.blockId).title + ' · ' + nextStage.title + '</p>' :
         due ? '<p class="muted">Ещё к повторению — ' + due + '.</p>' : closest ? '<p class="muted">Ближайшее повторение — ' + nextFormatter.format(closest) + '.</p>' : ''}
       <div class="lesson-actions">${nextStage ? link('К следующему этапу', 'course/' + nextStage.id) : due && !practice ? link('К повторению', 'review') : ''}
         ${link('Готово', esc(origin), nextStage || (due && !practice) ? 'light' : '')}</div>
@@ -489,10 +525,11 @@ function sessionPage(now, active) {
 function examplePanel(word) {
   const { sentence, translation, usageRu, usageEn, scene, extra } = word.example;
   const language = state.settings.explanationLanguage;
+  const [, sentenceIpa, order] = word.details;
   const pattern = new RegExp('\\b(' + word.en + ')\\b', 'gi');
   const highlighted = sentence.split(pattern).map((part, index) =>
     index % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join('');
-  return `<figure class="word-example" aria-label="Пример употребления">
+  return `<figure class="word-example${scene === 'train-midnight' ? ' wide-example' : ''}" aria-label="Пример употребления">
     <div class="example-art">
       <img src="assets/scenes/${scene}.webp" alt="" width="280" height="280" loading="lazy">
       <div class="example-bubble"><p lang="en-GB">${highlighted}</p>
@@ -500,6 +537,8 @@ function examplePanel(word) {
       </div>
     </div>
     <figcaption class="example-caption">
+      <div class="example-pronunciation"><p class="example-label">Произношение предложения</p>
+        ${ipa(sentenceIpa, 'Транскрипция предложения')}</div>
       <p class="example-label">Перевод</p>
       <p class="example-copy">${esc(translation)}</p>
       <div class="example-usage">
@@ -512,6 +551,14 @@ function examplePanel(word) {
         <p class="example-copy" lang="ru" data-explanation-copy="ru" ${language === 'ru' ? '' : 'hidden'}>${esc(usageRu)}</p>
         <p class="example-copy" lang="en-GB" data-explanation-copy="en" ${language === 'en' ? '' : 'hidden'}>${esc(usageEn)}</p>
       </div>
+      <details class="sentence-order" open>
+        <summary>Почему слова в таком порядке</summary>
+        <ol>${order.map(([part, ru, en]) => `<li>
+          <strong lang="en-GB">${esc(part)}</strong>
+          <p class="example-copy" lang="ru" data-explanation-copy="ru" ${language === 'ru' ? '' : 'hidden'}>${esc(ru)}</p>
+          <p class="example-copy" lang="en-GB" data-explanation-copy="en" ${language === 'en' ? '' : 'hidden'}>${esc(en)}</p>
+        </li>`).join('')}</ol>
+      </details>
       ${extra ? `<div class="example-extra">
         <p class="example-label">${word.level === 'A1' ? 'Полезное сочетание' : 'Ещё один вариант употребления'}</p>
         <p class="example-phrase" lang="en-GB">${esc(extra.phrase)}</p>
@@ -524,31 +571,43 @@ function examplePanel(word) {
 
 function model(card) {
   if (card.dialogue) {
-    return `<div class="answer-item"><div class="answer-title"><h3 lang="en-GB">${esc(card.answers[0])}</h3>
-      ${aud('dialogue:' + card.dialogue.id + ':' + card.turn)}</div></div>${transcript(card.dialogue)}`;
+    const turn = card.dialogue.turns[card.turn];
+    return `<div class="answer-item"><div class="answer-title"><h3 lang="en-GB">${esc(turn.en)}</h3>
+      ${aud('dialogue:' + card.dialogue.id + ':' + card.turn)}</div><p class="muted">${esc(turn.ru)}</p></div>
+      ${transcript(card.dialogue)}`;
   }
-  const { en, ru, rank } = card.word;
-  const recognition = card.lang === 'ru';
-  return `<div class="answer-item"><div class="answer-title"><h3 lang="${card.lang === 'en' ? 'en-GB' : 'ru'}">${esc(recognition ? ru : en)}</h3>
+  const { en, ru, rank, details } = card.word;
+  return `<div class="answer-item"><div class="answer-title"><h3 lang="en-GB">${esc(en)}</h3>
+    ${ipa(details[0], 'Транскрипция слова')}
     ${aud('word:' + rank, 'Прослушать английское слово')}</div>
-    <p class="muted" lang="${recognition ? 'en-GB' : 'ru'}">${esc(recognition ? en : ru)}</p></div>
+    <p class="muted">${esc(ru)}</p></div>
     ${examplePanel(card.word)}`;
 }
 
 function introCard(card) {
-  return `<p class="eyebrow">Новая карточка</p><h2 class="session-prompt" lang="${card.lang === 'ru' ? 'en-GB' : 'ru'}">${esc(card.prompt)}</h2>${model(card)}
+  if (card.dialogue) {
+    return `<p class="eyebrow">Знакомство с диалогом</p><h2 class="session-prompt">Послушайте диалог целиком</h2>
+      ${listen(card.dialogue.id, card.dialogue.turns.length - 1, 'Слушать диалог')}
+      <details class="dialogue-script"><summary>Текст и перевод</summary>${transcript(card.dialogue)}</details>
+      <div class="lesson-actions centered">${button('Дальше', 'next-intro')}</div>`;
+  }
+  return `<p class="eyebrow intro-label">Новая карточка</p>${model(card)}
     <div class="lesson-actions centered">${button('Дальше', 'next-intro')}</div>`;
 }
 
 function promptCard(card) {
-  const label = card.dialogue ? 'Ответьте по-английски' : card.lang === 'ru' ? 'Что значит это слово?' : 'Как это по-английски?';
-  return `${card.dialogue ? transcript(card.dialogue, card.turn, false) : ''}
-    <p class="eyebrow">${label}</p><div class="recall-cue"><h2 class="session-prompt" id="prompt" lang="${card.lang === 'ru' ? 'en-GB' : 'ru'}">${esc(card.prompt)}</h2>
-    ${card.lang === 'ru' ? aud('word:' + card.word.rank, 'Прослушать английское слово') : ''}</div>
+  const dialogue = card.dialogue;
+  const label = dialogue ? 'На слух' : card.lang === 'ru' ? 'Что значит это слово?' : 'Как это по-английски?';
+  const promptLang = dialogue || card.lang === 'en' ? 'ru' : 'en-GB';
+  const cue = dialogue ? listen(dialogue.id, card.turn, 'Слушать фрагмент') :
+    card.lang === 'ru' ? ipa(card.word.details[0], 'Транскрипция слова') + aud('word:' + card.word.rank, 'Прослушать английское слово') : '';
+  return `<p class="eyebrow">${label}</p><div class="recall-cue"><h2 class="session-prompt" id="prompt" lang="${promptLang}">${esc(card.prompt)}</h2>
+    ${dialogue ? '' : cue}</div>
+    ${dialogue ? `<div class="listen-prompt">${cue}<p class="muted">Передайте по-русски смысл последней реплики.</p></div>` : ''}
     <form class="response" id="response">
-    <input type="text" name="answer" aria-label="Ответ ${card.lang === 'ru' ? 'на русском' : 'на английском'}" aria-describedby="prompt" placeholder="Ваш ответ" lang="${card.lang === 'en' ? 'en-GB' : 'ru'}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="250">
+    <input type="text" name="answer" aria-label="Ответ ${card.lang === 'ru' ? 'на русском' : 'на английском'}" aria-describedby="prompt" placeholder="${dialogue ? 'Смысл реплики' : 'Ваш ответ'}" lang="${card.lang === 'en' ? 'en-GB' : 'ru'}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="250">
     <button type="submit" class="btn">Проверить</button></form>
-    <button type="button" class="text-link reveal-action" data-action="reveal">Показать ответ</button>`;
+    <button type="button" class="text-link reveal-action" data-action="reveal">${dialogue ? 'Показать текст и перевод' : 'Показать ответ'}</button>`;
 }
 
 function shownAnswer(card) {
@@ -556,15 +615,17 @@ function shownAnswer(card) {
   const accepted = new Set(card.answers.map(normalize));
   const correct = typed && (accepted.has(typed) || (card.lang === 'ru' &&
     session.typed.split(/[,;/]+/).map(normalize).filter(Boolean).every(value => accepted.has(value))));
-  return `<p class="eyebrow">Ответ</p><h2 class="session-prompt" tabindex="-1" lang="${card.lang === 'ru' ? 'en-GB' : 'ru'}">${esc(card.prompt)}</h2>
+  return `<p class="eyebrow">Ответ</p><h2 class="session-prompt" tabindex="-1" lang="${card.dialogue || card.lang === 'en' ? 'ru' : 'en-GB'}">${esc(card.prompt)}</h2>
     ${model(card)}
     ${typed ? `<p class="feedback${correct ? ' correct' : ''}" role="status">${correct ? 'Совпало!' : 'Ваш вариант · ' + esc(session.typed) + '. Сверьте смысл с образцом.'}</p>` : ''}`;
 }
 
 function ratings(c, now) {
   const choices = reviewChoices(state.cards[c.id], now);
-  const labels = [[Rating.Again, 'Не вспомнил'], [Rating.Hard, 'Трудно'], [Rating.Good, 'Вспомнил'], [Rating.Easy, 'Легко']];
-  return `<p class="rating-label" id="ratings">Как вы вспомнили ответ?</p><div class="ratings" role="group" aria-labelledby="ratings">
+  const labels = c.dialogue ?
+    [[Rating.Again, 'Не понял'], [Rating.Hard, 'С трудом'], [Rating.Good, 'Понял'], [Rating.Easy, 'Легко']] :
+    [[Rating.Again, 'Не вспомнил'], [Rating.Hard, 'Трудно'], [Rating.Good, 'Вспомнил'], [Rating.Easy, 'Легко']];
+  return `<p class="rating-label" id="ratings">${c.dialogue ? 'Как вы поняли реплику на слух?' : 'Как вы вспомнили ответ?'}</p><div class="ratings" role="group" aria-labelledby="ratings">
     ${labels.map(([rating, label]) => `<button type="button" data-action="grade" data-value="${rating}" ${rating === Rating.Again ? 'title="Ответ не вспомнился или был неверным"' : rating === Rating.Hard ? 'title="Вспомнил верно, но с усилием"' : ''}>${label}<small>${intervalText(now, choices[rating].card.due)}</small></button>`).join('')}
   </div>`;
 }
@@ -620,6 +681,23 @@ function stopSpeech() {
   button.setAttribute('aria-pressed', 'false');
 }
 
+function recordHeard(turns) {
+  const ranks = turns.flatMap(turn => turn.repeated);
+  if (!ranks.length) return;
+  updateProgress(() => {
+    readLatest();
+    const date = dayKey();
+    const day = state.days[date] || { introduced: 0, answers: 0 };
+    const heard = new Set(day.heard || []);
+    const before = heard.size;
+    for (const rank of ranks) heard.add(rank);
+    if (heard.size === before) return;
+    day.heard = [...heard];
+    state.days[date] = day;
+    persist();
+  });
+}
+
 function playSpeech(button) {
   if (speech?.button === button) {
     stopSpeech();
@@ -627,8 +705,12 @@ function playSpeech(button) {
   }
   stopSpeech();
   const [kind, id, index] = button.dataset.audio.split(':');
-  const filename = kind === 'dialogue' ? id + '-' + index : id;
-  const player = new Audio('assets/audio-gb/' + kind + '/' + filename + '.mp3');
+  const root = 'assets/audio-gb/';
+  const clips = kind === 'sequence' ?
+    Array.from({ length: Number(index) + 1 }, (_, line) => root + 'dialogue/' + id + '-' + line + '.mp3') :
+    [root + kind + '/' + id + (kind === 'dialogue' ? '-' + index : '') + '.mp3'];
+  let next = 1;
+  const player = new Audio(clips[0]);
   speech = { player, button };
   button.setAttribute('aria-pressed', 'true');
   const finish = error => {
@@ -636,7 +718,19 @@ function playSpeech(button) {
     stopSpeech();
     if (error) tell('Озвучка не загрузилась. Попробуйте ещё раз.');
   };
-  player.addEventListener('ended', () => finish(false), { once: true });
+  player.addEventListener('ended', () => {
+    if (speech?.player !== player) return;
+    if (next === clips.length) {
+      finish(false);
+      if (kind === 'sequence' || kind === 'dialogue') {
+        const turns = dialogueById.get(id).turns;
+        recordHeard(kind === 'sequence' ? turns.slice(0, Number(index) + 1) : [turns[Number(index)]]);
+      }
+      return;
+    }
+    player.src = clips[next++];
+    player.play().catch(() => finish(true));
+  });
   player.addEventListener('error', () => finish(true), { once: true });
   player.play().catch(() => finish(true));
 }
@@ -652,9 +746,12 @@ function render() {
   switch (page) {
     case 'course': {
       const stage = stageById.get(id);
-      if (!stage) main.innerHTML = coursePage(active);
+      if (!stage) {
+        const block = blockById.get(id);
+        main.innerHTML = block ? blockPage(block, active) : coursePage(active);
+      }
       else if (statusOf(stage, active) === 'locked') main.innerHTML = lockedPage(stage, active);
-      else if (stage.id === 'dialogues') main.innerHTML = dialogueCatalog(stage, section, now, active);
+      else if (stage.kind === 'dialogues') main.innerHTML = dialogueCatalog(stage, section, now, active);
       else main.innerHTML = wordPage(stage, section, now, active);
       break;
     }
