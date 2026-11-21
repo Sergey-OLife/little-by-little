@@ -5,7 +5,7 @@ export const MINUTE = 60_000;
 export const DAY = 24 * 60 * MINUTE;
 export const SESSION_LIMIT = 20;
 export const MAX_REVIEW_INTERVAL = 3650;
-export const DEFAULT_SETTINGS = { dailyLimit: 12, explanationLanguage: 'ru' };
+export const DEFAULT_SETTINGS = { dailyLimit: 12, explanationLanguage: 'ru', pilotMinutes: 10 };
 
 const engine = fsrs({
   request_retention: 0.9,

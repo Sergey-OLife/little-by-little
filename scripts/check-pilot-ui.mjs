@@ -1,0 +1,163 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { blocks, cardsByStage } from '../dist/course.mjs';
+import { scenes } from '../dist/pilot.mjs';
+const { JSDOM, VirtualConsole } = createRequire(import.meta.url)('jsdom');
+const errors = [];
+const console = new VirtualConsole();
+console.on('jsdomError', error => errors.push(error));
+const dom = new JSDOM(readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'),
+  { url: 'https://example.test/#today', virtualConsole: console });
+const { window } = dom;
+const clips = [];
+let playback;
+class AudioProbe extends window.EventTarget {
+  constructor(src) { super(); this.src = src; }
+  play() { clips.push([this.src, this.playbackRate]); playback = this; return Promise.resolve(); }
+  pause() {}
+}
+window.scrollTo = () => {};
+let locks = Promise.resolve();
+Object.defineProperty(window.navigator, 'locks', { value: { request: (_key, callback) => {
+  locks = locks.then(callback);
+  return locks;
+} } });
+Object.assign(globalThis, { window, document: window.document, location: window.location, localStorage: window.localStorage,
+  Audio: AudioProbe, matchMedia: () => ({ matches: true }), setInterval: () => {} });
+await import('../dist/app.mjs');
+const key = 'little-by-little:v2';
+const saved = () => JSON.parse(localStorage.getItem(key));
+const wait = () => new Promise(resolve => setTimeout(resolve, 20));
+const go = async hash => { location.hash = hash; await wait(); };
+const get = selector => document.querySelector(selector);
+const content = () => get('main').textContent;
+const click = async selector => {
+  const node = get(selector);
+  assert(node, selector);
+  node.click();
+  await locks;
+};
+const act = (name, value) => click('[data-action="pilot-' + name + '"]' + (value === undefined ? '' : '[data-value="' + value + '"]'));
+const change = async (selector, value) => {
+  get(selector).value = value;
+  get(selector).dispatchEvent(new window.Event('change', { bubbles: true }));
+  await locks;
+};
+const type = async (selector, value) => {
+  const form = get(selector);
+  assert(form);
+  (form.elements.answer || form.elements.word).value = value;
+  form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+  await locks;
+};
+const end = (count = 1) => { for (let i = 0; i < count; i++) playback.dispatchEvent(new window.Event('ended')); };
+
+assert.match(content(), /Английский в ситуациях/);
+await go('settings');
+await change('#pilotMinutes', '5');
+assert.equal(saved().settings.pilotMinutes, 5);
+await go('pilot');
+assert.equal(document.querySelectorAll('.pilot-tile').length, 6);
+assert.match(content(), /из 5 мин/);
+await go('pilot/cafe');
+assert.match(content(), /Слова для этой ситуации/);
+await act('begin');
+assert.match(content(), /Первое прослушивание/);
+assert(!get('.pilot-transcript') && !get('.pilot-choices'));
+await change('#pilot-rate', '0.85');
+await click('[data-audio="pilot-sequence:cafe-practice:3"]');
+end(3);
+assert(!get('.pilot-choices'));
+end();
+assert(get('.pilot-choices'));
+assert.equal(clips.filter(([, speed]) => speed === 0.85).length, 4);
+await act('choose', '1');
+assert(get('.pilot-transcript'));
+assert.equal(getAll('.pilot-transcript .phonetics').length, 4);
+assert.match(content(), /Кофе и воду/);
+assert.equal(saved().pilot.scenes.cafe.tasks.practice.correct, false);
+await act('step', 'transfer');
+assert(!get('.pilot-transcript'));
+await click('[data-audio="pilot-sequence:cafe-transfer:3"]');
+end(4);
+await act('choose', '0');
+assert.match(content(), /Can I pay in cash/);
+await act('step', 'A0');
+for (const index of [0, 1, 2]) await act('place', String(index));
+await act('check-order');
+assert(get('.card-analysis'));
+await click('[data-explanation-language=en]');
+assert.equal(get('.card-analysis [data-explanation-copy=en]').hidden, false);
+await act('step', 'A1');
+await type('#pilot-answer', 'Can I pay in cash?');
+assert.match(content(), /Совпало/);
+await act('step', 'A2');
+await type('#pilot-answer', 'Would you like ice in your water?');
+await act('step', 'phrases');
+assert(saved().pilot.scenes.cafe.finished);
+assert(!Object.keys(saved().cards).length);
+
+const phrase = scenes[0].phrases.find(item => item.word === 'pay');
+await go('pilot/' + phrase.id);
+await type('#pilot-answer', 'Could I pay by card?');
+assert(get('.feedback.correct'));
+assert(get('.card-analysis') && get('.card-study img'));
+await act('grade', '3');
+assert(saved().cards[phrase.id]);
+assert(!saved().cards['write-' + phrase.baseWord.rank]);
+assert.match(content(), /Ответ сохранён/);
+await go('review');
+assert.match(content(), /Фразы из ситуаций/);
+await go('coverage/cash');
+assert.match(content(), /Заказ в кафе/);
+assert.match(content(), /Новый диалог/);
+
+const state = saved();
+state.pilot.scenes.cafe.finished = '2026-01-01';
+state.cards[phrase.id].due = '2026-01-02T01:00:00Z';
+localStorage.setItem(key, JSON.stringify(state));
+await go('pilot/due');
+assert.match(content(), /заплатить картой/);
+await go('pilot/cafe/day7');
+assert.match(content(), /Вспомнить слово/);
+await act('choose', '0');
+assert.match(content(), /одна попытка/);
+await click('[data-audio="pilot:cafe-check-7"]');
+end();
+assert(!get('[data-audio="pilot:cafe-check-7"]'));
+await act('choose', '0');
+await type('#pilot-answer', scenes[0].checks.day7.production.answer);
+await act('check-production', '1');
+assert.match(content(), /Итог проверки/);
+assert.equal(saved().pilot.scenes.cafe.checks[7].heard, true);
+assert.equal(saved().pilot.scenes.cafe.checks[7].production, true);
+await go('pilot/cafe/day28');
+assert.match(content(), /Вспомнить слово/);
+
+const prior = saved();
+const water = scenes[0].phrases.find(item => item.word === 'water');
+for (const stage of blocks[0].stages.slice(0, 2)) {
+  for (const card of cardsByStage[stage.id]) prior.passed[card.id] = true;
+}
+prior.cards['write-' + water.baseWord.rank] = { ...prior.cards[phrase.id], due: '2026-01-03T01:00:00Z' };
+prior.passed['write-' + water.baseWord.rank] = true;
+localStorage.setItem(key, JSON.stringify(prior));
+await go('review');
+await click('[data-mode=review]');
+await wait();
+assert.match(content(), /вод/);
+await type('#response', 'water');
+await click('[data-action=grade][data-value="3"]');
+assert.match(content(), /Сказать фразу/);
+assert.match(content(), /воды/);
+await act('dismiss');
+assert.match(content(), /Тренировка завершена/);
+assert(!saved().cards[water.id]);
+assert.equal(saved().settings.pilotMinutes, 5);
+assert.equal(saved().settings.explanationLanguage, 'en');
+assert.deepEqual(errors, []);
+window.close();
+process.stdout.write('Pilot journey, three listening passes, order task, independent FSRS, timed checks, resume and v2 data verified.\n');
+
+function getAll(selector) { return [...document.querySelectorAll(selector)]; }

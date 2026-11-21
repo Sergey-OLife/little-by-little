@@ -1,0 +1,44 @@
+# Данные и точное восстановление
+
+## Эталон
+
+Файлы `dist` достаточны для точного запуска. Верхний SHA256SUMS.txt проверяет именно переданный снимок. Медиа уже готовы. Модели, доступ в Telegram и исходники сайта SolloEnglish для запуска не нужны. Открытые материалы SolloEnglish указаны ссылками и временными отметками в docs/research.md. Пакет содержит собственные выводы и упражнения.
+
+- `dist/data/wordbank.mjs` и `conversations.mjs` — словарь и формальные диалоги первого блока. `curriculum/frequency/` хранит фактический исходный TSV SUBTLEX-US, отобранные ранги, авторские переводы и редакторские тексты. При запуске исторических скриптов работайте с копией.
+- `dist/data/expanded.mjs` — два следующих блока и их диалоги. Файлы `curriculum/expanded/{voa,spoken}.tsv` фиксируют порядок отбора. Файлы `lex-*.tsv` и `dialogues-*.txt` содержат авторский материал. Ссылки и метод выбора указаны в `voa-sources.txt`, `spoken-sources.txt` и `dist/data/VOA-and-frequency.txt`. У VOA 945 позиций из Word Book и 55 из архивных выпусков. Сырые материалы архивных сайтов считайте внешними источниками.
+- `dist/data/{word-examples,card-details,reply-details}.mjs` — канонические IPA, употребление, порядок слов и привязки иллюстраций после редакторской сборки. В `curriculum/word-examples/` и `curriculum/expanded/` находятся исходные редакторские таблицы, IPA, разборы и манифесты. Текущие модули имеют приоритет над черновыми поставками.
+- `dist/assets/scenes/` — эталонные оригинальные изображения и их итоговые WebP. Точные пиксели восстанавливаются копированием файлов.
+- `reproducibility/inputs/` — первичные авторские JSON пилота и контрольных заданий. `dist/data/pilot-data.mjs` и `dist/data/pilot-checkpoints.mjs` — соответствующие модули с IPA. Файлы `pilot-*.tsv` фиксируют точный текст, голос и ID нового клипа.
+
+## Перегенерация добавленных голосов
+
+Python 3.11+ и необходимые пакеты:
+
+```text
+piper-tts==1.8.0
+onnxruntime==1.32.0
+lameenc==1.8.2
+numpy==2.5.5
+```
+
+Скачайте ONNX и соседний JSON из зафиксированных директорий. Скопируйте их локально под исходными именами.
+
+| Модель | Версия архива | SHA-256 ONNX |
+| --- | --- | --- |
+| Cori medium | [Piper v1.0.0](https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/en/en_GB/cori/medium) | `2e0a55e140de672aa19b182602b407607bd2e6c35fc6020c0b1516053c02e995` |
+| Alan medium | [Piper v1.0.0](https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/en/en_GB/alan/medium) | `0a309668932205e762801f1efc2736cd4b0120329622adf62be09e56339d3330` |
+| Cori high, часть формального курса | [Piper v1.0.0](https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/en/en_GB/cori/high) | `470b4dd634c98f8a4850d7626ffc3dfc90774628eeef6605a6dd8f88f30a5903` |
+
+Из корня проекта:
+
+```powershell
+py -3 scripts/build-pilot.py --cori-config models/en_GB-cori-medium.onnx.json --alan-config models/en_GB-alan-medium.onnx.json --manifests reproducibility
+py -3 scripts/render-gb-audio.py reproducibility/pilot-cori.tsv rendered --model models/en_GB-cori-medium.onnx
+py -3 scripts/render-gb-audio.py reproducibility/pilot-alan.tsv rendered --model models/en_GB-alan-medium.onnx
+```
+
+При изменении реплики послушайте новый клип и проверьте IPA. Затем замените соответствующий файл в `dist/assets/audio-gb/pilot`. Скрипт пропускает существующие клипы в выходной папке, поэтому используйте свежую директорию для повторной озвучки. Генератор может варьировать синтез при одинаковом тексте. Точность снимка сохраняется готовыми MP3.
+
+## Права и источники
+
+Частотные данные SUBTLEX-US включены на условиях CC BY-SA 4.0 с указанием источника в `dist/data/SUBTLEX-US.txt`. Лицензии Onest, шрифтового набора значков и FSRS поставляются в `dist/assets`. Piper Cori использует записи LibriVox из общественного достояния. Модель Alan дообучена на голосе Alan Pope из Mimic 3, атрибуция в `dist/assets/audio-gb/VOICE-SOURCES.txt`. [Cori](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_GB/cori/medium/MODEL_CARD) · [Alan](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_GB/alan/medium/MODEL_CARD) · [Лицензия датасета Mimic 3](https://github.com/MycroftAI/mimic3-voices/blob/master/LICENSE)

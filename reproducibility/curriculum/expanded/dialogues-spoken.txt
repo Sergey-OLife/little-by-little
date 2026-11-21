@@ -1,0 +1,209 @@
+Гость у двери|Дома
+Who is at the door?|Кто у двери?
+My aunt, apparently.|Похоже, моя тётя.
+Should I open the door?|Мне открыть дверь?
+Yes, and find a spare chair.|Да, и найди ещё один стул.
+
+Куда повесить пальто|Дома
+Where can I put my coat?|Куда мне деть пальто?
+In the hall, by the mirror.|В прихожей, у зеркала.
+Can I leave my jacket there?|Куртку тоже можно там оставить?
+Yes, there is a spare hook.|Да, там есть свободный крючок.
+
+Ужин готов|Дома
+What is for dinner?|Что на ужин?
+Chicken soup and toast.|Куриный суп и тосты.
+Can I help?|Могу помочь?
+Yes, bring a bowl, please.|Да, принеси миску, пожалуйста.
+
+Открытое окно|Дома
+Why is the room cold?|Почему в комнате холодно?
+The bedroom window is open.|В спальне открыто окно.
+Can you close it?|Можешь его закрыть?
+Yes, but the lock is loose.|Да, но замок разболтался.
+
+Тихий разговор|Дома
+Who is asleep?|Кто спит?
+Grandma is asleep on the couch.|Бабушка спит на диване.
+Should I go outside to talk?|Может, мне выйти поговорить?
+Yes, we can talk in the garage.|Да, можем поговорить в гараже.
+
+Покупки к завтраку|Дома
+Do we need to buy milk?|Нам нужно купить молоко?
+No, but we need butter and cream.|Нет, но нужны масло и сливки.
+Is the local shop open now?|Магазин рядом уже открыт?
+No, it is closed till nine.|Нет, он закрыт до девяти.
+
+Дорога к библиотеке|В городе
+Where is the local library?|Где ближайшая библиотека?
+At the corner, next to the post office.|На углу, рядом с почтой.
+Is it far from here?|Это далеко отсюда?
+No, you can see the roof from here.|Нет, отсюда даже видно её крышу.
+
+Пальто со скидкой|В городе
+Can I buy this coat here?|Могу я купить это пальто здесь?
+Yes, it is on sale.|Да, оно сейчас со скидкой.
+How much does it cost now?|Сколько оно сейчас стоит?
+Twenty pounds.|Двадцать фунтов.
+
+Вход в парк|В городе
+Can we go to the park?|Можем пойти в парк?
+Yes, but the north gate is closed.|Да, но северные ворота закрыты.
+Where can we go in?|Где нам войти?
+Try the gate by the river.|Попробуйте пройти через ворота у реки.
+
+Торт к встрече|В городе
+Can we buy a cake this afternoon?|Можем купить торт сегодня днём?
+Yes, the local shop is open.|Да, магазин рядом открыт.
+What type of cake should I buy?|Какой торт мне купить?
+A cake with cream, please.|Торт с кремом, пожалуйста.
+
+Незнакомый район|В городе
+Can you help me find this address?|Можете помочь мне найти этот адрес?
+It is in the old district.|Он в старом районе.
+Is there a bus from here?|Отсюда туда ходит автобус?
+Yes, ask the driver about the route.|Да, уточните маршрут у водителя.
+
+Разговор с управляющим|В городе
+Where can I find the manager?|Где найти управляющего?
+At the desk by the door.|За стойкой у двери.
+Can I talk to the manager now?|Я могу поговорить с управляющим сейчас?
+Yes, the manager can spare five minutes.|Да, управляющий может уделить вам пять минут.
+
+Посадка и обратный билет|В дороге
+Is the train here now?|Поезд уже здесь?
+Yes, we can board at ten.|Да, посадка в десять.
+Can I board with this ticket?|С этим билетом можно сесть в поезд?
+No, that is for the return journey.|Нет, этот билет на обратную дорогу.
+
+Поездка на такси|В дороге
+Can I take a taxi from here?|Отсюда можно уехать на такси?
+Yes, there is a cab outside.|Да, снаружи стоит такси.
+How much will it cost?|Сколько это будет стоить?
+About ten pounds, according to the driver.|По словам водителя, около десяти фунтов.
+
+Новый автобусный маршрут|В дороге
+Does the bus come here?|Автобус сюда заезжает?
+No, there is a new route.|Нет, теперь у него новый маршрут.
+Where can I find it?|Где можно посмотреть этот маршрут?
+There is a map at the desk.|У стойки есть карта.
+
+Перекус в поезде|В дороге
+Is there food on the train?|В поезде можно купить еду?
+Yes, you can buy a sandwich.|Да, можно купить сэндвич.
+Can I get a drink?|Можно взять что-нибудь попить?
+Yes, there is juice and water.|Да, есть сок и вода.
+
+Как добраться до пляжа|В дороге
+How do I get to the beach?|Как мне добраться до пляжа?
+Take the bus towards the port.|Сядьте на автобус в сторону порта.
+Is it a long walk from the port?|От порта далеко идти пешком?
+No, the beach is within sight of the port.|Нет, пляж видно из порта.
+
+С велосипедом в поезд|В дороге
+Can I take my bike on the train?|Могу я взять велосипед в поезд?
+Yes, if there is space on board.|Да, если в поезде есть место.
+When is the next train?|Когда следующий поезд?
+At nine, according to the schedule.|По расписанию в девять.
+
+После собеседования|На работе
+Did you go to the interview?|Ты сходил на собеседование?
+Yes, the manager will call tomorrow.|Да, менеджер позвонит завтра.
+Why will the manager call?|Зачем менеджер позвонит?
+We will talk about the contract.|Мы обсудим договор.
+
+Свободное окно|На работе
+Can we meet this afternoon?|Мы можем встретиться сегодня после обеда?
+No, my schedule is tight.|Нет, у меня плотный график.
+What about tomorrow morning?|А завтра утром?
+Yes, I have a spare hour.|Да, у меня есть свободный час.
+
+Договор|На работе
+Can you read this contract?|Можешь прочитать этот договор?
+Yes, please put it on my desk.|Да, положи его, пожалуйста, на мой стол.
+Do you see a problem?|Видишь какую-нибудь проблему?
+Yes, it does not include insurance.|Да, страховка в него не входит.
+
+Адрес на первой странице|На работе
+Where is the file?|Где папка?
+It is on my desk.|Она у меня на столе.
+Can I write on it?|Можно сделать в ней запись?
+Yes, write your office address on the first page.|Да, напиши адрес своего офиса на первой странице.
+
+Срок доставки|На работе
+Did your client call?|Твой клиент звонил?
+Yes, the delivery will arrive tomorrow.|Да, заказ доставят завтра.
+Can we wait till tomorrow?|Мы можем подождать до завтра?
+No, the staff need it today.|Нет, сотрудникам он нужен сегодня.
+
+Обучение|На работе
+Why are you at the office today?|Почему ты сегодня в офисе?
+I have training this afternoon.|Сегодня после обеда у меня обучение.
+What is the subject?|По какой теме?
+It is about writing to a client.|О том, как писать клиенту.
+
+Холодные напитки|Еда и покупки
+Do you have anything cold to drink?|У вас есть что-нибудь холодное попить?
+Yes, we have juice and soda.|Да, у нас есть сок и газировка.
+How much is the juice?|Сколько стоит сок?
+It is two pounds.|Два фунта.
+
+Что заказать на ужин|Еда и покупки
+What should we have for dinner?|Что будем есть на ужин?
+We could have chicken and soup.|Можно взять курицу и суп.
+What about the pizza?|А как насчёт пиццы?
+Yes, the pizza is delicious.|Да, пицца здесь вкусная.
+
+Примерка куртки|Еда и покупки
+How much is that jacket?|Сколько стоит та куртка?
+That jacket is twenty pounds.|Та куртка стоит двадцать фунтов.
+Can I try it?|Можно её примерить?
+Yes, there is a room downstairs.|Да, внизу есть примерочная.
+
+Молочный отдел|Еда и покупки
+Is the butter near the milk?|Масло рядом с молоком?
+No, it is in the next section.|Нет, оно в соседнем отделе.
+Can I find the cream there?|Там есть сливки?
+Yes, the cream is on the bottom row.|Да, сливки стоят в нижнем ряду.
+
+Книга со скидкой|Еда и покупки
+Can I buy this book?|Можно купить эту книгу?
+Yes, it is on sale.|Да, она со скидкой.
+How much does it cost now?|Сколько она сейчас стоит?
+You can have it for five pounds.|Можете взять её за пять фунтов.
+
+Перекус за углом|Еда и покупки
+Can we buy food here?|Здесь можно купить что-нибудь поесть?
+Yes, there is a sandwich shop on the corner.|Да, на углу продают сэндвичи.
+Do they have anything warm?|У них есть что-нибудь горячее?
+Yes, they have soup and toast.|Да, у них есть суп и тосты.
+
+Ожидаем родных|Люди и планы
+Will your aunt come today?|Твоя тётя сегодня придёт?
+Yes, my aunt and cousin will come.|Да, тётя и мой двоюродный брат придут.
+What time will they arrive?|Во сколько они придут?
+They will come after football practice.|Они придут после тренировки по футболу.
+
+Поездка к морю|Люди и планы
+Can we go to the beach tomorrow?|Мы можем завтра съездить на пляж?
+Yes, we can take the van.|Да, можно поехать на фургоне.
+Do we need to bring food?|Нужно брать с собой еду?
+Yes, please pack a sandwich.|Да, возьми с собой сэндвич, пожалуйста.
+
+Короткая поездка|Люди и планы
+Can we take the bus?|Может, поедем на автобусе?
+No, I will call a taxi.|Нет, я вызову такси.
+Will it cost much?|Дорого обойдётся?
+No, the journey is five minutes.|Нет, ехать всего пять минут.
+
+На футбольный матч|Люди и планы
+Will you go to the football match?|Ты пойдёшь на футбольный матч?
+Yes, I am excited about it.|Да, жду с нетерпением.
+Who will go with you?|Кто с тобой пойдёт?
+My grandfather will come with me.|Со мной пойдёт дедушка.
+
+Встреча у бассейна|Люди и планы
+Where can I meet your grandmother?|Где я могу встретиться с твоей бабушкой?
+You can meet by the pool.|Вы можете встретиться у бассейна.
+Can we talk there?|Там можно поговорить?
+Yes, my grandmother will be pleased to see you.|Да, моя бабушка будет рада тебя увидеть.

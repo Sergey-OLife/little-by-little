@@ -1,0 +1,128 @@
+{
+  "id": "home",
+  "title": "Помочь дома",
+  "intro": "Попроси помочь с вещью, объясни, куда её поставить, и уточни, когда это можно сделать.",
+  "practice": {
+    "lines": [
+      [
+        "Can you help me with this table?",
+        "Можешь помочь мне с этим столом?"
+      ],
+      [
+        "Of course. What do you need me to do?",
+        "Конечно. Что мне нужно сделать?"
+      ],
+      [
+        "Please put it by the window.",
+        "Поставь его у окна, пожалуйста."
+      ],
+      [
+        "Sure. I will do it in a minute.",
+        "Конечно. Сделаю через минуту."
+      ]
+    ],
+    "target": 1,
+    "question": "О чём собеседник спрашивает, согласившись помочь?",
+    "choices": [
+      "Что именно нужно сделать",
+      "Когда нужно это сделать",
+      "Куда нужно поставить стол"
+    ],
+    "analysis": [
+      "What do you need me to do",
+      "What открывает вопрос о том, что сделать. После do you need указываем, кто сделает: me.",
+      "What asks which action to take. After do you need, me says who will do it."
+    ]
+  },
+  "transfer": {
+    "lines": [
+      [
+        "Could you help me with this box?",
+        "Не мог бы ты помочь мне с этой коробкой?"
+      ],
+      [
+        "Yes. What do you need?",
+        "Да. Что тебе нужно?"
+      ],
+      [
+        "Can you put it near the door?",
+        "Можешь поставить её у двери?"
+      ],
+      [
+        "Sure. I can do it now.",
+        "Конечно. Могу сделать это сейчас."
+      ]
+    ],
+    "target": 3,
+    "question": "Когда собеседник готов поставить коробку у двери?",
+    "choices": [
+      "Прямо сейчас",
+      "Через минуту",
+      "После обеда"
+    ],
+    "analysis": [
+      "I can do it now",
+      "Начните с I can do it. Когда это можно сделать, скажите в конце: now.",
+      "Start with I can do it. Add now at the end to say when."
+    ]
+  },
+  "grammar": [
+    {
+      "level": "A0",
+      "cue": "Собери просьбу «Можешь мне помочь?»",
+      "parts": [
+        "Can",
+        "you",
+        "help",
+        "me?"
+      ],
+      "ru": "Начни с Can you, затем назови действие help. Слово me показывает, кому нужна помощь.",
+      "en": "Start with Can you, then say what you want them to do. Me tells them who needs help."
+    },
+    {
+      "level": "A1",
+      "cue": "Попроси поставить это у окна. Начни с Can you.",
+      "answer": "Can you put it by the window?",
+      "ru": "После Can you поставь действие put, затем it. В конце скажи, куда поставить вещь.",
+      "en": "After Can you, say put and then it. Give the place at the end."
+    },
+    {
+      "level": "A2",
+      "cue": "Скажи, что сможешь сделать это через минуту. Начни с I can.",
+      "answer": "I can do it in a minute.",
+      "ru": "I can говорит, что ты можешь это сделать. In a minute в конце уточняет, когда.",
+      "en": "I can tells them you are able to do it. In a minute at the end tells them when."
+    }
+  ],
+  "phrases": [
+    {
+      "word": "help",
+      "cue": "Обратись за помощью. «Можешь мне помочь?»",
+      "answer": "Can you help me?",
+      "alternatives": [
+        "Could you help me?"
+      ],
+      "ru": "После Can you сразу скажи help me. Could you делает просьбу немного мягче.",
+      "en": "Say help me right after Can you. Could you makes the request a little softer."
+    },
+    {
+      "word": "need",
+      "cue": "Ты согласился помочь и хочешь уточнить, что нужно. «Что тебе нужно?»",
+      "answer": "What do you need?",
+      "alternatives": [],
+      "ru": "Начни с What, затем скажи do you need. Так ты даёшь человеку возможность объяснить, что ему нужно.",
+      "en": "Start with What, then say do you need. This gives the person a chance to explain what they need."
+    },
+    {
+      "word": "put",
+      "cue": "Попроси поставить это у окна. «Поставь это у окна, пожалуйста».",
+      "answer": "Please put it by the window.",
+      "alternatives": [
+        "Put it by the window, please.",
+        "Can you put it by the window, please?"
+      ],
+      "ru": "После put назови вещь, затем место. Please можно поставить в начало или в конец.",
+      "en": "After put, name the thing and then the place. Please can go at the start or the end."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+pilot	cafe-practice-1	A coffee and some water, please.
+pilot	cafe-practice-3	No, thank you. Can I pay by card?
+pilot	cafe-transfer-0	Hello. Can I get you a drink?
+pilot	cafe-transfer-2	All right. Would you like some water too?
+pilot	phrase-v1-cafe-1	A coffee, please.
+pilot	phrase-v1-cafe-2	Could I have some water, please?
+pilot	phrase-v1-cafe-3	Can I pay by card?
+pilot	phrase-v1-cafe-4	Yes, please.
+pilot	cafe-a0	I would like a coffee.
+pilot	cafe-a1	Can I pay in cash?
+pilot	cafe-a2	Would you like ice in your water?
+pilot	cafe-check-response-7	Could I have some more cold water, please?
+pilot	cafe-check-28	Could you bring the bill when you have a minute?
+pilot	cafe-check-response-28	Could I have a hot coffee and some water, please?
+pilot	transport-practice-1	You can catch it outside the train station.
+pilot	transport-practice-3	It is not far. Go straight and turn left.
+pilot	transport-transfer-0	Excuse me. Where can I catch the train?
+pilot	transport-transfer-2	Can I walk there from here?
+pilot	phrase-v1-transport-1	Where can I catch the bus?
+pilot	phrase-v1-transport-2	Where can I catch the train?
+pilot	phrase-v1-transport-3	How far is the station from here?
+pilot	transport-a0	Where is the station?
+pilot	transport-a1	Where can I catch the bus?
+pilot	transport-a2	Could you tell me where the train station is?
+pilot	transport-check-response-7	Does this bus go past the park?
+pilot	transport-check-28	The next train will leave in ten minutes.
+pilot	transport-check-response-28	Is this seat free?
+pilot	shop-practice-1	Would you like to try them on?
+pilot	shop-practice-3	They are ten. You can pay by card.
+pilot	shop-transfer-0	I like this red dress.
+pilot	shop-transfer-2	Yes. How much is this one?
+pilot	phrase-v1-shop-1	I like this one.
+pilot	phrase-v1-shop-2	Can I try it on?
+pilot	phrase-v1-shop-3	How much is it?
+pilot	phrase-v1-shop-4	Can I pay by card?
+pilot	shop-a0	I like this bag.
+pilot	shop-a1	How much is this dress?
+pilot	shop-a2	If I like it, I will pay by card.
+pilot	shop-check-response-7	Could you show me the red bag, please?
+pilot	shop-check-28	You can pay by card at the front.
+pilot	shop-check-response-28	Where can I pay for this?
+pilot	meeting-practice-1	Yes, after work.
+pilot	meeting-practice-3	We can meet at seven.
+pilot	meeting-transfer-0	Are you free this afternoon?
+pilot	meeting-transfer-2	What time shall we meet?
+pilot	phrase-v1-meeting-1	Are you free tomorrow?
+pilot	phrase-v1-meeting-2	What time can we meet?
+pilot	phrase-v1-meeting-3	We can meet at seven.
+pilot	meeting-a0	We can meet tomorrow.
+pilot	meeting-a1	What time can we meet?
+pilot	meeting-a2	If you are free tomorrow, we could meet at seven.
+pilot	meeting-check-response-7	Can we meet after work tomorrow?
+pilot	meeting-check-28	I will be there a little before you.
+pilot	meeting-check-response-28	I will be there in ten minutes.
+pilot	home-practice-1	Of course. What do you need me to do?
+pilot	home-practice-3	Sure. I will do it in a minute.
+pilot	home-transfer-0	Could you help me with this box?
+pilot	home-transfer-2	Can you put it near the door?
+pilot	phrase-v1-home-1	Can you help me?
+pilot	phrase-v1-home-2	What do you need?
+pilot	phrase-v1-home-3	Please put it by the window.
+pilot	home-a0	Can you help me?
+pilot	home-a1	Can you put it by the window?
+pilot	home-a2	I can do it in a minute.
+pilot	home-check-response-7	Could you close the door, please?
+pilot	home-check-28	I will put the clean clothes in your room.
+pilot	home-check-response-28	Could you turn off the light, please?
+pilot	directions-practice-1	Go straight and turn left at the bank.
+pilot	directions-practice-3	No. It is a short walk.
+pilot	directions-transfer-0	Sorry, where is the park?
+pilot	directions-transfer-2	Is it far to walk?
+pilot	phrase-v1-directions-1	Where is the train station?
+pilot	phrase-v1-directions-2	Turn right at the hotel.
+pilot	phrase-v1-directions-3	It is a short walk.
+pilot	directions-a0	Where is the park?
+pilot	directions-a1	Turn left at the bank.
+pilot	directions-a2	Is it far to walk from here to the station?
+pilot	directions-check-response-7	Is the park far from here?
+pilot	directions-check-28	The hotel is on your right, just before the park.
+pilot	directions-check-response-28	The park is on your left just past the bank.

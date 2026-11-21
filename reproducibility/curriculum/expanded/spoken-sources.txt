@@ -1,0 +1,51 @@
+SUBTLEX-US candidate pool for the additional 620 entries
+
+Source: Marc Brysbaert and Boris New (2009), “Moving beyond Kučera and Francis:
+a critical evaluation of current word frequency norms and the introduction of
+a new and improved word frequency measure for American English,” Behavior
+Research Methods 41(4), 977–990. DOI 10.3758/BRM.41.4.977.
+https://doi.org/10.3758/BRM.41.4.977
+https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus/overview.htm
+
+Data: the same 74,286-row SUBTLEX-US TSV used for the app’s first block.
+Its SHA-256 is c5f86f065fc5d057fbf366433b8c5ca550aa7c24e128362dea4394f2b29c86e4.
+The corpus estimates frequency from US film and television subtitles, a useful
+proxy for everyday spoken usage with known biases toward scripted dialogue,
+character names and dramatic topics. The study site's British audio can still
+pronounce these source spellings in British English.
+
+Output: spoken-candidates.tsv contains 2,400 candidate word forms in descending
+FREQcount; the third field is their one-based raw rank before any filters. A
+frequency tie preserves the source table's order. Candidate labels are the raw
+corpus spellings in lowercase. Frequencies are neither recomputed nor combined.
+
+Filtering: retain alphabetic word forms of at least two letters. Apply the
+first-block exclusions and a reviewed list of proper names, title or credit
+artefacts, initials, archaic forms and subtitle fragments. To filter additional
+name-like forms, require at least 42% lowercase uses in the source, with explicit
+exceptions for valid words often capitalised at the start of a subtitle or
+used in forms of address. Standard colloquial speech may remain. This is a
+conservative corpus filter, and it can drop some valid common-sense uses of
+homographs dominated by a proper name in the subtitles.
+
+Exclude exact matches to the original 1,000 and unambiguous mapped American/
+British alternatives already represented there (for example favor/favour and
+honor/honour). Comparison rules never change an output spelling. Distinct
+lexical synonyms (such as apartment/flat) and forms that can have distinct
+uses (such as practice/practise, license/licence and program/programme) are
+not automatically merged. Mapped variants within the new pool are left for
+assembly after the VOA block is available.
+
+Inflections: lemmatize with the dictionary included in LemmInflect 0.2.3.
+Treat a word already present in the initial block as known, along with its
+dictionary lemma if it has exactly one listed lemma. Remove a candidate if
+all of its listed lemmas are already known. Keep ambiguous candidates that
+have at least one unrepresented dictionary lemma and retain new inflected
+forms in their corpus order, rather than re-ranking roots. Derivational
+relatives and synonyms can still appear. The initial 1,000 are unchanged.
+
+The VOA block was not available when preparing this reserve. For the final
+620, first remove words in the approved VOA set; this may also exclude
+unambiguous spelling aliases or obvious inflections if the same rule is used
+during assembly. Keep the corpus order after these exclusions. The sibling
+build-spoken-candidates.py records the exact filter lists and comparison logic.

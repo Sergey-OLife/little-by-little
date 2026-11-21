@@ -1,0 +1,30 @@
+pilot	cafe-practice-0	Good morning. What would you like?
+pilot	cafe-practice-2	Of course. Would you like ice in your water?
+pilot	cafe-transfer-1	I would like a coffee with ice, please.
+pilot	cafe-transfer-3	Yes, please. Can I pay in cash?
+pilot	cafe-check-7	Could we have a table outside, please?
+pilot	transport-practice-0	Excuse me. Where can I catch the bus?
+pilot	transport-practice-2	How far is the station from here?
+pilot	transport-transfer-1	The train station is behind the bus station.
+pilot	transport-transfer-3	Yes. Go straight and turn right.
+pilot	transport-check-7	You need the bus that goes past the school.
+pilot	shop-practice-0	I like these black shoes.
+pilot	shop-practice-2	Yes, please. How much are they?
+pilot	shop-transfer-1	Do you want to try it on?
+pilot	shop-transfer-3	It is nine. You can pay by card or in cash.
+pilot	shop-check-7	Do you want to look at the blue one first?
+pilot	meeting-practice-0	Are you free tomorrow?
+pilot	meeting-practice-2	What time can we meet?
+pilot	meeting-transfer-1	I am free after three.
+pilot	meeting-transfer-3	How about four at the station?
+pilot	meeting-check-7	Can we meet at five instead of four?
+pilot	home-practice-0	Can you help me with this table?
+pilot	home-practice-2	Please put it by the window.
+pilot	home-transfer-1	Yes. What do you need?
+pilot	home-transfer-3	Sure. I can do it now.
+pilot	home-check-7	I left the key on the table by the door.
+pilot	directions-practice-0	Excuse me. Where is the train station?
+pilot	directions-practice-2	Is it far from here?
+pilot	directions-transfer-1	Go straight on and turn right at the hotel.
+pilot	directions-transfer-3	No. You can walk there in five minutes.
+pilot	directions-check-7	Go past the bank and turn left.

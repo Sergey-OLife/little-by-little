@@ -1,7 +1,9 @@
 import { blocks, blockById, stages, stageById, dialogueById, cardsByStage,
-  allCards, cardById, dialogueCardIds } from './course.mjs';
+  allCards, cardById, dialogueCardIds, dialogues } from './course.mjs';
 import { Rating, DEFAULT_SETTINGS, SESSION_LIMIT, dayKey, shiftDay, streakFrom,
   dueCards, timeOf, intervalText, normalize, reviewChoices, scheduledYear } from './schedule.mjs';
+import { budgets, phrases, phrasesForWord, pilotDue, listenMap, matchesPhrase } from './pilot.mjs';
+import { createPilotUI } from './pilot-ui.mjs';
 
 const KEY = 'little-by-little:v2';
 const destinations = [
@@ -11,7 +13,7 @@ const destinations = [
   ['progress', 'Прогресс', 'analytics'],
 ];
 const pageNames = { ...Object.fromEntries(destinations.map(([id, label]) => [id, label])),
-  method: 'Как это работает', settings: 'Настройки', dialogue: 'Диалог', session: 'Тренировка' };
+  method: 'Как это работает', settings: 'Настройки', dialogue: 'Диалог', session: 'Тренировка', pilot: 'Английский в ситуациях', coverage: 'Слова в диалогах' };
 const dateFormatter = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', weekday: 'long' });
 const nextFormatter = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const shortDate = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' });
@@ -30,8 +32,9 @@ function getSaved() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
     if (!saved || !saved.cards || !saved.passed || !saved.days) return null;
-    return { cards: saved.cards, passed: saved.passed, days: saved.days,
+    return { cards: saved.cards, passed: saved.passed, days: saved.days, pilot: saved.pilot,
       settings: {
+        pilotMinutes: budgets.includes(saved.settings?.pilotMinutes) ? saved.settings.pilotMinutes : DEFAULT_SETTINGS.pilotMinutes,
         dailyLimit: saved.settings?.dailyLimit ?? DEFAULT_SETTINGS.dailyLimit,
         explanationLanguage: saved.settings?.explanationLanguage === 'en' ? 'en' : DEFAULT_SETTINGS.explanationLanguage,
       } };
@@ -85,6 +88,31 @@ function countText(n, singular, few, many) {
 const cardCount = n => countText(n, 'карточка', 'карточки', 'карточек');
 const dayCount = n => countText(n, 'день', 'дня', 'дней');
 const stageCount = stage => number(stage.size) + ' ' + stage.unit;
+const listeningUses = listenMap(dialogues);
+const scheduledCards = [...allCards, ...phrases];
+const pilot = createPilotUI({
+  esc, icon, ipa, aud, button, link, back, heading, examplePanel, analysisPanel, exampleCaption, render,
+  state: () => state,
+  mutate: work => updateProgress(() => {
+    readLatest();
+    work(state);
+    persist();
+    render();
+  }),
+  dismiss: () => {
+    if (!session?.phraseOffer) return;
+    session.phraseOffer = null;
+    pilot.reset();
+    renderSessionStep();
+  },
+});
+
+function situationLink(now) {
+  const due = pilotDue(state.cards, now).length;
+  return `<section class="panel pilot-panel pilot-invite"><div><h2>Английский в ситуациях</h2><p class="muted">${pilot.plan(now)}</p></div>
+    <div class="lesson-actions">${due ? link('Повторить фразы · ' + due, 'pilot/due') : ''}
+    ${link('Выбрать ситуацию', 'pilot', 'light')}</div></section>`;
+}
 
 function route() {
   const [page, id, section] = (location.hash.slice(1) || 'today').split('/');
@@ -181,6 +209,7 @@ function dashboard(now, due, active) {
       ${stat('stacked_cards', 'lilac', upcoming.length, 'Новых карточек')}
       ${stat('local_fire_department', 'peach', dayCount(streakFrom(state.days, now)), 'Серия занятий')}
     </section>
+    ${situationLink(now)}
     <section><div class="section-heading"><h2>Маршрут курса</h2><a class="text-link" href="#course">Весь курс</a></div>
       <div class="lesson-grid">${blocks.map(block => blockTile(block, active)).join('')}</div>
     </section>
@@ -235,7 +264,7 @@ function wordPage(stage, section, now, active) {
   const base = 'course/' + stage.id + '/';
   const recognition = stage.kind === 'read';
   return back(block.title, 'course/' + block.id) + heading(stage.title, stage.description) + stageControls(stage, now, active) +
-    `<section class="panel dictionary">
+    (stage.id === 'read' ? situationLink(now) : '') + `<section class="panel dictionary">
       <div class="section-heading"><h2 class="level-title">Слова ${offset + 1}–${offset + pool.length} ${pill(pool[0].level, 'lime')}</h2>
       ${button('Свободная практика', 'start', `data-mode="practice-words" data-id="${stage.id}" data-section="${page}"`, 'light')}</div>
       <ol class="word-list indexed-words" start="${offset + 1}">${pool.map(word => `<li>
@@ -321,20 +350,23 @@ function yearPlan(now, future) {
 }
 
 function reviewPage(now, due) {
-  const future = allCards.filter(c => state.cards[c.id] && timeOf(state.cards[c.id].due) > +now);
+  const phrasesDue = pilotDue(state.cards, now);
+  const future = scheduledCards.filter(c => state.cards[c.id] && timeOf(state.cards[c.id].due) > +now);
   const upcoming = new Map();
   for (const card of future) {
     const key = dayKey(new Date(state.cards[card.id].due));
     upcoming.set(key, (upcoming.get(key) || 0) + 1);
   }
-  const closest = nextDue(now);
+  const closest = nextDue(now, scheduledCards);
   return heading('Повторение', 'Карточки возвращаются по вашему расписанию.') +
     `<section class="panel empty"><span class="stat-icon empty-icon tone-lime">${icon('repeat')}</span>
-      <h2>${due.length ? 'К повторению · ' + cardCount(due.length) : 'Сейчас повторять нечего'}</h2>
+      <h2>${due.length ? 'К повторению · ' + cardCount(due.length) : phrasesDue.length ? 'Слова и реплики на сегодня повторены' : 'Сейчас повторять нечего'}</h2>
       <p class="muted">${due.length ? 'Сначала появятся самые давно ожидающие карточки.' :
         closest ? 'Ближайшее повторение — ' + nextFormatter.format(closest) + '.' : 'Карточки появятся здесь после первой тренировки.'}</p>
       <div class="lesson-actions">${due.length ? button(icon('play_arrow') + ' Начать повторение', 'start', 'data-mode="review"') : link('Открыть уроки', 'course', 'light')}</div>
-    </section>` + (upcoming.size ? `<section class="panel empty" style="margin-top:14px;text-align:left"><h2>Ближайшие повторения</h2>
+    </section>` + `<section class="panel pilot-panel pilot-invite"><div><h2>Фразы из ситуаций</h2>
+    <p class="muted">${phrasesDue.length ? 'К повторению · ' + phrasesDue.length : 'Сейчас нет фраз к повторению.'}</p></div>
+    ${phrasesDue.length ? link('Повторить фразы', 'pilot/due') : link('К ситуациям', 'pilot', 'light')}</section>` + (upcoming.size ? `<section class="panel empty" style="margin-top:14px;text-align:left"><h2>Ближайшие повторения</h2>
       <ul class="word-list">${[...upcoming].sort().slice(0, 7).map(([key, count]) => {
         const [year, month, day] = key.split('-').map(Number);
         return `<li><strong>${dateFormatter.format(new Date(year, month - 1, day))}</strong><span>${cardCount(count)}</span></li>`;
@@ -356,6 +388,7 @@ function progressPage(now, due) {
     </section>
     <section class="panel heard-summary"><h2>Повторено на слух</h2>
       <p class="muted">Знакомые слова из диалогов предыдущего блока. Сегодня · ${number(heardToday)}. За всё время · ${number(heard.size)}.</p>
+      ${link('Слова в диалогах', 'coverage', 'light')}
     </section>
     <div class="progress-grid"><section class="panel"><h2>Последние 7 дней</h2><p class="muted">Ответы в запланированных тренировках.</p>
       <div class="week" role="list">${week.map((d, i) => {
@@ -373,6 +406,23 @@ function progressPage(now, due) {
     </section></div>`;
 }
 
+function coveragePage(query = '') {
+  const q = normalize(query);
+  const covered = blocks.map(block => {
+    const count = block.words.filter(word => listeningUses.get(word.en.toLowerCase())?.some(use => use.block === block.id)).length;
+    return `<li><strong>${esc(block.title)}</strong> · ${count} из ${block.size}</li>`;
+  });
+  const results = (listeningUses.get(q) || []).filter(use => use.target.startsWith('pilot/') ||
+    statusOf(stageById.get(dialogueById.get(use.target.split('/')[1]).stageId), currentStage()) !== 'locked');
+  return back('Прогресс', 'progress') + heading('Слова в диалогах', 'Сколько разных слов каждого блока звучит в его диалогах и ситуациях.') +
+    `<section class="panel pilot-panel"><ul class="pilot-result">${covered.join('')}</ul>
+    <form id="coverage-search" class="response-form"><label for="coverage-field">Английское слово</label>
+    <div><input id="coverage-field" name="word" lang="en-GB" value="${esc(query)}" autocomplete="off" required><button class="btn" type="submit">Искать</button></div></form>
+    ${q ? results.length ? `<ul class="word-list">${results.map(use => `<li><a href="#${use.target}">${esc(use.title)}</a>
+      <span>${use.part === 'practice' ? 'Первый диалог · ' : use.part === 'transfer' ? 'Новый диалог · ' : ''}реплика ${use.turn}</span></li>`).join('')}</ul>` :
+      '<p class="muted">В доступных диалогах этого слова пока нет.</p>' : ''}</section>`;
+}
+
 function settingsPage() {
   return heading('Настройки', 'Изменения сохраняются в этом браузере.') +
     `<div class="settings-layout"><section class="panel">
@@ -385,6 +435,10 @@ function settingsPage() {
           <option value="ru" ${state.settings.explanationLanguage === 'ru' ? 'selected' : ''}>Русский</option>
           <option lang="en" value="en" ${state.settings.explanationLanguage === 'en' ? 'selected' : ''}>English</option>
         </select></div>
+      <div class="settings-row"><label for="pilotMinutes">Время на ситуации</label>
+        <p>Ориентир для занятий с диалогами и фразами.</p>
+        <select id="pilotMinutes" data-setting="pilotMinutes">${budgets.map(minutes =>
+          `<option value="${minutes}" ${minutes === state.settings.pilotMinutes ? 'selected' : ''}>${minutes} мин</option>`).join('')}</select></div>
       <div class="settings-row"><h2 class="setting-title">Произношение</h2>
         <p>Встроенная озвучка слов, предложений и диалогов на британском английском.</p></div>
     </section></div>`;
@@ -405,6 +459,13 @@ function methodPage() {
       <section class="panel"><h2>Озвучка и примеры</h2>
         <p>У каждой карточки есть пример с переводом, британская транскрипция и отдельный разбор порядка слов. В заданиях на слух примером служит ответная реплика. Пояснения можно читать на русском или английском. Уровень у карточки показывает глубину объяснения. На A0 оно короткое, на A1 добавляется полезное сочетание, а на A2 — дополнительный оттенок или способ употребления. Слова, предложения и диалоги озвучены британским синтетическим голосом Cori.</p>
         <ul class="sources"><li><a href="https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_GB/cori/high/MODEL_CARD" target="_blank" rel="noopener">Голос Cori для Piper</a></li></ul>
+      </section>
+      <section class="panel"><h2>Английский в ситуациях</h2>
+        <p>Сначала послушайте диалог и ответьте по смыслу. Затем посмотрите текст и повторите реплику. Проверьте себя в новом диалоге и соберите похожую фразу. Фразы можно добавлять в расписание отдельно.</p>
+        <p>Через 7 и 28 дней после ситуации открываются короткие проверки слова, понимания новой реплики и собственного ответа.</p>
+        <ul class="sources"><li><a href="https://solloenglish.com/system.html" target="_blank" rel="noopener">Описание подхода SolloEnglish</a></li>
+        <li><a href="https://doi.org/10.1111/j.1467-9922.2009.00559.x" target="_blank" rel="noopener">Vandergrift и Tafaghodtari, исследование аудирования</a></li>
+        <li><a href="https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_GB/alan/medium/MODEL_CARD" target="_blank" rel="noopener">Голос Alan для Piper</a></li></ul>
       </section>
       <section class="panel"><h2>Откуда взялись слова</h2>
         <p>Порядок определён по числу употреблений в субтитрах SUBTLEX-US. Из списка убраны имена собственные и обрывки сокращений. Частые формы вроде go, went и going считаются отдельными позициями. Разговорные и грубые слова снабжены пометками.</p>
@@ -493,6 +554,7 @@ function prepareCurrent(now) {
 function sessionPage(now, active) {
   if (!session) return `<section class="panel empty"><h2>Тренировки пока нет</h2><p class="muted">Откройте свой план или выберите этап.</p><div class="lesson-actions">${link('План на сегодня', 'today')}</div></section>`;
   const { items, index, stage, origin, practice } = session;
+  if (session.phraseOffer) return '<div class="session">' + pilot.inline(session.phraseOffer) + '</div>';
   if (stage === 'done') {
     const closest = nextDue(now);
     const due = dueCards(allCards, state.cards, now).length;
@@ -689,6 +751,10 @@ function grade(rating) {
     }
     state.days[date] = day;
     session.answered += 1;
+    if (rating !== Rating.Again && card.stage === 'write' &&
+      (!session.typed || matchesPhrase(session.typed, { answer: card.word.en }))) {
+      session.phraseOffer = phrasesForWord.get(card.word.rank)?.find(phrase => !state.cards[phrase.id]) || null;
+    }
     persist();
   }
   advance(now);
@@ -729,17 +795,21 @@ function recordHeard(turns) {
 
 function playSpeech(button) {
   if (speech?.button === button) {
+    if (button.dataset.audio.startsWith('pilot:') && /-check-(7|28)$/.test(button.dataset.audio)) return;
     stopSpeech();
     return;
   }
   stopSpeech();
-  const [kind, id, index] = button.dataset.audio.split(':');
+  const ref = button.dataset.audio;
+  const [kind, id, index] = ref.split(':');
   const root = 'assets/audio-gb/';
-  const clips = kind === 'sequence' ?
-    Array.from({ length: Number(index) + 1 }, (_, line) => root + 'dialogue/' + id + '-' + line + '.mp3') :
+  const sequence = kind === 'sequence' ? 'dialogue' : kind === 'pilot-sequence' ? 'pilot' : '';
+  const clips = sequence ?
+    Array.from({ length: Number(index) + 1 }, (_, line) => root + sequence + '/' + id + '-' + line + '.mp3') :
     [root + kind + '/' + id + (kind === 'dialogue' ? '-' + index : '') + '.mp3'];
   let next = 1;
   const player = new Audio(clips[0]);
+  player.playbackRate = pilot.rate(ref);
   speech = { player, button };
   button.setAttribute('aria-pressed', 'true');
   const finish = error => {
@@ -751,6 +821,7 @@ function playSpeech(button) {
     if (speech?.player !== player) return;
     if (next === clips.length) {
       finish(false);
+      pilot.reached(ref);
       if (kind === 'sequence' || kind === 'dialogue') {
         const turns = dialogueById.get(id).turns;
         recordHeard(kind === 'sequence' ? turns.slice(0, Number(index) + 1) : [turns[Number(index)]]);
@@ -758,6 +829,7 @@ function playSpeech(button) {
       return;
     }
     player.src = clips[next++];
+    player.playbackRate = pilot.rate(ref);
     player.play().catch(() => finish(true));
   });
   player.addEventListener('error', () => finish(true), { once: true });
@@ -771,7 +843,7 @@ function render() {
   renderedMinute = Math.floor(+now / 60000);
   const due = dueCards(allCards, state.cards, now);
   const active = currentStage();
-  updateNavigation(page, due.length, now);
+  updateNavigation(page, due.length + pilotDue(state.cards, now).length, now);
   switch (page) {
     case 'course': {
       const stage = stageById.get(id);
@@ -789,6 +861,13 @@ function render() {
     case 'progress': main.innerHTML = progressPage(now, due); break;
     case 'settings': main.innerHTML = settingsPage(); break;
     case 'method': main.innerHTML = methodPage(); break;
+    case 'pilot': main.innerHTML = pilot.page(id, section, now); break;
+    case 'coverage': {
+      let query = '';
+      try { query = decodeURIComponent(id || ''); } catch {}
+      main.innerHTML = coveragePage(query);
+      break;
+    }
     case 'session': main.innerHTML = sessionPage(now, active); break;
     default: main.innerHTML = dashboard(now, due, active);
   }
@@ -828,6 +907,10 @@ main.addEventListener('click', event => {
     setExplanationLanguage(action.dataset.explanationLanguage);
     return;
   }
+  if (action.dataset.action?.startsWith('pilot-')) {
+    pilot.handle(action.dataset.action.slice(6), action.dataset.value);
+    return;
+  }
   const now = new Date();
   switch (action.dataset.action) {
     case 'start': start(action.dataset); break;
@@ -856,6 +939,16 @@ main.addEventListener('click', event => {
 });
 
 main.addEventListener('submit', event => {
+  if (event.target.id === 'pilot-answer') {
+    event.preventDefault();
+    pilot.submit(event.target.elements.answer.value);
+    return;
+  }
+  if (event.target.id === 'coverage-search') {
+    event.preventDefault();
+    location.hash = 'coverage/' + encodeURIComponent(event.target.elements.word.value.trim());
+    return;
+  }
   if (event.target.id !== 'response') return;
   event.preventDefault();
   const input = event.target.elements.answer;
@@ -868,6 +961,11 @@ main.addEventListener('submit', event => {
 });
 
 main.addEventListener('change', event => {
+  if (event.target.id === 'pilot-rate') {
+    pilot.speed(event.target.value);
+    if (speech) speech.player.playbackRate = Number(event.target.value);
+    return;
+  }
   const { setting } = event.target.dataset;
   if (!Object.hasOwn(DEFAULT_SETTINGS, setting)) return;
   const value = event.target.value;
@@ -877,7 +975,8 @@ main.addEventListener('change', event => {
   }
   updateProgress(() => {
     readLatest();
-    state.settings.dailyLimit = Number(value);
+    if (setting === 'dailyLimit') state.settings.dailyLimit = Number(value);
+    else if (setting === 'pilotMinutes' && budgets.includes(Number(value))) state.settings.pilotMinutes = Number(value);
     persist();
     if (!storageUnavailable) tell('Настройки сохранены.');
   });
@@ -885,6 +984,7 @@ main.addEventListener('change', event => {
 
 window.addEventListener('hashchange', () => {
   if (route()[0] !== 'session') session = null;
+  pilot.reset();
   readLatest();
   render();
   window.scrollTo(0, 0);

@@ -1,0 +1,20 @@
+Little by Little, British English speech
+
+Cori, en_GB, single-speaker Piper voice. Medium and high releases.
+Training data assembled by Bryce Beattie from LibriVox public-domain recordings.
+https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_GB/cori/medium/MODEL_CARD
+https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_GB/cori/high/MODEL_CARD
+
+Alan, en_GB, medium single-speaker Piper voice. Training source credited
+to Alan Pope (Mimic 3 en_UK/apope_low). Mimic 3 voices are distributed
+under Creative Commons Attribution-ShareAlike 4.0 International.
+https://popey.me/
+https://github.com/MycroftAI/mimic3-voices/blob/master/voices/en_UK/apope_low
+https://github.com/MycroftAI/mimic3-voices/blob/master/LICENSE
+https://creativecommons.org/licenses/by-sa/4.0/
+https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_GB/alan/medium/MODEL_CARD
+
+Audio files are MP3 recordings generated from original Little by Little text.
+Pilot practice and transfer dialogues alternate speakers. Texts and speaker
+assignments for these clips are in reproducibility/pilot-cori.tsv and
+reproducibility/pilot-alan.tsv in the project source.

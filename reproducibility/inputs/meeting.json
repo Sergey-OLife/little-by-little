@@ -1,0 +1,129 @@
+{
+  "id": "meeting",
+  "title": "Договориться о встрече",
+  "intro": "Узнайте, когда собеседник свободен, уточните время и предложите, где встретиться.",
+  "practice": {
+    "lines": [
+      [
+        "Are you free tomorrow?",
+        "Вы завтра свободны?"
+      ],
+      [
+        "Yes, after work.",
+        "Да, после работы."
+      ],
+      [
+        "What time can we meet?",
+        "Во сколько мы можем встретиться?"
+      ],
+      [
+        "We can meet at seven.",
+        "Мы можем встретиться в семь."
+      ]
+    ],
+    "target": 3,
+    "question": "Во сколько собеседник может встретиться?",
+    "choices": [
+      "В семь",
+      "В пять",
+      "В восемь"
+    ],
+    "analysis": [
+      "at seven",
+      "Начните с We can meet. Точное время at seven удобно добавить в конце.",
+      "Start with We can meet. Give the exact time at seven at the end."
+    ]
+  },
+  "transfer": {
+    "lines": [
+      [
+        "Are you free this afternoon?",
+        "Вы сегодня после обеда свободны?"
+      ],
+      [
+        "I am free after three.",
+        "Я свободен после трёх."
+      ],
+      [
+        "What time shall we meet?",
+        "Во сколько встретимся?"
+      ],
+      [
+        "How about four at the station?",
+        "Как насчёт четырёх на вокзале?"
+      ]
+    ],
+    "target": 1,
+    "question": "С какого времени собеседник свободен?",
+    "choices": [
+      "После трёх",
+      "После четырёх",
+      "После пяти"
+    ],
+    "analysis": [
+      "after three",
+      "Сначала I am free сообщает, что человек свободен. After three уточняет, с какого времени.",
+      "I am free says you have time. After three tells the other person when."
+    ]
+  },
+  "grammar": [
+    {
+      "level": "A0",
+      "cue": "Соберите фразу «Мы можем встретиться завтра».",
+      "parts": [
+        "We",
+        "can",
+        "meet",
+        "tomorrow."
+      ],
+      "ru": "После we поставьте can и meet, а слово tomorrow добавьте в конце, чтобы назвать день.",
+      "en": "Say can and meet after we, and put tomorrow at the end to name the day."
+    },
+    {
+      "level": "A1",
+      "cue": "Спросите «Во сколько мы можем встретиться?»",
+      "answer": "What time can we meet?",
+      "ru": "Начните с what time и поставьте can перед we, чтобы получился вопрос.",
+      "en": "Start with what time and put can before we to make a question."
+    },
+    {
+      "level": "A2",
+      "cue": "Предложите «Если вы завтра свободны, мы могли бы встретиться в семь».",
+      "answer": "If you are free tomorrow, we could meet at seven.",
+      "ru": "Сначала уточните условие с if, а потом используйте we could, чтобы мягко предложить время.",
+      "en": "Start with if to give the condition, then use we could to gently suggest a time."
+    }
+  ],
+  "phrases": [
+    {
+      "word": "free",
+      "cue": "Узнайте, удобно ли собеседнику встретиться завтра. Спросите «Вы завтра свободны?»",
+      "answer": "Are you free tomorrow?",
+      "alternatives": [
+        "Will you be free tomorrow?"
+      ],
+      "ru": "В вопросе начните с are you free и назовите день, на который хотите договориться.",
+      "en": "Start the question with are you free and name the day you have in mind."
+    },
+    {
+      "word": "time",
+      "cue": "День уже выбрали. Спросите «Во сколько мы можем встретиться?»",
+      "answer": "What time can we meet?",
+      "alternatives": [
+        "At what time can we meet?"
+      ],
+      "ru": "Поставьте what time в начало, если хотите узнать точный час встречи.",
+      "en": "Put what time first when you want to know the exact time of the meeting."
+    },
+    {
+      "word": "meet",
+      "cue": "Вам подходит семь часов. Скажите «Мы можем встретиться в семь».",
+      "answer": "We can meet at seven.",
+      "alternatives": [
+        "Seven is a good time for us to meet."
+      ],
+      "ru": "Скажите we can meet, затем поставьте at перед точным временем.",
+      "en": "Say we can meet, then put at before the exact time."
+    }
+  ]
+}

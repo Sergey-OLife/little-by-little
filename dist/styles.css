@@ -222,3 +222,23 @@ input[type=text],select{min-width:0;min-height:43px;width:100%;padding:9px 11px;
 .card-analysis .sentence-order li{padding-left:9px;border-left:2px solid #cddcb6}
 .reply-text{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 9px;padding:10px;border-radius:9px;background:#eff4e7;font-size:1.03rem;line-height:1.35}
 .reply-text strong{overflow-wrap:anywhere}
+
+.pilot-panel { margin: 14px 0; }
+.pilot-panel h2, .pilot-panel h3 { margin-top: 0; }
+.pilot-invite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; }
+.pilot-invite p { margin-bottom: 0; }
+.pilot-situations { margin: 16px 0; }
+.pilot-tile { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.pilot-tile h2, .pilot-tile p { margin: 0; }
+.pilot-phrase-list, .pilot-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pilot-phrase-list .btn, .pilot-choices .btn { white-space: normal; text-align: left; }
+.pilot-audio, .pilot-speed { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pilot-audio { margin: 12px 0; }
+.pilot-speed select, .pilot-panel .response-form input { max-width: 100%; }
+.pilot-transcript, .pilot-words, .pilot-result { display: grid; gap: 10px; margin: 14px 0; padding-left: 22px; }
+.pilot-transcript li > div, .pilot-words li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pilot-transcript li > p { margin: 2px 0 0; }
+.pilot-words li > span:last-child { flex-basis: 100%; }
+.pilot-tray { padding: 12px; border: 1px solid currentColor; border-radius: 12px; }
+.pilot-panel .response-form > div { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pilot-panel .response-form input { flex: 1 1 12rem; }
