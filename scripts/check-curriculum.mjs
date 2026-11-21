@@ -39,6 +39,14 @@ for (const block of blocks) {
   const [read, listen, write] = block.stages;
   assert.deepEqual(cardsByStage[read.id].map(card => card.word.rank), cardsByStage[write.id].map(card => card.word.rank));
   assert.equal(cardsByStage[listen.id].length, block.dialogues.length * 2);
+  for (const { details, dialogue, turn } of cardsByStage[listen.id]) {
+    const [ipa, order] = details;
+    const sentence = dialogue.turns[turn].en.toLowerCase();
+    assert(ipa && order.length, 'Example and analysis for reply ' + dialogue.id + '/' + turn);
+    for (const [piece, ru, en] of order) {
+      assert(sentence.includes(piece.toLowerCase()) && ru && en, 'Reply order ' + dialogue.id + '/' + turn);
+    }
+  }
   const current = new Set(block.words.map(word => word.en.toLowerCase()));
   const used = new Set();
   for (const dialogue of block.dialogues) {
@@ -75,5 +83,5 @@ assert.equal(year.length, 12);
 assert.equal(year[1].count, 1);
 assert.equal(year[11].count, 1);
 assert.equal(year.reduce((total, month) => total + month.count, 0), 2);
-console.log('Verified ' + words.length + ' unique words, IPA and notes, ' + dialogues.length +
+console.log('Verified ' + words.length + ' unique words, 280 worked reply cards, IPA and notes, ' + dialogues.length +
   ' dialogues, ' + lines + ' exact-whitelist lines, all 5,800 audio clips, and year-long scheduling.');

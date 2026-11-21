@@ -2,6 +2,7 @@ import { wordbank } from './data/wordbank.mjs';
 import { conversations } from './data/conversations.mjs';
 import { wordExamples } from './data/word-examples.mjs';
 import { cardDetails } from './data/card-details.mjs';
+import { replyDetails } from './data/reply-details.mjs';
 
 import { voaVocabulary, spokenVocabulary, voaDialogues, spokenDialogues } from './data/expanded.mjs';
 
@@ -97,6 +98,7 @@ for (const block of blocks) {
   }));
   cardsByStage[listen.id] = block.dialogues.flatMap(dialogue => [1, 3].map(turn => ({
     id: 'dialogue-' + dialogue.id + '-' + turn, stage: listen.id, dialogue, turn,
+    details: replyDetails[Number(dialogue.id) - 1][(turn - 1) / 2],
     prompt: 'Что ответил собеседник?', lang: 'ru', answers: [dialogue.turns[turn].ru],
   })));
   cardsByStage[write.id] = block.words.map(word => ({

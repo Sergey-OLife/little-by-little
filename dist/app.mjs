@@ -242,7 +242,7 @@ function wordPage(stage, section, now, active) {
         <span class="word-rank" aria-hidden="true">${word.blockRank}</span>
         <span><strong lang="${recognition ? 'en-GB' : 'ru'}">${esc(recognition ? word.en : word.ru)}</strong>${recognition ? ipa(word.details[0], 'Транскрипция слова') : ''}<small lang="${recognition ? 'ru' : 'en-GB'}">${esc(recognition ? word.ru : word.en)}</small>${recognition ? '' : ipa(word.details[0], 'Транскрипция слова')}</span>
         ${aud('word:' + word.rank, 'Прослушать английское слово')}${state.passed[stage.id + '-' + word.rank] ? `<span class="word-check" title="Ответ вспомнили">${icon('check')}</span>` : '<span></span>'}
-        <details class="word-details"><summary>Пример и пояснение</summary>${examplePanel(word)}</details>
+        <details class="word-details"><summary>Пример и разбор</summary>${examplePanel(word)}</details>
         </li>`).join('')}</ol>
       <nav class="pagination" aria-label="Страницы слов">
         ${page > 1 ? link('Назад', base + (page - 1), 'light') : '<span></span>'}
@@ -298,6 +298,7 @@ function dialoguePage(id, now, active) {
     </div></section><section class="panel"><h2>Послушайте</h2>
       ${listen(dialogue.id, dialogue.turns.length - 1, 'Слушать весь диалог')}
       <details class="dialogue-script"><summary>Текст и перевод</summary>${transcript(dialogue)}</details>
+      <details class="dialogue-script"><summary>Примеры реплик и разбор</summary>${pool.map(replyExample).join('')}</details>
     </section></div>`;
 }
 
@@ -402,7 +403,7 @@ function methodPage() {
         <p>Свободная практика не меняет расписание.</p>
       </section>
       <section class="panel"><h2>Озвучка и примеры</h2>
-        <p>У каждого слова есть пример с переводом, британская транскрипция слова и примера, а также разбор порядка слов. Пояснения можно читать на русском или английском. Уровень у карточки показывает глубину объяснения. На A0 оно короткое, на A1 добавляется полезное сочетание, а на A2 — дополнительный оттенок или способ употребления. Слова, предложения и диалоги озвучены британским синтетическим голосом Cori.</p>
+        <p>У каждой карточки есть пример с переводом, британская транскрипция и отдельный разбор порядка слов. В заданиях на слух примером служит ответная реплика. Пояснения можно читать на русском или английском. Уровень у карточки показывает глубину объяснения. На A0 оно короткое, на A1 добавляется полезное сочетание, а на A2 — дополнительный оттенок или способ употребления. Слова, предложения и диалоги озвучены британским синтетическим голосом Cori.</p>
         <ul class="sources"><li><a href="https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_GB/cori/high/MODEL_CARD" target="_blank" rel="noopener">Голос Cori для Piper</a></li></ul>
       </section>
       <section class="panel"><h2>Откуда взялись слова</h2>
@@ -522,59 +523,86 @@ function sessionPage(now, active) {
 }
 
 
-function examplePanel(word) {
-  const { sentence, translation, usageRu, usageEn, scene, extra } = word.example;
+function explanationCopy(ru, en, language) {
+  return `<p class="example-copy" lang="ru" data-explanation-copy="ru" ${language === 'ru' ? '' : 'hidden'}>${esc(ru)}</p>
+    <p class="example-copy" lang="en-GB" data-explanation-copy="en" ${language === 'en' ? '' : 'hidden'}>${esc(en)}</p>`;
+}
+
+function analysisPanel(order, word) {
   const language = state.settings.explanationLanguage;
-  const [, sentenceIpa, order] = word.details;
+  const example = word?.example;
+  const extra = example?.extra;
+  return `<section class="card-analysis">
+    <div class="example-controls"><h3>Разбор примера</h3>
+      <div class="language-toggle" role="group" aria-label="Язык разбора">
+        <button type="button" data-explanation-language="ru" aria-pressed="${language === 'ru'}">Русский</button>
+        <button type="button" lang="en" data-explanation-language="en" aria-pressed="${language === 'en'}">English</button>
+      </div>
+    </div>
+    ${example ? `<div class="example-usage"><p class="example-label">Как употребляется</p>
+      ${explanationCopy(example.usageRu, example.usageEn, language)}</div>` : ''}
+    <div class="sentence-order">
+      <p class="example-label">Почему слова в таком порядке</p>
+      <ol>${order.map(([part, ru, en]) => `<li><strong lang="en-GB">${esc(part)}</strong>
+        ${explanationCopy(ru, en, language)}</li>`).join('')}</ol>
+    </div>
+    ${extra ? `<div class="example-extra">
+      <p class="example-label">${word.level === 'A1' ? 'Полезное сочетание' : 'Ещё один вариант употребления'}</p>
+      <p class="example-phrase" lang="en-GB">${esc(extra.phrase)}</p>
+      ${explanationCopy(extra.ru, extra.en, language)}
+    </div>` : ''}
+  </section>`;
+}
+
+function exampleCaption(pronunciation, translation) {
+  return `<div class="example-pronunciation"><p class="example-label">Произношение предложения</p>
+    ${ipa(pronunciation, 'Транскрипция предложения')}</div>
+    <p class="example-label">Перевод</p>
+    <p class="example-copy">${esc(translation)}</p>`;
+}
+
+function examplePanel(word) {
+  const { sentence, translation, scene } = word.example;
+  const [, pronunciation, order] = word.details;
   const pattern = new RegExp('\\b(' + word.en + ')\\b', 'gi');
   const highlighted = sentence.split(pattern).map((part, index) =>
     index % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join('');
-  return `<figure class="word-example${scene === 'train-midnight' ? ' wide-example' : ''}" aria-label="Пример употребления">
-    <div class="example-art">
-      <img src="assets/scenes/${scene}.webp" alt="" width="280" height="280" loading="lazy">
-      <div class="example-bubble"><p lang="en-GB">${highlighted}</p>
-        ${aud('example:' + word.rank, 'Прослушать предложение')}
-      </div>
-    </div>
-    <figcaption class="example-caption">
-      <div class="example-pronunciation"><p class="example-label">Произношение предложения</p>
-        ${ipa(sentenceIpa, 'Транскрипция предложения')}</div>
-      <p class="example-label">Перевод</p>
-      <p class="example-copy">${esc(translation)}</p>
-      <div class="example-usage">
-        <div class="example-controls"><p class="example-label">Как употребляется</p>
-          <div class="language-toggle" role="group" aria-label="Язык пояснения">
-            <button type="button" data-explanation-language="ru" aria-pressed="${language === 'ru'}">Русский</button>
-            <button type="button" lang="en" data-explanation-language="en" aria-pressed="${language === 'en'}">English</button>
+  return `<div class="card-study">
+    <section class="card-example">
+      <h3>Пример</h3>
+      <figure class="word-example${scene === 'train-midnight' ? ' wide-example' : ''}">
+        <div class="example-art">
+          <img src="assets/scenes/${scene}.webp" alt="" width="280" height="280" loading="lazy">
+          <div class="example-bubble"><p lang="en-GB">${highlighted}</p>
+            ${aud('example:' + word.rank, 'Прослушать предложение')}
           </div>
         </div>
-        <p class="example-copy" lang="ru" data-explanation-copy="ru" ${language === 'ru' ? '' : 'hidden'}>${esc(usageRu)}</p>
-        <p class="example-copy" lang="en-GB" data-explanation-copy="en" ${language === 'en' ? '' : 'hidden'}>${esc(usageEn)}</p>
+        <figcaption class="example-caption">${exampleCaption(pronunciation, translation)}</figcaption>
+      </figure>
+    </section>
+    ${analysisPanel(order, word)}
+  </div>`;
+}
+
+function replyExample(card) {
+  const line = card.dialogue.turns[card.turn];
+  const [pronunciation, order] = card.details;
+  return `<div class="card-study">
+    <section class="card-example">
+      <h3>Пример реплики</h3>
+      <div class="reply-text"><strong lang="en-GB">${esc(line.en)}</strong>
+        ${aud('dialogue:' + card.dialogue.id + ':' + card.turn, 'Прослушать реплику')}
       </div>
-      <details class="sentence-order" open>
-        <summary>Почему слова в таком порядке</summary>
-        <ol>${order.map(([part, ru, en]) => `<li>
-          <strong lang="en-GB">${esc(part)}</strong>
-          <p class="example-copy" lang="ru" data-explanation-copy="ru" ${language === 'ru' ? '' : 'hidden'}>${esc(ru)}</p>
-          <p class="example-copy" lang="en-GB" data-explanation-copy="en" ${language === 'en' ? '' : 'hidden'}>${esc(en)}</p>
-        </li>`).join('')}</ol>
-      </details>
-      ${extra ? `<div class="example-extra">
-        <p class="example-label">${word.level === 'A1' ? 'Полезное сочетание' : 'Ещё один вариант употребления'}</p>
-        <p class="example-phrase" lang="en-GB">${esc(extra.phrase)}</p>
-        <p class="example-copy" lang="ru" data-explanation-copy="ru" ${language === 'ru' ? '' : 'hidden'}>${esc(extra.ru)}</p>
-        <p class="example-copy" lang="en-GB" data-explanation-copy="en" ${language === 'en' ? '' : 'hidden'}>${esc(extra.en)}</p>
-      </div>` : ''}
-    </figcaption>
-  </figure>`;
+      ${exampleCaption(pronunciation, line.ru)}
+    </section>
+    ${analysisPanel(order)}
+  </div>`;
 }
 
 function model(card) {
   if (card.dialogue) {
-    const turn = card.dialogue.turns[card.turn];
-    return `<div class="answer-item"><div class="answer-title"><h3 lang="en-GB">${esc(turn.en)}</h3>
-      ${aud('dialogue:' + card.dialogue.id + ':' + card.turn)}</div><p class="muted">${esc(turn.ru)}</p></div>
-      ${transcript(card.dialogue)}`;
+    return replyExample(card) +
+      `<details class="dialogue-script"><summary>Диалог целиком</summary>${transcript(card.dialogue)}</details>`;
   }
   const { en, ru, rank, details } = card.word;
   return `<div class="answer-item"><div class="answer-title"><h3 lang="en-GB">${esc(en)}</h3>
@@ -588,7 +616,8 @@ function introCard(card) {
   if (card.dialogue) {
     return `<p class="eyebrow">Знакомство с диалогом</p><h2 class="session-prompt">Послушайте диалог целиком</h2>
       ${listen(card.dialogue.id, card.dialogue.turns.length - 1, 'Слушать диалог')}
-      <details class="dialogue-script"><summary>Текст и перевод</summary>${transcript(card.dialogue)}</details>
+      <details class="dialogue-script"><summary>Пример реплики и разбор</summary>${replyExample(card)}</details>
+      <details class="dialogue-script"><summary>Текст и перевод диалога</summary>${transcript(card.dialogue)}</details>
       <div class="lesson-actions centered">${button('Дальше', 'next-intro')}</div>`;
   }
   return `<p class="eyebrow intro-label">Новая карточка</p>${model(card)}
