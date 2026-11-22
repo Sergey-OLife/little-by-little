@@ -21,7 +21,7 @@
   {
     "source": "park-school-grocer-tea.png",
     "cards": ["w-2", "w-4", "w-8", "w-9"],
-    "framing": {"w-2": [0.74, 0.5], "w-4": [0.57, 0.5], "w-8": [0.17, 0.5]}
+    "framing": {"w-2": [0.74, 0.5], "w-4": [0.57, 0.5], "w-8": [0.41, 0.5]}
   },
   {
     "source": "phone-letter-bench-cake.png",

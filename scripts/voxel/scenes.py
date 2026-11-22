@@ -454,7 +454,8 @@ def stage(canvas, rec, rng, *, actor_draw=person):
         if name=='money' and ('card' in tokens or rec['id']=='d-26-3'):
             time='card'
         if name=='cat' and 'bed' in furniture and ('under' in tokens or rec['id']=='d-19-3'):
-            x,y,scale=.62,.85,.56
+            x,y,scale=.42,.24,.40
+            time='under'
         elif name=='keys' and 'book' in others and 'under' in tokens:
             x,z=-.57,z+.022
         prop(canvas,name,x,y,z,scale,accent,detail=time)

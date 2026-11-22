@@ -4,12 +4,13 @@ import math
 
 def draw(canvas, name, x, y, z, scale, accent, detail, turn):
     c,s=math.cos(turn),math.sin(turn)
+    crouch=.67 if name=='cat' and detail=='under' else 1
 
     def point(a,b,h):
-        return (x+(a*c-b*s)*scale,y+(a*s+b*c)*scale,z+h*scale)
+        return (x+(a*c-b*s)*scale,y+(a*s+b*c)*scale,z+h*scale*crouch)
 
     def oval(a,b,h,w,d,t,colour):
-        canvas.oval(*point(a,b,h),w*scale,d*scale,t*scale,colour,rotate=turn)
+        canvas.oval(*point(a,b,h),w*scale,d*scale,t*scale*crouch,colour,rotate=turn)
 
     def rod(a,b,w,d,colour):
         canvas.rod(point(*a),point(*b),w*scale,d*scale,colour)
