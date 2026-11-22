@@ -624,7 +624,7 @@ function exampleCaption(pronunciation, translation) {
 }
 
 function sceneImage(id) {
-  return `<img class="scene-illustration" src="assets/voxel/${id}.webp" alt="" width="608" height="384" loading="lazy" decoding="async">`;
+  return `<img class="scene-illustration" src="assets/animation/${id}.webp" alt="" width="608" height="384" loading="lazy" decoding="async">`;
 }
 
 function examplePanel(word) {

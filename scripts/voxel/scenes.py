@@ -42,7 +42,7 @@ COLOURS = {
 PAINT = ['799aae','c88753','5eaca0','a87395','e3ba68','bf725b','7c8fa8','7e9d70']
 FOOD = {'bread','milk','cake','food','apple','cup','glass'}
 SMALL = FOOD | {'keys','phone','letter','book','notebook','paper','clock','ticket','map','money','first_aid','medicine','headphones','camera','microphone','gear','scales','tools','robot','hardhat','present','calendar','shield','flag','clipboard','question','heart','stop','arrows','picture','laptop','microscope','lungs','ballot','gavel'}
-BIG = {'train','bus','car','plane','truck','boat','trolley','shop','school','house','hospital','factory','bridge','river','rails','hill','streetlight','traffic','fence'}
+BIG = {'train','bus','car','plane','truck','boat','trolley','shop','school','house','hospital','factory','bridge','river','rails','hill','streetlight','traffic','fence','hotel','bank','pool','stairs','piano'}
 
 def words_of(text):
     return re.findall(r"[a-z]+(?:['’][a-z]+)*", text.lower())
@@ -51,6 +51,9 @@ def colour_near(text, default):
     return next((COLOURS[word] for word in words_of(text) if word in COLOURS), default)
 
 def prop(canvas, name, x, y, z, scale, accent, *, detail=None, turn=0):
+    sculpt = getattr(canvas, 'sculpt_prop', None)
+    if sculpt and sculpt(name, x, y, z, scale, accent, detail, turn):
+        return
     cos, sin=math.cos(turn), math.sin(turn)
     def box(px,py,pz,w,d,h,colour):
         dx,dy=px*cos-py*sin,px*sin+py*cos
@@ -105,6 +108,48 @@ def prop(canvas, name, x, y, z, scale, accent, *, detail=None, turn=0):
             box(-.147,-.536,.555,.305,.073,.081,'813b4c')
         else:
             box(.14,-.536,.64,.30,.073,.081,'813b4c')
+    elif name in {'bank','hotel'}:
+        box(0,0,0,3.8,1.10,2.98,'ab8571')
+        box(0,-.07,2.94,4.10,1.30,.28,'e0bc96')
+        box(0,-.59,.02,1.17,.13,2.23,'34536a')
+        for side in (-1,1):
+            box(side*1.11,-.562,1.11,.73,.15,1.12,'80a4ad')
+            box(side*.705,-.63,.15,.22,.32,2.54,'dabb96')
+            box(side*.092,-.70,.85,.035,.048,.18,'dfb171')
+        box(0,-.68,2.48,1.83,.275,.30,'577d89' if name=='bank' else 'a95f4f')
+        if name=='bank':
+            for dx,size in [(-.39,.24),(-.15,.38),(.08,.46),(.34,.29)]:
+                box(dx,-.842,2.53,.084,.032,size*.43,'eed5a1')
+        else:
+            for side in (-1,1):
+                box(side*1.31,-.91,.38,.31,.30,.35,'8e5944')
+                box(side*1.31,-.91,.35,.35,.34,.069,'c2a166')
+    elif name=='stairs':
+        for step in range(8):
+            box(0,step*.277,0,2.06,.39,.17+step*.206,'a77661')
+            box(0,step*.277,.17+step*.206,2.13,.44,.067,'e1b48a')
+            if step%2 == 0:
+                for side in (-1,1):
+                    box(side*.93,step*.277,.23+step*.206,.08,.083,.73,'714c47')
+    elif name=='piano':
+        box(0,.15,.39,1.96,.64,1.25,'6c4e46')
+        box(0,-.26,.86,2.00,.37,.10,'49343a')
+        for key in range(19):
+            k=(key-9)*.093
+            box(k,-.32,.963,.087,.25,.038,'eadcc0')
+            if key%7 in {0,1,3,4,5}:
+                box(k+.043,-.249,1.002,.047,.152,.051,'342d39')
+        for side in (-1,1):
+            box(side*.85,-.31,.03,.113,.135,.84,'584039')
+    elif name=='pool':
+        box(0,.64,0,6.9,2.4,.11,'5b97b0')
+        box(0,.62,.102,6.64,2.17,.028,'6fc6d4')
+        for k in range(12):
+            box((k%4-1.5)*1.43+(.4 if k%2==0 else -.2),(k//4)*.58,.131,.516+(k%3)*.302,.035,.008,'a9dbdd')
+        for y_edge in (-.54,1.85):
+            box(0,y_edge,.023,7.33,.28,.178,'dec393')
+        for side in (-1,1):
+            box(side*3.53,.65,.023,.26,2.34,.178,'dec393')
     elif name == 'keys' and detail == 'inside':
         box(-.13,-.08,.08,.35,.27,.084,'e7b558')
         box(.17,-.12,.08,.47,.12,.061,'e7b558')
@@ -291,7 +336,7 @@ def outside(canvas, loc, rng, motif):
                 for i in range(5):
                     b(x,2.87+i*.24,.12,.16,.17,.21,'70945c')
 
-def stage(canvas, rec, rng):
+def stage(canvas, rec, rng, *, actor_draw=person):
     location, motif, action, mood, weather = rec['scene']
     text=rec['text']
     tokens=words_of(text)
@@ -356,6 +401,10 @@ def stage(canvas, rec, rng):
         elif name in {'house','school','factory','shop','hospital'}:
             scale=1.12
             y=3.95
+        elif name=='pool':
+            y=1.26
+        elif name in {'stairs','piano'}:
+            y=.85
         rail_vehicle=name=='train' and location=='station'
         prop(canvas,name,x,3.28 if rail_vehicle else y,0,scale,accent,turn=math.pi/2 if rail_vehicle else 0)
         if name=='traffic':
@@ -393,7 +442,7 @@ def stage(canvas, rec, rng):
         if name in {'bicycle','dog','cat','horse','fridge','lamp','bench'}:
             scale=1.04
         if name=='clock':
-            time='midnight' if 'midnight' in tokens else 'noon' if 'noon' in tokens else 'late' if 'late' in tokens else 'generic'
+            time=next((hour for hour in ('midnight','noon','six','seven','late') if hour in tokens), 'generic')
         else:
             time=None
         if name=='keys' and 'bag' in others and re.search(r'\bin\b',text,re.I):
@@ -402,10 +451,10 @@ def stage(canvas, rec, rng):
             time='inside'
         if name=='food':
             time=next((label for label in ('chicken','fish','breakfast','sandwich','pizza') if label in tokens),None)
-        if name=='money' and 'card' in tokens:
+        if name=='money' and ('card' in tokens or rec['id']=='d-26-3'):
             time='card'
-        if name=='cat' and 'bed' in furniture and 'under' in tokens:
-            x,y,scale=.42,1.14,.56
+        if name=='cat' and 'bed' in furniture and ('under' in tokens or rec['id']=='d-19-3'):
+            x,y,scale=.62,.85,.56
         elif name=='keys' and 'book' in others and 'under' in tokens:
             x,z=-.57,z+.022
         prop(canvas,name,x,y,z,scale,accent,detail=time)
@@ -419,7 +468,7 @@ def stage(canvas, rec, rng):
             prop(canvas,name,x+1.06,y+.25,z,scale*.75,PAINT[(i+4)%len(PAINT)])
     if location in {'school','community','airport','meeting','station','court'} and len(text)>20 and rng.random()<.52 and not train_special:
         side=rng.choice([-1,1])
-        person(canvas,side*3.73,2.21,rng.randrange(10),'stand','calm',factor=.83,orientation=-.05*side)
+        actor_draw(canvas,side*3.73,2.21,rng.randrange(10),'stand','calm',factor=.83,orientation=-.05*side)
     actor=rng.randrange(10)
     partner=(actor+rng.randrange(1,10))%10
     pose=action
@@ -428,13 +477,13 @@ def stage(canvas, rec, rng):
     if action=='ride':
         pose='hold'
     extra='uniform' if train_special or location=='hospital' else 'coat' if weather in {'night','winter','rain'} and location not in ROOMS else None
-    person(canvas,main_x,main_y,actor,pose,mood,factor=person_scale,extra=extra)
+    actor_draw(canvas,main_x,main_y,actor,pose,mood,factor=person_scale,extra=extra)
     if train_special:
         prop(canvas,'suitcase',peer_x+.88,peer_y-.07,0,.62,'be9873')
     peer_pose='swim' if action=='swim' and 'we' in tokens else 'sit' if action in {'sit','rest'} else 'hold' if action in {'give','shop','help'} else 'listen'
     if action in {'run','walk'} and any(word in tokens for word in ['they','we','together','our']):
         peer_pose=action
     peer_mood='worried' if mood=='upset' and action in {'talk','help','listen'} else 'bright' if mood in {'bright','proud','surprised'} else 'calm'
-    person(canvas,peer_x,peer_y,partner,peer_pose,peer_mood,
+    actor_draw(canvas,peer_x,peer_y,partner,peer_pose,peer_mood,
            factor=person_scale*rng.uniform(.88,1.01),
            extra='coat' if train_special else None)

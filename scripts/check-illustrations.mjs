@@ -4,15 +4,27 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { allCards, words } from '../dist/course.mjs';
 import { phrases } from '../dist/pilot.mjs';
 
-const art = new URL('../dist/assets/voxel/', import.meta.url);
+const art = new URL('../dist/assets/animation/', import.meta.url);
 const path = new URL('../reproducibility/illustrations/scenes.jsonl', import.meta.url);
 const records = readFileSync(path, 'utf8').trim().split('\n').map(line => JSON.parse(line));
+const featuredRoot = new URL('../reproducibility/illustrations/featured/', import.meta.url);
+const featured = JSON.parse(readFileSync(new URL('manifest.json', featuredRoot), 'utf8'));
+const featuredIds = new Set();
+for (const { source, cards } of featured) {
+  assert.equal(cards.length, 4, source);
+  assert(readFileSync(new URL(source, featuredRoot)).subarray(1, 4).equals(Buffer.from('PNG')), source);
+  cards.forEach(id => {
+    assert(!featuredIds.has(id), id);
+    featuredIds.add(id);
+  });
+}
 const expected = new Map(words.map(word => ['w-' + word.rank, word.example.sentence]));
 for (const card of allCards.filter(card => card.dialogue)) {
   expected.set('d-' + card.dialogue.id + '-' + card.turn, card.dialogue.turns[card.turn].en);
 }
 for (const phrase of phrases) expected.set('p-' + phrase.id, phrase.answer);
 assert.equal(records.length, expected.size);
+assert([...featuredIds].every(id => expected.has(id)));
 assert.equal(readdirSync(art).length, expected.size);
 const hashes = new Set();
 const locations = new Set();

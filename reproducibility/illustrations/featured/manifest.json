@@ -1,0 +1,31 @@
+[
+  {
+    "source": "travel-home-cafe.png",
+    "cards": ["w-3", "w-11", "p-phrase-v1-cafe-3", "d-6-1"],
+    "framing": {"w-3": [0.5, 0.05], "w-11": [0.5, 0.65]}
+  },
+  {
+    "source": "phone-weather-cats-shop.png",
+    "cards": ["w-1", "w-6", "w-21", "w-23"],
+    "framing": {"w-21": [0.5, 0.53]}
+  },
+  {
+    "source": "piano-stairs-bus-hotel.png",
+    "cards": ["w-43", "w-44", "w-32", "p-phrase-v1-directions-2"]
+  },
+  {
+    "source": "bus-clock-cat-pool.png",
+    "cards": ["p-phrase-v1-transport-1", "p-phrase-v1-meeting-3", "d-19-1", "d-140-1"],
+    "framing": {"p-phrase-v1-meeting-3": [0.5, 0.05], "d-19-1": [0.5, 0.80]}
+  },
+  {
+    "source": "park-school-grocer-tea.png",
+    "cards": ["w-2", "w-4", "w-8", "w-9"],
+    "framing": {"w-2": [0.74, 0.5], "w-4": [0.57, 0.5], "w-8": [0.17, 0.5]}
+  },
+  {
+    "source": "phone-letter-bench-cake.png",
+    "cards": ["w-17", "w-18", "w-64", "w-65"],
+    "framing": {"w-18": [0.64, 0.5], "w-65": [0.59, 0.5]}
+  }
+]
