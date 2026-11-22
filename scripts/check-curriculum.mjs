@@ -12,7 +12,6 @@ assert.deepEqual(blocks.map(block => block.dialogues.length), [70, 35, 35]);
 assert.equal(new Set(words.map(word => word.en.toLowerCase())).size, 2620);
 assert.equal(new Set(allCards.map(card => card.id)).size, 5520);
 
-const scenes = new Set();
 for (const { rank, en, ru, level, example, details } of words) {
   const [wordIpa, sentenceIpa, order] = details;
   assert(ru && tokensOf(example.sentence).includes(en.toLowerCase()), 'Example word ' + rank);
@@ -24,12 +23,8 @@ for (const { rank, en, ru, level, example, details } of words) {
   if (rank <= 1000 && level !== 'A0') {
     assert(tokensOf(example.extra.phrase).includes(en.toLowerCase()) && example.extra.ru && example.extra.en, 'Extended explanation ' + rank);
   }
-  scenes.add(example.scene);
   checkAudio('word/' + rank);
   checkAudio('example/' + rank);
-}
-for (const scene of scenes) {
-  assert(statSync(asset('scenes/' + scene + '.webp')).size > 1000, scene);
 }
 
 const rankFor = new Map(words.map(word => [word.en.toLowerCase(), word.rank]));

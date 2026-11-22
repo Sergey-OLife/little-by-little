@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
+import { allCards, words } from '../dist/course.mjs';
+import { phrases } from '../dist/pilot.mjs';
+
+const art = new URL('../dist/assets/voxel/', import.meta.url);
+const path = new URL('../reproducibility/illustrations/scenes.jsonl', import.meta.url);
+const records = readFileSync(path, 'utf8').trim().split('\n').map(line => JSON.parse(line));
+const expected = new Map(words.map(word => ['w-' + word.rank, word.example.sentence]));
+for (const card of allCards.filter(card => card.dialogue)) {
+  expected.set('d-' + card.dialogue.id + '-' + card.turn, card.dialogue.turns[card.turn].en);
+}
+for (const phrase of phrases) expected.set('p-' + phrase.id, phrase.answer);
+assert.equal(records.length, expected.size);
+assert.equal(readdirSync(art).length, expected.size);
+const hashes = new Set();
+const locations = new Set();
+const props = new Set();
+const actions = new Set();
+const moods = new Set();
+const weather = new Set();
+for (const { id, text, scene } of records) {
+  assert.equal(text, expected.get(id), 'Wrong or duplicate sentence for ' + id);
+  expected.delete(id);
+  const [place, objects, action, mood, light] = scene;
+  assert(objects.length >= 1 && objects.length <= 3 && new Set(objects).size === objects.length, id);
+  locations.add(place);
+  objects.forEach(item => props.add(item));
+  actions.add(action);
+  moods.add(mood);
+  weather.add(light);
+  const bytes = readFileSync(new URL(id + '.webp', art));
+  assert(bytes.length > 1800 && bytes.toString('ascii', 0, 4) === 'RIFF' &&
+    bytes.toString('ascii', 8, 12) === 'WEBP', 'Invalid or missing image ' + id);
+  hashes.add(createHash('sha256').update(bytes).digest('hex'));
+}
+assert.equal(hashes.size, records.length);
+assert.equal(expected.size, 0);
+assert(locations.size >= 20 && props.size >= 85 && actions.size >= 20 && moods.size >= 7 && weather.size >= 5);
+assert.deepEqual(records.find(record => record.id === 'w-3').scene, ['station', ['train', 'clock', 'rails'], 'point', 'calm', 'night']);
+assert(records.find(record => record.id === 'w-11').scene[1].includes('keys'));
+assert(records.find(record => record.id === 'w-11').scene[1].includes('bag'));
+assert(records.find(record => record.id === 'p-phrase-v1-cafe-3').scene[1].includes('money'));
+console.log(`Verified ${records.length} distinct WebP illustrations linked to exact example text, ${locations.size} settings, ${props.size} focal objects and ${actions.size} actions.`);

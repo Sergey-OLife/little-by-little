@@ -3,7 +3,7 @@ import { budgets, windows, scenes, sceneById, phraseById, phrases, emptyPilot, s
 import { Rating, dayKey, intervalText, reviewChoices, timeOf } from './schedule.mjs';
 
 export function createPilotUI(api) {
-  const { esc, icon, ipa, aud, button, link, back, heading, examplePanel, analysisPanel, exampleCaption } = api;
+  const { esc, icon, ipa, aud, button, link, back, heading, examplePanel, analysisPanel, exampleCaption, sceneImage } = api;
   let view;
 
   const pilotState = () => api.state().pilot || emptyPilot();
@@ -95,7 +95,8 @@ export function createPilotUI(api) {
   }
 
   function phraseExample(task, audioId, translation = task.translation || task.cue.match(/«([^»]+)»/)?.[1] || task.cue) {
-    return '<section class="example"><p class="example-label">Пример</p><div class="answer-title"><strong lang="en-GB">' +
+    const illustration = task.id ? sceneImage('p-' + task.id) : '';
+    return '<section class="example"><p class="example-label">Пример</p>' + illustration + '<div class="answer-title"><strong lang="en-GB">' +
       esc(task.answer) + '</strong>' + audio(audioId, 'Прослушать английскую фразу') + '</div>' + exampleCaption(task.ipa, translation) +
       (task.alternatives?.length ? '<p class="example-label">Подходят и такие варианты</p><ul lang="en-GB">' +
         task.alternatives.map(value => '<li>' + esc(value) + '</li>').join('') + '</ul>' : '') + '</section>';

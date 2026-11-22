@@ -91,7 +91,7 @@ const stageCount = stage => number(stage.size) + ' ' + stage.unit;
 const listeningUses = listenMap(dialogues);
 const scheduledCards = [...allCards, ...phrases];
 const pilot = createPilotUI({
-  esc, icon, ipa, aud, button, link, back, heading, examplePanel, analysisPanel, exampleCaption, render,
+  esc, icon, ipa, aud, button, link, back, heading, examplePanel, analysisPanel, exampleCaption, sceneImage, render,
   state: () => state,
   mutate: work => updateProgress(() => {
     readLatest();
@@ -623,8 +623,12 @@ function exampleCaption(pronunciation, translation) {
     <p class="example-copy">${esc(translation)}</p>`;
 }
 
+function sceneImage(id) {
+  return `<img class="scene-illustration" src="assets/voxel/${id}.webp" alt="" width="608" height="384" loading="lazy" decoding="async">`;
+}
+
 function examplePanel(word) {
-  const { sentence, translation, scene } = word.example;
+  const { sentence, translation } = word.example;
   const [, pronunciation, order] = word.details;
   const pattern = new RegExp('\\b(' + word.en + ')\\b', 'gi');
   const highlighted = sentence.split(pattern).map((part, index) =>
@@ -632,9 +636,9 @@ function examplePanel(word) {
   return `<div class="card-study">
     <section class="card-example">
       <h3>Пример</h3>
-      <figure class="word-example${scene === 'train-midnight' ? ' wide-example' : ''}">
+      <figure class="word-example">
         <div class="example-art">
-          <img src="assets/scenes/${scene}.webp" alt="" width="280" height="280" loading="lazy">
+          ${sceneImage('w-' + word.rank)}
           <div class="example-bubble"><p lang="en-GB">${highlighted}</p>
             ${aud('example:' + word.rank, 'Прослушать предложение')}
           </div>
@@ -652,10 +656,15 @@ function replyExample(card) {
   return `<div class="card-study">
     <section class="card-example">
       <h3>Пример реплики</h3>
-      <div class="reply-text"><strong lang="en-GB">${esc(line.en)}</strong>
-        ${aud('dialogue:' + card.dialogue.id + ':' + card.turn, 'Прослушать реплику')}
-      </div>
-      ${exampleCaption(pronunciation, line.ru)}
+      <figure class="word-example">
+        <div class="example-art">
+          ${sceneImage('d-' + card.dialogue.id + '-' + card.turn)}
+          <div class="example-bubble"><p lang="en-GB">${esc(line.en)}</p>
+            ${aud('dialogue:' + card.dialogue.id + ':' + card.turn, 'Прослушать реплику')}
+          </div>
+        </div>
+        <figcaption class="example-caption">${exampleCaption(pronunciation, line.ru)}</figcaption>
+      </figure>
     </section>
     ${analysisPanel(order)}
   </div>`;
