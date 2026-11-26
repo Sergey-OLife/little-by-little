@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { allCards, words } from '../dist/course.mjs';
 import { phrases } from '../dist/pilot.mjs';
 
@@ -9,6 +9,8 @@ const path = new URL('../reproducibility/illustrations/scenes.jsonl', import.met
 const records = readFileSync(path, 'utf8').trim().split('\n').map(line => JSON.parse(line));
 const featuredRoot = new URL('../reproducibility/illustrations/featured/', import.meta.url);
 const featured = JSON.parse(readFileSync(new URL('manifest.json', featuredRoot), 'utf8'));
+const approvedPath = new URL('../reproducibility/illustrations/cinematic/reviewed.json', import.meta.url);
+const approved = existsSync(approvedPath) ? JSON.parse(readFileSync(approvedPath, 'utf8')) : {};
 const featuredIds = new Set();
 for (const { source, cards } of featured) {
   assert.equal(cards.length, 4, source);
@@ -25,6 +27,11 @@ for (const card of allCards.filter(card => card.dialogue)) {
 for (const phrase of phrases) expected.set('p-' + phrase.id, phrase.answer);
 assert.equal(records.length, expected.size);
 assert([...featuredIds].every(id => expected.has(id)));
+for (const [id, review] of Object.entries(approved)) {
+  assert(!featuredIds.has(id), id);
+  assert.equal(review.text, expected.get(id), `Stale cinematic scene: ${id}`);
+  assert(review.direction.length > 15 && /^[a-f\d]{64}$/.test(review.sheetSha256), id);
+}
 assert.equal(readdirSync(art).length, expected.size);
 const hashes = new Set();
 const locations = new Set();
@@ -45,7 +52,9 @@ for (const { id, text, scene } of records) {
   const bytes = readFileSync(new URL(id + '.webp', art));
   assert(bytes.length > 1800 && bytes.toString('ascii', 0, 4) === 'RIFF' &&
     bytes.toString('ascii', 8, 12) === 'WEBP', 'Invalid or missing image ' + id);
-  hashes.add(createHash('sha256').update(bytes).digest('hex'));
+  const hash = createHash('sha256').update(bytes).digest('hex');
+  if (approved[id]) assert.equal(hash, approved[id].sha256, `Unreviewed image content for ${id}`);
+  hashes.add(hash);
 }
 assert.equal(hashes.size, records.length);
 assert.equal(expected.size, 0);
@@ -55,3 +64,6 @@ assert(records.find(record => record.id === 'w-11').scene[1].includes('keys'));
 assert(records.find(record => record.id === 'w-11').scene[1].includes('bag'));
 assert(records.find(record => record.id === 'p-phrase-v1-cafe-3').scene[1].includes('money'));
 console.log(`Verified ${records.length} distinct WebP illustrations linked to exact example text, ${locations.size} settings, ${props.size} focal objects and ${actions.size} actions.`);
+const cinematicCount = featuredIds.size + Object.keys(approved).length;
+console.log(`Cinematic coverage: ${cinematicCount}/${records.length}.`);
+if (process.argv.includes('--require-cinematic')) assert.equal(cinematicCount, records.length, 'Cinematic coverage is incomplete');

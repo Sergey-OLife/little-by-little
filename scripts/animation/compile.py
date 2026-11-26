@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from hashlib import blake2b
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -64,7 +65,9 @@ def main():
     scenes = [json.loads(line) for line in (ILLUSTRATIONS / 'scenes.jsonl').read_text().splitlines()]
     overrides = json.loads((ILLUSTRATIONS / 'animation-scenes.json').read_text())
     featured = json.loads((ILLUSTRATIONS / 'featured' / 'manifest.json').read_text())
-    covered = {identity for batch in featured for identity in batch['cards']}
+    reviews = ILLUSTRATIONS / 'cinematic' / 'reviewed.json'
+    reviewed = json.loads(reviews.read_text()) if reviews.exists() else {}
+    covered = {identity for batch in featured for identity in batch['cards']} | set(reviewed)
     existing_ids = {record['id'] for record in scenes}
     if not (covered | set(overrides)) <= existing_ids:
         raise SystemExit('An animation entry does not match a course example.')
@@ -76,6 +79,15 @@ def main():
             record['scene'] = overrides[record['id']]
     scenes = [record for record in scenes if record['id'] not in covered and (not args.only or record['id'] in args.only)]
     args.output.mkdir(parents=True, exist_ok=True)
+    for identity, card in reviewed.items():
+        if args.only and identity not in args.only:
+            continue
+        source = OUTPUT / (identity + '.webp')
+        data = source.read_bytes()
+        if sha256(data).hexdigest() != card['sha256']:
+            raise SystemExit(f'Approved image hash mismatch: {identity}')
+        if source.resolve() != (args.output / source.name).resolve():
+            (args.output / source.name).write_bytes(data)
     jobs = [(scene,args.output) for scene in scenes]
     if args.jobs == 1:
         sizes = list(map(render, jobs))
