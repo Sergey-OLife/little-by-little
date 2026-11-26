@@ -1,3 +1,4 @@
+from contextlib import closing
 from pathlib import Path
 import json
 import tempfile
@@ -15,9 +16,8 @@ class TestBot:
         path.write_bytes(b'sample')
         return path
 
-with tempfile.TemporaryDirectory() as scratch:
+with tempfile.TemporaryDirectory() as scratch, closing(open_inbox(Path(scratch))) as db:
     root = Path(scratch)
-    db = open_inbox(root)
     bot = TestBot()
     message = {'chat': {'type': 'private', 'id': 17}, 'from': {'id': 17}}
     note = {'update_id': 200, 'message': {**message, 'caption': 'Проверить паузу перед показом текста',
@@ -44,4 +44,5 @@ with tempfile.TemporaryDirectory() as scratch:
         pass
     else:
         raise AssertionError('Export overwrote an existing file')
+assert not root.exists(), 'The temporary inbox directory was not removed'
 print('Telegram inbox verified with simulated Bot API messages and an owner-only export.')
