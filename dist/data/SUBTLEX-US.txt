@@ -1,0 +1,17 @@
+Frequency order derived from SUBTLEX-US by Marc Brysbaert and Boris New,
+as distributed by OpenLexicon under CC BY-SA.
+https://openlexicon.fr/datasets-info/SUBTLEX-US/README-SUBTLEXus.html
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Brysbaert, M., & New, B. (2009). Moving beyond Kučera and Francis:
+A critical evaluation of current word frequency norms and the introduction
+of a new and improved word frequency measure for American English.
+Behavior Research Methods, 41(4), 977–990.
+https://doi.org/10.3758/BRM.41.4.977
+
+Changes: the source table was sorted by descending FREQcount. Case was
+folded, non-word tokens and selected entries dominated by proper-name or
+contraction-fragment uses were removed, and the first 1,000 entries retained.
+Inflected forms and standalone colloquial forms are separate entries.
+Original Russian glosses were added. The adapted wordbank.mjs dataset is
+available under CC BY-SA 4.0.

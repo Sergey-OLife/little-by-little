@@ -1,0 +1,140 @@
+{
+  "id": "cafe",
+  "title": "Заказ в кафе",
+  "intro": "Закажите кофе у стойки и уточните, чем можно заплатить.",
+  "practice": {
+    "lines": [
+      [
+        "Good morning. What would you like?",
+        "Доброе утро. Что будете заказывать?"
+      ],
+      [
+        "A coffee and some water, please.",
+        "Кофе и воды, пожалуйста."
+      ],
+      [
+        "Of course. Would you like ice in your water?",
+        "Конечно. Добавить вам лёд в воду?"
+      ],
+      [
+        "No, thank you. Can I pay by card?",
+        "Нет, спасибо. Можно заплатить картой?"
+      ]
+    ],
+    "target": 1,
+    "question": "Что заказал посетитель?",
+    "choices": [
+      "Кофе и воду",
+      "Кофе со льдом",
+      "Только воду"
+    ],
+    "analysis": [
+      "A coffee and some water",
+      "Сначала закажите напитки: and связывает их. Please в конце делает просьбу вежливой.",
+      "Name the drinks first. And joins them, and please makes the order polite."
+    ]
+  },
+  "transfer": {
+    "lines": [
+      [
+        "Hello. Can I get you a drink?",
+        "Здравствуйте. Вам что-нибудь из напитков?"
+      ],
+      [
+        "I would like a coffee with ice, please.",
+        "Мне кофе со льдом, пожалуйста."
+      ],
+      [
+        "All right. Would you like some water too?",
+        "Хорошо. Воды тоже принести?"
+      ],
+      [
+        "Yes, please. Can I pay in cash?",
+        "Да, пожалуйста. Можно заплатить наличными?"
+      ]
+    ],
+    "target": 3,
+    "question": "Чем посетитель хочет заплатить?",
+    "choices": [
+      "Наличными",
+      "Картой",
+      "Подарочным купоном"
+    ],
+    "analysis": [
+      "Can I pay in cash",
+      "В вопросе сначала Can, потом I и действие pay. In cash уточняет способ оплаты.",
+      "In this question, use Can first, then I and pay. In cash tells us how you will pay."
+    ]
+  },
+  "grammar": [
+    {
+      "level": "A0",
+      "cue": "Собери фразу «Я бы хотел кофе».",
+      "parts": [
+        "I",
+        "would like",
+        "a coffee."
+      ],
+      "ru": "Начни с I, добавь would like, затем назови то, что хочешь заказать.",
+      "en": "Start with I would like and then say what you want."
+    },
+    {
+      "level": "A1",
+      "cue": "Способ оплаты изменился. Спроси «Можно заплатить наличными?»",
+      "answer": "Can I pay in cash?",
+      "ru": "Начни с Can I pay и замени способ оплаты на in cash. Для карты используй by card.",
+      "en": "Start with Can I pay, followed by in cash. Use by card when you have a card."
+    },
+    {
+      "level": "A2",
+      "cue": "Уточни заказ. «Хотите лёд в воду?»",
+      "answer": "Would you like ice in your water?",
+      "ru": "Чтобы предложить что-то, начни с Would you like. Скажи, что добавить, затем уточни куда.",
+      "en": "Start with Would you like to make an offer. Say ice first and then say where it goes."
+    }
+  ],
+  "phrases": [
+    {
+      "word": "coffee",
+      "cue": "Сделай короткий заказ у стойки. «Кофе, пожалуйста».",
+      "answer": "A coffee, please.",
+      "alternatives": [
+        "One coffee, please.",
+        "I would like a coffee, please."
+      ],
+      "ru": "A coffee в заказе означает одну порцию кофе. В короткой просьбе ставь please в конце.",
+      "en": "A coffee means one coffee here. Say what you want and then say please."
+    },
+    {
+      "word": "water",
+      "cue": "Попроси воды. «Можно мне воды, пожалуйста?»",
+      "answer": "Could I have some water, please?",
+      "alternatives": [
+        "Can I have some water, please?",
+        "Some water, please."
+      ],
+      "ru": "После Could I have добавь some water, если не хочешь уточнять объём воды.",
+      "en": "Put some water after Could I have when you just want water."
+    },
+    {
+      "word": "pay",
+      "cue": "Ты у кассы. Спроси «Можно заплатить картой?»",
+      "answer": "Can I pay by card?",
+      "alternatives": [
+        "Could I pay by card?"
+      ],
+      "ru": "В вопросе Can идёт первым, затем I и действие pay. Способ оплаты стоит после pay. Говорят by card, а с наличными — in cash.",
+      "en": "Start the question with Can, then say I and pay. Say how you will pay at the end. Use by card for a card and in cash for cash."
+    },
+    {
+      "word": "please",
+      "cue": "Сотрудник предложил воду. Согласись. «Да, пожалуйста».",
+      "answer": "Yes, please.",
+      "alternatives": [
+        "Yes, I would."
+      ],
+      "ru": "Скажи yes, чтобы принять предложение. Добавь please, чтобы ответ звучал вежливо.",
+      "en": "Say yes to take the offer and put please after yes."
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "shop",
+  "title": "Выбрать вещь в магазине",
+  "intro": "Научитесь показать, какая вещь вам понравилась, попросить её примерить и уточнить цену и способ оплаты.",
+  "practice": {
+    "lines": [
+      [
+        "I like these black shoes.",
+        "Мне нравятся эти чёрные туфли."
+      ],
+      [
+        "Would you like to try them on?",
+        "Хотите их примерить?"
+      ],
+      [
+        "Yes, please. How much are they?",
+        "Да, пожалуйста. Сколько они стоят?"
+      ],
+      [
+        "They are ten. You can pay by card.",
+        "Они стоят десять. Можете заплатить картой."
+      ]
+    ],
+    "target": 1,
+    "question": "Что продавец предлагает сделать с туфлями?",
+    "choices": [
+      "Примерить туфли",
+      "Отложить туфли",
+      "Посмотреть другую пару"
+    ],
+    "analysis": [
+      "try them on",
+      "В вопросе Would you like идёт первым. В сочетании try them on короткое them ставится между try и on.",
+      "Start with Would you like. In try them on, put them between try and on."
+    ]
+  },
+  "transfer": {
+    "lines": [
+      [
+        "I like this red dress.",
+        "Мне нравится это красное платье."
+      ],
+      [
+        "Do you want to try it on?",
+        "Хотите его примерить?"
+      ],
+      [
+        "Yes. How much is this one?",
+        "Да. Сколько стоит вот это?"
+      ],
+      [
+        "It is nine. You can pay by card or in cash.",
+        "Оно стоит девять. Можете заплатить картой или наличными."
+      ]
+    ],
+    "target": 3,
+    "question": "Как можно заплатить за платье?",
+    "choices": [
+      "Картой или наличными",
+      "Только картой",
+      "Только наличными"
+    ],
+    "analysis": [
+      "by card or in cash",
+      "Сначала сообщите цену. Затем после You can pay укажите два способа. Слово or даёт выбор.",
+      "Give the price first. Then give the two ways after You can pay. Or offers a choice."
+    ]
+  },
+  "grammar": [
+    {
+      "level": "A0",
+      "cue": "Соберите фразу «Мне нравится эта сумка».",
+      "parts": [
+        "I",
+        "like",
+        "this bag."
+      ],
+      "ru": "Сначала скажите, кому нравится вещь, потом поставьте like и назовите саму вещь.",
+      "en": "Say who likes the thing first, then say like and name the thing."
+    },
+    {
+      "level": "A1",
+      "cue": "Спросите «Сколько стоит это платье?»",
+      "answer": "How much is this dress?",
+      "ru": "Начните с how much, затем поставьте is и назовите вещь.",
+      "en": "Start with how much, then say is and name the item."
+    },
+    {
+      "level": "A2",
+      "cue": "Скажите «Если мне понравится, я заплачу картой».",
+      "answer": "If I like it, I will pay by card.",
+      "ru": "Сначала с if назовите условие, а затем с will скажите, что сделаете, если оно сбудется.",
+      "en": "Use if to say what needs to happen first, then use will to say what you will do."
+    }
+  ],
+  "phrases": [
+    {
+      "word": "like",
+      "cue": "Из нескольких вещей вам нравится вот эта. Скажите «Мне нравится вот эта».",
+      "answer": "I like this one.",
+      "alternatives": [
+        "I like this."
+      ],
+      "ru": "После I like скажите this one, чтобы указать на конкретную вещь рядом с вами.",
+      "en": "After I like, say this one to point out a particular item near you."
+    },
+    {
+      "word": "try",
+      "cue": "Покажите на одежду и спросите «Можно это примерить?»",
+      "answer": "Can I try it on?",
+      "alternatives": [
+        "Could I try it on?"
+      ],
+      "ru": "Начните просьбу с can I, а короткое it поставьте между try и on.",
+      "en": "Start the request with can I and put it between try and on."
+    },
+    {
+      "word": "much",
+      "cue": "Покажите на вещь без ценника и спросите «Сколько это стоит?»",
+      "answer": "How much is it?",
+      "alternatives": [
+        "How much is this?"
+      ],
+      "ru": "Начните вопрос о цене с how much, а затем скажите is it, если понятно, о какой вещи речь.",
+      "en": "Start a price question with how much, then say is it if the item is already clear."
+    },
+    {
+      "word": "card",
+      "cue": "На кассе спросите «Можно заплатить картой?»",
+      "answer": "Can I pay by card?",
+      "alternatives": [
+        "Could I pay by card?"
+      ],
+      "ru": "После can I pay добавьте by card, чтобы назвать способ оплаты.",
+      "en": "After can I pay, add by card to say how you want to pay."
+    }
+  ]
+}

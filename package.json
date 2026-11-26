@@ -1,0 +1,11 @@
+{
+  "name": "little-by-little-english",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/check-curriculum.mjs && node scripts/check-pilot.mjs && node scripts/check-illustrations.mjs",
+    "check:ui": "node scripts/check-pilot-ui.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

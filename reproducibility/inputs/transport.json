@@ -1,0 +1,128 @@
+{
+  "id": "transport",
+  "title": "Где сесть на автобус или поезд",
+  "intro": "Ты уточняешь дорогу у прохожего. Обрати внимание, где останавливается транспорт и куда нужно повернуть.",
+  "practice": {
+    "lines": [
+      [
+        "Excuse me. Where can I catch the bus?",
+        "Извините. Где можно сесть на автобус?"
+      ],
+      [
+        "You can catch it outside the train station.",
+        "На него можно сесть у железнодорожного вокзала."
+      ],
+      [
+        "How far is the station from here?",
+        "Далеко отсюда до вокзала?"
+      ],
+      [
+        "It is not far. Go straight and turn left.",
+        "Недалеко. Идите прямо и поверните налево."
+      ]
+    ],
+    "target": 1,
+    "question": "Где можно сесть на автобус?",
+    "choices": [
+      "У железнодорожного вокзала",
+      "Внутри автовокзала",
+      "За гостиницей"
+    ],
+    "analysis": [
+      "outside the train station",
+      "Сначала скажите, что человек может сделать: You can catch it. Потом уточните где: outside the train station.",
+      "Start with what the person can do, You can catch it. Then say where, outside the train station."
+    ]
+  },
+  "transfer": {
+    "lines": [
+      [
+        "Excuse me. Where can I catch the train?",
+        "Извините. Где можно сесть на поезд?"
+      ],
+      [
+        "The train station is behind the bus station.",
+        "Железнодорожный вокзал находится за автовокзалом."
+      ],
+      [
+        "Can I walk there from here?",
+        "Я могу дойти туда пешком?"
+      ],
+      [
+        "Yes. Go straight and turn right.",
+        "Да. Идите прямо и поверните направо."
+      ]
+    ],
+    "target": 1,
+    "question": "Где находится железнодорожный вокзал?",
+    "choices": [
+      "За автовокзалом",
+      "Напротив автовокзала",
+      "Перед автовокзалом"
+    ],
+    "analysis": [
+      "behind the bus station",
+      "Сначала назовите место, которое ищут, затем is и ориентир с behind.",
+      "Start with the place they are looking for, then use is and give the landmark with behind."
+    ]
+  },
+  "grammar": [
+    {
+      "level": "A0",
+      "cue": "Собери вопрос «Где вокзал?».",
+      "parts": [
+        "Where",
+        "is",
+        "the station?"
+      ],
+      "ru": "Сначала поставь Where, потом is, а в конце назови место, которое ищешь.",
+      "en": "Put Where first, then is, and then the place you want to find."
+    },
+    {
+      "level": "A1",
+      "cue": "Узнай, где сесть на автобус. «Где я могу сесть на автобус?»",
+      "answer": "Where can I catch the bus?",
+      "ru": "После Where сначала идёт can, потом I. Выражение catch the bus значит сесть на автобус.",
+      "en": "Put can before I in this question. Catch the bus means get on the bus."
+    },
+    {
+      "level": "A2",
+      "cue": "Вежливо спроси дорогу. «Не могли бы вы сказать, где железнодорожный вокзал?»",
+      "answer": "Could you tell me where the train station is?",
+      "ru": "После Could you tell me и where сначала назови место. В этом вопросе is стоит в конце.",
+      "en": "After Could you tell me where, say the name of the place and put is at the end."
+    }
+  ],
+  "phrases": [
+    {
+      "word": "bus",
+      "cue": "Спроси, где можно сесть на автобус.",
+      "answer": "Where can I catch the bus?",
+      "alternatives": [
+        "Where can I get on the bus?"
+      ],
+      "ru": "Выражения catch the bus и get on the bus подходят, когда спрашиваешь, где сесть на автобус. Начни вопрос с Where.",
+      "en": "Catch the bus and get on the bus mean the same thing here. Start with Where to ask for the place."
+    },
+    {
+      "word": "train",
+      "cue": "Спроси, где можно сесть на поезд.",
+      "answer": "Where can I catch the train?",
+      "alternatives": [
+        "Where can I get on the train?"
+      ],
+      "ru": "Поставь the train после catch, чтобы уточнить, что ищешь поезд.",
+      "en": "Put the train after catch to say how you want to go."
+    },
+    {
+      "word": "station",
+      "cue": "Спроси «Далеко отсюда до вокзала?»",
+      "answer": "How far is the station from here?",
+      "alternatives": [
+        "Is the station far from here?"
+      ],
+      "ru": "How far уточняет расстояние до вокзала. From here в конце значит «отсюда».",
+      "en": "Use How far to ask if the station is near or far. From here means from this place."
+    }
+  ]
+}

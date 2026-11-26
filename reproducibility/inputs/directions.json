@@ -1,0 +1,128 @@
+{
+  "id": "directions",
+  "title": "Спросить дорогу",
+  "intro": "Узнай у прохожего, куда идти, где повернуть и сколько займёт дорога пешком.",
+  "practice": {
+    "lines": [
+      [
+        "Excuse me. Where is the train station?",
+        "Извините, где железнодорожный вокзал?"
+      ],
+      [
+        "Go straight and turn left at the bank.",
+        "Идите прямо и поверните налево у банка."
+      ],
+      [
+        "Is it far from here?",
+        "Это далеко отсюда?"
+      ],
+      [
+        "No. It is a short walk.",
+        "Нет. Пешком совсем недалеко."
+      ]
+    ],
+    "target": 1,
+    "question": "Как, по словам прохожего, пройти к вокзалу?",
+    "choices": [
+      "Идти прямо и повернуть налево у банка",
+      "Идти прямо и повернуть направо у банка",
+      "У банка перейти дорогу и идти дальше прямо"
+    ],
+    "analysis": [
+      "turn left at the bank",
+      "Назовите действие turn, затем направление left. В конце добавьте ориентир at the bank.",
+      "Say the action turn, then the direction left. Put the landmark at the bank at the end."
+    ]
+  },
+  "transfer": {
+    "lines": [
+      [
+        "Sorry, where is the park?",
+        "Извините, где парк?"
+      ],
+      [
+        "Go straight on and turn right at the hotel.",
+        "Идите прямо и поверните направо у отеля."
+      ],
+      [
+        "Is it far to walk?",
+        "Далеко идти пешком?"
+      ],
+      [
+        "No. You can walk there in five minutes.",
+        "Нет. Туда пять минут пешком."
+      ]
+    ],
+    "target": 3,
+    "question": "Сколько времени, по словам прохожего, займёт дорога до парка?",
+    "choices": [
+      "Пять минут пешком",
+      "Пять минут на автобусе",
+      "Больше десяти минут пешком"
+    ],
+    "analysis": [
+      "in five minutes",
+      "Сначала скажите, что можно дойти пешком: You can walk there. В конце сообщите, сколько это займёт.",
+      "Start with You can walk there. Put the time it takes at the end."
+    ]
+  },
+  "grammar": [
+    {
+      "level": "A0",
+      "cue": "Собери вопрос «Где парк?»",
+      "parts": [
+        "Where",
+        "is",
+        "the park?"
+      ],
+      "ru": "Начни с Where is и добавь место, которое ищешь.",
+      "en": "Start with Where is and then name the place you are looking for."
+    },
+    {
+      "level": "A1",
+      "cue": "Подскажи прохожему, что у банка нужно повернуть налево. Начни с Turn.",
+      "answer": "Turn left at the bank.",
+      "ru": "После Turn скажи, куда повернуть. В конце добавь at и место, где нужно повернуть.",
+      "en": "After Turn, say which way to go. Add at and the place where they should turn."
+    },
+    {
+      "level": "A2",
+      "cue": "Спроси, далеко ли отсюда идти пешком до вокзала. Начни с Is it far.",
+      "answer": "Is it far to walk from here to the station?",
+      "ru": "Is it far to walk спрашивает о расстоянии пешком. Добавь from here для точки начала и to the station для цели.",
+      "en": "Is it far to walk asks about the distance on foot. Add from here for the start and to the station for the place you want to reach."
+    }
+  ],
+  "phrases": [
+    {
+      "word": "where",
+      "cue": "Ты ищешь железнодорожный вокзал. Спроси «Где вокзал?»",
+      "answer": "Where is the train station?",
+      "alternatives": [
+        "Where is the station?"
+      ],
+      "ru": "Where is открывает вопрос о месте. Дальше назови то, что ищешь.",
+      "en": "Where is starts a question about a place. Then name what you are looking for."
+    },
+    {
+      "word": "turn",
+      "cue": "Подскажи, где повернуть к парку. «Поверните направо у отеля».",
+      "answer": "Turn right at the hotel.",
+      "alternatives": [
+        "At the hotel, turn right."
+      ],
+      "ru": "В turn right направление идёт сразу после turn. At the hotel можно сказать в конце или в начале.",
+      "en": "In turn right, the direction comes right after turn. At the hotel can go at the end or at the start."
+    },
+    {
+      "word": "walk",
+      "cue": "Успокой прохожего, что идти недалеко. «Пешком совсем недалеко».",
+      "answer": "It is a short walk.",
+      "alternatives": [
+        "It is not far to walk."
+      ],
+      "ru": "A short walk — короткий путь пешком. После It is скажи a short walk целиком.",
+      "en": "A short walk means you can get there on foot in a little time. Say it as one group after It is."
+    }
+  ]
+}

@@ -1,0 +1,1018 @@
+import { blocks, blockById, stages, stageById, dialogueById, cardsByStage,
+  allCards, cardById, dialogueCardIds, dialogues } from './course.mjs';
+import { Rating, DEFAULT_SETTINGS, SESSION_LIMIT, dayKey, shiftDay, streakFrom,
+  dueCards, timeOf, intervalText, normalize, reviewChoices, scheduledYear } from './schedule.mjs';
+import { budgets, phrases, phrasesForWord, pilotDue, listenMap, matchesPhrase } from './pilot.mjs';
+import { createPilotUI } from './pilot-ui.mjs';
+
+const KEY = 'little-by-little:v2';
+const destinations = [
+  ['today', 'Сегодня', 'home'],
+  ['course', 'Курс', 'auto_stories'],
+  ['review', 'Повторение', 'repeat'],
+  ['progress', 'Прогресс', 'analytics'],
+];
+const pageNames = { ...Object.fromEntries(destinations.map(([id, label]) => [id, label])),
+  method: 'Как это работает', settings: 'Настройки', dialogue: 'Диалог', session: 'Тренировка', pilot: 'Английский в ситуациях', coverage: 'Слова в диалогах' };
+const dateFormatter = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', weekday: 'long' });
+const nextFormatter = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const shortDate = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' });
+const weekdayFormatter = new Intl.DateTimeFormat('ru-RU', { weekday: 'short' });
+const number = value => value.toLocaleString('ru-RU');
+const main = document.querySelector('#main');
+const toast = document.querySelector('#toast');
+let storageUnavailable = false;
+let state = getSaved() || { cards: {}, passed: {}, days: {}, settings: { ...DEFAULT_SETTINGS } };
+let session;
+let toastTimer;
+let renderedMinute = -1;
+let speech;
+
+function getSaved() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (!saved || !saved.cards || !saved.passed || !saved.days) return null;
+    return { cards: saved.cards, passed: saved.passed, days: saved.days, pilot: saved.pilot,
+      settings: {
+        pilotMinutes: budgets.includes(saved.settings?.pilotMinutes) ? saved.settings.pilotMinutes : DEFAULT_SETTINGS.pilotMinutes,
+        dailyLimit: saved.settings?.dailyLimit ?? DEFAULT_SETTINGS.dailyLimit,
+        explanationLanguage: saved.settings?.explanationLanguage === 'en' ? 'en' : DEFAULT_SETTINGS.explanationLanguage,
+      } };
+  } catch {
+    storageUnavailable = true;
+    return null;
+  }
+}
+
+function persist() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    storageUnavailable = false;
+  } catch {
+    storageUnavailable = true;
+    tell('Браузер не сохранил прогресс. Он доступен до закрытия страницы.');
+  }
+}
+
+function readLatest() {
+  if (!storageUnavailable) state = getSaved() || state;
+}
+
+function tell(message) {
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 4200);
+}
+
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
+
+const icon = name => `<span class="icon" aria-hidden="true">${name}</span>`;
+const pill = (label, tone) => `<span class="pill tone-${tone}">${label}</span>`;
+const aud = (ref, label = 'Прослушать произношение') => `<button type="button" class="audio" data-audio="${ref}" aria-label="${label}" aria-pressed="false">${icon('volume_up')}</button>`;
+const ipa = (text, label) => `<span class="phonetics" aria-label="${label}">[${esc(text)}]</span>`;
+const button = (label, action, extra = '', kind = '') => `<button type="button" class="btn ${kind}" data-action="${action}" ${extra}>${label}</button>`;
+const link = (label, href, kind = '') => `<a class="btn ${kind}" href="#${href}">${label}</a>`;
+const back = (label, href) => `<a class="back" href="#${href}">${icon('chevron_left')} ${label}</a>`;
+const heading = (title, subtitle = '') => `<header class="page-heading"><h1>${title}</h1>${subtitle ? `<p>${subtitle}</p>` : ''}</header>`;
+const bar = (value, max, label) => `<div class="progress-bar" role="progressbar" aria-label="${esc(label)}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${value}"><span style="width:${100 * value / max}%"></span></div>`;
+
+function countText(n, singular, few, many) {
+  const lastTwo = n % 100;
+  const last = n % 10;
+  return number(n) + ' ' + (lastTwo >= 11 && lastTwo <= 14 ? many : last === 1 ? singular : last >= 2 && last <= 4 ? few : many);
+}
+
+const cardCount = n => countText(n, 'карточка', 'карточки', 'карточек');
+const dayCount = n => countText(n, 'день', 'дня', 'дней');
+const stageCount = stage => number(stage.size) + ' ' + stage.unit;
+const listeningUses = listenMap(dialogues);
+const scheduledCards = [...allCards, ...phrases];
+const pilot = createPilotUI({
+  esc, icon, ipa, aud, button, link, back, heading, examplePanel, analysisPanel, exampleCaption, sceneImage, render,
+  state: () => state,
+  mutate: work => updateProgress(() => {
+    readLatest();
+    work(state);
+    persist();
+    render();
+  }),
+  dismiss: () => {
+    if (!session?.phraseOffer) return;
+    session.phraseOffer = null;
+    pilot.reset();
+    renderSessionStep();
+  },
+});
+
+function situationLink(now) {
+  const due = pilotDue(state.cards, now).length;
+  return `<section class="panel pilot-panel pilot-invite"><div><h2>Английский в ситуациях</h2><p class="muted">${pilot.plan(now)}</p></div>
+    <div class="lesson-actions">${due ? link('Повторить фразы · ' + due, 'pilot/due') : ''}
+    ${link('Выбрать ситуацию', 'pilot', 'light')}</div></section>`;
+}
+
+function route() {
+  const [page, id, section] = (location.hash.slice(1) || 'today').split('/');
+  return [Object.hasOwn(pageNames, page) ? page : 'today', id, section];
+}
+
+function updateNavigation(page, count, now) {
+  const active = page === 'dialogue' ? 'course' : page;
+  const nav = destinations.map(([id, label, symbol]) => `<a class="nav-link${active === id ? ' active' : ''}" href="#${id}" ${active === id ? 'aria-current="page"' : ''}>${icon(symbol)}<span>${label}</span>${id === 'review' && count ? `<span class="nav-count" title="Карточек к повторению">${count}</span>` : ''}</a>`).join('');
+  document.querySelector('#nav').innerHTML = nav;
+  document.querySelector('#mobile-nav').innerHTML = nav;
+  document.querySelector('#page-label').textContent = pageNames[page];
+  const streak = streakFrom(state.days, now);
+  const streakEl = document.querySelector('#header-streak');
+  streakEl.innerHTML = icon('local_fire_department') + streak;
+  streakEl.setAttribute('aria-label', 'Серия занятий · ' + dayCount(streak));
+  document.title = pageNames[page] + ' · Little by Little';
+}
+
+function stageProgress(stage) {
+  const block = blockById.get(stage.blockId);
+  const done = stage.kind === 'dialogues' ?
+    block.dialogues.filter(dialogue => dialogueCardIds(dialogue.id).every(id => state.passed[id])).length :
+    cardsByStage[stage.id].filter(card => state.passed[card.id]).length;
+  return { done, total: stage.size };
+}
+
+function currentStage() {
+  return stages.find(stage => {
+    const progress = stageProgress(stage);
+    return progress.done < progress.total;
+  });
+}
+
+function statusOf(stage, active) {
+  if (!active || stage.position < active.position) return 'done';
+  return stage === active ? 'active' : 'locked';
+}
+
+function newAllowance(now) {
+  return Math.max(0, state.settings.dailyLimit - (state.days[dayKey(now)]?.introduced || 0));
+}
+
+function newCards(now, active, pool = allCards) {
+  if (!active) return [];
+  return pool.filter(card => card.stage === active.id && !state.cards[card.id]).slice(0, newAllowance(now));
+}
+
+function stat(symbol, tone, amount, label) {
+  return `<div class="stat"><span class="stat-icon tone-${tone}">${icon(symbol)}</span><span><strong>${amount}</strong><small>${label}</small></span></div>`;
+}
+
+function stageTile(stage, active) {
+  const { done, total } = stageProgress(stage);
+  const status = statusOf(stage, active);
+  const label = status === 'done' ? 'Пройден' : status === 'active' ? 'Текущий этап' : 'Закрыт';
+  return `<a class="lesson-tile stage-tile ${status}" href="#course/${stage.id}">
+    <div class="tile-top"><span class="tile-icon tone-${stage.color}">${icon(stage.icon)}</span>${pill('Этап ' + stage.number, stage.color)}</div>
+    <h3>${stage.title}</h3><p>${stage.description}</p>
+    <div class="tile-bottom"><span>${stageCount(stage)}</span><span class="tile-status">${label}</span></div>
+    ${status !== 'locked' ? bar(done, total, 'Пройдено на этапе') : ''}
+  </a>`;
+}
+
+function blockTile(block, active) {
+  const complete = block.stages.filter(stage => statusOf(stage, active) === 'done').length;
+  const current = active?.blockId === block.id;
+  const label = complete === block.stages.length ? 'Пройден' : current ? 'Текущий блок' : 'Закрыт';
+  return `<a class="lesson-tile stage-tile ${current ? 'active' : complete ? 'done' : 'locked'}" href="#course/${block.id}">
+    <div class="tile-top"><span class="tile-icon tone-${block.color}">${icon(block.icon)}</span>${pill('Блок ' + block.number, block.color)}</div>
+    <h3>${block.title}</h3><p>${block.description}</p>
+    <div class="tile-bottom"><span>${number(block.size)} слов</span><span class="tile-status">${label}</span></div>
+    ${current || complete ? bar(complete, block.stages.length, 'Пройдено этапов блока') : ''}
+  </a>`;
+}
+
+function dashboard(now, due, active) {
+  const upcoming = newCards(now, active);
+  const canStudy = due.length || upcoming.length;
+  const heroTitle = due.length ? 'Время повторить' : upcoming.length ? active.title : 'На сегодня всё';
+  const heroBody = due.length ? 'Сначала вспомните карточки, для которых подошёл срок повторения.' :
+    upcoming.length ? active.description : active ?
+      'Загляните в расписание, чтобы увидеть ближайшие повторения.' : 'Все три блока пройдены. Возвращайтесь к карточкам по расписанию.';
+  return `<header class="page-heading today-heading"><div><h1>План на сегодня</h1><p>Сначала повторение, затем новые карточки.</p></div><time class="date" datetime="${dayKey(now)}">${icon('calendar_today')}${dateFormatter.format(now)}</time></header>
+    <section class="hero" aria-label="Тренировка на сегодня">
+      <div class="hero-content"><div class="hero-tag">${icon('stacked_cards')} ${due.length ? 'Повторение' : upcoming.length ? blockById.get(active.blockId).title + ' · ' + stageCount(active) : 'План выполнен'}</div>
+        <h2>${heroTitle}</h2><p>${heroBody}</p>
+        ${canStudy ? button(icon('play_arrow') + ' Начать тренировку', 'start', 'data-mode="today"') : link('Открыть расписание', 'review')}
+      </div>
+      <div class="hero-art" aria-hidden="true"><img src="assets/hero.webp" alt="" fetchpriority="high"><span class="art-star">✦</span></div>
+    </section>
+    <section class="stats" aria-label="Сводка на сегодня">
+      ${stat('repeat', 'lime', due.length, 'К повторению')}
+      ${stat('stacked_cards', 'lilac', upcoming.length, 'Новых карточек')}
+      ${stat('local_fire_department', 'peach', dayCount(streakFrom(state.days, now)), 'Серия занятий')}
+    </section>
+    ${situationLink(now)}
+    <section><div class="section-heading"><h2>Маршрут курса</h2><a class="text-link" href="#course">Весь курс</a></div>
+      <div class="lesson-grid">${blocks.map(block => blockTile(block, active)).join('')}</div>
+    </section>
+    <div class="course-tip">${icon('info')}<span>Сначала вспомните ответ, затем проверьте себя.</span><a class="text-link" href="#method">О методе</a></div>`;
+}
+
+function coursePage(active) {
+  return heading('Курс английского', '2 620 слов в трёх блоках. В каждом — запоминание, диалоги на слух и перевод в актив.') +
+    `<div class="lesson-grid">${blocks.map(block => blockTile(block, active)).join('')}</div>`;
+}
+
+function blockPage(block, active) {
+  return back('Все блоки', 'course') + heading(block.title, block.description) +
+    `<div class="lesson-grid">${block.stages.map(stage => stageTile(stage, active)).join('')}</div>`;
+}
+
+function lockedPage(stage, active) {
+  const previous = stages[stage.position - 1];
+  const { done, total } = stageProgress(active);
+  const title = blockById.get(stage.blockId).title;
+  return back(title, 'course/' + stage.blockId) + heading(stage.title, stage.description) +
+    `<section class="panel empty"><span class="stat-icon empty-icon tone-${stage.color}">${icon(stage.icon)}</span>
+    <h2>Этап пока закрыт</h2><p class="muted">Он откроется после этапа «${previous.title}» в блоке «${blockById.get(previous.blockId).title}».</p>
+    <p class="muted">Сейчас открыт этап «${active.title}». Пройдено ${number(done)} из ${number(total)}.</p>
+    <div class="lesson-actions">${link('К текущему этапу', 'course/' + active.id)}</div></section>`;
+}
+
+function countPage(section, max) {
+  const page = Number(section);
+  return Number.isInteger(page) && page >= 1 && page <= max ? page : 1;
+}
+
+const PAGE_SIZE = 25;
+
+function stageControls(stage, now, active) {
+  const pool = cardsByStage[stage.id];
+  const due = dueCards(pool, state.cards, now).length;
+  const fresh = newCards(now, active, pool).length;
+  const { done, total } = stageProgress(stage);
+  return `<section class="panel stage-summary"><div>
+    <div class="level-progress"><p><span>${stage.kind === 'dialogues' ? 'Понято диалогов' : 'Пройдено слов'}</span><strong>${number(done)} / ${number(total)}</strong></p>${bar(done, total, 'Прогресс этапа')}</div>
+    <p class="muted stage-counts">К повторению · ${number(due)} <span>Новых сегодня · ${number(fresh)}</span></p>
+    </div>${due || fresh ? button(icon('play_arrow') + ' Начать тренировку', 'start', `data-mode="stage" data-id="${stage.id}"`) : link('К расписанию', 'review', 'light')}</section>`;
+}
+
+function wordPage(stage, section, now, active) {
+  const block = blockById.get(stage.blockId);
+  const pages = Math.ceil(block.words.length / PAGE_SIZE);
+  const page = countPage(section, pages);
+  const offset = (page - 1) * PAGE_SIZE;
+  const pool = block.words.slice(offset, offset + PAGE_SIZE);
+  const base = 'course/' + stage.id + '/';
+  const recognition = stage.kind === 'read';
+  return back(block.title, 'course/' + block.id) + heading(stage.title, stage.description) + stageControls(stage, now, active) +
+    (stage.id === 'read' ? situationLink(now) : '') + `<section class="panel dictionary">
+      <div class="section-heading"><h2 class="level-title">Слова ${offset + 1}–${offset + pool.length} ${pill(pool[0].level, 'lime')}</h2>
+      ${button('Свободная практика', 'start', `data-mode="practice-words" data-id="${stage.id}" data-section="${page}"`, 'light')}</div>
+      <ol class="word-list indexed-words" start="${offset + 1}">${pool.map(word => `<li>
+        <span class="word-rank" aria-hidden="true">${word.blockRank}</span>
+        <span><strong lang="${recognition ? 'en-GB' : 'ru'}">${esc(recognition ? word.en : word.ru)}</strong>${recognition ? ipa(word.details[0], 'Транскрипция слова') : ''}<small lang="${recognition ? 'ru' : 'en-GB'}">${esc(recognition ? word.ru : word.en)}</small>${recognition ? '' : ipa(word.details[0], 'Транскрипция слова')}</span>
+        ${aud('word:' + word.rank, 'Прослушать английское слово')}${state.passed[stage.id + '-' + word.rank] ? `<span class="word-check" title="Ответ вспомнили">${icon('check')}</span>` : '<span></span>'}
+        <details class="word-details"><summary>Пример и разбор</summary>${examplePanel(word)}</details>
+        </li>`).join('')}</ol>
+      <nav class="pagination" aria-label="Страницы слов">
+        ${page > 1 ? link('Назад', base + (page - 1), 'light') : '<span></span>'}
+        <span>Страница ${page} из ${pages}</span>
+        ${page < pages ? link('Дальше', base + (page + 1), 'light') : '<span></span>'}
+      </nav>
+    </section>`;
+}
+
+function dialogueCatalog(stage, section, now, active) {
+  const block = blockById.get(stage.blockId);
+  const tab = countPage(section, block.topics.length) - 1;
+  return back(block.title, 'course/' + block.id) + heading(stage.title, stage.description) + stageControls(stage, now, active) +
+    `<nav class="tabs" aria-label="Темы диалогов">${block.topics.map((topic, index) =>
+      `<a class="tab${tab === index ? ' active' : ''}" href="#course/${stage.id}/${index + 1}" ${tab === index ? 'aria-current="page"' : ''}>${topic}</a>`).join('')}</nav>
+    <div class="lesson-grid">${block.dialogues.filter(dialogue => dialogue.topic === block.topics[tab]).map(dialogue => {
+      const progress = dialogueCardIds(dialogue.id).filter(id => state.passed[id]).length;
+      return `<a class="lesson-tile dialogue-tile" href="#dialogue/${dialogue.id}"><div class="tile-top">
+        <span class="tile-icon tone-lilac">${icon('volume_up')}</span></div><h3>${dialogue.title}</h3>
+        <div class="tile-bottom"><span>${progress} из 2 реплик</span>${icon('chevron_right')}</div></a>`;
+    }).join('')}</div>`;
+}
+
+const listen = (id, line, label) =>
+  `<button type="button" class="btn listen-btn" data-audio="sequence:${id}:${line}" aria-pressed="false">
+    ${icon('volume_up')} <span>${label}</span></button>`;
+
+function transcript(dialogue, upto = dialogue.turns.length, translations = true) {
+  return `<ol class="transcript" aria-label="Реплики диалога">${dialogue.turns.slice(0, upto).map((turn, index) => `<li>
+    <span class="speaker tone-${index % 2 ? 'lilac' : 'lime'}">${index % 2 ? 'Б' : 'А'}</span>
+    <span><strong lang="en-GB">${esc(turn.en)}</strong>${turn.keyword ? `<small class="dialogue-keyword" lang="en-GB">${esc(turn.keyword)}</small>` : ''}${translations ? `<small>${esc(turn.ru)}</small>` : ''}</span>
+    ${aud('dialogue:' + dialogue.id + ':' + index, 'Прослушать реплику ' + (index + 1))}
+  </li>`).join('')}</ol>`;
+}
+
+function dialoguePage(id, now, active) {
+  const dialogue = dialogueById.get(id);
+  if (!dialogue) return coursePage(active);
+  const stage = stageById.get(dialogue.stageId);
+  if (statusOf(stage, active) === 'locked') return lockedPage(stage, active);
+  const block = blockById.get(dialogue.blockId);
+  const pool = dialogueCardIds(id).map(id => cardById.get(id));
+  const due = dueCards(pool, state.cards, now).length;
+  const fresh = newCards(now, active, pool).length;
+  const progress = pool.filter(card => state.passed[card.id]).length;
+  return back('К диалогам', 'course/' + stage.id + '/' + (block.topics.indexOf(dialogue.topic) + 1)) +
+    heading(dialogue.title, dialogue.topic) + `<div class="lesson-layout"><section class="panel">
+    <h2>Поймите две реплики на слух</h2><p class="muted">Сначала послушайте диалог целиком, затем проверьте себя в тренировке.</p>
+    <div class="level-progress"><p><span>Пройдено</span><strong>${progress} из 2</strong></p>${bar(progress, 2, 'Пройдено реплик')}</div>
+    <div class="lesson-actions">
+      ${due || fresh ? button(icon('play_arrow') + ' Начать тренировку', 'start', `data-mode="dialogue" data-id="${id}"`) : ''}
+      ${button('Свободная практика', 'start', `data-mode="practice-dialogue" data-id="${id}"`, 'light')}
+    </div></section><section class="panel"><h2>Послушайте</h2>
+      ${listen(dialogue.id, dialogue.turns.length - 1, 'Слушать весь диалог')}
+      <details class="dialogue-script"><summary>Текст и перевод</summary>${transcript(dialogue)}</details>
+      <details class="dialogue-script"><summary>Примеры реплик и разбор</summary>${pool.map(replyExample).join('')}</details>
+    </section></div>`;
+}
+
+function nextDue(now, pool = allCards) {
+  return pool.map(card => state.cards[card.id]).filter(card => card && timeOf(card.due) > +now)
+    .map(card => timeOf(card.due)).sort((a, b) => a - b)[0];
+}
+
+function yearPlan(now, future) {
+  const months = scheduledYear(future.map(card => state.cards[card.id].due), now);
+  const max = Math.max(...months.map(month => month.count));
+  return `<section class="panel year-plan">
+    <h2>Следующие 12 месяцев</h2>
+    <p class="muted">${max ? 'Здесь видны уже назначенные повторения. После каждого ответа расписание обновляется.' :
+      'На этот период пока нет назначенных повторений.'}</p>
+    ${max ? `<ul class="year-grid">${months.map(({ from, until, count }) => `<li><strong>${number(count)}</strong>
+      <div class="year-meter" aria-hidden="true"><span style="width:${100 * count / max}%"></span></div>
+      <span>${shortDate.formatRange(from, shiftDay(until, -1))}</span></li>`).join('')}</ul>` : ''}
+  </section>`;
+}
+
+function reviewPage(now, due) {
+  const phrasesDue = pilotDue(state.cards, now);
+  const future = scheduledCards.filter(c => state.cards[c.id] && timeOf(state.cards[c.id].due) > +now);
+  const upcoming = new Map();
+  for (const card of future) {
+    const key = dayKey(new Date(state.cards[card.id].due));
+    upcoming.set(key, (upcoming.get(key) || 0) + 1);
+  }
+  const closest = nextDue(now, scheduledCards);
+  return heading('Повторение', 'Карточки возвращаются по вашему расписанию.') +
+    `<section class="panel empty"><span class="stat-icon empty-icon tone-lime">${icon('repeat')}</span>
+      <h2>${due.length ? 'К повторению · ' + cardCount(due.length) : phrasesDue.length ? 'Слова и реплики на сегодня повторены' : 'Сейчас повторять нечего'}</h2>
+      <p class="muted">${due.length ? 'Сначала появятся самые давно ожидающие карточки.' :
+        closest ? 'Ближайшее повторение — ' + nextFormatter.format(closest) + '.' : 'Карточки появятся здесь после первой тренировки.'}</p>
+      <div class="lesson-actions">${due.length ? button(icon('play_arrow') + ' Начать повторение', 'start', 'data-mode="review"') : link('Открыть уроки', 'course', 'light')}</div>
+    </section>` + `<section class="panel pilot-panel pilot-invite"><div><h2>Фразы из ситуаций</h2>
+    <p class="muted">${phrasesDue.length ? 'К повторению · ' + phrasesDue.length : 'Сейчас нет фраз к повторению.'}</p></div>
+    ${phrasesDue.length ? link('Повторить фразы', 'pilot/due') : link('К ситуациям', 'pilot', 'light')}</section>` + (upcoming.size ? `<section class="panel empty" style="margin-top:14px;text-align:left"><h2>Ближайшие повторения</h2>
+      <ul class="word-list">${[...upcoming].sort().slice(0, 7).map(([key, count]) => {
+        const [year, month, day] = key.split('-').map(Number);
+        return `<li><strong>${dateFormatter.format(new Date(year, month - 1, day))}</strong><span>${cardCount(count)}</span></li>`;
+      }).join('')}</ul></section>` : '') + yearPlan(now, future);
+}
+
+function progressPage(now, due) {
+  const week = Array.from({ length: 7 }, (_, i) => shiftDay(now, i - 6));
+  const max = Math.max(1, ...week.map(d => state.days[dayKey(d)]?.answers || 0));
+  const passed = allCards.filter(card => state.passed[card.id]).length;
+  const answers = Object.values(state.days).reduce((total, day) => total + day.answers, 0);
+  const heard = new Set(Object.values(state.days).flatMap(day => day.heard || []));
+  const heardToday = state.days[dayKey(now)]?.heard?.length || 0;
+  return heading('Прогресс', 'Здесь видны пройденные блоки и регулярность занятий.') +
+    `<section class="stats" aria-label="Прогресс курса">
+      ${stat('check', 'lime', number(passed), 'Карточек вспомнили')}
+      ${stat('stacked_cards', 'lilac', number(answers), 'Ответов за всё время')}
+      ${stat('repeat', 'peach', due.length, 'К повторению')}
+    </section>
+    <section class="panel heard-summary"><h2>Повторено на слух</h2>
+      <p class="muted">Знакомые слова из диалогов предыдущего блока. Сегодня · ${number(heardToday)}. За всё время · ${number(heard.size)}.</p>
+      ${link('Слова в диалогах', 'coverage', 'light')}
+    </section>
+    <div class="progress-grid"><section class="panel"><h2>Последние 7 дней</h2><p class="muted">Ответы в запланированных тренировках.</p>
+      <div class="week" role="list">${week.map((d, i) => {
+        const value = state.days[dayKey(d)]?.answers || 0;
+        return `<div class="day${i === 6 ? ' today' : ''}" role="listitem" aria-label="${dateFormatter.format(d)} · ${countText(value, 'ответ', 'ответа', 'ответов')}">
+          <b aria-hidden="true">${value}</b><div class="bar" aria-hidden="true"><span style="height:${value ? Math.max(8, 100 * value / max) : 0}%"></span></div><span aria-hidden="true">${weekdayFormatter.format(d)}</span></div>`;
+      }).join('')}</div>
+    </section>
+    <section class="panel"><h2>Этапы курса</h2><p class="muted">Для диалога учитываются обе ответные реплики.</p>
+      ${blocks.map(block => `<section class="progress-block"><h3>${block.title}</h3>${block.stages.map(stage => {
+        const { done, total } = stageProgress(stage);
+        return `<div class="level-progress"><p><span>${stage.title}</span><strong>${number(done)} / ${number(total)}</strong></p>
+          ${bar(done, total, 'Пройдено на этапе «' + stage.title + '»')}</div>`;
+      }).join('')}</section>`).join('')}
+    </section></div>`;
+}
+
+function coveragePage(query = '') {
+  const q = normalize(query);
+  const covered = blocks.map(block => {
+    const count = block.words.filter(word => listeningUses.get(word.en.toLowerCase())?.some(use => use.block === block.id)).length;
+    return `<li><strong>${esc(block.title)}</strong> · ${count} из ${block.size}</li>`;
+  });
+  const results = (listeningUses.get(q) || []).filter(use => use.target.startsWith('pilot/') ||
+    statusOf(stageById.get(dialogueById.get(use.target.split('/')[1]).stageId), currentStage()) !== 'locked');
+  return back('Прогресс', 'progress') + heading('Слова в диалогах', 'Сколько разных слов каждого блока звучит в его диалогах и ситуациях.') +
+    `<section class="panel pilot-panel"><ul class="pilot-result">${covered.join('')}</ul>
+    <form id="coverage-search" class="response-form"><label for="coverage-field">Английское слово</label>
+    <div><input id="coverage-field" name="word" lang="en-GB" value="${esc(query)}" autocomplete="off" required><button class="btn" type="submit">Искать</button></div></form>
+    ${q ? results.length ? `<ul class="word-list">${results.map(use => `<li><a href="#${use.target}">${esc(use.title)}</a>
+      <span>${use.part === 'practice' ? 'Первый диалог · ' : use.part === 'transfer' ? 'Новый диалог · ' : ''}реплика ${use.turn}</span></li>`).join('')}</ul>` :
+      '<p class="muted">В доступных диалогах этого слова пока нет.</p>' : ''}</section>`;
+}
+
+function settingsPage() {
+  return heading('Настройки', 'Изменения сохраняются в этом браузере.') +
+    `<div class="settings-layout"><section class="panel">
+      <div class="settings-row"><label for="dailyLimit">Новых карточек в день</label>
+        <p>Лимит действует на текущем этапе. Для повторений дневного лимита нет.</p>
+        <select id="dailyLimit" data-setting="dailyLimit">${[0, 4, 8, 12, 16, 24, 32].map(value =>
+          `<option value="${value}" ${value === state.settings.dailyLimit ? 'selected' : ''}>${value ? cardCount(value) : '0 · только повторение'}</option>`).join('')}</select></div>
+      <div class="settings-row"><label for="explanationLanguage">Язык пояснений</label>
+        <select id="explanationLanguage" data-setting="explanationLanguage">
+          <option value="ru" ${state.settings.explanationLanguage === 'ru' ? 'selected' : ''}>Русский</option>
+          <option lang="en" value="en" ${state.settings.explanationLanguage === 'en' ? 'selected' : ''}>English</option>
+        </select></div>
+      <div class="settings-row"><label for="pilotMinutes">Время на ситуации</label>
+        <p>Ориентир для занятий с диалогами и фразами.</p>
+        <select id="pilotMinutes" data-setting="pilotMinutes">${budgets.map(minutes =>
+          `<option value="${minutes}" ${minutes === state.settings.pilotMinutes ? 'selected' : ''}>${minutes} мин</option>`).join('')}</select></div>
+      <div class="settings-row"><h2 class="setting-title">Произношение</h2>
+        <p>Встроенная озвучка слов, предложений и диалогов на британском английском.</p></div>
+    </section></div>`;
+}
+
+function methodPage() {
+  return heading('Как это работает') +
+    `<div class="method-layout">
+      <section class="panel"><h2>Три словарных блока</h2>
+        <p>Сначала 1 000 слов частотной основы, затем 1 000 новых слов по материалам VOA Special English, потом ещё 620 частотных слов. В каждом блоке три этапа: запомнить значения, понять реплики на слух и перевести знакомые слова с русского на английский.</p>
+        <p>Следующий этап открывается, когда вы хотя бы раз вспомнили ответ на каждую карточку текущего этапа. Карточки предыдущих этапов возвращаются в общую очередь по расписанию.</p>
+      </section>
+      <section class="panel"><h2>Вспомните, проверьте, оцените</h2>
+        <p>Сначала попробуйте ответить по памяти. Затем откройте образец и оцените, как легко вспомнился ответ. Если вы ответили иначе, но смысл и грамматика верны, можете засчитать ответ.</p>
+        <p>FSRS 6 рассчитывает интервалы по вашим ответам, от нескольких минут до нескольких лет. Цель модели — 90% прогнозируемой вероятности вспомнить карточку к следующему повторению. В расписании видны назначения на ближайшие 12 месяцев.</p>
+        <p>Свободная практика не меняет расписание.</p>
+      </section>
+      <section class="panel"><h2>Озвучка и примеры</h2>
+        <p>У каждой карточки есть пример с переводом, британская транскрипция и отдельный разбор порядка слов. В заданиях на слух примером служит ответная реплика. Пояснения можно читать на русском или английском. Уровень у карточки показывает глубину объяснения. На A0 оно короткое, на A1 добавляется полезное сочетание, а на A2 — дополнительный оттенок или способ употребления. Слова, предложения и диалоги озвучены британским синтетическим голосом Cori.</p>
+        <ul class="sources"><li><a href="https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_GB/cori/high/MODEL_CARD" target="_blank" rel="noopener">Голос Cori для Piper</a></li></ul>
+      </section>
+      <section class="panel"><h2>Английский в ситуациях</h2>
+        <p>Сначала послушайте диалог и ответьте по смыслу. Затем посмотрите текст и повторите реплику. Проверьте себя в новом диалоге и соберите похожую фразу. Фразы можно добавлять в расписание отдельно.</p>
+        <p>Через 7 и 28 дней после ситуации открываются короткие проверки слова, понимания новой реплики и собственного ответа.</p>
+        <ul class="sources"><li><a href="https://solloenglish.com/system.html" target="_blank" rel="noopener">Описание подхода SolloEnglish</a></li>
+        <li><a href="https://doi.org/10.1111/j.1467-9922.2009.00559.x" target="_blank" rel="noopener">Vandergrift и Tafaghodtari, исследование аудирования</a></li>
+        <li><a href="https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_GB/alan/medium/MODEL_CARD" target="_blank" rel="noopener">Голос Alan для Piper</a></li></ul>
+      </section>
+      <section class="panel"><h2>Откуда взялись слова</h2>
+        <p>Порядок определён по числу употреблений в субтитрах SUBTLEX-US. Из списка убраны имена собственные и обрывки сокращений. Частые формы вроде go, went и going считаются отдельными позициями. Разговорные и грубые слова снабжены пометками.</p>
+        <p>Словарные списки не пересекаются. В диалогах используются слова текущего блока и слова, которые уже звучали в диалогах предыдущего блока. Дослушанные знакомые слова отмечаются в прогрессе. Карточки с оценкой ответа рассчитываются отдельно.</p>
+        <ul class="sources">
+          <li><a href="https://doi.org/10.3758/BRM.41.4.977" target="_blank" rel="noopener">Brysbaert и New, 2009</a></li>
+          <li><a href="data/SUBTLEX-US.txt">Данные и лицензия SUBTLEX-US</a></li>
+          <li><a href="https://learningenglish.voanews.com/a/voa-word-book/6607229.html" target="_blank" rel="noopener">VOA Learning English Word Book</a></li>
+          <li><a href="data/VOA-and-frequency.txt">Как собраны дополнительные списки</a></li>
+        </ul>
+      </section>
+      <section class="panel"><h2>Исследования повторения</h2>
+        <ul class="sources">
+          <li>Метаанализ 48 экспериментов показал пользу распределённой практики в изучении второго языка. <a href="https://doi.org/10.1111/lang.12479" target="_blank" rel="noopener">Kim и Webb, 2022</a></li>
+          <li>Изучающие английский лучше запоминали слова, когда пытались вспомнить их на нескольких занятиях и получали обратную связь. Авторы проверяли эти приёмы вместе. <a href="https://doi.org/10.1177/13621688211053525" target="_blank" rel="noopener">Karatas и соавторы, 2025</a></li>
+          <li>В репликации эксперимента интервалы помогли осознанному запоминанию значений слов. В задании на неявное знание преимущества не выявили. <a href="https://doi.org/10.14746/ssllt.49487" target="_blank" rel="noopener">Исследование 2026 года</a></li>
+          <li>Интервалы рассчитывает открытый планировщик с целевой вероятностью 90%. <a href="https://www.npmjs.com/package/ts-fsrs/v/5.4.2" target="_blank" rel="noopener">ts-fsrs</a></li>
+        </ul>
+      </section>
+    </div>`;
+}
+
+function start({ mode, id, section }) {
+  readLatest();
+  const now = new Date();
+  const active = currentStage();
+  const practice = mode.startsWith('practice-');
+  let pool = allCards;
+  if (mode === 'stage' || mode === 'practice-words') {
+    const stage = stageById.get(id);
+    if (!stage || statusOf(stage, active) === 'locked') return;
+    pool = cardsByStage[id];
+    if (mode === 'practice-words') {
+      const offset = (countPage(section, Math.ceil(pool.length / PAGE_SIZE)) - 1) * PAGE_SIZE;
+      pool = pool.slice(offset, offset + PAGE_SIZE);
+    }
+  }
+  if (mode === 'dialogue' || mode === 'practice-dialogue') {
+    const dialogue = dialogueById.get(id);
+    if (!dialogue || statusOf(stageById.get(dialogue.stageId), active) === 'locked') return;
+    pool = dialogueCardIds(id).map(cardId => cardById.get(cardId));
+  }
+
+  const due = practice ? [] : dueCards(pool, state.cards, now).slice(0, SESSION_LIMIT);
+  const remaining = SESSION_LIMIT - due.length;
+  const fresh = practice || mode === 'review' ? [] : newCards(now, active, pool).slice(0, remaining);
+  const total = practice ? pool.length : due.length + fresh.length;
+  if (!total) {
+    tell('Пока нет карточек для этой тренировки.');
+    render();
+    return;
+  }
+  const items = (practice ? pool : due).map(card => ({ card, kind: 'prompt' }));
+  for (let i = 0; i < fresh.length; i += 4) {
+    const group = fresh.slice(i, i + 4);
+    items.push(...group.map(card => ({ card, kind: 'intro' })), ...group.map(card => ({ card, kind: 'prompt' })));
+  }
+  session = { items, total, index: 0, typed: '', origin: location.hash.slice(1) || 'today',
+    practice, initialStage: active?.id, started: 0, answered: 0, skipped: 0 };
+  prepareCurrent(now);
+  location.hash = 'session';
+}
+
+function advance(now) {
+  session.index += 1;
+  session.typed = '';
+  prepareCurrent(now);
+}
+
+function prepareCurrent(now) {
+  while (session.index < session.items.length) {
+    const { card, kind } = session.items[session.index];
+    const saved = state.cards[card.id];
+    if (!session.practice && (saved ? kind === 'intro' || timeOf(saved.due) > +now : !newAllowance(now))) {
+      session.index += 1;
+      if (kind === 'prompt') session.skipped += 1;
+      continue;
+    }
+    session.stage = kind;
+    session.expectedReps = saved?.reps || 0;
+    return;
+  }
+  session.stage = 'done';
+}
+
+function sessionPage(now, active) {
+  if (!session) return `<section class="panel empty"><h2>Тренировки пока нет</h2><p class="muted">Откройте свой план или выберите этап.</p><div class="lesson-actions">${link('План на сегодня', 'today')}</div></section>`;
+  const { items, index, stage, origin, practice } = session;
+  if (session.phraseOffer) return '<div class="session">' + pilot.inline(session.phraseOffer) + '</div>';
+  if (stage === 'done') {
+    const closest = nextDue(now);
+    const due = dueCards(allCards, state.cards, now).length;
+    const nextStage = !practice && session.initialStage && active && active.id !== session.initialStage ? active : null;
+    return `<div class="session"><section class="panel empty">
+      <span class="stat-icon empty-icon tone-lime">${icon('check')}</span><h2>${nextStage ? 'Открылся следующий этап' : 'Тренировка завершена'}</h2>
+      <p class="muted">Ответов — ${session.answered}.${session.started ? ' Новых карточек — ' + session.started + '.' : ''}${session.skipped ? ' Пропущено — ' + session.skipped + '.' : ''}</p>
+      ${practice ? '<p class="muted">Расписание не изменилось.</p>' : nextStage ? '<p class="muted">' + blockById.get(nextStage.blockId).title + ' · ' + nextStage.title + '</p>' :
+        due ? '<p class="muted">Ещё к повторению — ' + due + '.</p>' : closest ? '<p class="muted">Ближайшее повторение — ' + nextFormatter.format(closest) + '.</p>' : ''}
+      <div class="lesson-actions">${nextStage ? link('К следующему этапу', 'course/' + nextStage.id) : due && !practice ? link('К повторению', 'review') : ''}
+        ${link('Готово', esc(origin), nextStage || (due && !practice) ? 'light' : '')}</div>
+    </section></div>`;
+  }
+  const { card } = items[index];
+  const courseStage = stageById.get(card.stage);
+  const completed = session.answered + session.skipped;
+  return `<div class="session"><div class="session-header">
+    <div class="session-meta"><a class="back" href="#${esc(origin)}">${icon('close')} Выйти</a><span>${stage === 'intro' ? 'Знакомство с карточками' : (completed + 1) + ' из ' + session.total}</span></div>
+    ${bar(completed, session.total, 'Прогресс тренировки')}
+  </div>
+  <section class="panel session-card" aria-label="Текущая карточка">
+    <header>${pill('Этап ' + courseStage.number, courseStage.color)}<span class="muted">${card.dialogue ? card.dialogue.title : courseStage.title}</span>
+      ${card.word ? pill(card.word.level, 'lime') : ''}</header>
+    ${stage === 'intro' ? introCard(card) : stage === 'answer' ? shownAnswer(card) : promptCard(card)}
+  </section>
+  ${stage === 'answer' ? (practice ? `<div class="lesson-actions centered">${button('Дальше', 'next-practice')}</div>` : ratings(card, now)) : ''}
+  </div>`;
+}
+
+
+function explanationCopy(ru, en, language) {
+  return `<p class="example-copy" lang="ru" data-explanation-copy="ru" ${language === 'ru' ? '' : 'hidden'}>${esc(ru)}</p>
+    <p class="example-copy" lang="en-GB" data-explanation-copy="en" ${language === 'en' ? '' : 'hidden'}>${esc(en)}</p>`;
+}
+
+function analysisPanel(order, word) {
+  const language = state.settings.explanationLanguage;
+  const example = word?.example;
+  const extra = example?.extra;
+  return `<section class="card-analysis">
+    <div class="example-controls"><h3>Разбор примера</h3>
+      <div class="language-toggle" role="group" aria-label="Язык разбора">
+        <button type="button" data-explanation-language="ru" aria-pressed="${language === 'ru'}">Русский</button>
+        <button type="button" lang="en" data-explanation-language="en" aria-pressed="${language === 'en'}">English</button>
+      </div>
+    </div>
+    ${example ? `<div class="example-usage"><p class="example-label">Как употребляется</p>
+      ${explanationCopy(example.usageRu, example.usageEn, language)}</div>` : ''}
+    <div class="sentence-order">
+      <p class="example-label">Почему слова в таком порядке</p>
+      <ol>${order.map(([part, ru, en]) => `<li><strong lang="en-GB">${esc(part)}</strong>
+        ${explanationCopy(ru, en, language)}</li>`).join('')}</ol>
+    </div>
+    ${extra ? `<div class="example-extra">
+      <p class="example-label">${word.level === 'A1' ? 'Полезное сочетание' : 'Ещё один вариант употребления'}</p>
+      <p class="example-phrase" lang="en-GB">${esc(extra.phrase)}</p>
+      ${explanationCopy(extra.ru, extra.en, language)}
+    </div>` : ''}
+  </section>`;
+}
+
+function exampleCaption(pronunciation, translation) {
+  return `<div class="example-pronunciation"><p class="example-label">Произношение предложения</p>
+    ${ipa(pronunciation, 'Транскрипция предложения')}</div>
+    <p class="example-label">Перевод</p>
+    <p class="example-copy">${esc(translation)}</p>`;
+}
+
+function sceneImage(id) {
+  return `<img class="scene-illustration" src="assets/animation/${id}.webp" alt="" width="608" height="384" loading="lazy" decoding="async">`;
+}
+
+function examplePanel(word) {
+  const { sentence, translation } = word.example;
+  const [, pronunciation, order] = word.details;
+  const pattern = new RegExp('\\b(' + word.en + ')\\b', 'gi');
+  const highlighted = sentence.split(pattern).map((part, index) =>
+    index % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join('');
+  return `<div class="card-study">
+    <section class="card-example">
+      <h3>Пример</h3>
+      <figure class="word-example">
+        <div class="example-art">
+          ${sceneImage('w-' + word.rank)}
+          <div class="example-bubble"><p lang="en-GB">${highlighted}</p>
+            ${aud('example:' + word.rank, 'Прослушать предложение')}
+          </div>
+        </div>
+        <figcaption class="example-caption">${exampleCaption(pronunciation, translation)}</figcaption>
+      </figure>
+    </section>
+    ${analysisPanel(order, word)}
+  </div>`;
+}
+
+function replyExample(card) {
+  const line = card.dialogue.turns[card.turn];
+  const [pronunciation, order] = card.details;
+  return `<div class="card-study">
+    <section class="card-example">
+      <h3>Пример реплики</h3>
+      <figure class="word-example">
+        <div class="example-art">
+          ${sceneImage('d-' + card.dialogue.id + '-' + card.turn)}
+          <div class="example-bubble"><p lang="en-GB">${esc(line.en)}</p>
+            ${aud('dialogue:' + card.dialogue.id + ':' + card.turn, 'Прослушать реплику')}
+          </div>
+        </div>
+        <figcaption class="example-caption">${exampleCaption(pronunciation, line.ru)}</figcaption>
+      </figure>
+    </section>
+    ${analysisPanel(order)}
+  </div>`;
+}
+
+function model(card) {
+  if (card.dialogue) {
+    return replyExample(card) +
+      `<details class="dialogue-script"><summary>Диалог целиком</summary>${transcript(card.dialogue)}</details>`;
+  }
+  const { en, ru, rank, details } = card.word;
+  return `<div class="answer-item"><div class="answer-title"><h3 lang="en-GB">${esc(en)}</h3>
+    ${ipa(details[0], 'Транскрипция слова')}
+    ${aud('word:' + rank, 'Прослушать английское слово')}</div>
+    <p class="muted">${esc(ru)}</p></div>
+    ${examplePanel(card.word)}`;
+}
+
+function introCard(card) {
+  if (card.dialogue) {
+    return `<p class="eyebrow">Знакомство с диалогом</p><h2 class="session-prompt">Послушайте диалог целиком</h2>
+      ${listen(card.dialogue.id, card.dialogue.turns.length - 1, 'Слушать диалог')}
+      <details class="dialogue-script"><summary>Пример реплики и разбор</summary>${replyExample(card)}</details>
+      <details class="dialogue-script"><summary>Текст и перевод диалога</summary>${transcript(card.dialogue)}</details>
+      <div class="lesson-actions centered">${button('Дальше', 'next-intro')}</div>`;
+  }
+  return `<p class="eyebrow intro-label">Новая карточка</p>${model(card)}
+    <div class="lesson-actions centered">${button('Дальше', 'next-intro')}</div>`;
+}
+
+function promptCard(card) {
+  const dialogue = card.dialogue;
+  const label = dialogue ? 'На слух' : card.lang === 'ru' ? 'Что значит это слово?' : 'Как это по-английски?';
+  const promptLang = dialogue || card.lang === 'en' ? 'ru' : 'en-GB';
+  const cue = dialogue ? listen(dialogue.id, card.turn, 'Слушать фрагмент') :
+    card.lang === 'ru' ? ipa(card.word.details[0], 'Транскрипция слова') + aud('word:' + card.word.rank, 'Прослушать английское слово') : '';
+  return `<p class="eyebrow">${label}</p><div class="recall-cue"><h2 class="session-prompt" id="prompt" lang="${promptLang}">${esc(card.prompt)}</h2>
+    ${dialogue ? '' : cue}</div>
+    ${dialogue ? `<div class="listen-prompt">${cue}<p class="muted">Передайте по-русски смысл последней реплики.</p></div>` : ''}
+    <form class="response" id="response">
+    <input type="text" name="answer" aria-label="Ответ ${card.lang === 'ru' ? 'на русском' : 'на английском'}" aria-describedby="prompt" placeholder="${dialogue ? 'Смысл реплики' : 'Ваш ответ'}" lang="${card.lang === 'en' ? 'en-GB' : 'ru'}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="250">
+    <button type="submit" class="btn">Проверить</button></form>
+    <button type="button" class="text-link reveal-action" data-action="reveal">${dialogue ? 'Показать текст и перевод' : 'Показать ответ'}</button>`;
+}
+
+function shownAnswer(card) {
+  const typed = normalize(session.typed);
+  const accepted = new Set(card.answers.map(normalize));
+  const correct = typed && (accepted.has(typed) || (card.lang === 'ru' &&
+    session.typed.split(/[,;/]+/).map(normalize).filter(Boolean).every(value => accepted.has(value))));
+  return `<p class="eyebrow">Ответ</p><h2 class="session-prompt" tabindex="-1" lang="${card.dialogue || card.lang === 'en' ? 'ru' : 'en-GB'}">${esc(card.prompt)}</h2>
+    ${model(card)}
+    ${typed ? `<p class="feedback${correct ? ' correct' : ''}" role="status">${correct ? 'Совпало!' : 'Ваш вариант · ' + esc(session.typed) + '. Сверьте смысл с образцом.'}</p>` : ''}`;
+}
+
+function ratings(c, now) {
+  const choices = reviewChoices(state.cards[c.id], now);
+  const labels = c.dialogue ?
+    [[Rating.Again, 'Не понял'], [Rating.Hard, 'С трудом'], [Rating.Good, 'Понял'], [Rating.Easy, 'Легко']] :
+    [[Rating.Again, 'Не вспомнил'], [Rating.Hard, 'Трудно'], [Rating.Good, 'Вспомнил'], [Rating.Easy, 'Легко']];
+  return `<p class="rating-label" id="ratings">${c.dialogue ? 'Как вы поняли реплику на слух?' : 'Как вы вспомнили ответ?'}</p><div class="ratings" role="group" aria-labelledby="ratings">
+    ${labels.map(([rating, label]) => `<button type="button" data-action="grade" data-value="${rating}" ${rating === Rating.Again ? 'title="Ответ не вспомнился или был неверным"' : rating === Rating.Hard ? 'title="Вспомнил верно, но с усилием"' : ''}>${label}<small>${intervalText(now, choices[rating].card.due)}</small></button>`).join('')}
+  </div>`;
+}
+
+function reveal(value) {
+  if (session?.stage !== 'prompt') return;
+  session.typed = value.trim();
+  session.stage = 'answer';
+  render();
+  main.querySelector('.session-prompt')?.focus({ preventScroll: true });
+}
+
+function grade(rating) {
+  if (session?.stage !== 'answer' || session.practice || ![1, 2, 3, 4].includes(rating)) return;
+  readLatest();
+  const { card } = session.items[session.index];
+  const now = new Date();
+  const saved = state.cards[card.id];
+  if ((saved?.reps || 0) !== session.expectedReps || (!saved && !newAllowance(now))) {
+    session.skipped += 1;
+    tell('Расписание обновилось в другом окне. Карточка пропущена.');
+  } else {
+    const result = reviewChoices(saved, now)[rating];
+    state.cards[card.id] = result.card;
+    if (rating !== Rating.Again) state.passed[card.id] = true;
+    const date = dayKey(now);
+    const day = state.days[date] || { introduced: 0, answers: 0 };
+    day.answers += 1;
+    if (!saved) {
+      day.introduced += 1;
+      session.started += 1;
+    }
+    state.days[date] = day;
+    session.answered += 1;
+    if (rating !== Rating.Again && card.stage === 'write' &&
+      (!session.typed || matchesPhrase(session.typed, { answer: card.word.en }))) {
+      session.phraseOffer = phrasesForWord.get(card.word.rank)?.find(phrase => !state.cards[phrase.id]) || null;
+    }
+    persist();
+  }
+  advance(now);
+  renderSessionStep();
+}
+
+function renderSessionStep() {
+  const moveFocus = session.stage === 'prompt';
+  render();
+  if (moveFocus && matchMedia('(pointer: fine)').matches) main.querySelector('input')?.focus();
+  else main.focus({ preventScroll: true });
+}
+
+function stopSpeech() {
+  if (!speech) return;
+  const { player, button } = speech;
+  speech = null;
+  player.pause();
+  button.setAttribute('aria-pressed', 'false');
+}
+
+function recordHeard(turns) {
+  const ranks = turns.flatMap(turn => turn.repeated);
+  if (!ranks.length) return;
+  updateProgress(() => {
+    readLatest();
+    const date = dayKey();
+    const day = state.days[date] || { introduced: 0, answers: 0 };
+    const heard = new Set(day.heard || []);
+    const before = heard.size;
+    for (const rank of ranks) heard.add(rank);
+    if (heard.size === before) return;
+    day.heard = [...heard];
+    state.days[date] = day;
+    persist();
+  });
+}
+
+function playSpeech(button) {
+  if (speech?.button === button) {
+    if (button.dataset.audio.startsWith('pilot:') && /-check-(7|28)$/.test(button.dataset.audio)) return;
+    stopSpeech();
+    return;
+  }
+  stopSpeech();
+  const ref = button.dataset.audio;
+  const [kind, id, index] = ref.split(':');
+  const root = 'assets/audio-gb/';
+  const sequence = kind === 'sequence' ? 'dialogue' : kind === 'pilot-sequence' ? 'pilot' : '';
+  const clips = sequence ?
+    Array.from({ length: Number(index) + 1 }, (_, line) => root + sequence + '/' + id + '-' + line + '.mp3') :
+    [root + kind + '/' + id + (kind === 'dialogue' ? '-' + index : '') + '.mp3'];
+  let next = 1;
+  const player = new Audio(clips[0]);
+  player.playbackRate = pilot.rate(ref);
+  speech = { player, button };
+  button.setAttribute('aria-pressed', 'true');
+  const finish = error => {
+    if (speech?.player !== player) return;
+    stopSpeech();
+    if (error) tell('Озвучка не загрузилась. Попробуйте ещё раз.');
+  };
+  player.addEventListener('ended', () => {
+    if (speech?.player !== player) return;
+    if (next === clips.length) {
+      finish(false);
+      pilot.reached(ref);
+      if (kind === 'sequence' || kind === 'dialogue') {
+        const turns = dialogueById.get(id).turns;
+        recordHeard(kind === 'sequence' ? turns.slice(0, Number(index) + 1) : [turns[Number(index)]]);
+      }
+      return;
+    }
+    player.src = clips[next++];
+    player.playbackRate = pilot.rate(ref);
+    player.play().catch(() => finish(true));
+  });
+  player.addEventListener('error', () => finish(true), { once: true });
+  player.play().catch(() => finish(true));
+}
+
+function render() {
+  stopSpeech();
+  const [page, id, section] = route();
+  const now = new Date();
+  renderedMinute = Math.floor(+now / 60000);
+  const due = dueCards(allCards, state.cards, now);
+  const active = currentStage();
+  updateNavigation(page, due.length + pilotDue(state.cards, now).length, now);
+  switch (page) {
+    case 'course': {
+      const stage = stageById.get(id);
+      if (!stage) {
+        const block = blockById.get(id);
+        main.innerHTML = block ? blockPage(block, active) : coursePage(active);
+      }
+      else if (statusOf(stage, active) === 'locked') main.innerHTML = lockedPage(stage, active);
+      else if (stage.kind === 'dialogues') main.innerHTML = dialogueCatalog(stage, section, now, active);
+      else main.innerHTML = wordPage(stage, section, now, active);
+      break;
+    }
+    case 'dialogue': main.innerHTML = dialoguePage(id, now, active); break;
+    case 'review': main.innerHTML = reviewPage(now, due); break;
+    case 'progress': main.innerHTML = progressPage(now, due); break;
+    case 'settings': main.innerHTML = settingsPage(); break;
+    case 'method': main.innerHTML = methodPage(); break;
+    case 'pilot': main.innerHTML = pilot.page(id, section, now); break;
+    case 'coverage': {
+      let query = '';
+      try { query = decodeURIComponent(id || ''); } catch {}
+      main.innerHTML = coveragePage(query);
+      break;
+    }
+    case 'session': main.innerHTML = sessionPage(now, active); break;
+    default: main.innerHTML = dashboard(now, due, active);
+  }
+}
+
+function updateProgress(callback) {
+  if (window.navigator.locks) {
+    window.navigator.locks.request(KEY, callback).catch(() => tell('Не удалось сохранить изменение. Попробуйте ещё раз.'));
+  } else {
+    callback();
+  }
+}
+
+function setExplanationLanguage(language) {
+  if (language !== 'ru' && language !== 'en') return;
+  updateProgress(() => {
+    readLatest();
+    state.settings.explanationLanguage = language;
+    persist();
+    for (const button of main.querySelectorAll('[data-explanation-language]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.explanationLanguage === language));
+    }
+    for (const copy of main.querySelectorAll('[data-explanation-copy]')) {
+      copy.hidden = copy.dataset.explanationCopy !== language;
+    }
+  });
+}
+
+main.addEventListener('click', event => {
+  const action = event.target.closest('button');
+  if (!action) return;
+  if (action.dataset.audio) {
+    playSpeech(action);
+    return;
+  }
+  if (action.dataset.explanationLanguage) {
+    setExplanationLanguage(action.dataset.explanationLanguage);
+    return;
+  }
+  if (action.dataset.action?.startsWith('pilot-')) {
+    pilot.handle(action.dataset.action.slice(6), action.dataset.value);
+    return;
+  }
+  const now = new Date();
+  switch (action.dataset.action) {
+    case 'start': start(action.dataset); break;
+    case 'next-intro':
+      if (session?.stage !== 'intro') return;
+      advance(now);
+      renderSessionStep();
+      break;
+    case 'reveal': reveal(main.querySelector('input')?.value || ''); break;
+    case 'grade': {
+      const current = session;
+      const index = current?.index;
+      const score = Number(action.dataset.value);
+      updateProgress(() => {
+        if (current === session && index === session?.index) grade(score);
+      });
+      break;
+    }
+    case 'next-practice':
+      if (session?.stage !== 'answer' || !session.practice) return;
+      session.answered += 1;
+      advance(now);
+      renderSessionStep();
+      break;
+  }
+});
+
+main.addEventListener('submit', event => {
+  if (event.target.id === 'pilot-answer') {
+    event.preventDefault();
+    pilot.submit(event.target.elements.answer.value);
+    return;
+  }
+  if (event.target.id === 'coverage-search') {
+    event.preventDefault();
+    location.hash = 'coverage/' + encodeURIComponent(event.target.elements.word.value.trim());
+    return;
+  }
+  if (event.target.id !== 'response') return;
+  event.preventDefault();
+  const input = event.target.elements.answer;
+  if (!normalize(input.value)) {
+    tell('Введите ответ или нажмите «Показать ответ».');
+    input.focus();
+    return;
+  }
+  reveal(input.value);
+});
+
+main.addEventListener('change', event => {
+  if (event.target.id === 'pilot-rate') {
+    pilot.speed(event.target.value);
+    if (speech) speech.player.playbackRate = Number(event.target.value);
+    return;
+  }
+  const { setting } = event.target.dataset;
+  if (!Object.hasOwn(DEFAULT_SETTINGS, setting)) return;
+  const value = event.target.value;
+  if (setting === 'explanationLanguage') {
+    setExplanationLanguage(value);
+    return;
+  }
+  updateProgress(() => {
+    readLatest();
+    if (setting === 'dailyLimit') state.settings.dailyLimit = Number(value);
+    else if (setting === 'pilotMinutes' && budgets.includes(Number(value))) state.settings.pilotMinutes = Number(value);
+    persist();
+    if (!storageUnavailable) tell('Настройки сохранены.');
+  });
+});
+
+window.addEventListener('hashchange', () => {
+  if (route()[0] !== 'session') session = null;
+  pilot.reset();
+  readLatest();
+  render();
+  window.scrollTo(0, 0);
+  main.focus({ preventScroll: true });
+});
+
+window.addEventListener('storage', event => {
+  if (event.key !== KEY) return;
+  readLatest();
+  if (route()[0] !== 'session' && !document.activeElement?.matches('select')) render();
+});
+
+function refreshTime() {
+  const [page] = route();
+  if (['today', 'review', 'course', 'dialogue', 'progress'].includes(page) &&
+    Math.floor(Date.now() / 60000) !== renderedMinute &&
+    !document.activeElement?.matches('a, button, input, select, summary')) render();
+}
+
+setInterval(refreshTime, 15000);
+window.addEventListener('focus', refreshTime);
+render();

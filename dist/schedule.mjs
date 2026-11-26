@@ -1,0 +1,93 @@
+import { createEmptyCard, fsrs, Rating } from './assets/fsrs.mjs';
+
+export { Rating };
+export const MINUTE = 60_000;
+export const DAY = 24 * 60 * MINUTE;
+export const SESSION_LIMIT = 20;
+export const MAX_REVIEW_INTERVAL = 3650;
+export const DEFAULT_SETTINGS = { dailyLimit: 12, explanationLanguage: 'ru', pilotMinutes: 10 };
+
+const engine = fsrs({
+  request_retention: 0.9,
+  maximum_interval: MAX_REVIEW_INTERVAL,
+  enable_short_term: true,
+  learning_steps: ['1m', '10m'],
+  relearning_steps: ['10m'],
+  enable_fuzz: false,
+});
+
+function asCard(saved, now) {
+  if (!saved) return createEmptyCard(now);
+  return {
+    ...saved, due: new Date(saved.due),
+    last_review: saved.last_review ? new Date(saved.last_review) : undefined,
+  };
+}
+
+export function reviewChoices(saved, now) {
+  return engine.repeat(asCard(saved, now), now);
+}
+
+export function dayKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return [year, month, day].join('-');
+}
+
+export function shiftDay(date, days) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+}
+
+export function streakFrom(days, now = new Date()) {
+  let date = now;
+  if (!days[dayKey(date)]?.answers) date = shiftDay(date, -1);
+  let count = 0;
+  while (days[dayKey(date)]?.answers) {
+    count += 1;
+    date = shiftDay(date, -1);
+  }
+  return count;
+}
+
+export function dueCards(cards, saved, now = new Date()) {
+  return cards.filter(card => saved[card.id] && timeOf(saved[card.id].due) <= +now)
+    .sort((a, b) => timeOf(saved[a.id].due) - timeOf(saved[b.id].due));
+}
+
+export function timeOf(date) {
+  return new Date(date).getTime();
+}
+
+export function intervalText(now, due) {
+  const gap = Math.max(MINUTE, due - now);
+  if (gap < 60 * MINUTE) return 'через ' + Math.round(gap / MINUTE) + ' мин';
+  if (gap < DAY) return 'через ' + Math.round(gap / (60 * MINUTE)) + ' ч';
+  return 'через ' + Math.round(gap / DAY) + ' дн.';
+}
+
+export function normalize(value) {
+  return value.toLowerCase().normalize('NFKC').replace(/ё/g, 'е')
+    .replace(/[’‘`´]/g, "'")
+    .replace(/[.!?,:;"“”«»]/g, '')
+    .replace(/\s+/g, ' ').trim();
+}
+
+function shiftMonth(date, offset) {
+  const month = new Date(date.getFullYear(), date.getMonth() + offset, 1);
+  const lastDay = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+  month.setDate(Math.min(date.getDate(), lastDay));
+  return month;
+}
+
+export function scheduledYear(dueDates, now) {
+  const months = Array.from({ length: 12 }, (_, index) => ({
+    from: shiftMonth(now, index), until: shiftMonth(now, index + 1), count: 0,
+  }));
+  for (const value of dueDates) {
+    const due = timeOf(value);
+    const month = months.find(({ from, until }) => due > +now && due >= +from && due < +until);
+    if (month) month.count += 1;
+  }
+  return months;
+}

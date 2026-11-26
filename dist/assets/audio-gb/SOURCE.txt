@@ -1,0 +1,14 @@
+Little by Little uses pre-rendered British English speech.
+
+Voice: Cori (en_GB, high), distributed through Piper Voices.
+https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_GB/cori/high/MODEL_CARD
+
+The model card credits LibriVox public-domain source recordings. The audio
+on this site is synthetic speech generated for the course. Audio files are
+mono MP3 assets. The voice model is not included in the site.
+
+Extension clips and the updated train example use Piper's Cori Medium
+British model. The model card credits NVIDIA's Hi-Fi Multi-Speaker
+English TTS Dataset (CC BY 4.0), reader 92.
+https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_GB/cori/medium/MODEL_CARD
+https://creativecommons.org/licenses/by/4.0/

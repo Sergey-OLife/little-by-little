@@ -1,0 +1,78 @@
+Block 2 source notes
+
+Word Book: VOA Learning English, official Word Book landing page dated June 7, 2022.
+https://learningenglish.voanews.com/a/voa-word-book/6607229.html
+https://docs.voanews.eu/en-us-learn/2022/06/07/c4dbd6af-5f63-4f28-bc42-0bd175f4e4b4.pdf
+The foreword is signed VOA Learning English, Washington, DC, 2018.
+The PDF contains a primary Word List & Definitions section, plus separate reference lists.
+
+Primary selection: extract standalone A–Z headwords of the Word List & Definitions section via pdftotext -raw, beginning with the first dictionary entries and ending before the Special Words & Information heading. Extract a headword immediately followed by an en dash and a dictionary part-of-speech marker, case-fold, and deduplicate. This extraction yields 1,528 unique plain-word headwords. The simple extraction skips a few irregular text-layout entries, including welcome, which is already in block 1. The total is an extraction count, not a claim about the number of all entries in the printed book. Exclude 580 exact normalized matches in the existing SUBTLEX-US-derived block 1, then Congress, Senate and willing. Congress and Senate function as institutional names here. Willing is closely tied to a known form. The remainder contains 945 official Word Book entries. Internet is taught in its widely used lowercase spelling. Word Book rows are sorted by observed corpus count, then alphabetically.
+
+The definitions in the scratch candidate file are working sense cues for preparing original course writing. The PDF is the primary source. The ManyThings transcription was used as a text-reading aid for a few malformed PDF lines:
+https://www.manythings.org/voa/words.htm
+
+Supplement: 55 separately labelled headwords from the count table derived by ManyThings from archived original VOA Special English scripts.
+https://www.manythings.org/voa/frequency.htm
+https://www.manythings.org/voa/sentences.htm
+According to the corpus method page, all scripts available on VOA's site by September 5, 2001 were downloaded, then scripts in all capitals were excluded. The table advertises 13,918 word forms of all kinds. The script rows below report raw token counts from that table, not Word Book rankings or modern VOA frequencies.
+
+The supplement is a teaching selection, not a strict top-frequency slice. The 55 entries were chosen for usefulness, with attention to standalone forms and counts, and then sorted by count. Frequencies are for the selected exact forms, so the figures for headwords such as teacher or student do not combine their plural forms. Names, abbreviations, contractions, token fragments, and straightforward inflections of already selected entries were avoided in the supplemental selection.
+
+Final: 945 official Word Book headwords + 55 attested script words = 1,000 unique normalized English words. No duplicates with the existing first 1,000.
+
+Supplement counts (word, raw token count):
+national	471
+medical	322
+organization	287
+museum	191
+twenty	171
+usually	159
+action	157
+recently	151
+chemical	140
+thirty	139
+fifty	125
+jazz	125
+traditional	124
+department	122
+likely	122
+quickly	116
+flight	113
+healthy	113
+agreement	111
+within	104
+central	102
+unusual	101
+birth	95
+successful	94
+effective	92
+growth	90
+director	86
+scientist	86
+twelve	84
+safety	83
+activity	82
+ability	80
+forty	76
+society	76
+wildlife	76
+weight	74
+library	72
+orange	63
+ninety	53
+sixty	52
+seventy	49
+eleven	40
+eighty	38
+student	28
+researcher	26
+garden	23
+teacher	20
+chocolate	17
+cheese	15
+apple	9
+friendly	6
+weekend	6
+ticket	4
+banana	3
+kitchen	2

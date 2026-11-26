@@ -1,0 +1,249 @@
+{
+  "cafe": {
+    "day7": {
+      "audio": "Could we have a table outside, please?",
+      "question": "Где посетители хотят сесть?",
+      "choices": [
+        "На улице",
+        "У окна",
+        "У входа"
+      ],
+      "production": {
+        "cue": "Попросите официанта принести ещё немного холодной воды.",
+        "answer": "Could I have some more cold water, please?",
+        "alternatives": [
+          "Can I have some more cold water, please?",
+          "Could you bring me some more cold water, please?"
+        ],
+        "translation": "Можно ещё немного холодной воды, пожалуйста?",
+        "ru": "Начните с Could I have. В части some more cold water слово cold стоит перед water: оно описывает воду.",
+        "en": "Start with Could I have. In some more cold water, cold goes before water and tells us what kind of water."
+      }
+    },
+    "day28": {
+      "audio": "Could you bring the bill when you have a minute?",
+      "question": "Что посетитель просит принести, когда официант освободится?",
+      "choices": [
+        "Счёт",
+        "Меню",
+        "Кофе"
+      ],
+      "production": {
+        "cue": "Попросите принести горячий кофе и немного воды.",
+        "answer": "Could I have a hot coffee and some water, please?",
+        "alternatives": [
+          "Can I have a hot coffee and some water, please?",
+          "Could you bring me a hot coffee and some water, please?"
+        ],
+        "translation": "Можно горячий кофе и немного воды, пожалуйста?",
+        "ru": "После Could I have назовите оба напитка. Hot идёт перед coffee, а and связывает две части заказа.",
+        "en": "Name both drinks after Could I have. Hot goes before coffee, and and joins the two things."
+      }
+    }
+  },
+  "transport": {
+    "day7": {
+      "audio": "You need the bus that goes past the school.",
+      "question": "Какой автобус нужен?",
+      "choices": [
+        "Тот, который проезжает мимо школы",
+        "Тот, который идёт до вокзала",
+        "Тот, который проезжает мимо парка"
+      ],
+      "production": {
+        "cue": "Спросите у водителя, проезжает ли этот автобус мимо парка.",
+        "answer": "Does this bus go past the park?",
+        "alternatives": [
+          "Do you go past the park?"
+        ],
+        "translation": "Этот автобус проезжает мимо парка?",
+        "ru": "Вопрос начинается с Does. Дальше назовите автобус, затем поставьте go и добавьте ориентир past the park.",
+        "en": "Start the question with Does. Say this bus, then go and the landmark past the park."
+      }
+    },
+    "day28": {
+      "audio": "The next train will leave in ten minutes.",
+      "question": "Через сколько отправится следующий поезд?",
+      "choices": [
+        "Через десять минут",
+        "Через пять минут",
+        "Через двадцать минут"
+      ],
+      "production": {
+        "cue": "Спросите у пассажира, свободно ли место рядом с ним.",
+        "answer": "Is this seat free?",
+        "alternatives": [
+          "Is anyone sitting here?",
+          "Is this seat taken?"
+        ],
+        "translation": "Это место свободно?",
+        "ru": "В таком вопросе is стоит перед this seat. Слово free в конце сообщает, что именно мы хотим узнать о месте.",
+        "en": "In this question, put Is before this seat. Free at the end says what we want to know about the seat."
+      }
+    }
+  },
+  "shop": {
+    "day7": {
+      "audio": "Do you want to look at the blue one first?",
+      "question": "Какой вариант предлагают посмотреть первым?",
+      "choices": [
+        "Синий",
+        "Чёрный",
+        "Красный"
+      ],
+      "production": {
+        "cue": "Попросите в магазине показать красную сумку.",
+        "answer": "Could you show me the red bag, please?",
+        "alternatives": [
+          "Can I see the red bag, please?",
+          "Could I see the red bag, please?"
+        ],
+        "translation": "Не могли бы вы показать мне красную сумку?",
+        "ru": "Вежливую просьбу начните с Could you. После show сначала скажите кому: me, затем что показать: the red bag.",
+        "en": "Start the polite request with Could you. After show, say who, me, then what, the red bag."
+      }
+    },
+    "day28": {
+      "audio": "You can pay by card at the front.",
+      "question": "Как, по словам продавца, можно заплатить?",
+      "choices": [
+        "Картой",
+        "Наличными",
+        "Подарочным сертификатом"
+      ],
+      "production": {
+        "cue": "Узнайте, где можно оплатить покупку.",
+        "answer": "Where can I pay for this?",
+        "alternatives": [
+          "Where do I pay for this?"
+        ],
+        "translation": "Где я могу за это заплатить?",
+        "ru": "Where открывает вопрос о месте. Затем can идёт перед I, а for this уточняет, за что платим.",
+        "en": "Where starts the question about the place. Then can comes before I, and for this says what you will pay for."
+      }
+    }
+  },
+  "meeting": {
+    "day7": {
+      "audio": "Can we meet at five instead of four?",
+      "question": "На какое время предлагают перенести встречу?",
+      "choices": [
+        "На пять часов",
+        "На четыре часа",
+        "На семь часов"
+      ],
+      "production": {
+        "cue": "Предложите встретиться завтра после работы.",
+        "answer": "Can we meet after work tomorrow?",
+        "alternatives": [
+          "Could we meet after work tomorrow?",
+          "Can we meet tomorrow after work?"
+        ],
+        "translation": "Можем встретиться завтра после работы?",
+        "ru": "Для предложения начните с Can we meet. Уточнение after work tomorrow сообщает, когда встреча вам подходит.",
+        "en": "Start with Can we meet to make a suggestion. After work tomorrow tells the other person when."
+      }
+    },
+    "day28": {
+      "audio": "I will be there a little before you.",
+      "question": "Кто придёт немного раньше?",
+      "choices": [
+        "Тот, кто говорит",
+        "Его собеседник",
+        "Оба придут одновременно"
+      ],
+      "production": {
+        "cue": "Сообщите, что будете на месте через десять минут.",
+        "answer": "I will be there in ten minutes.",
+        "alternatives": [
+          "I will get there in ten minutes."
+        ],
+        "translation": "Я буду там через десять минут.",
+        "ru": "После I will be скажите, где будете: there. In ten minutes в конце указывает, через сколько придёте.",
+        "en": "After I will be, say where, there. Put in ten minutes at the end to say how soon you will arrive."
+      }
+    }
+  },
+  "home": {
+    "day7": {
+      "audio": "I left the key on the table by the door.",
+      "question": "Где оставили ключ?",
+      "choices": [
+        "На столе у двери",
+        "На столе у окна",
+        "На полу у двери"
+      ],
+      "production": {
+        "cue": "Вежливо попросите закрыть дверь.",
+        "answer": "Could you close the door, please?",
+        "alternatives": [
+          "Can you close the door, please?",
+          "Please close the door."
+        ],
+        "translation": "Не могли бы вы закрыть дверь, пожалуйста?",
+        "ru": "Вежливый вопрос начинается с Could you. Затем идут действие close и то, что нужно закрыть: the door.",
+        "en": "Start the polite request with Could you. Then give the action close and what to close, the door."
+      }
+    },
+    "day28": {
+      "audio": "I will put the clean clothes in your room.",
+      "question": "Куда положат чистую одежду?",
+      "choices": [
+        "В комнату собеседника",
+        "В комнату говорящего",
+        "У входной двери"
+      ],
+      "production": {
+        "cue": "Вежливо попросите выключить свет.",
+        "answer": "Could you turn off the light, please?",
+        "alternatives": [
+          "Can you turn the light off, please?",
+          "Please turn off the light."
+        ],
+        "translation": "Не могли бы вы выключить свет, пожалуйста?",
+        "ru": "Начните с Could you. После него turn off означает «выключить». Затем назовите то, что нужно выключить.",
+        "en": "Start with Could you. Turn off gives the action. Then say what to turn off."
+      }
+    }
+  },
+  "directions": {
+    "day7": {
+      "audio": "Go past the bank and turn left.",
+      "question": "Куда нужно повернуть после банка?",
+      "choices": [
+        "Налево",
+        "Направо",
+        "Нужно идти дальше прямо"
+      ],
+      "production": {
+        "cue": "Спросите, далеко ли отсюда до парка.",
+        "answer": "Is the park far from here?",
+        "alternatives": [
+          "Is it far from here to the park?"
+        ],
+        "translation": "Парк далеко отсюда?",
+        "ru": "Поставьте Is перед the park, чтобы получился вопрос. Выражение far from here спрашивает о расстоянии от этого места.",
+        "en": "Put Is before the park to make a question. Far from here asks about the distance from this place."
+      }
+    },
+    "day28": {
+      "audio": "The hotel is on your right, just before the park.",
+      "question": "Где искать гостиницу по дороге?",
+      "choices": [
+        "Справа, перед парком",
+        "Справа, за парком",
+        "Слева, перед парком"
+      ],
+      "production": {
+        "cue": "Объясните, что парк находится слева сразу за банком.",
+        "answer": "The park is on your left just past the bank.",
+        "alternatives": [
+          "You will see the park on your left just past the bank."
+        ],
+        "translation": "Парк будет слева сразу за банком.",
+        "ru": "Назовите место The park, затем is и сторону on your left. Ориентир just past the bank добавьте в конце.",
+        "en": "Say The park and is first, then the side on your left. Add the landmark just past the bank at the end."
+      }
+    }
+  }
+}
