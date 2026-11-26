@@ -1,5 +1,6 @@
 """Owner-only Telegram inbox for Little by Little. Python 3.11+, standard library."""
 import argparse
+from contextlib import closing
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -182,7 +183,7 @@ def main():
     if args.root is None:
         parser.error('Set --root or SOLLO_INBOX')
     root = args.root.expanduser().resolve()
-    with open_inbox(root) as db:
+    with closing(open_inbox(root)) as db, db:
         if args.command == 'run':
             poll(db, root)
         elif args.command == 'list':

@@ -1,9 +1,16 @@
 {
   "name": "little-by-little-english",
   "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "check": "node scripts/check-curriculum.mjs && node scripts/check-pilot.mjs && node scripts/check-illustrations.mjs",
-    "check:ui": "node scripts/check-pilot-ui.mjs"
+    "check:ui": "node scripts/check-pilot-ui.mjs",
+    "snapshot": "node scripts/snapshot.mjs write",
+    "check:snapshot": "node scripts/snapshot.mjs verify",
+    "verify": "npm run check && npm run check:ui && npm run check:snapshot"
   },
   "devDependencies": {
     "jsdom": "26.1.0"

@@ -1,0 +1,11 @@
+# Побайтовая передача: манифест проверяет каждый файл снимка.
+* text=auto eol=lf
+*.mp3 binary
+*.webp binary
+*.png binary
+*.gif binary
+*.woff2 binary
+*.sqlite3 binary
+*.onnx binary
+# Исходный TSV SUBTLEX-US поставляется с CRLF. Сохраняйте исходные байты.
+reproducibility/curriculum/frequency/subtlex.tsv -text
