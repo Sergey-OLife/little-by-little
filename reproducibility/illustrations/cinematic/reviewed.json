@@ -492,6 +492,244 @@
     ],
     "text": "Of course. Come this way."
   },
+  "d-23-1": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Yes, please. With no ice.\". Late-afternoon community pottery café. A customer gratefully points past a bowl of large transparent ice cubes to clear water being poured straight from a glass pitcher into an empty clear tumbler. Ensure there is absolutely no ice in the glass. Side view with good separation of bowl and glass. Use this exchange only to identify the exact line's speaker, referent and action: Would you like some water? Would you like some water? Yes, please. With no ice. Is this cold enough? Yes, that is perfect. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "00fe6f983788deb21a70ce07de902949eac7b58d594b8fd58196842e317f91f1",
+    "sheetSha256": "3f715c13a0a86abd404047af4931f46655cf9a3ed4cf12fff32b44a9bf687d8d",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "Yes, please. With no ice."
+  },
+  "d-23-3": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Yes, that is perfect.\". A customer has just lowered a single clear tumbler after a refreshing sip and smiles in approval to the server who asked about the temperature. Make the customer's fingers clasp the sides of the visible tumbler, with clear water partway up and vivid little condensation beads on the outside. Absolutely no ice in tumbler. A modest pottery café, repeated green apron for server. Bring glass high to chin height so it fits in crop. Use this exchange only to identify the exact line's speaker, referent and action: Is this cold enough? Would you like some water? Yes, please. With no ice. Is this cold enough? Yes, that is perfect. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "1aadd5662c91fe0f87730c9d55a997e44b126c1ff0268a3a549d9542396125bb",
+    "sheetSha256": "2d5990ff1cd7cba36bd36743f4dd3a84fb8f93e253bfc8d5fca0a1741d1b51e5",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "Yes, that is perfect."
+  },
+  "d-24-1": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Yes. I did not have breakfast.\". In a converted warehouse break room, a hungry courier shows a colleague a closed, untouched breakfast box still wrapped next to an early-shift clipboard. He sheepishly holds his stomach. Lunchtime sunlight and coworkers using the lunch tables tell the viewer why missing breakfast matters. Use this exchange only to identify the exact line's speaker, referent and action: Are you hungry? Are you hungry? Yes. I did not have breakfast. Do you want to get some lunch? Sure. I know a nice place. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "af6068e336d28d801cfdd266296fed994a9a7c099da9d515344312658c332937",
+    "sheetSha256": "3f715c13a0a86abd404047af4931f46655cf9a3ed4cf12fff32b44a9bf687d8d",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "Yes. I did not have breakfast."
+  },
+  "d-24-3": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Sure. I know a nice place.\". Outside the converted warehouse at midday, a confident coworker accepts the offer of lunch with an eager smile and points down the lane at a welcoming tiny place with a chef carrying bread past the window. Put the two walking people and the welcoming lunch spot on one continuous eyeline. Use this exchange only to identify the exact line's speaker, referent and action: Do you want to get some lunch? Are you hungry? Yes. I did not have breakfast. Do you want to get some lunch? Sure. I know a nice place. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "13b037ab440da12eda90da67ddf2fabc31a786c869e84bea558a319a94ffc632",
+    "sheetSha256": "3f715c13a0a86abd404047af4931f46655cf9a3ed4cf12fff32b44a9bf687d8d",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "Sure. I know a nice place."
+  },
+  "d-25-1": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Yes. I would like the fish.\". In a modest harbour bistro, a diner cheerfully indicates a single fish photo on the open menu with both server and seated companion in frame. Give fish image a natural silhouette with head, tail and fin, and let the server prepare to write the order. Use this exchange only to identify the exact line's speaker, referent and action: Are you ready to order? Are you ready to order? Yes. I would like the fish. Would you like a drink with that? Just water, please. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "c4ca43df7d3a1959b978e3f0336a7f118e85e1a261d5489653c0bd682e80d782",
+    "sheetSha256": "3f715c13a0a86abd404047af4931f46655cf9a3ed4cf12fff32b44a9bf687d8d",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "Yes. I would like the fish."
+  },
+  "d-25-3": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Just water, please.\". Across a harbour bistro table from a friendly server who holds a tray with colourful juice and a glass at one side, a diner gives a clear polite index gesture only to a plain transparent water glass. The fish setting is secondary, with subtle maritime daylight. Use this exchange only to identify the exact line's speaker, referent and action: Would you like a drink with that? Are you ready to order? Yes. I would like the fish. Would you like a drink with that? Just water, please. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "a43fb3a4e6de7ce709ae2ee73b668a7104f5bf6925ae3bbad4c51616894d0fa1",
+    "sheetSha256": "3f715c13a0a86abd404047af4931f46655cf9a3ed4cf12fff32b44a9bf687d8d",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "Just water, please."
+  },
+  "d-26-1": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Of course. Here it is.\". At the end of a meal in an unpretentious noodle restaurant, a cheerful waiter hands the diner a neat paper bill on a plain tray. The diner's hand reaches with obvious eye contact, and bowls are visibly finished. Tight three-quarter table angle with tactile stationery. Use this exchange only to identify the exact line's speaker, referent and action: Could I have the bill, please? Could I have the bill, please? Of course. Here it is. Can I pay by card? Yes, you can. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "deaabf426321476cdfb4a5bf332a2c0f370dd2409575cce2ea4a5ac0f7d12f24",
+    "sheetSha256": "3f715c13a0a86abd404047af4931f46655cf9a3ed4cf12fff32b44a9bf687d8d",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "Of course. Here it is."
+  },
+  "d-26-3": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Yes, you can.\". At the same kind of noodle table, the waiter accepts the diner's payment by presenting an active handheld contactless terminal, and the customer is about to hold a plain bank card against it. Eye contact and welcoming nod show permission. Keep bill, terminal and card visually distinct. Use this exchange only to identify the exact line's speaker, referent and action: Can I pay by card? Could I have the bill, please? Of course. Here it is. Can I pay by card? Yes, you can. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "0c8172f450f4d9f846e6c716c9e8e813b69d640cd321035581fcf060ad5524fa",
+    "sheetSha256": "3f715c13a0a86abd404047af4931f46655cf9a3ed4cf12fff32b44a9bf687d8d",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "Yes, you can."
+  },
+  "d-27-1": {
+    "center": [
+      0.5,
+      0.6
+    ],
+    "direction": "The exact teaching line is \"It is very good, but it is still hot.\". At a food-hall stall, a diner beams appreciatively after the first taste but gently fans their mouth, holding a cooled spoon above a bowl still giving off a delicate steam plume. Companion watches with an amused grin. Steam must be clear and food looks appetising. Use this exchange only to identify the exact line's speaker, referent and action: How is the food? How is the food? It is very good, but it is still hot. Do you want to wait a little? Yes. I can eat it later. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "9e5d079f7f4541b902260203b5291a1ac411474537216c24fd87c52a67bd05a8",
+    "sheetSha256": "3f715c13a0a86abd404047af4931f46655cf9a3ed4cf12fff32b44a9bf687d8d",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "It is very good, but it is still hot."
+  },
+  "d-27-3": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Yes. I can eat it later.\". At a food-hall table, a diner comfortably takes a break before eating, lays their spoon aside from the still-steaming bowl, and indicates their watch to their patient companion. Keep the spoon down and hands away from food, with a calm willing smile. Use this exchange only to identify the exact line's speaker, referent and action: Do you want to wait a little? How is the food? It is very good, but it is still hot. Do you want to wait a little? Yes. I can eat it later. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "c0544fc0fa29e2ffda9e3cd4818578fadd178541f495a5a174058657be47fc7e",
+    "sheetSha256": "c819de828ff81ac7c94832e3f27e9d5db1dc4acaf619253208f0ab199406c537",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "Yes. I can eat it later."
+  },
+  "d-28-1": {
+    "center": [
+      0.5,
+      0.57
+    ],
+    "direction": "The exact teaching line is \"On the table, please.\". At a neighbourhood association meeting, frame a server holding a filled coffee cup halfway between their tray and a clear space on the tabletop, while the seated woman gestures to that exact open place. Show expressive, polite eye contact and consistent spatial geometry. Use this exchange only to identify the exact line's speaker, referent and action: Where should I put your coffee? Where should I put your coffee? On the table, please. Do you want it with ice? No, I like it hot. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "7c64a2bab5f688a90974f53234f3a35daa807e082ce3a189e97630a8f2d526d2",
+    "sheetSha256": "c819de828ff81ac7c94832e3f27e9d5db1dc4acaf619253208f0ab199406c537",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "On the table, please."
+  },
+  "d-28-3": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"No, I like it hot.\". A regular at a neighbourhood meeting chooses a clearly steaming ceramic coffee mug, gently declining the ice offered by a host with a separate scoop and small bowl. Warm steam and crisp translucent ice appear well separated so the actual preference reads instantly. Use this exchange only to identify the exact line's speaker, referent and action: Do you want it with ice? Where should I put your coffee? On the table, please. Do you want it with ice? No, I like it hot. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "9f409fe13ee377c8d0b8098bbb63e1fcc1fa3d8dd5c7acd5de5ef2bf98efc8f5",
+    "sheetSha256": "c819de828ff81ac7c94832e3f27e9d5db1dc4acaf619253208f0ab199406c537",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "No, I like it hot."
+  },
+  "d-29-1": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"It is ten dollars.\". At a North American fish-market counter, a senior fishmonger shows a single fresh fish on ice with a large clean unobstructed '$10' card attached directly to its tray. The waiting customer studies it and raises their eyebrows. All other signage soft or absent. Use this exchange only to identify the exact line's speaker, referent and action: How much is the fish? How much is the fish? It is ten dollars. How much is the coffee? The coffee is two dollars. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "178876f244d71dd791f8e26f75dc7e3def665890365f7f625ee354c5cea0d73d",
+    "sheetSha256": "c819de828ff81ac7c94832e3f27e9d5db1dc4acaf619253208f0ab199406c537",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "It is ten dollars."
+  },
+  "d-29-3": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"The coffee is two dollars.\". At a fish-market counter's coffee corner, the seller gestures toward one plain hot coffee in a paper cup, with a large impeccably readable price card '$2' close by. A waiting adult smiles and takes a couple of coins. Frame the explicit price and beverage together. Use this exchange only to identify the exact line's speaker, referent and action: How much is the coffee? How much is the fish? It is ten dollars. How much is the coffee? The coffee is two dollars. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "ed380aecc5ac80ff0f6c9c3691d745d3037e61adeaa6127f13a4c4c1359f624f",
+    "sheetSha256": "c819de828ff81ac7c94832e3f27e9d5db1dc4acaf619253208f0ab199406c537",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "The coffee is two dollars."
+  },
   "d-3-1": {
     "center": [
       0.5,
@@ -525,6 +763,74 @@
       1252
     ],
     "text": "I like the people here."
+  },
+  "d-30-1": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Yes, thank you. What time?\". At a shared apartment landing, a host with cooking apron invites their neighbour through an open door; an inviting set table is visible well behind them. The neighbour smiles a thank-you and taps their own watch while asking the time. Evening daylight lingers on the landing. Use this exchange only to identify the exact line's speaker, referent and action: Would you like to come for dinner? Would you like to come for dinner? Yes, thank you. What time? Come at seven if you can. Seven is good for me. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "951094068c8f2a431e5973667b5c32c0c4b42d91424046ef61c67bea8edd03b4",
+    "sheetSha256": "c819de828ff81ac7c94832e3f27e9d5db1dc4acaf619253208f0ab199406c537",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "Yes, thank you. What time?"
+  },
+  "d-30-3": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Seven is good for me.\". At the apartment landing with dinner table in view, an invited neighbour nods and taps a kitchen clock. The clock reads exactly seven o'clock, minute hand straight up and short hand exactly on seven, and the smiling host confirms. No competing dials. Use this exchange only to identify the exact line's speaker, referent and action: Come at seven if you can. Would you like to come for dinner? Yes, thank you. What time? Come at seven if you can. Seven is good for me. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "28ec0e87d45d2992e6f16083547867390f0bd756a28f8388a3f1a9ce2ec57d37",
+    "sheetSha256": "c819de828ff81ac7c94832e3f27e9d5db1dc4acaf619253208f0ab199406c537",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "Seven is good for me."
+  },
+  "d-31-1": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"It is across the street.\". From pavement height behind a tourist with a folded paper map, a local points directly across the street to a visible railway station entrance opposite, established by a train pictogram and the platform roof behind. Frame the crossing and two opposing pavements in one geography. Use this exchange only to identify the exact line's speaker, referent and action: Excuse me. Where is the train station? Excuse me. Where is the train station? It is across the street. Is it far from here? No. It is a short walk. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "7412adff99a5f114404b3991ba95d4c2b77733bbf8c6ce1f8e25bcf380da483a",
+    "sheetSha256": "c819de828ff81ac7c94832e3f27e9d5db1dc4acaf619253208f0ab199406c537",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "It is across the street."
+  },
+  "d-31-3": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"No. It is a short walk.\". Wide three-quarter shot with a local reassuring a traveller that the station lies only a few steps away. Show the open station doors with rail pictogram just opposite a short crossing and the traveller visibly relaxes. The pointing hand measures the short distance. Use this exchange only to identify the exact line's speaker, referent and action: Is it far from here? Excuse me. Where is the train station? It is across the street. Is it far from here? No. It is a short walk. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "4dabbddad70b6c7785b61eff3c8d63f97ea9635c777304d27b1965269d5a8e83",
+    "sheetSha256": "c819de828ff81ac7c94832e3f27e9d5db1dc4acaf619253208f0ab199406c537",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "No. It is a short walk."
   },
   "d-4-1": {
     "center": [
@@ -3798,6 +4104,329 @@
     ],
     "text": "What happened at school today?"
   },
+  "w-221": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Can you show me your new bag?\". On a covered market pavement, a friend leans over with an open questioning hand towards a new cobalt shoulder bag. Its owner lifts the strap from their shoulder and turns the bag so its front and still-attached plain paper tag face the friend. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "792beaa720c15db1ad4facaba5dfd3d10022d4e6f9441638c5234395216b1cf8",
+    "sheetSha256": "d1afac80a7be14cbe5d212fff16041c67ed6966ca628fb55351f56857c645e45",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "Can you show me your new bag?"
+  },
+  "w-222": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I'm taking an English course.\". A three-quarter view of an adult learner in a small evening class, with four other adults at individual desks, a tutor guiding the same sound on their lips and an identical illustrated language workbook open at every seat. A small Union Jack desk flag makes the English course recognisable without writing. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "be677a235c3536d971dbd1f7635d50607dbe790c3c2d670cdda0d532daa7cfca",
+    "sheetSha256": "d1afac80a7be14cbe5d212fff16041c67ed6966ca628fb55351f56857c645e45",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "I'm taking an English course."
+  },
+  "w-223": {
+    "center": [
+      0.5,
+      0.39
+    ],
+    "direction": "The exact teaching line is \"A human being needs water.\". Eye-level at a public drinking fountain on a hot walking trail: a thirsty adult refills a clear bottle, tilts it to drink, and closes their eyes with relief. Keep the clear stream, perspiration and flushed face visible in the same close frame. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "db3d3d213d2235d588e6b4d133307bc5457e4d63dd1766880516a19be43f10ba",
+    "sheetSha256": "d1afac80a7be14cbe5d212fff16041c67ed6966ca628fb55351f56857c645e45",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "A human being needs water."
+  },
+  "w-224": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"We care for old dogs here.\". Inside a small animal sanctuary, two volunteers gently look after a pair of older dogs. One supports a grey-muzzled dog rising from a low padded bed while the other sets water by a slow, white-faced terrier. Both dogs look relaxed and cared for. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "fdc5f873e6645db86d71704942ecce1c471cc30584ecd89254d2b17eeb0fee23",
+    "sheetSha256": "d1afac80a7be14cbe5d212fff16041c67ed6966ca628fb55351f56857c645e45",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "We care for old dogs here."
+  },
+  "w-225": {
+    "center": [
+      0.5,
+      0.54
+    ],
+    "direction": "The exact teaching line is \"The work is done.\". A low, wide view of two groundskeepers admiring a fully planted border, each young tree upright with fresh earth neatly tamped and unused pots nested out of the way. The last unused spool of twine goes into the trug and both workers stop to smile in relief. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "64f5379e5e2ce19cab629321e67265df663a9d8c7dddebc024b7b5a78c907b1b",
+    "sheetSha256": "d1afac80a7be14cbe5d212fff16041c67ed6966ca628fb55351f56857c645e45",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "The work is done."
+  },
+  "w-226": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"It's getting dark outside.\". From inside a warmly lit bakery, an adult looks through the window as the street outside shifts into blue dusk. A thin stripe of sunset remains behind the roofs while one newly glowing streetlamp and lengthening shadows make the change towards darkness visible. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "9fe76bb066dd17ea0371687cbf037b68635a29776349f89454d7468a9f85a043",
+    "sheetSha256": "d1afac80a7be14cbe5d212fff16041c67ed6966ca628fb55351f56857c645e45",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "It's getting dark outside."
+  },
+  "w-227": {
+    "center": [
+      0.5,
+      0.43
+    ],
+    "direction": "The exact teaching line is \"Do you mind if I open the window?\". Across a shared living room, one adult rests their fingers on a closed sash window latch and turns back to ask permission. The seated reader meets their eyes and lifts a small agreeing hand; show both faces, the shut window and the speaker waiting before opening it. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "7ebb047d897dd046c8b4d563623651328e331ac32a376ca77e2e63c123583eb2",
+    "sheetSha256": "d1afac80a7be14cbe5d212fff16041c67ed6966ca628fb55351f56857c645e45",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "Do you mind if I open the window?"
+  },
+  "w-228": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Turn left at the corner.\". Film frame from directly behind two adult pedestrians facing the far wall at a T-shaped corner; no angled view. Their walking path TARGET is a side alley opening clearly on the LEFT EDGE OF THE IMAGE. A physical square direction sign attached to the corner wall features a single recognisable big LEFT-POINTING arrow (arrowhead on the image-left, shaft toward image-right). The local extends their LEFT ARM diagonally toward that same left edge, with both people viewed from behind so viewer left equals walker left. An unmarked blank wall on the right. Warm brick corner at noon. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "9dea6fdd301c617946c2eca32f14f885ce7ef11dfc16fc7ce5dc44f087bbcefb",
+    "sheetSha256": "2d5990ff1cd7cba36bd36743f4dd3a84fb8f93e253bfc8d5fca0a1741d1b51e5",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "Turn left at the corner."
+  },
+  "w-229": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Can I ask you a question?\". At the edge of an open-air craft fair, a visitor politely lifts one finger and catches the attention of a vendor arranging bowls. Frame the vendor turning to listen while the visitor keeps a curious, expectant look, just about to ask the question. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "5fece351d4705adfacfd22480890c4d831fef04b77a6250efe8fc363e4f353ab",
+    "sheetSha256": "d1afac80a7be14cbe5d212fff16041c67ed6966ca628fb55351f56857c645e45",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "Can I ask you a question?"
+  },
+  "w-230": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I go to work by car.\". At morning curb height outside a modest office, a woman in work clothes parks her own small car and lifts a laptop bag from the passenger seat. The driver's door hangs open beside her while colleagues with the same plain lanyards walk towards the workplace entrance. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "0187ea3428176bcc1d286ae85c952d2a1163a9db9ad7107f7642fbd65888fc79",
+    "sheetSha256": "010f124eaccbc7f38db29f7ec6f2329429f9d5f694e2365c6ac598ed61eef5b4",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "I go to work by car."
+  },
+  "w-231": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I understand the question now.\". A kitchen-table two-shot catches the moment an adult grasps a worksheet question after a companion shows how the first diagram connects to the second. The listener's furrowed expression opens into a small smile, and their hand goes straight to the answer space. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "c5757331f4a628ded34f04c1a9af71c5bd6da552c3fc27625ac3a97b5470cc1e",
+    "sheetSha256": "010f124eaccbc7f38db29f7ec6f2329429f9d5f694e2365c6ac598ed61eef5b4",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "I understand the question now."
+  },
+  "w-232": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"My mother loves cooking.\". A warm three-quarter view across a home kitchen as an adult daughter introduces her mother to a friend. Her silver-haired mother grins at the stove, lifts one pan to toss glossy vegetables and leans in to smell a fresh herb, surrounded by ingredients she has laid out for the meal. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "744547bffeaa9dd8ab48ac03ba1fb317853b3e5bc45d1dad68d80950d120beb3",
+    "sheetSha256": "010f124eaccbc7f38db29f7ec6f2329429f9d5f694e2365c6ac598ed61eef5b4",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "My mother loves cooking."
+  },
+  "w-233": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Which bus goes to the station?\". At an outdoor bus interchange, show two different buses waiting in parallel bays, one with a simple train pictogram and one with a blue wave pictogram above its windscreen. A traveller with a suitcase asks the uniformed attendant, who clearly points to the bus with the train symbol. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "f77bd145313df9541e5c0cf55dd23b04cc820fead942bd3f9c5e51468355f322",
+    "sheetSha256": "010f124eaccbc7f38db29f7ec6f2329429f9d5f694e2365c6ac598ed61eef5b4",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "Which bus goes to the station?"
+  },
+  "w-234": {
+    "center": [
+      0.5,
+      0.63
+    ],
+    "direction": "The exact teaching line is \"Can I try this cake?\". At a home tea table, a guest leans forwards with a small fork poised above their still-empty plate and asks the host whether they can try the cake. Both look towards a single fresh slice beside the whole cake, which the host has just set down. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "0bdb7a81fb1339378d4d0cddd91c21a1de1de428e23a3e89626ad18ba2f00e9f",
+    "sheetSha256": "010f124eaccbc7f38db29f7ec6f2329429f9d5f694e2365c6ac598ed61eef5b4",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "Can I try this cake?"
+  },
+  "w-235": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Oh shit, I lost my keys.\". A close view of an adult by their front hall shelf, frustrated after turning one trouser pocket inside out. Show their bag emptied beside them, a visibly unused key hook over the shelf and their other hand pressed to their forehead in sudden realisation. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "b232e0c71c335c5b344fc85f7035e9f199c10c94dab1014be859da1791da640f",
+    "sheetSha256": "010f124eaccbc7f38db29f7ec6f2329429f9d5f694e2365c6ac598ed61eef5b4",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "Oh shit, I lost my keys."
+  },
+  "w-236": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"He believes in heaven and hell.\". In a quiet sitting room, a man rests one hand over his heart while discussing an illustrated open book with his companion. The left page shows a peaceful gate among luminous clouds and the right page a deep red rocky cavern with gentle stylised flames, both free of lettering. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "f7747c0c8e1eaf565d09d125d91255831a6c01d004ba9f63268c4ddd6bdae7a8",
+    "sheetSha256": "010f124eaccbc7f38db29f7ec6f2329429f9d5f694e2365c6ac598ed61eef5b4",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "He believes in heaven and hell."
+  },
+  "w-237": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I miss my family.\". A late-afternoon profile at a one-person kitchen table shows a young adult holding a tablet with a smiling family of three gathered together on screen. Their unused second chair is visible, and beside their lone cup sits a framed photo of the same family with the young adult among them. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "6f48494ec083254a7040d10318115e276408d90bd62fbb0068dab965cb5fee31",
+    "sheetSha256": "010f124eaccbc7f38db29f7ec6f2329429f9d5f694e2365c6ac598ed61eef5b4",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "I miss my family."
+  },
+  "w-238": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"She came home late.\". From the far end of a warmly lit hallway, a woman with a coat and bag has just stepped inside from a dark street and is pulling the front door shut. A plain analogue wall clock near her shows eleven thirty, with the minute hand straight down and hour hand midway between eleven and twelve. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "a388dbedb98cd1423fd868c3b10abc9deddf3660b561a4a38aa7fdf81c6ff7c9",
+    "sheetSha256": "010f124eaccbc7f38db29f7ec6f2329429f9d5f694e2365c6ac598ed61eef5b4",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "She came home late."
+  },
+  "w-239": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I have my own room.\". An adult daughter stands proudly at the threshold of her private bedroom in a shared flat, showing a visitor a single bed, her own books and a pinboard of personal snapshots. Frame her fingers still holding her room key as the visitor looks around from the hall. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "38753b9c5e4dd0e1ae0d5799422deeda226c5e40d392675ac47bfa3550897c93",
+    "sheetSha256": "5bdb130b4d7543855fd6e52df31b624b30fdcf3f9b203348d18c0014e0a863c9",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "I have my own room."
+  },
   "w-24": {
     "center": [
       0.5,
@@ -3813,6 +4442,176 @@
       1252
     ],
     "text": "I want to be a teacher."
+  },
+  "w-240": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"People around the world drink tea.\". A high three-quarter view of an international tea gathering surrounds a small recognisable globe with three serving settings: a clay teapot, a clear glass tea vessel and a ceramic tea bowl. A varied group of adults each lift a tea cup, with amber liquid and translucent steam visible. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "f4e552d319037eefbef82c7be4a204bdcbb4531a2ad486564660d491e19b8854",
+    "sheetSha256": "5bdb130b4d7543855fd6e52df31b624b30fdcf3f9b203348d18c0014e0a863c9",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "People around the world drink tea."
+  },
+  "w-241": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I guess she's at work.\". At a shared home table, a man looks at an unanswered call beside a photograph of the woman in her café apron. A matching apron hook and its empty space sit just behind him as he makes a small uncertain shrug to a friend. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "7ac5ae3327bfb09c9e66c87801056dce1bb001dc1b7cedf246ea03caee92b488",
+    "sheetSha256": "5bdb130b4d7543855fd6e52df31b624b30fdcf3f9b203348d18c0014e0a863c9",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "I guess she's at work."
+  },
+  "w-242": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"See you next week.\". At a library's outdoor doorway, two friends are saying goodbye with one giving a warm little wave. In the foreground is a pocket appointment notebook open to TWO clearly legible lines ONLY, upper entry 'THIS WEEK' with no mark, lower entry 'NEXT WEEK' with one circle beside it. An older friend forefinger touches only lower line. Uncluttered notebook. Frame their parting body language, happy eye contact and notebook in one composition. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "4282a68252b1b125738d5bf0483d35237a093e13f4e46afd46f96ad6113feba6",
+    "sheetSha256": "2d5990ff1cd7cba36bd36743f4dd3a84fb8f93e253bfc8d5fca0a1741d1b51e5",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "See you next week."
+  },
+  "w-243": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Too much heat can kill plants.\". A sun-baked patio viewed just above pot height shows two matching plants under different conditions. The plant exposed to direct glare has scorched brown leaves and collapsed stems, while its counterpart stays green beneath the edge of an awning. Keep the hard sunlight and baked soil unmistakable. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "033ee806dfafa43e83024bf0ef041c71656b06d1eda7e2ac9d4cfbcc0a6e0a21",
+    "sheetSha256": "5bdb130b4d7543855fd6e52df31b624b30fdcf3f9b203348d18c0014e0a863c9",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "Too much heat can kill plants."
+  },
+  "w-244": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Do you need anything else?\". Across a neighbourhood grocery counter, a shopkeeper holds out an already-filled shopping bag and offers an open palm towards the remaining bread and produce. The customer looks back thoughtfully over the display as the shopkeeper waits to learn if anything more is needed. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "4efd23c9951938e1a166edb2e5c0b70c5522c3dc89b7f91108b4efa3106c0523",
+    "sheetSha256": "5bdb130b4d7543855fd6e52df31b624b30fdcf3f9b203348d18c0014e0a863c9",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "Do you need anything else?"
+  },
+  "w-245": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"That plant is dead.\". A garden-level close-up shows a person pointing down at one dead plant in a pot, with brittle bare stems, a snapped twig and dry fallen leaves. A healthy green plant in an identical pot beside it makes the condition immediately legible. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "909eb7b95bef33be96ecea81a074de931c1e112ea9ec603fe6ea2a452712c2d7",
+    "sheetSha256": "5bdb130b4d7543855fd6e52df31b624b30fdcf3f9b203348d18c0014e0a863c9",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "That plant is dead."
+  },
+  "w-246": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I'm trying to open the door.\". In a quiet flat corridor, an adult grips a door handle and pulls with visible effort, bracing one foot while their free hand steadies the frame. The latch is visibly still engaged and the door is still flush with its frame. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "b4236b54b67190a9b65645dec913e3788e59da23a7980a993b722d73f8264f5b",
+    "sheetSha256": "5bdb130b4d7543855fd6e52df31b624b30fdcf3f9b203348d18c0014e0a863c9",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "I'm trying to open the door."
+  },
+  "w-247": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Someone is at the door.\". From inside a living room, one person turns to alert a companion after seeing an indistinct visitor through the front door's frosted glass. The backlit figure is clearly standing on the stoop but their face remains hidden, with one hand hovering near the doorbell. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "11f4893417277c9ab26d8bbc9e1864a12b65a75e09cb42efaa56f0fd04337605",
+    "sheetSha256": "5bdb130b4d7543855fd6e52df31b624b30fdcf3f9b203348d18c0014e0a863c9",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "Someone is at the door."
+  },
+  "w-248": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Is this a real diamond?\". Tight over an antique-market visitor’s shoulder as they raise a clear, faceted stone in a ring toward a jeweller. The visitor’s raised eyebrow and the jeweller reaching for a loupe make the question about authenticity clear; keep the stone and hands central. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "c899bb8d30c3f204fd33af76336701ec3e53756bce18bdc3ab6c8dbd8d0a5ac9",
+    "sheetSha256": "25c10f2630082fd83b2df7d480def7fdeffbc4d1863201e5db6622cb37272905",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "Is this a real diamond?"
+  },
+  "w-249": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"There are two chairs in the room.\". Wide, nearly symmetrical view through the threshold of a freshly painted room. Exactly two complete chairs, one sage and one coral, stand clearly on opposite sides of the bare floor. Two adults remain standing at the threshold and regard the empty room; no other seating or reflection. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "fe65d941fe4a87bb2fe6018ac64e365ad3e7da26e96468cd2654bbc0a78e6dc7",
+    "sheetSha256": "25c10f2630082fd83b2df7d480def7fdeffbc4d1863201e5db6622cb37272905",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "There are two chairs in the room."
   },
   "w-25": {
     "center": [
@@ -3831,6 +4630,176 @@
     ],
     "text": "Do you know her name?"
   },
+  "w-250": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I drink tea every morning.\". Close view on a familiar morning routine: an adult in a dressing gown pours amber tea from a teapot into a cup as low sunrise lights the same breakfast nook. A small weekly tracker nearby repeats the same sunrise-and-teacup icon for every day. A housemate smiles at the ritual. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "21ed0a26129caa29e51248f582f63dac920b7d90313d0affdd37a8467342f946",
+    "sheetSha256": "25c10f2630082fd83b2df7d480def7fdeffbc4d1863201e5db6622cb37272905",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "I drink tea every morning."
+  },
+  "w-251": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Huh, what did you say?\". Crowded produce aisle from behind a speaker who has just said something. Their friend pauses mid-reach and turns back with a slightly puzzled brow, a loose cupped hand near one ear and a questioning look; keep both faces and the noisy surroundings present. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "dc08ea37bf5538b6c0e827bd34b000f2568ad71b6e214a1e2899b8314a32b26d",
+    "sheetSha256": "25c10f2630082fd83b2df7d480def7fdeffbc4d1863201e5db6622cb37272905",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "Huh, what did you say?"
+  },
+  "w-252": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Can you hold my bag?\". Low-angle view in a sunny station foyer. An adult reaches their own bag by its handle toward a companion and glances at them with a quick questioning smile while their other hand fumbles with a shoe lace. Catch the moment before the companion takes the weight. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "45a2722f293bae99566e54587e036c5cf753e3baf90e88898420ceed8efe291f",
+    "sheetSha256": "25c10f2630082fd83b2df7d480def7fdeffbc4d1863201e5db6622cb37272905",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "Can you hold my bag?"
+  },
+  "w-253": {
+    "center": [
+      0.5,
+      0.34
+    ],
+    "direction": "The exact teaching line is \"The woman at the door is my aunt.\". From the middle of a lived-in hallway, frame a smiling older woman standing right at the open front door with road and porch beyond. An adult niece or nephew gestures to her while introducing her to a friend; a small family photo by the door echoes the aunt’s recognisable red glasses. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "1d274ae6fdf1a5a8b05d7c9175d1e858e309217d33ccf57f01c86e2a13b7690f",
+    "sheetSha256": "25c10f2630082fd83b2df7d480def7fdeffbc4d1863201e5db6622cb37272905",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "The woman at the door is my aunt."
+  },
+  "w-254": {
+    "center": [
+      0.5,
+      0.62
+    ],
+    "direction": "The exact teaching line is \"Did you make this yourself?\". On a community craft fair table, focus on a finished hand-thrown blue vase held up by an impressed visitor. The adult maker it is addressed to still has matching blue slip on their apron and fingers, with their own pottery wheel and drying pieces immediately behind. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "c8192bd8749f5171e4f53ea073448e4e74cdc676b724040ba43a1ead790218df",
+    "sheetSha256": "25c10f2630082fd83b2df7d480def7fdeffbc4d1863201e5db6622cb37272905",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "Did you make this yourself?"
+  },
+  "w-255": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I'm working from home today.\". Over a desk corner in a relaxed living room, show an adult checking in on a live work video call with colleagues in an office on the screen. A clipped work ID, headset, notes and laptop are visibly in use while a family flatmate quietly passes behind carrying laundry. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "ec3c478c7c65d95a1088dd0923aaec63ccbeaaafc9f91bd9f1ea1ed80b383603",
+    "sheetSha256": "25c10f2630082fd83b2df7d480def7fdeffbc4d1863201e5db6622cb37272905",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "I'm working from home today."
+  },
+  "w-256": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I'm looking for my keys.\". Tall doorway view of a listener watching an adult methodically empty coat pockets over an entryway bench. The empty hook beside the front door has a key-shaped peg, and one hand has turned a bag inside out; keep the sought keys entirely out of view. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "944baa10ce142670f8f1a099a682b776aa7ff0a22d05d33f83bcae8f9734e4fb",
+    "sheetSha256": "25c10f2630082fd83b2df7d480def7fdeffbc4d1863201e5db6622cb37272905",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "I'm looking for my keys."
+  },
+  "w-257": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"My mom loves this song.\". Family gathering beside a spinning record, with the adult child guiding the viewer’s gaze toward their mother. Mom is visibly delighted by this track, humming with eyes closed and tapping its beat, as her grown child and a second relative share a fond smile. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "67ccfd95b83a444c945548beb36d8d355266dbf4315e87b26090a891200233e3",
+    "sheetSha256": "7147f013110a0aeb7513ec4a056a598b52ebf16f02dd4e407797a5024fd36bc1",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "My mom loves this song."
+  },
+  "w-258": {
+    "center": [
+      0.5,
+      0.58
+    ],
+    "direction": "The exact teaching line is \"I had lunch with a friend.\". Through the wide window of a lunch café at bright midday, catch two friends sharing an easy laugh at the end of a meal, with exactly two used lunch plates, unfinished water glasses and a single bill tray. A quiet settled gesture of putting away a napkin conveys that they have eaten. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "6fe684aefcfcbbb1cba5a7075f7fc776569df1f27e32ef2d406db41f95bc18b4",
+    "sheetSha256": "7147f013110a0aeb7513ec4a056a598b52ebf16f02dd4e407797a5024fd36bc1",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "I had lunch with a friend."
+  },
+  "w-259": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Can you move this chair?\". At rug height in a community hall, a presenter clearly indicates one particular chair blocking an opening and gestures to a nearby free spot. A helpful adult reaches for that chair’s back as the presenter waits for their answer; other seats stay in the background. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "a1cfb6049c08ddc94d93a3d952b9f072fcc4b64ef4523f3681c5db007ede308c",
+    "sheetSha256": "7147f013110a0aeb7513ec4a056a598b52ebf16f02dd4e407797a5024fd36bc1",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "Can you move this chair?"
+  },
   "w-26": {
     "center": [
       0.5,
@@ -3847,6 +4816,176 @@
       416
     ],
     "text": "He was tired yesterday."
+  },
+  "w-260": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"We take the same bus every day.\". Single real morning at a covered stop, with one familiar passenger greeting the driver of bright teal route 42. On the notice board beside them, use one row of five simple calendar boxes with MON TUE WED THU FRI headings and one tiny teal bus pictogram per box, always the same. Make '42' on the one full-size bus readable. No insets or multiple times of day; all detail fits the same continuous frame. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "88b9d886789dfa51f0afe67160b2894e00f52e09e3cca8bac200074184440a5a",
+    "sheetSha256": "2d5990ff1cd7cba36bd36743f4dd3a84fb8f93e253bfc8d5fca0a1741d1b51e5",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "We take the same bus every day."
+  },
+  "w-261": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"She has a new job.\". At a real workplace entrance, show an adult woman receiving her fresh staff lanyard and meeting a smiling new supervisor for the first time. Her coat or bag is still on, upright excitement and a tentative first handshake distinguish starting the new job from ordinary work. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "2b75ca6836095aa8a9b976049fa15cb80c09e9c33ba2e4492e42cc0884ce3e23",
+    "sheetSha256": "7147f013110a0aeb7513ec4a056a598b52ebf16f02dd4e407797a5024fd36bc1",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "She has a new job."
+  },
+  "w-262": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Are you free tonight?\". Early evening at a café exit, one adult shows a friend two tickets whose simple design uses a moon-and-music icon and a small evening clock, then asks with open brows. In the window behind them, the rising twilight shows the proposed outing is tonight. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "cb141f06a7295b8dca41715d5af4142ac2ce8bf9e2844639d135606f7fc08360",
+    "sheetSha256": "7147f013110a0aeb7513ec4a056a598b52ebf16f02dd4e407797a5024fd36bc1",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "Are you free tonight?"
+  },
+  "w-263": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"We went to the beach yesterday.\". At a rainy breakfast table today, two adults scroll to show a friend yesterday’s most recent photo. Make the phone photograph large enough to read: the very same pair on a sunny sandy beach, with sea, coloured parasol and wet sandals now drying by the door. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "fbcb5df8d44670cd60e14cf612fa4dddd8de330a67c3ae67655bd0b7019e2e21",
+    "sheetSha256": "7147f013110a0aeb7513ec4a056a598b52ebf16f02dd4e407797a5024fd36bc1",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "We went to the beach yesterday."
+  },
+  "w-264": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"My son is six years old.\". At a warm birthday gathering, a dad introduces his young son to an adult guest, one protective hand on the boy’s shoulder. Make the boy look about six and use a single clear numeral-six candle on his cake, with no other candles or numbers. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "a62210aef72a3fa4ef49225328f734058005113a26cdb2dfab57bb45957253c6",
+    "sheetSha256": "7147f013110a0aeb7513ec4a056a598b52ebf16f02dd4e407797a5024fd36bc1",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "My son is six years old."
+  },
+  "w-265": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"This is the best seat in the room.\". A theatre usher proudly indicates the centred, comfortable front armchair with the only perfectly clear view of the stage. In a generous wide frame, other visible seats have oblique sightlines or are partly blocked by columns, and only the indicated chair sits on the direct axis. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "27731e6c9dd5f6eccb4410f68c0129a9ec2c7269f211df588caa25375d29e2a0",
+    "sheetSha256": "7147f013110a0aeb7513ec4a056a598b52ebf16f02dd4e407797a5024fd36bc1",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "This is the best seat in the room."
+  },
+  "w-266": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I saw your sister yesterday.\". At a morning café table, a speaker points to the listener’s family photo showing two similar-looking adult siblings. Frame a small warm visual flashback above the speaker’s shoulder of them unexpectedly recognising and waving to the other sister outside the bakery the previous evening. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "27ec885e45b6ad62f40a7b51d6c6b6cba2954b8b13b3530d0c66060db5e58cd5",
+    "sheetSha256": "b17040ad1d8789cde63f7b3cb44fe2c65de372097f58bae43fb383c2ccf1eef9",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "I saw your sister yesterday."
+  },
+  "w-267": {
+    "center": [
+      0.5,
+      0.6
+    ],
+    "direction": "The exact teaching line is \"She found her keys under the bed.\". From floor level beneath a bed, catch a woman on her knees reaching toward a clear metal keyring on the boards directly under the mattress. Her eyes brighten with relief at the discovery; a partner with a small flashlight kneels by the opposite side. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "729abe9fc1b6c003f85ece69653255a129e9402fcf8b9ed3862d4950541738fd",
+    "sheetSha256": "b17040ad1d8789cde63f7b3cb44fe2c65de372097f58bae43fb383c2ccf1eef9",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "She found her keys under the bed."
+  },
+  "w-268": {
+    "center": [
+      0.5,
+      0.59
+    ],
+    "direction": "The exact teaching line is \"That's a pretty dress.\". Eye-level at a sunny courtyard gathering, an adult warmly compliments their friend’s flowing patterned dress. Show the full silhouette of that dress, with the smiling friend lifting its hem slightly at one side and the speaker’s open hand naturally indicating the fabric. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "03a389300c6cd2a01f0ffe876c8d5ec2b120fdf728d614692bcae8b61d638d0e",
+    "sheetSha256": "b17040ad1d8789cde63f7b3cb44fe2c65de372097f58bae43fb383c2ccf1eef9",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "That's a pretty dress."
+  },
+  "w-269": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Are you ready to go?\". From outside an open lift holding travel bags, a patient adult with one hand at the door asks a friend who has nearly finished fastening a coat. Their expectant smile and pointed glance at the last button invite a yes or no. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "caecb189e175f279d23073d5af4a77bd42b6d27bbb0bc49f1d79184896bc44ec",
+    "sheetSha256": "b17040ad1d8789cde63f7b3cb44fe2c65de372097f58bae43fb383c2ccf1eef9",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "Are you ready to go?"
   },
   "w-27": {
     "center": [
@@ -3865,6 +5004,176 @@
     ],
     "text": "This tea is not hot."
   },
+  "w-270": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I heard a loud noise.\". A calm home conversation breaks as a dropped metal pan bounces visibly on kitchen tile in the background. The nearest adult visibly startles, turns toward the sound and puts a hand to their ear while their wide-eyed companion looks toward the same source. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "1326f5184d0e0035a2151782914e18ed4a981e580dfae94697bf799dbe8ea17f",
+    "sheetSha256": "b17040ad1d8789cde63f7b3cb44fe2c65de372097f58bae43fb383c2ccf1eef9",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "I heard a loud noise."
+  },
+  "w-271": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"We spent the whole day outside.\". Single wide camera take at dusk, outdoors in a lived-in riverside campsite. Two adults dusty from hiking relax outside under an open sky. A physical adventure diary lies propped open in the foreground with exactly two taped small photos of the same pair outdoors at dawn and in full afternoon sun, while the same adults at a campfire now see twilight behind them. One contiguous natural shot; no panel divisions or split screens. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "71d37613678bbcf32bba733b67cf3bf30708e00307d8ce2b3d12d1ec5198a97e",
+    "sheetSha256": "2d5990ff1cd7cba36bd36743f4dd3a84fb8f93e253bfc8d5fca0a1741d1b51e5",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "We spent the whole day outside."
+  },
+  "w-272": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Have you seen my bag?\". From the viewpoint of a museum cloakroom attendant, an adult with a worried brow holds up an old phone photo of their distinctive checked bag and asks about it while looking back toward the coat area. The distinctive bag itself stays absent. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "ee0431d0a3c84c2b88d47923ad0b8b095958542f03c094fc5657978e0b41b81e",
+    "sheetSha256": "b17040ad1d8789cde63f7b3cb44fe2c65de372097f58bae43fb383c2ccf1eef9",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "Have you seen my bag?"
+  },
+  "w-273": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"We often cook dinner together.\". At a lively home stove and cutting board, one adult stirs a dinner pot while the other chops vegetables, their easy coordination and shared smiles suggesting an ordinary routine. A small cluster of earlier photos of both cooking other meals reinforces that it happens often. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "05ebe400e1f3169f61e3c3bbc5a9247e5c0533e8a3b6eb04eda3115be23d61db",
+    "sheetSha256": "b17040ad1d8789cde63f7b3cb44fe2c65de372097f58bae43fb383c2ccf1eef9",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "We often cook dinner together."
+  },
+  "w-274": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Fuck, I missed the bus!\". Low perspective beside a bus-stop marker: an adult arrives at a run to find the bus already pulling away, its closed doors and receding tail lights clearly visible. The stationary passenger throws an open palm up in sharp frustration and reddened disbelief; no written expletives or speech bubbles. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "5998798df1df0cca3a2ce349b022f224c8c5ccdeec755a737c82b6f0aa185f31",
+    "sheetSha256": "b17040ad1d8789cde63f7b3cb44fe2c65de372097f58bae43fb383c2ccf1eef9",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "Fuck, I missed the bus!"
+  },
+  "w-275": {
+    "center": [
+      0.5,
+      0.63
+    ],
+    "direction": "The exact teaching line is \"Can you wait a minute?\". At eye level in a neighbourhood workshop doorway, a person already on the way out politely asks their waiting companion for a brief pause, holding one finger up as they tie the last shoe lace. A desk timer in clear view shows one minute if legible. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "4f74722f9ca35786531511239a3152e7aed48b88d9a932aa540448659852e0d3",
+    "sheetSha256": "3a58ffa153887c0a79336d2f2d4b2bf23ce49b38a76eab81e08774d73890f3f3",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "Can you wait a minute?"
+  },
+  "w-276": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Two men are waiting outside.\". Inside a community hall looking out through the main doorway, frame exactly two adult men on the outside pavement quietly waiting at opposite sides of the entrance. One checks his watch and the other holds an appointment envelope. Keep the outer kerb, light and threshold clear and the scene free of other men. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "c04d1fe03d7bc8a989639bdc749dae7417e609feb5536058aabbfeb4760e118e",
+    "sheetSha256": "3a58ffa153887c0a79336d2f2d4b2bf23ce49b38a76eab81e08774d73890f3f3",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "Two men are waiting outside."
+  },
+  "w-277": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"My head hurts today.\". Natural close-up at a kitchen breakfast table. A visibly uncomfortable adult presses both fingertips to their temples, eyes narrowed against the bright morning light, while a housemate puts down a water glass and checks on them. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "6871799815af1d38e2e999e74058016bae4800b80f610e1fe19e6c88cc6cf05f",
+    "sheetSha256": "3a58ffa153887c0a79336d2f2d4b2bf23ce49b38a76eab81e08774d73890f3f3",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "My head hurts today."
+  },
+  "w-278": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"What is the matter?\". At a library bench, a caring adult stops, bends a little to join their friend’s gaze and asks with a soft open hand. The friend is visibly upset by a torn envelope and its contents, which stay out of view; prioritise the concerned question and listening. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "26e3ceb3e5aacb95835f098acf44b964ed13586aeef55a58c6f53363d84ff6ee",
+    "sheetSha256": "3a58ffa153887c0a79336d2f2d4b2bf23ce49b38a76eab81e08774d73890f3f3",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "What is the matter?"
+  },
+  "w-279": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I knew the answer.\". At an adult quiz night just after the answer is revealed, one contestant lights up with quiet vindication and turns over their earlier response card. Give the same unmistakable answer pictogram on the card and on the quizmaster’s reveal board, with the teammate’s delighted reaction in view. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "c2e2460fd74e1eb4b7d4d767a13617c157b4fed10215b6f04beafc5804229eea",
+    "sheetSha256": "3a58ffa153887c0a79336d2f2d4b2bf23ce49b38a76eab81e08774d73890f3f3",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "I knew the answer."
+  },
   "w-28": {
     "center": [
       0.5,
@@ -3881,6 +5190,176 @@
       834
     ],
     "text": "I can swim."
+  },
+  "w-280": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Excuse me, where is the station?\". A traveller with a rolling suitcase politely catches a local’s attention near a city junction, with a simple train pictogram marked on their map. At the edge of the frame, show the station entrance or platform canopy that the local is about to indicate. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "7d4cf07d1daca0dbb56224a924e150521d773281f433ac5c3c1b976816905eea",
+    "sheetSha256": "3a58ffa153887c0a79336d2f2d4b2bf23ce49b38a76eab81e08774d73890f3f3",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "Excuse me, where is the station?"
+  },
+  "w-281": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"How many books do you have?\". In a home library, a curious visitor looks up from counting on fingers to ask the shelf’s owner. Wide shelving reveals many books belonging to that one adult; the owner considers the spread of shelves before answering. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "c45eaaa590bc504f17fbb575f9a3edcb62456e94409a20831fc3b7c4b870eadf",
+    "sheetSha256": "3a58ffa153887c0a79336d2f2d4b2bf23ce49b38a76eab81e08774d73890f3f3",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "How many books do you have?"
+  },
+  "w-282": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"That's a good idea.\". From a low angle at a community garden bench, a person proposes a practical design by rotating their sketch of a raised bed toward their friend. The listener’s brows lift in surprised approval and they clearly point to the clever detail on the page, with the actual worksite behind. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "38a496e071281fdc7b82fd3a5dc5a18ba45fcb6e539b3e7ffd8cdf77ebc1fa0f",
+    "sheetSha256": "3a58ffa153887c0a79336d2f2d4b2bf23ce49b38a76eab81e08774d73890f3f3",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "That's a good idea."
+  },
+  "w-283": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I drink tea without sugar.\". Over the tea tray, show an adult drinking from a cup after politely waving away the other person’s offered sugar spoon. The visibly white granules remain in their open bowl and spoon, well away from the tea; keep the teapot and the drinker’s approving reaction in frame. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "50859e2cffcb062efc9fdfd6961e4965ac56437c7f9d48c637d0fc38018775cf",
+    "sheetSha256": "3a58ffa153887c0a79336d2f2d4b2bf23ce49b38a76eab81e08774d73890f3f3",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "I drink tea without sugar."
+  },
+  "w-284": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Do you play tennis?\". At the gate of a damp outdoor tennis court, an outgoing Black woman in her forties offers a spare tennis racket by the handle to a hesitant new neighbour; the green net, white court lines and can of yellow balls clearly establish tennis. View from the invited player's shoulder. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "289a7e1d7af5525e0e207d9001471e4ff6a148b4ad67e9f38cd57ad06a50f7f4",
+    "sheetSha256": "0d4a3eea4e09e73601a049e52034748e7c78bfa8e23eaa4af480b77cca9f1422",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "Do you play tennis?"
+  },
+  "w-285": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"My family lives near the sea.\". From the kitchen table of a modest coastal terraced home, a teenager and both parents look through their open French doors at the unmistakable surf metres from the small garden. Framed household photos and slippers show they live there, not merely visit. Loving, ordinary morning. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "4d2d2e464a790900cda8a15a2e2cfb361204ef5e0f00bfda1db3cc5fbd212f10",
+    "sheetSha256": "0d4a3eea4e09e73601a049e52034748e7c78bfa8e23eaa4af480b77cca9f1422",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "My family lives near the sea."
+  },
+  "w-286": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Let's meet at the station.\". Single partly over-the-shoulder angle on a Black adult in their living room actively proposing a meeting via a video call. A live friend is present only as a single large phone video-call face. On the table the caller points to the train-station pictogram on a small local paper map. Let the calling hand, map location and friend's response be legible. Put no person physically across from the caller. Soft candlelit home and meaningful eye contact with the phone. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "5c41b5d9ce549da9f4456deac3a605ad850cf0c8d5758cb2515a5387703f53da",
+    "sheetSha256": "2d5990ff1cd7cba36bd36743f4dd3a84fb8f93e253bfc8d5fca0a1741d1b51e5",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "Let's meet at the station."
+  },
+  "w-287": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Most people like sunny days.\". From a public square balcony, a broad mix of adults relax and smile in a rich shaft of sunlight, faces up or sleeves rolled, while one person prefers shade by a tree. The large sunny majority and small shaded minority communicate most. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "d86607fc60ad42820f5751b199163fb0ac6b637875445b7f0312f926c4cd6b80",
+    "sheetSha256": "0d4a3eea4e09e73601a049e52034748e7c78bfa8e23eaa4af480b77cca9f1422",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "Most people like sunny days."
+  },
+  "w-288": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I run in the park on Sundays.\". One continuous park scene on a bright clear day. An older woman is midstride actually running on the path past a friend cheering beside a simple notice board. The notice board has a clear feet icon and exactly one correctly spelled large English word ‘SUNDAY’, all six letters, at the top. Keep the face and the word away from all edges. Show trees, park benches, path, and active running shoes. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "8ebe4d47020b91091405acd98e7e0a962055970c6093f6e32d2deac9dfab1f60",
+    "sheetSha256": "2d5990ff1cd7cba36bd36743f4dd3a84fb8f93e253bfc8d5fca0a1741d1b51e5",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "I run in the park on Sundays."
+  },
+  "w-289": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Can you watch the baby while I cook?\". Inside a family kitchen, a father in a flour-dusted apron pauses midway through chopping vegetables to ask the seated aunt to keep an eye on an awake smiling baby securely seated in a high chair. She lowers her own book and gives the baby immediate eye contact. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "72831211a5474e104cf672092c32119d211330d8268d36f3f5e1c512e5d14e5f",
+    "sheetSha256": "0d4a3eea4e09e73601a049e52034748e7c78bfa8e23eaa4af480b77cca9f1422",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "Can you watch the baby while I cook?"
   },
   "w-29": {
     "center": [
@@ -3899,6 +5378,176 @@
     ],
     "text": "They are ready to leave."
   },
+  "w-290": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"He lives here with his wife.\". At the doorway of a comfortably lived-in flat, a husband and wife in slippers welcome their new neighbour into the home they share. Frame their warmly linked posture and both wedding bands naturally on a tea tray and doorframe, with their wedding photo visible on a nearby shelf. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "4926d1cc3cebb2991a0da19b4a39d234d086db478b0ef5fa29638fc0ffac0140",
+    "sheetSha256": "0d4a3eea4e09e73601a049e52034748e7c78bfa8e23eaa4af480b77cca9f1422",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "He lives here with his wife."
+  },
+  "w-291": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"We go swimming once a week.\". View from the pool bench as a woman with a prosthetic leg and her friend pull on swim caps for their weekly dip. One friend's phone calendar shows four rows and a single blue swimming pictogram per row in the same column. Keep the tile pool, swimmers and one-a-week pattern prominent. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "eeff2a17ab442061693d17e72d7806d0ad2c285ac58c4890271c4fac3cf26cdf",
+    "sheetSha256": "0d4a3eea4e09e73601a049e52034748e7c78bfa8e23eaa4af480b77cca9f1422",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "We go swimming once a week."
+  },
+  "w-292": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I live near the station.\". Over-the-shoulder along a row of modest houses, a man holding groceries and keys opens the front door to his own home as a commuter points at the nearby railway station, plainly visible across the short sidewalk. Show both the doorway and a train by its platforms in a single geography. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "0d55dfae73c0158cf8e3d143fc711f090889aeee0df993749e509199f915b883",
+    "sheetSha256": "0d4a3eea4e09e73601a049e52034748e7c78bfa8e23eaa4af480b77cca9f1422",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "I live near the station."
+  },
+  "w-293": {
+    "center": [
+      0.5,
+      0.65
+    ],
+    "direction": "The exact teaching line is \"Somebody left a bag here.\". At closing time in a ceramics studio, a staff member stops beside a bench where a single obviously forgotten canvas bag sits alone. She points it out to a colleague with a puzzled look. Back-to-back stools are empty and the final visitors are already visible outside the glass door. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "e1331ea8e1c698401c7cc66fc25c34a88ebcbea3c6ebc4af03f0f393814af9e2",
+    "sheetSha256": "03bebd358ab69b1e27db2a49d2299d9a6b749e50dc21a613a6c7988906b1ec63",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "Somebody left a bag here."
+  },
+  "w-294": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Everybody knows this song.\". At an unpretentious family get-together, someone hits one key on an old upright piano and people of different ages are already singing along, laughing in astonishment at the shared memory. Give five recognisably different faces, open mouths and natural musical gestures. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "91d3d05b4f3121120cf2bd94ded1f974e77eaf2b95adfc4e9d76f0d5abc9ec1c",
+    "sheetSha256": "03bebd358ab69b1e27db2a49d2299d9a6b749e50dc21a613a6c7988906b1ec63",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "Everybody knows this song."
+  },
+  "w-295": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I used your pen yesterday.\". At a shared studio desk at bright midday, a woman hands back a distinct green fountain pen after having used it the day before. A brief, achromatic memory within an unobtrusive mirror-like upper background shows her using the same pen at that desk in yesterday's light. Avoid turning the desk into a side-by-side comic panel. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "7d3fc0b03fb60600e0821931dd19a7215b7aa4f4c363007fb9b2879432beae19",
+    "sheetSha256": "03bebd358ab69b1e27db2a49d2299d9a6b749e50dc21a613a6c7988906b1ec63",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "I used your pen yesterday."
+  },
+  "w-296": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Can I use your phone?\". On a rural station platform, an adult with a dark, expired-battery screen politely holds their free palm up to a woman who clearly owns a different, working smartphone. Their eye contact, the distance between the hands and her still-held phone capture the request before any handover. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "842b9890c0a2409530028a332d709c6a985e85e96fe6dcde00178011738d27b4",
+    "sheetSha256": "03bebd358ab69b1e27db2a49d2299d9a6b749e50dc21a613a6c7988906b1ec63",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "Can I use your phone?"
+  },
+  "w-297": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I made this cake myself.\". Open domestic kitchen with an amused adult proudly offering a deliberately handmade-looking, slightly lopsided iced cake. A trace of flour on their apron, an emptied but messy mixing bowl and their sole set of baking tools establish who made it. Relatives respond with impressed smiles from the table. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "e58c5a90cea0ae05d55bcc972abda93e9661e7d606ea50a43ba1c12f42073d0d",
+    "sheetSha256": "03bebd358ab69b1e27db2a49d2299d9a6b749e50dc21a613a6c7988906b1ec63",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "I made this cake myself."
+  },
+  "w-298": {
+    "center": [
+      0.5,
+      0.68
+    ],
+    "direction": "The exact teaching line is \"She took my bag by mistake.\". At a visitor-centre cloakroom, a woman looking back in surprise lifts the storyteller's navy tote with a bright yellow patch; the identical tote she actually owns with a bright blue patch remains on the adjacent hook. The storyteller points to their yellow one; neither is angry. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "3710cdda7b41d3f06b09a234ad243ea75df87fb90c938460bed59244ca9cd156",
+    "sheetSha256": "03bebd358ab69b1e27db2a49d2299d9a6b749e50dc21a613a6c7988906b1ec63",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "She took my bag by mistake."
+  },
+  "w-299": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Have you had lunch yet?\". A colleague asks an adult whether lunch has already happened, indicating two food boxes and the empty chair beside her at a courtyard table. The second adult arrives carrying a closed packed-lunch bag and visibly considers the invitation. Sunny midday, close eye contact. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "bf913dd1e55110e57f90918956c59950cf58dd65668a8c1d60a3912238657049",
+    "sheetSha256": "03bebd358ab69b1e27db2a49d2299d9a6b749e50dc21a613a6c7988906b1ec63",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "Have you had lunch yet?"
+  },
   "w-30": {
     "center": [
       0.5,
@@ -3915,6 +5564,176 @@
       1252
     ],
     "text": "All my friends are here."
+  },
+  "w-300": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"The film will start at eight.\". Outside the closed wooden auditorium doors of a neighbourhood cinema, a pair of adults with popcorn wait and one points out a decorative clock beside the entrance, hands showing exactly eight o'clock (minute straight up and short hour toward eight). Show doors just about to open and a film poster with no wording. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "d72cdcc2e223b4c31347b1f0b8f52c5d679b45432b77a3ac6d4f6b1d4b68ac67",
+    "sheetSha256": "03bebd358ab69b1e27db2a49d2299d9a6b749e50dc21a613a6c7988906b1ec63",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "The film will start at eight."
+  },
+  "w-301": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"She called me last night.\". In early morning, a man at breakfast shows a friend the last night's call from a woman on his phone. It displays her face avatar beside a single received-call icon and an unmistakable large crescent-moon indicator. A blue window reflection can suggest night; the narrative foreground is his breakfast table. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "13de9415a2ecda5732eb440766e057b9f69956c63278e8d983c41ccc889a8c4d",
+    "sheetSha256": "03bebd358ab69b1e27db2a49d2299d9a6b749e50dc21a613a6c7988906b1ec63",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "She called me last night."
+  },
+  "w-302": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"He loved trains as a kid.\". An older man holds up a photo of his joyful childhood self hugging a handmade steam train model beside a railway platform. His companion spots the exact worn model still on the shelf behind him. Stage a close side view with the old photo legible, and keep the adult visibly different from the child. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "2bec19b30c37c95bf24a54b3d144722fd0b595bd6ac34cee3590184a19cf1577",
+    "sheetSha256": "e4741b193e7633e6a01007e55259e96641369dcd0338059a5c49d875a8e72adb",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "He loved trains as a kid."
+  },
+  "w-303": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"We're leaving tomorrow.\". Two adult housemates pack for a trip in a lived-in bedroom on a sunny evening. At eye level, frame an open suitcase and a paper calendar with two adjacent marked squares: today has a small mark, and a bright departure suitcase or train icon appears only in the next square. Keep the household still at home. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "f3563093dc291dc5634a3558f7d70a136a1af9dbe42d3141d613da0d3a4999ba",
+    "sheetSha256": "e4741b193e7633e6a01007e55259e96641369dcd0338059a5c49d875a8e72adb",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "We're leaving tomorrow."
+  },
+  "w-304": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I'm happy to see you.\". At a residential doorstep just after rain, a middle-aged woman opens the front door and lights up as she recognises her friend, who mirrors the warmth and reaches out to hug her. Use soft warm interior tungsten against blue damp evening. The scene should read as delight at seeing the specific person. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "854b7d53e2c81d6f27ec1934561f57e5825b30eed12cb81c0c84be9cdae965d0",
+    "sheetSha256": "e4741b193e7633e6a01007e55259e96641369dcd0338059a5c49d875a8e72adb",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "I'm happy to see you."
+  },
+  "w-305": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"She walks to school every day.\". On a residential pavement, a schoolgirl in a practical coat and backpack walks beside her grandmother to the unmistakable nearby school gate. A recurring weekday walk is suggested by the lollipop crossing guard greeting her by a familiar wave and by her easy stride. Show foot travel and destination together. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "aff1482d07b38139eefd20e157af0ee9f2a678b4c1d71d1f1c140b08a4a2abd6",
+    "sheetSha256": "e4741b193e7633e6a01007e55259e96641369dcd0338059a5c49d875a8e72adb",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "She walks to school every day."
+  },
+  "w-306": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"We have a problem with the car.\". Morning in a small shared driveway. A young man turns the key while the car stays parked with the bonnet raised; his partner peers into the engine bay, surprised and worried. Keep driver, open bonnet, real car and interaction visible. No smoke, flames or damage. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "abac0551c2cc28e669a1b3979a138dbf170fb0a3075e97c5f2d958cdb3f19a26",
+    "sheetSha256": "e4741b193e7633e6a01007e55259e96641369dcd0338059a5c49d875a8e72adb",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "We have a problem with the car."
+  },
+  "w-307": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"We watch the news every evening.\". A couple's regular evening ritual in a warm sitting room: they settle with mugs on the same sofa while a television shows a composed news presenter and a weather-sized inset map. Outside the windows last light fades. Use oblique near-table camera with blue screen glow and attentive expressions. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "4d37469ce4327f4749be0045e670733067a361b97a374a381a18a097f81b8da7",
+    "sheetSha256": "e4741b193e7633e6a01007e55259e96641369dcd0338059a5c49d875a8e72adb",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "We watch the news every evening."
+  },
+  "w-308": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Can you bring me a towel?\". In a bright kitchen after washing dishes, a woman holds up dripping hands and asks her partner to bring the folded dry towel from a shelf behind him. The partner is just reaching for its corner. Make wet hands, dry cloth texture and line of gaze all visible. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "d572b6cfbbb3540fc7011c64e513daeb2f4b67e927888cee085baaa98316ad66",
+    "sheetSha256": "e4741b193e7633e6a01007e55259e96641369dcd0338059a5c49d875a8e72adb",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "Can you bring me a towel?"
+  },
+  "w-309": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"It's fucking cold outside.\". City bus stop just before sunrise in harsh winter cold. An older adult wrapped in scarf and coat has strong visible breath, tense shoulders and blue-red cheeks; her companion presses gloved hands together. Icy railings and a few falling flakes emphasise the intensity. No printed profanity or comic symbols. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "bf42cd8fde14fbc046bdf2f57b2ba7dc6c5fddac9baccc0ed7c2b211ec3d8fd0",
+    "sheetSha256": "e4741b193e7633e6a01007e55259e96641369dcd0338059a5c49d875a8e72adb",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "It's fucking cold outside."
   },
   "w-31": {
     "center": [
@@ -3933,6 +5752,346 @@
     ],
     "text": "I live with my parents."
   },
+  "w-310": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I actually live in Leeds.\". At a station information board, a traveller points to the single large correctly spelled 'LEEDS' location marker, gently correcting a friend whose finger lands on a separate unnamed marker. Add a strip of small everyday doorstep photos clipped to the traveller's bag to imply residence, with a lightly amused correction rather than staged pointing. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "e0e22cef9ec62fa965828a3aeb615684bf0130a01098519565f0f74ac73196f2",
+    "sheetSha256": "e4741b193e7633e6a01007e55259e96641369dcd0338059a5c49d875a8e72adb",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "I actually live in Leeds."
+  },
+  "w-311": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"She started her own business.\". A new independent bicycle-repair stall opens at a neighbourhood market. A woman owner in a grease-marked apron nervously raises the shutter and hands a fixed bike to her first paying customer, with her own keys and a fresh blank chalkboard; a friend cheers from outside. Morning skylight. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "f0bb4d972bd1dfa781b6ea29c2cee1c107de7e4d21eb5186fe9499408389b787",
+    "sheetSha256": "53ffe8ee3a4328c92620cce148887514f2de5edfeebcdb3a01546cffbbaba9c5",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "She started her own business."
+  },
+  "w-312": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"He says the shop is closed.\". In front of a little bakery at blue hour, a man looking through the clearly shuttered glass turns back and explains to his friend in an apologetic gesture. Behind his shoulder the latch is closed and one clean door sign says CLOSED in large type. Focus on him relaying the fact. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "d3ce91672e7deaa0da62f1cd89bcdbf96ec4a21a970388ee43d638841837ee2c",
+    "sheetSha256": "53ffe8ee3a4328c92620cce148887514f2de5edfeebcdb3a01546cffbbaba9c5",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "He says the shop is closed."
+  },
+  "w-313": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I hope you feel better soon.\". At a friend's bedroom doorway, a visitor offers soup and a small bundle of flowers to an unwell adult with a blanket and a thermometer nearby. Warm caring eye contact and the recipient's slightly tired but grateful expression. Frame a friendly wish rather than medical treatment. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "dfdafbbece0c988fe3633589bcf93a122e26f09edd82759f94800e23fdfccba8",
+    "sheetSha256": "53ffe8ee3a4328c92620cce148887514f2de5edfeebcdb3a01546cffbbaba9c5",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "I hope you feel better soon."
+  },
+  "w-314": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Can you open the window?\". At an art workshop midmorning, a potter with both hands visibly coated in clay turns to ask a friend to open the closed sash window. Head tilt and eye lines point there, and the friend's clean hand is just about to touch the latch. Keep sash fully closed at this moment. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "3821a30933f870abe8c91f61fcce0bfd4ea49247e1bf6b6d4c01e4a6ee235eba",
+    "sheetSha256": "53ffe8ee3a4328c92620cce148887514f2de5edfeebcdb3a01546cffbbaba9c5",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "Can you open the window?"
+  },
+  "w-315": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I've already had lunch.\". Two shift workers at a garden centre break table, one offering to split a sandwich while the other replies with a relaxed smile and shows the open, empty lunch box with crumbs sitting in front of them. Bright midafternoon reflections and hands tell the reply. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "5effbc34943254bc01f8c12ffd1adf35cf0204c188ae957511d3f1cb5384b5a2",
+    "sheetSha256": "53ffe8ee3a4328c92620cce148887514f2de5edfeebcdb3a01546cffbbaba9c5",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "I've already had lunch."
+  },
+  "w-316": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I've lived here since May.\". In an entryway at dusk, a resident shows a neighbour a small photograph of them carrying a moving box through this very door, mounted beneath a clearly readable MAY on a simple paper calendar. Current coats, keys and slippers show the resident still lives there. One composition, with photograph prominent. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "52fee85d268c49b5afba76b76239ca97b5faf1bfb6b69f9fe96dd92666b43e3f",
+    "sheetSha256": "53ffe8ee3a4328c92620cce148887514f2de5edfeebcdb3a01546cffbbaba9c5",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "I've lived here since May."
+  },
+  "w-317": {
+    "center": [
+      0.5,
+      0.59
+    ],
+    "direction": "The exact teaching line is \"This soup looks good.\". At an autumn market café a seated customer smiles, eyes fixed appetitively on a fresh bowl of tomato soup being set in front of them. Use a visible swirl of cream, a spoon still set beside the bowl and tangible steam. Natural server and a close table-height angle. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "32b1d0cefe9f99d561572478fc91dd6deac9de05cc5a16ed4ce8cab5692c4d85",
+    "sheetSha256": "53ffe8ee3a4328c92620cce148887514f2de5edfeebcdb3a01546cffbbaba9c5",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "This soup looks good."
+  },
+  "w-318": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Can I sit next to you?\". On a busy commuter train, a standing passenger asks a seated older adult about the empty seat directly alongside them. Frame the seat between their eye lines and a courteous open hand. Model real train geometry, with occupied rows softly focused in depth. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "5e3f235d426ce8f52aeebb36ec30b315c0300896c3b9ca19e4cbf35002596e48",
+    "sheetSha256": "53ffe8ee3a4328c92620cce148887514f2de5edfeebcdb3a01546cffbbaba9c5",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "Can I sit next to you?"
+  },
+  "w-319": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"What was the cause of the delay?\". A calm passenger at a ferry information desk points to a simple delayed sailing on the departure screen and asks the staff member for an explanation. Staff member holds a radio and gestures toward a darkened harbour; don't resolve cause in the image. One clear ‘DELAYED’ indicator suffices. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "4962115ffdf54ed18e1fa9cfa6c98a71587e7602f68d92ab28ccf1fe8c878fe0",
+    "sheetSha256": "53ffe8ee3a4328c92620cce148887514f2de5edfeebcdb3a01546cffbbaba9c5",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "What was the cause of the delay?"
+  },
+  "w-320": {
+    "center": [
+      0.5,
+      0.57
+    ],
+    "direction": "The exact teaching line is \"She lives alone.\". View across a modest one-bedroom flat at dusk as a woman happily settles at her own table set for exactly one, with one coat and one hook in view. Through the window a passing neighbour waves and she waves back. Show the peaceful routine of living alone; avoid implying loneliness. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "c637a69d7efe9ae1846b4e51e38e50d48d3eaad4ec7427ec21e29c89e5d03d59",
+    "sheetSha256": "882126353efe1fb8cec2f8d8bdcc3627650b898cac16a3c8403e05c331ae0710",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "She lives alone."
+  },
+  "w-321": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"That question was hard.\". Just after a pub quiz, two adults regroup over their answer sheet with one conspicuously blank answer line and a single large question mark on the host's board in the background. One adult gives an unsure grimace and rubs their temple, the other responds with understanding. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "a5ec141b1b35e252ca0d9461ac01a8aa7161bfe0d7e0f33adce7c5826bab32f2",
+    "sheetSha256": "882126353efe1fb8cec2f8d8bdcc3627650b898cac16a3c8403e05c331ae0710",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "That question was hard."
+  },
+  "w-322": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"He wants to go home.\". At a relentlessly busy family gathering, an overwhelmed schoolboy already has his coat and favourite backpack on. He tugs his caregiver's sleeve and looks to the quiet exit where she has her house keys. Crowded conversation and warm noise visually contrast with his clear wish to leave. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "22921ed9b4a8a96c48b7f141d95b1778f64e64dd9027b46e55f111b8bcbedb48",
+    "sheetSha256": "882126353efe1fb8cec2f8d8bdcc3627650b898cac16a3c8403e05c331ae0710",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "He wants to go home."
+  },
+  "w-323": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Put your stuff on the chair.\". In a modest coatroom, a busy host points precisely to an empty chair beside a table and helps a guest carry a bulky tote, coat and scarf. Capture the guest beginning to lower the items onto the seat rather than a tabletop or the floor. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "154f590bbda3558c7d66de7c94688357bbbb2218f5a54fd6af83675a783709bb",
+    "sheetSha256": "882126353efe1fb8cec2f8d8bdcc3627650b898cac16a3c8403e05c331ae0710",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "Put your stuff on the chair."
+  },
+  "w-324": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Turn right at the lights.\". Dashboard-level close side view of a passenger guiding the driver at the illuminated traffic signals, pointing toward the branch road visibly bending to the driver's right. Put right-pointing signal arrow and the right-turning lane in the same perspective, with left/right unmistakable, and both buckled adults in the foreground. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "bcdcdb5bae5267f6231c0cca05c16021eaaa0c3c98087b6ac6a253c1dd1607e5",
+    "sheetSha256": "882126353efe1fb8cec2f8d8bdcc3627650b898cac16a3c8403e05c331ae0710",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "Turn right at the lights."
+  },
+  "w-325": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"We're staying for three days.\". At a tiny guesthouse reception, visiting adults check in with the smiling manager and indicate exactly three adjacent blue calendar squares marked as days for the stay. Angle from over the manager's shoulder so her pencil and the three clear squares share the foreground. Warm afternoon welcome. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "37bc00216ccd9af367de1ef1fd96c18fa07ef61ed515c167af756b6fefd50323",
+    "sheetSha256": "882126353efe1fb8cec2f8d8bdcc3627650b898cac16a3c8403e05c331ae0710",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "We're staying for three days."
+  },
+  "w-326": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"My friends are coming over tonight.\". At a flat's dining room at blue hour, the excited host sets out snacks and extra glasses for friends. A large enough phone in their free hand shows a casual photo sent by a smiling trio and a simple moon with clock icon. Empty guest seats and the host’s untouched snacks establish that the group is still coming. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "7b9094e645e4deeac97f1aa580a3e5d1f589ea10073f0c40cd4caecc314c133b",
+    "sheetSha256": "882126353efe1fb8cec2f8d8bdcc3627650b898cac16a3c8403e05c331ae0710",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "My friends are coming over tonight."
+  },
+  "w-327": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"The shop is open until six.\". Outside a small greengrocer in late afternoon, an adult welcomes one last customer while pointing up at a clear notice with one unambiguous closing time ‘6 PM’. The shop doors are open, vegetable crates still out and there is no contradictory signage. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "55a01c327ffef37c93cd9700ac434f5d7090805a8d12f3112526e7d03f0fcbaa",
+    "sheetSha256": "882126353efe1fb8cec2f8d8bdcc3627650b898cac16a3c8403e05c331ae0710",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "The shop is open until six."
+  },
+  "w-328": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I have a few questions.\". A new member at a community workshop raises a hand before talking and holds a small notebook with clearly three simple question-mark bullets. A patient instructor turns to face them and neighbours pause courteously. Tight tabletop angle where the three marks are visible and there is no sentence text. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "534048c3f7d38609221788387a540b88be8d43707e06c444fc70b9ba6384bccb",
+    "sheetSha256": "882126353efe1fb8cec2f8d8bdcc3627650b898cac16a3c8403e05c331ae0710",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "I have a few questions."
+  },
+  "w-329": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"The kids are playing outside.\". From under a house's deep covered porch, frame a group of children already outdoors chasing a bright ball in a garden, with two adults chatting in the doorway. Strong body movement and recognisable joy. Make roof edge and sunny lawn establish outside immediately. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "a0f297596a93f6710303678529661fdbded7e22a88ee4a496f2320f21c2b9406",
+    "sheetSha256": "c19573fb7d5d0d64ce6193570a6bf26c5586bd53567ad86393ce7e048a12efbb",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "The kids are playing outside."
+  },
   "w-33": {
     "center": [
       0.5,
@@ -3949,6 +6108,176 @@
       416
     ],
     "text": "I get an email every morning."
+  },
+  "w-330": {
+    "center": [
+      0.5,
+      0.65
+    ],
+    "direction": "The exact teaching line is \"Would you like honey in your tea?\". An adult offers an open jar of golden honey with a honey dipper poised above it to a guest's clearly recognisable cup of tea. The guest hasn't decided and looks back at their host, who waits. Medium side view with jar, teacup and two expressions all visible. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "5ce90d97bc038dcdffccb142e5c2a559194fc3ece4963656961ebc3791470651",
+    "sheetSha256": "c19573fb7d5d0d64ce6193570a6bf26c5586bd53567ad86393ce7e048a12efbb",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "Would you like honey in your tea?"
+  },
+  "w-331": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"She's gone home for the day.\". At an office in late-afternoon light, a coworker checks an empty desk and points toward the door, explaining that their colleague has gone home. In the foreground the chair is pushed in, screen off, coat hook empty, and a colleague points out the woman's name-free photograph clipped to the empty workstation. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "3f02f11c844287878fcd92760db48794f24c46b0285b6a10313efc3002a77e08",
+    "sheetSha256": "c19573fb7d5d0d64ce6193570a6bf26c5586bd53567ad86393ce7e048a12efbb",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "She's gone home for the day."
+  },
+  "w-332": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Both books are on the table.\". Table-height shot in a shared flat of exactly two distinct closed books, one burgundy and one blue, both plainly touching the wood tabletop. An adult identifies the pair to their friend with both palms open toward them. No other books, magazines or notebooks anywhere in frame. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "33ce3139d7489a6545afaa40b49219c182d06c692188ce8ceebcf033be345559",
+    "sheetSha256": "c19573fb7d5d0d64ce6193570a6bf26c5586bd53567ad86393ce7e048a12efbb",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "Both books are on the table."
+  },
+  "w-333": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Please close the door.\". At an already open side door in a home on an icy afternoon, a seated older adult wraps a cardigan around herself and courteously gestures for a younger grownup at the threshold to pull it closed. Frame the hand on the handle and cold air visibly lifting a curtain. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "ec8c33db0b911a7360662f91031a86fb52cd6e1265ca9b27b37adc190ebc8139",
+    "sheetSha256": "c19573fb7d5d0d64ce6193570a6bf26c5586bd53567ad86393ce7e048a12efbb",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "Please close the door."
+  },
+  "w-334": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I'll call you later.\". Outside a rehearsal hall, one of two friends has a phone in hand, screen dark, and signals with a raised arm that they will make a call later while the other is rushing onto a bus. Frame an affectionate, matter-of-fact farewell with no one on an active call now. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "7adecf6ec2d9ae01e327e25ad5fabf35a0b68644b11214473f28d97094f084a3",
+    "sheetSha256": "c19573fb7d5d0d64ce6193570a6bf26c5586bd53567ad86393ce7e048a12efbb",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "I'll call you later."
+  },
+  "w-335": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I can't hear what you're saying.\". At an evening café next to a grinding espresso machine, a customer leans closer with a hand cupped beside an ear, visibly unable to make out their friend's words. The friend is actively speaking in close range, with the machinery making the distraction obvious. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "c54c75cad48378bf1ce26807c35e9cc20177b14fc29822a693fa7ede37e61d4c",
+    "sheetSha256": "c19573fb7d5d0d64ce6193570a6bf26c5586bd53567ad86393ce7e048a12efbb",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "I can't hear what you're saying."
+  },
+  "w-336": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"It was such a good day.\". At the end of a fun outing, two friends rest by a lakeside campsite as the last orange light fades, happily looking back through photographs of shared canoe and picnic moments from the day on a camera. Use natural relaxed shoulders, no extra decorative text and a single coherent nightfall scene. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "766269b19eb7dce0cbb54f21d34772aa8f0b438ce11ffb04fff75f0027c168c9",
+    "sheetSha256": "c19573fb7d5d0d64ce6193570a6bf26c5586bd53567ad86393ce7e048a12efbb",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "It was such a good day."
+  },
+  "w-337": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"The frost killed the flowers.\". Garden at dawn after a night frost, with sharply visible white ice crust on a planter's wilted and browned flowers. An adult kneels sadly beside the dead plants showing the frosted drooping petals to a neighbour. Cold dawn, natural decay, no bright healthy flowers in the damaged planter. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "444163449b5b6e13d6532c85886fa70b685959737c33f5730bd316fe6124e56b",
+    "sheetSha256": "c19573fb7d5d0d64ce6193570a6bf26c5586bd53567ad86393ce7e048a12efbb",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "The frost killed the flowers."
+  },
+  "w-338": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"We're having lunch now.\". Across a lit break-room table, three colleagues are already having lunch, two mid-bite or cutting food and another moving a spoon toward their bowl. There are soft office details and a bright noon window. Distinct midday foods with emphasis on the ongoing action. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "8ce9dfd3a8e8fd3ac1a8a848e10021a48afa23efa857509e316805618bee5682",
+    "sheetSha256": "49f90b2d36b31b263d1f9f5c478f331ef9c6cd8eec69b7f4e62510dd69241a84",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "We're having lunch now."
+  },
+  "w-339": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Wash your face with warm water.\". In a domestic bathroom an adult at a basin gently demonstrates putting warm water from cupped hands against their face to a houseguest. Small traces of steam above the running tap and no vigorous boiling. View over the guest’s shoulder with water and face washing centred. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "3a0af8fbfb61c110985e50dc587b4cc1c3b8b6192c5b2af6aef02c8593dcf3cd",
+    "sheetSha256": "49f90b2d36b31b263d1f9f5c478f331ef9c6cd8eec69b7f4e62510dd69241a84",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "Wash your face with warm water."
   },
   "w-34": {
     "center": [
@@ -3967,6 +6296,176 @@
     ],
     "text": "Come here, please."
   },
+  "w-340": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Don't worry about the mess.\". At a small kitchen after enthusiastic home baking, embarrassed guest sees a cluttered counter dusted with flour and bowls. Grinning host reassures them with a relaxed open hand and puts an easy hand on their shoulder. Mess purely everyday, no damage. Warm lived-in view. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "3f01456a5ee07afa0010cf996f51fe708eb26b5d780aa0a646d6de176d7bc557",
+    "sheetSha256": "49f90b2d36b31b263d1f9f5c478f331ef9c6cd8eec69b7f4e62510dd69241a84",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "Don't worry about the mess."
+  },
+  "w-341": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"She left two hours ago.\". Near a home hallway clock reading precisely four, an adult shows a visitor a thumb-size phone photo of a woman already departing through the same hallway. In the photo the same clock reads precisely two. Put both clocks at readable scale and ensure the real woman is not currently in the hall. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "b4633b24a0ec0e1717b05d527f221a26ae69368f6ae0c52da34e775509e79edf",
+    "sheetSha256": "49f90b2d36b31b263d1f9f5c478f331ef9c6cd8eec69b7f4e62510dd69241a84",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "She left two hours ago."
+  },
+  "w-342": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I have five pencils.\". In a bookshop’s drawing club, a person proudly fans exactly five clearly separate sharpened wooden pencils in one hand before a neighbour. Arrange all five tips individually against a dark apron, with no other pencils anywhere in view. Tactile wood and delighted eye contact. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "cb49edd4c258a51cea8d6ce3f9fd91350400387cae3ca4cf4f705031e240f22b",
+    "sheetSha256": "49f90b2d36b31b263d1f9f5c478f331ef9c6cd8eec69b7f4e62510dd69241a84",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "I have five pencils."
+  },
+  "w-343": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"We live on the second floor.\". At ground-level in front of a three-storey British terraced building, two adults look up and a resident points to their open window plainly on the second floor above ground, i.e. uppermost of three visible levels. Their partner waves from that uppermost window. Show ground entrance and all three floors. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "9a36853703430a1615ec720e2309d1c04665eeec62dda042ff4be1c6b835823a",
+    "sheetSha256": "49f90b2d36b31b263d1f9f5c478f331ef9c6cd8eec69b7f4e62510dd69241a84",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "We live on the second floor."
+  },
+  "w-344": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"My brother lives in York.\". Inside an ordinary York street home, a visitor hugs their brother, who holds his own front door keys. Through the door an unmistakable single brass plaque says YORK near a view of recognisable York Minster in the distance. Frame the close familiar greeting and evidence of a home. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "1a57741d426715f56306e84580eaf2d1e89700b5fd2a7b830ed04f5af372c705",
+    "sheetSha256": "49f90b2d36b31b263d1f9f5c478f331ef9c6cd8eec69b7f4e62510dd69241a84",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "My brother lives in York."
+  },
+  "w-345": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Damn, I missed the bus!\". Rainy dusk at a village bus stop. A frustrated adult arrives breathless just in time to see a bus from the rear already well down the road in their lane, red lights receding and their outstretched hand too late. No printed swear words. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "6d13293001acf623d6c5265287f960e96bdd132f1fd41575378f55026b723059",
+    "sheetSha256": "49f90b2d36b31b263d1f9f5c478f331ef9c6cd8eec69b7f4e62510dd69241a84",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "Damn, I missed the bus!"
+  },
+  "w-346": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"In that case, let’s take a taxi.\". Two tired travellers at a village stop after the bus has left exchange a decisive look. One indicates an immediately available unbranded taxi with a small clear TAXI roof light, and the other reaches for a suitcase handle. Emphasise the new plan and quick relief. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "995cc6e974dbe1d931056f55d6fc51f6ad5816b3f1bdaf13afee69a156094854",
+    "sheetSha256": "49f90b2d36b31b263d1f9f5c478f331ef9c6cd8eec69b7f4e62510dd69241a84",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "In that case, let’s take a taxi."
+  },
+  "w-347": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I am thinking about my holiday.\". In dim autumn light at a cluttered front-room table, an adult quietly daydreams about their own holiday, rubbing the corner of a photo of a mountain lake while an open bag, walking guide and a companion preparing tea reveal she is still at home. Close eyeline to a personally meaningful remembered or planned destination. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "a4f0134ff6232840c7e62f0d389a0e3426fc5b9ac737ab2c27ba46a5e1cb79f6",
+    "sheetSha256": "2d5990ff1cd7cba36bd36743f4dd3a84fb8f93e253bfc8d5fca0a1741d1b51e5",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "I am thinking about my holiday."
+  },
+  "w-348": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"She will probably come tomorrow.\". Late evening in a family hallway, a host and their partner set one guest's slippers near the door. The host hesitantly points out a paper calendar with adjacent large date squares and an arrival marker only in the right-hand square, with a question mark next to it; a modest portrait photo of the woman expected rests beside it. One shot with unsure optimism. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "6b051451049748bae91c2962f7266c9ad2de61663e932173ea95d7986b6bb247",
+    "sheetSha256": "2d5990ff1cd7cba36bd36743f4dd3a84fb8f93e253bfc8d5fca0a1741d1b51e5",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "She will probably come tomorrow."
+  },
+  "w-349": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"You have a beautiful garden.\". From just inside a reclaimed wooden gate, frame a delighted visiting woman complimenting an older gardener whose extraordinary tiny city garden is unmistakably hers. Layer foxgloves, cottage roses, woven bean supports and a practical watering can with evening light. She accepts with modest pride; avoid generic posed portraits. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "0dbf0dfd971554fbde283da217d451d3468874da6bd178f56a9636e1675aae08",
+    "sheetSha256": "a9c70a7c512bf5d765e0ad6810c9388d2ff4b6cc40ce95872b45599e61e3775f",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "You have a beautiful garden."
+  },
   "w-35": {
     "center": [
       0.5,
@@ -3983,6 +6482,176 @@
       834
     ],
     "text": "It is small but comfortable."
+  },
+  "w-350": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Hold my hand, please.\". Close at hand height beside a rainy kerb, a nervous adult in a bright yellow raincoat offers an open hand to their companion before crossing the wet road. The companion is about to take it. Keep both eyes and the expectant almost-touch in one natural side shot. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "1b0fe9d3f8b436fbc914c7e9b43f8b8fd37b8fff2c9f72e736b9e63493a8b259",
+    "sheetSha256": "a9c70a7c512bf5d765e0ad6810c9388d2ff4b6cc40ce95872b45599e61e3775f",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "Hold my hand, please."
+  },
+  "w-351": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Please check your email.\". In a community library, a librarian points to an unmistakable envelope notification on a visitor's unlocked phone; the visitor is surprised and begins to tap it. Include only generic email envelope and dot on screen, no branding or full text. Tight table-height perspective with library returns in depth. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "4acf0b488f279268ddf7c96700f5ccba8a3feeb93bbc88024604908645027b10",
+    "sheetSha256": "a9c70a7c512bf5d765e0ad6810c9388d2ff4b6cc40ce95872b45599e61e3775f",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "Please check your email."
+  },
+  "w-352": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"We moved here last year.\". Inside their settled home, two residents show a new neighbour a framed moving-day photo with a hand-labelled '2025' above it. In the photo they carry boxes through the same distinctive green door, next to a distinctive tiled threshold that remains visible beside them now. A small calendar marked '2026' establishes last year. Keep the image warm and conversational. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "115388d15f01b8b4bed19b39630cbd39b8b841c7c3d20f3a4903d74e6095acf0",
+    "sheetSha256": "a9c70a7c512bf5d765e0ad6810c9388d2ff4b6cc40ce95872b45599e61e3775f",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "We moved here last year."
+  },
+  "w-353": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Do not forget your keys.\". An older man grabs his bag and is already halfway through his front door. An observant flatmate holds up a conspicuous set of house keys he nearly left behind, and he turns back with grateful surprise. Put the keys in the centre between the two faces, doorway lit from outdoors. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "3adb480dd6dc0ef845d7df07220b0455f8c6b2ec753109d0356e9f55c5f03744",
+    "sheetSha256": "a9c70a7c512bf5d765e0ad6810c9388d2ff4b6cc40ce95872b45599e61e3775f",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "Do not forget your keys."
+  },
+  "w-354": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"The ball hit the window.\". Frame a front room from near the window at the very instant a football bounces against the outside glass, ordinary intact pane flexing with a tiny puff of garden dust but no shattering. The adult indoors jolts and a young player visible over the garden fence shows alarm. Put the ball visibly pressed to glass, not floating next to it. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "33436e47ba402ae9d201cc1779a24642808e402ebc35bc5dd307796c3969d139",
+    "sheetSha256": "a9c70a7c512bf5d765e0ad6810c9388d2ff4b6cc40ce95872b45599e61e3775f",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "The ball hit the window."
+  },
+  "w-355": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"I lost my keys yesterday.\". A flustered shopkeeper at her home describes the lost keys to a friend. They search the empty key bowl, while a single small phone photo of the same woman from the previous day at a market has a clear ‘YESTERDAY’ label; the keys visibly sit by the photographed market stall. One physical scene, with the important photo sized to read. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "38e615b4dae7d908fc61618f5a69a8adbe422f8a2f9b1ed76eaeda344b60d2df",
+    "sheetSha256": "a9c70a7c512bf5d765e0ad6810c9388d2ff4b6cc40ce95872b45599e61e3775f",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "I lost my keys yesterday."
+  },
+  "w-356": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"The bus leaves in ten minutes.\". At a compact city bus station the waiting passenger shows their companion a large departure screen that displays a bus pictogram and ‘10 MIN’. A single bus waits in its lay-by farther back, still stationary with doors open. Both adults visibly consider whether there is enough time for coffee. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "342071dcbfd78a5b4d4d46f0796757f61ae68b610d93d26576456578044a4a40",
+    "sheetSha256": "a9c70a7c512bf5d765e0ad6810c9388d2ff4b6cc40ce95872b45599e61e3775f",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "The bus leaves in ten minutes."
+  },
+  "w-357": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"That sounds like a crazy idea.\". From a high angle over a flatmate's table, a person has enthusiastically sketched a wildly overcomplicated Rube Goldberg chain whose final tiny task is to lift a cup of tea. Their friend responds with eyebrows raised and a disbelieving half-smile. A couple of prototype toy wheels and string make the idea concrete. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "2b2fc79379acbe96784abd497227fa876c24822de530faba2c5c5f9b24df6fb5",
+    "sheetSha256": "a9c70a7c512bf5d765e0ad6810c9388d2ff4b6cc40ce95872b45599e61e3775f",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "That sounds like a crazy idea."
+  },
+  "w-358": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"The train arrived late.\". On an ordinary railway platform, a train is only just pulling in past two tired travellers, and the large neutral display clearly says ‘LATE’ beneath a train icon. A traveller impatiently checks a wristwatch. Use night platform light, red tail lamps only if consistent, no schedule times required. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "ca92d0bf17248a5b09a61142bf67dc748a62ffd5b97e61db6c340adbca8e022b",
+    "sheetSha256": "861c39729a7089139ed0bfe76d1b368abac1a56ed75a277d32089a36099c5095",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "The train arrived late."
+  },
+  "w-359": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"My phone is in my bag.\". A commuter shows their friend a smartphone visibly lodged inside an open olive-green backpack they are holding. Only its top and one raised camera are visible, plainly below the rim so it is in the bag. A ginger cat watches from the hall bench behind them. Friendly relief. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "21e4d689f474b0ecd2eed5c029dcdb6a9165d13d705c3556e0ef3a90da8fc496",
+    "sheetSha256": "861c39729a7089139ed0bfe76d1b368abac1a56ed75a277d32089a36099c5095",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "My phone is in my bag."
   },
   "w-36": {
     "center": [
@@ -4001,6 +6670,176 @@
     ],
     "text": "Your bag is over there."
   },
+  "w-360": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Nobody knows my name here.\". At a first meeting in a busy pottery studio, a new adult has a visibly blank name sticker and smiles uncertainly as two established participants greet each other confidently and turn to invite an introduction. Foreground newcomer touching the blank sticker, original understated family animation. Avoid implying rejection. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "939af28587d164f2f2570ae6fbf93a5b8dfff2311db0b800ce691ecfe93546e6",
+    "sheetSha256": "861c39729a7089139ed0bfe76d1b368abac1a56ed75a277d32089a36099c5095",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "Nobody knows my name here."
+  },
+  "w-361": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"The bank is at the end of the street.\". Use a deep view down a single straight street, ending completely in a small unmistakable brick bank with the sole large clear text ‘BANK’ on its façade. Near camera, a local directs a suited visitor down the very same street. Older low shop fronts help perspective without other signage. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "cf480367822330417993bc8e318ed84ce6f6ec24af4838e6fa5e1ce0ae0c493a",
+    "sheetSha256": "861c39729a7089139ed0bfe76d1b368abac1a56ed75a277d32089a36099c5095",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "The bank is at the end of the street."
+  },
+  "w-362": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"This question is easy.\". Two young adults in an evening class share a moment of relief. The learner easily completes an obvious shape question on the whiteboard: two identical blue triangles presented as choices and a red circle, with the matching blue triangle ticked. Their instructor gives a pleased nod. Natural pointing, no printed sentence. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "e51dee456803dc96913d626f3574d5e027e81315e413f6ff4838ee34db1970a7",
+    "sheetSha256": "861c39729a7089139ed0bfe76d1b368abac1a56ed75a277d32089a36099c5095",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "This question is easy."
+  },
+  "w-363": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"The doctor will see you now.\". Inside a reassuring medical waiting area, a receptionist gestures to their smiling white-coated doctor who appears ready in the open doorway. The seated patient looks up and starts to stand. Spotlight the staff-to-patient invitation and door opening; no procedure or clinical injury. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "75a9844c9fd9eaf6db98a542600033c3f0205e4b391236f78587c65200f6b9ad",
+    "sheetSha256": "861c39729a7089139ed0bfe76d1b368abac1a56ed75a277d32089a36099c5095",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "The doctor will see you now."
+  },
+  "w-364": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Please shut the door.\". At the entrance of a ceramics studio during wet windy weather, a host steadies a stack of delicate dry pots and asks an arriving guest beside the hinged door to pull it closed. Curtains and loose apron corners indicate cold wind in the room. Door visible at a natural angle with guest reaching for the handle. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "09cb399095d07aa74a03e64e34952b9a5160c1ad75a9e2571d4827785531b4e1",
+    "sheetSha256": "861c39729a7089139ed0bfe76d1b368abac1a56ed75a277d32089a36099c5095",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "Please shut the door."
+  },
+  "w-365": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"My shoes are under the bed.\". Eye-level from underneath a modest wooden bed, frame a pair of the speaker's colourful trainers lying exactly beneath the bed slats. From the side opening the kneeling owner reaches toward the shoes while a friend points with a knowing grin. Keep both shoes wholly visible in clean separation. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "a5ae0ed0c5ae5edca3b36d197c63c594a190b57c13f1b69a9db01a4472b967f6",
+    "sheetSha256": "861c39729a7089139ed0bfe76d1b368abac1a56ed75a277d32089a36099c5095",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "My shoes are under the bed."
+  },
+  "w-366": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"This is my favourite part of the film.\". Softly shot from the side of a home cinema sofa, a woman leans forward in delighted anticipation at her favourite moment in the projected original film, a small sailing boat emerging into sun after a storm. Companion smiles knowingly. The large screen and animated faces share frame, no franchise references. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "2bb7995e97b701bf8033cfd8ba4e5a8fb9ded9b6bb57abbc1254b9919cd33562",
+    "sheetSha256": "861c39729a7089139ed0bfe76d1b368abac1a56ed75a277d32089a36099c5095",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "This is my favourite part of the film."
+  },
+  "w-367": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"We made a deal yesterday.\". The morning after two neighbours agreed to share gardening work, they examine a small printed photo showing their handshake beside the same communal garden plot, plus a simple postcard label ‘YESTERDAY’. The fresh exchanged seeds and gloves today visualise the deal's purpose. One natural frame. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "f967c6bdfb5ce0aff4cb58cbd47d80aaf58106bba4e81d635879ad96de09f2bd",
+    "sheetSha256": "390f539a1e163e4bdcb6815fd4faf311bb3df2d52f45326f9014bab3d116f5a9",
+    "sourceBounds": [
+      2,
+      2,
+      510,
+      339
+    ],
+    "text": "We made a deal yesterday."
+  },
+  "w-368": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Plants die without water.\". At a greenhouse workbench, an adult gardener shows a visiting adult a dry, visibly dead plant beside a living watered plant of the same kind. The dead plant's pale cracked soil and the healthy one's moist soil are clear, with the watering can and patient eye contact between people. No frost or diseased leaves to confuse cause. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "cc004e24bec587ce9c1b3dabc63ffb9054d77a026752125af88a7243328dec2b",
+    "sheetSha256": "390f539a1e163e4bdcb6815fd4faf311bb3df2d52f45326f9014bab3d116f5a9",
+    "sourceBounds": [
+      514,
+      2,
+      1022,
+      339
+    ],
+    "text": "Plants die without water."
+  },
+  "w-369": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"See you soon!\". At a small train station entrance two friends briefly part ways with cheerful warm smiles and a close little wave, one turns back from the door as if to say they will see the other again soon. Evening gleam on wet pavement, their untouched second concert ticket and shared plan hinted by a ticket peeking out. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "d7fa5da0588389fd6ede6ee5feaeb53716ce0b14d192ddf9c2f97e12f7a1d5a8",
+    "sheetSha256": "390f539a1e163e4bdcb6815fd4faf311bb3df2d52f45326f9014bab3d116f5a9",
+    "sourceBounds": [
+      1026,
+      2,
+      1534,
+      339
+    ],
+    "text": "See you soon!"
+  },
   "w-37": {
     "center": [
       0.5,
@@ -4017,6 +6856,108 @@
       1252
     ],
     "text": "It was late, so we left."
+  },
+  "w-370": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"There are four chairs in the kitchen.\". Wide three-quarter kitchen interior from the doorway. Exactly FOUR distinct matching wooden chairs fully visible around a kitchen table, positioned one at each side and all separated by obvious open floor or tabletop, no overlap. Resident counts them to a visiting adult. No other seat or stool anywhere in frame. Central evidence must survive cropping. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "eee53765209cea04e26ce5bf2913d8c8d8fbff62b1ebf86925e8a75d0247fc89",
+    "sheetSha256": "390f539a1e163e4bdcb6815fd4faf311bb3df2d52f45326f9014bab3d116f5a9",
+    "sourceBounds": [
+      2,
+      343,
+      510,
+      680
+    ],
+    "text": "There are four chairs in the kitchen."
+  },
+  "w-371": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Is anyone at home?\". At the open front gate of an otherwise quiet house, a visitor calls toward the ajar front door, holding a box at hip height. Beside them a grown companion follows their eye line into the dim entrance. Keep any resident out of view so the question is genuinely open. Warm evening outside. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": false,
+    "sha256": "19e551ccd2b328aabb2c3190e5505371848807dce273216c5587bcf750f96971",
+    "sheetSha256": "390f539a1e163e4bdcb6815fd4faf311bb3df2d52f45326f9014bab3d116f5a9",
+    "sourceBounds": [
+      514,
+      343,
+      1022,
+      680
+    ],
+    "text": "Is anyone at home?"
+  },
+  "w-372": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Can I pay by card?\". In a bustling second-hand bookshop, a customer lifts a bank card questioningly toward the cashier, who holds the small card terminal but hasn't yet offered it. Eyes meet, natural smiles, neatly separated card and terminal. Colourful shelves and papers with no brands. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "7cc9a227a2abf5b9c18380d38b34818889d409500bed10b3f75df013eb07861d",
+    "sheetSha256": "390f539a1e163e4bdcb6815fd4faf311bb3df2d52f45326f9014bab3d116f5a9",
+    "sourceBounds": [
+      1026,
+      343,
+      1534,
+      680
+    ],
+    "text": "Can I pay by card?"
+  },
+  "w-373": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"What will happen next?\". At a local puppet show from audience eye height, two adults lean towards a child asking what happens next; the stage curtain is just starting to part to reveal a tiny shadow and the child grips the seat with suspense. No answer shown in the scene. Gentle theatre shadows and scenic lights. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "fe8e1ed92c2cbf00bd50d0ecd15e9f5dd61922b79baca28b416cd1f5ff2f3d0b",
+    "sheetSha256": "390f539a1e163e4bdcb6815fd4faf311bb3df2d52f45326f9014bab3d116f5a9",
+    "sourceBounds": [
+      2,
+      684,
+      510,
+      1022
+    ],
+    "text": "What will happen next?"
+  },
+  "w-374": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Her story is true.\". At a small seaside museum an adult woman describes a childhood moment. A friend notices the same detail in a framed dated photograph of young her, the same distinctive striped boat visible through the museum window, and reacts with surprised belief. Centre relevant photograph and characters, one room in a real shot. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "6ec540cd79e575809d6a807dea5d36531fbba15941450c7517bd13b3f0e5539a",
+    "sheetSha256": "390f539a1e163e4bdcb6815fd4faf311bb3df2d52f45326f9014bab3d116f5a9",
+    "sourceBounds": [
+      514,
+      684,
+      1022,
+      1022
+    ],
+    "text": "Her story is true."
+  },
+  "w-375": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "direction": "The exact teaching line is \"Each child has a book.\". At a school library reading circle, show exactly four plainly visible children seated around the reading mat, every child independently holding exactly one obvious open storybook in a different cover colour. An adult librarian kneels beside them smiling. No extra children in reflections or background. Wide readable frame. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "preserveComposition": true,
+    "sha256": "47ee1ad1ad91c3fb9c84100fbfa6cfe1181a29a6278f728f79d5f16859be6d4a",
+    "sheetSha256": "390f539a1e163e4bdcb6815fd4faf311bb3df2d52f45326f9014bab3d116f5a9",
+    "sourceBounds": [
+      1026,
+      684,
+      1534,
+      1022
+    ],
+    "text": "Each child has a book."
   },
   "w-38": {
     "center": [
