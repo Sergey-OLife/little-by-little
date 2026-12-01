@@ -3,7 +3,6 @@ import { createEmptyCard, fsrs, Rating } from './assets/fsrs.mjs';
 export { Rating };
 export const MINUTE = 60_000;
 export const DAY = 24 * 60 * MINUTE;
-export const SESSION_LIMIT = 20;
 export const MAX_REVIEW_INTERVAL = 3650;
 export const DEFAULT_SETTINGS = { dailyLimit: 12, explanationLanguage: 'ru', pilotMinutes: 10 };
 
