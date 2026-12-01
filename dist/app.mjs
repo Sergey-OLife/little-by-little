@@ -1,6 +1,6 @@
 import { blocks, blockById, stages, stageById, dialogueById, cardsByStage,
   allCards, cardById, dialogueCardIds, dialogues } from './course.mjs';
-import { Rating, DEFAULT_SETTINGS, SESSION_LIMIT, dayKey, shiftDay, streakFrom,
+import { Rating, DEFAULT_SETTINGS, MINUTE, dayKey, shiftDay, streakFrom,
   dueCards, timeOf, intervalText, normalize, reviewChoices, scheduledYear } from './schedule.mjs';
 import { budgets, phrases, phrasesForWord, pilotDue, listenMap, matchesPhrase } from './pilot.mjs';
 import { createPilotUI } from './pilot-ui.mjs';
@@ -454,6 +454,8 @@ function methodPage() {
       <section class="panel"><h2>Вспомните, проверьте, оцените</h2>
         <p>Сначала попробуйте ответить по памяти. Затем откройте образец и оцените, как легко вспомнился ответ. Если вы ответили иначе, но смысл и грамматика верны, можете засчитать ответ.</p>
         <p>FSRS 6 рассчитывает интервалы по вашим ответам, от нескольких минут до нескольких лет. Цель модели — 90% прогнозируемой вероятности вспомнить карточку к следующему повторению. В расписании видны назначения на ближайшие 12 месяцев.</p>
+        <p>Новая карточка проходит четыре касания. Первое — знакомство: оно не проверяет память и не меняет расписание. Дальше идут три контрольных возврата: через минуту, через десять минут и на следующий день. Ошибка на любом возврате отправляет карточку в обучение заново.</p>
+        <p>Очередь тренировки не ограничена двадцатью карточками. В неё входят все карточки со сроком на сегодня и дневной лимит новых. Поэтому в день после пропуска тренировка длиннее обычной.</p>
         <p>Свободная практика не меняет расписание.</p>
       </section>
       <section class="panel"><h2>Озвучка и примеры</h2>
@@ -509,9 +511,8 @@ function start({ mode, id, section }) {
     pool = dialogueCardIds(id).map(cardId => cardById.get(cardId));
   }
 
-  const due = practice ? [] : dueCards(pool, state.cards, now).slice(0, SESSION_LIMIT);
-  const remaining = SESSION_LIMIT - due.length;
-  const fresh = practice || mode === 'review' ? [] : newCards(now, active, pool).slice(0, remaining);
+  const due = practice ? [] : dueCards(pool, state.cards, now);
+  const fresh = practice || mode === 'review' ? [] : newCards(now, active, pool);
   const total = practice ? pool.length : due.length + fresh.length;
   if (!total) {
     tell('Пока нет карточек для этой тренировки.');
@@ -524,6 +525,7 @@ function start({ mode, id, section }) {
     items.push(...group.map(card => ({ card, kind: 'intro' })), ...group.map(card => ({ card, kind: 'prompt' })));
   }
   session = { items, total, index: 0, typed: '', origin: location.hash.slice(1) || 'today',
+    requeued: {},
     practice, initialStage: active?.id, started: 0, answered: 0, skipped: 0 };
   prepareCurrent(now);
   location.hash = 'session';
@@ -537,11 +539,11 @@ function advance(now) {
 
 function prepareCurrent(now) {
   while (session.index < session.items.length) {
-    const { card, kind } = session.items[session.index];
+    const { card, kind, notBefore } = session.items[session.index];
     const saved = state.cards[card.id];
-    if (!session.practice && (saved ? kind === 'intro' || timeOf(saved.due) > +now : !newAllowance(now))) {
+    if (!session.practice && ((notBefore && notBefore > +now) || (saved ? kind === 'intro' || timeOf(saved.due) > +now : !newAllowance(now)))) {
       session.index += 1;
-      if (kind === 'prompt') session.skipped += 1;
+      if (kind === 'prompt' && !notBefore) session.skipped += 1;
       continue;
     }
     session.stage = kind;
@@ -738,6 +740,15 @@ function reveal(value) {
   main.querySelector('.session-prompt')?.focus({ preventScroll: true });
 }
 
+function requeueIfSoon(card, next, now) {
+  const wait = timeOf(next.due) - +now;
+  const done = session.requeued[card.id] || 0;
+  if (!(wait > 0 && wait <= 15 * MINUTE) || done >= 2) return;
+  session.requeued[card.id] = done + 1;
+  session.items.push({ card, kind: 'prompt', notBefore: timeOf(next.due) });
+  session.total += 1;
+}
+
 function grade(rating) {
   if (session?.stage !== 'answer' || session.practice || ![1, 2, 3, 4].includes(rating)) return;
   readLatest();
@@ -750,6 +761,7 @@ function grade(rating) {
   } else {
     const result = reviewChoices(saved, now)[rating];
     state.cards[card.id] = result.card;
+    if (!session.practice) requeueIfSoon(card, result.card, now);
     if (rating !== Rating.Again) state.passed[card.id] = true;
     const date = dayKey(now);
     const day = state.days[date] || { introduced: 0, answers: 0 };
