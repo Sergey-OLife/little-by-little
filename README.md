@@ -30,7 +30,9 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 | [reproducibility/](reproducibility/) | Отбор слов, исходные сценарии, постановки и инструкции по восстановлению |
 | [scripts/](scripts/) | Проверки курса и снимка, инструменты подготовки материалов |
 | [telegram/](telegram/) | Бот для замечаний и импорт согласованных материалов, отдельные тесты |
-| [docs/](docs/) и [AGENTS.md](AGENTS.md) | Исследования и правила для участников и агентов |
+| [docs/](docs/) и [AGENTS.md](AGENTS.md) | Исследования, разбор методологии и правила для участников и агентов |
+| [docs/foundation-spec.md](docs/foundation-spec.md) | Техническое задание на перенос методологии «Фундамент» в приложение |
+| [docs/foundation-conversation.md](docs/foundation-conversation.md) | Разбор методологии: переписка с моделью, 39 реплик, размышления свёрнуты |
 | [SHA256SUMS.txt](SHA256SUMS.txt) | Контрольные суммы файлов снимка |
 
 ## Проверки

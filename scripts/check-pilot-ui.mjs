@@ -23,8 +23,16 @@ Object.defineProperty(window.navigator, 'locks', { value: { request: (_key, call
   locks = locks.then(callback);
   return locks;
 } } });
+const RealDate = Date;
+let clockShift = 0;
+class ShiftedDate extends RealDate {
+  constructor(...args) { super(...(args.length ? args : [RealDate.now() + clockShift])); }
+  static now() { return RealDate.now() + clockShift; }
+}
+const shiftClock = milliseconds => { clockShift += milliseconds; };
 Object.assign(globalThis, { window, document: window.document, location: window.location, localStorage: window.localStorage,
-  Audio: AudioProbe, matchMedia: () => ({ matches: true }), setInterval: () => {} });
+  Audio: AudioProbe, matchMedia: () => ({ matches: true }), setInterval: () => {}, Date: ShiftedDate });
+window.Date = ShiftedDate;
 await import('../dist/app.mjs');
 const key = 'little-by-little:v2';
 const saved = () => JSON.parse(localStorage.getItem(key));
@@ -169,8 +177,35 @@ assert(!get('.scene-illustration'));
 await click('[data-action=reveal]');
 assert.equal(get('.card-example img.scene-illustration').getAttribute('src'), 'assets/animation/d-1-1.webp');
 assert(get('.card-analysis'));
+const recallCards = cardsByStage[blocks[0].stages[0].id].slice(0, 3);
+const recallState = saved();
+const template = { ...recallState.cards[phrase.id] };
+recallState.cards = {};
+for (const card of recallCards) recallState.cards[card.id] = { ...template, due: '2026-01-02T01:00:00Z', state: 1, reps: 1, learning_steps: 0 };
+localStorage.setItem(key, JSON.stringify(recallState));
+await go('review');
+await click('[data-mode=review]');
+await wait();
+const firstPrompt = get('.session-prompt').textContent;
+const firstCard = recallCards.find(card => card.prompt === firstPrompt);
+assert(firstCard, 'первая карточка найдена в курсе');
+await type('#response', 'неверно');
+await click('[data-action=grade][data-value="1"]');
+await wait();
+const returned = saved().cards[firstCard.id];
+const minutesAhead = (new Date(returned.due) - new Date()) / 60000;
+assert(minutesAhead > 0 && minutesAhead <= 15, 'срок возврата в пределах пятнадцати минут');
+await type('#response', 'неверно');
+await click('[data-action=grade][data-value="1"]');
+await wait();
+shiftClock(2 * 60 * 1000);
+await type('#response', 'неверно');
+await click('[data-action=grade][data-value="1"]');
+await wait();
+assert.equal(get('.session-prompt').textContent, firstPrompt, 'карточка вернулась в сессию после минутного шага');
+
 assert.deepEqual(errors, []);
 window.close();
-process.stdout.write('Pilot journey, three listening passes, order task, independent FSRS, timed checks, resume and v2 data verified.\n');
+process.stdout.write('Pilot journey, three listening passes, order task, independent FSRS, timed checks, resume, in-session return and v2 data verified.\n');
 
 function getAll(selector) { return [...document.querySelectorAll(selector)]; }
