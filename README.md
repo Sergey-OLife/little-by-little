@@ -31,7 +31,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 | [scripts/](scripts/) | Проверки курса и снимка, инструменты подготовки материалов |
 | [telegram/](telegram/) | Бот для замечаний и импорт согласованных материалов, отдельные тесты |
 | [docs/](docs/) и [AGENTS.md](AGENTS.md) | Исследования, разбор методологии и правила для участников и агентов |
-| [docs/foundation-spec.md](docs/foundation-spec.md) | Техническое задание на перенос методологии «Фундамент» в приложение |
+| [docs/foundation-spec.md](docs/foundation-spec.md) | ТЗ для агента: этапы, карта файлов, проверки и критерии приёмки |
+| [docs/foundation-review.md](docs/foundation-review.md) | Разбор ТЗ коллегией критиков: дефекты, правки, вердикт |
 | [docs/foundation-conversation.md](docs/foundation-conversation.md) | Разбор методологии: переписка с моделью, 39 реплик, размышления свёрнуты |
 | [SHA256SUMS.txt](SHA256SUMS.txt) | Контрольные суммы файлов снимка |
 
