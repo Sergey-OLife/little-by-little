@@ -192,6 +192,9 @@ input[type=text],select{min-width:0;min-height:43px;width:100%;padding:9px 11px;
 .session-card .dialogue-script summary{margin:0 auto}
 .dialogue-script .transcript{margin-top:8px}
 .dialogue-lesson{max-width:680px}
+.pack-tile h2{font-size:1.04rem}
+.pack-signals{margin-top:16px}
+.pack-tile button:disabled{align-self:flex-start;margin-top:auto}
 .dialogue-lesson .transcript{margin:14px 0}
 .dialogue-lesson .transcript li{grid-template-columns:27px minmax(0,1fr)}
 .dialogue-rate{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:.87rem}

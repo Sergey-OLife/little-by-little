@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { blocks, cardsByStage, dialogueById, dialogueCardIds } from '../dist/course.mjs';
+import { blocks as packedBlocks, cardsByStage as packedCardsByStage, packs } from '../dist/packs.mjs';
 import { scenes } from '../dist/pilot.mjs';
 import { DAY, MINUTE, Rating, dayKey, reviewChoices, shiftDay } from '../dist/schedule.mjs';
 const { JSDOM, VirtualConsole } = createRequire(import.meta.url)('jsdom');
@@ -623,10 +624,116 @@ await submitReset('СБРОС');
 assert.equal(saved().dialogues[legacyDialogue.id], undefined, 'сброс колоды диалогов очищает шаги и сроки её диалогов');
 assert.deepEqual(saved().cards[keepCard.id], dialogueDeckReset.cards[keepCard.id]);
 
+await go('course');
+const packTiles = getAll('[data-pack-id]');
+assert.equal(packTiles.length, 8);
+assert.deepEqual(packTiles.map(tile => Number(tile.querySelector('h2').textContent.split('·')[1].replace(/\D/g, ''))),
+  [1000, 2000, 2600, 3300, 4100, 4800, 5500, 6200]);
+assert.equal(getAll('[data-pack-state="soon"]').length, 5);
+for (const tile of getAll('[data-pack-state="soon"]')) {
+  assert.match(tile.textContent, /Скоро/);
+  assert.doesNotMatch(tile.textContent, /%|Закрыто|lock/);
+  assert(!tile.querySelector('a, button, [role="progressbar"]'));
+}
+assert.deepEqual(packedBlocks.map(block => [block.pack_id, block.words.length]), [[1, 1000], [2, 1000], [3, 620]]);
+assert.deepEqual(packs.map(pack => pack.readCards.length), [1000, 1000, 600, 20, 0, 0, 0, 0]);
+for (const stageId of ['spoken-read', 'spoken-write']) {
+  assert.deepEqual(packedCardsByStage[stageId].map(card => card.id), cardsByStage[stageId].map(card => card.id));
+  assert(packedCardsByStage[stageId].slice(600).every(card => card.pack_id === 4));
+}
+
+const packFixture = saved();
+for (const block of blocks.slice(0, 2)) {
+  for (const stage of block.stages) {
+    for (const card of cardsByStage[stage.id]) packFixture.passed[card.id] = true;
+  }
+  for (const item of block.dialogues) packFixture.dialogues[item.id] = { full_algorithm_completed: true };
+}
+const reservedWord = cardsByStage['spoken-read'][600];
+packFixture.cards = { [reservedWord.id]: { ...settledCard, due: pastDue } };
+localStorage.setItem(key, JSON.stringify(packFixture));
+await go('course/spoken-read/24');
+assert.equal(getAll('.indexed-words > li').at(-1).querySelector('.word-rank').textContent, '600');
+assert.match(content(), /Страница 24 из 24/);
+await go('review');
+await click('[data-mode="review"]');
+await wait();
+assert.equal(get('.session-prompt').textContent, reservedWord.prompt, 'начатая карточка из четвёртой партии возвращается по прежнему ID');
+assert.deepEqual(saved().cards[reservedWord.id], JSON.parse(JSON.stringify(packFixture.cards[reservedWord.id])));
+
+const gateFixture = saved();
+const lastBaseDialogue = blocks[0].dialogues.at(-1);
+const lastBaseNew = cardsByStage.read.at(-1);
+const lastBaseActive = cardsByStage.write.at(-1);
+gateFixture.dialogues[lastBaseDialogue.id] = { current_step: 7 };
+delete gateFixture.passed[lastBaseNew.id];
+gateFixture.decks.read.is_paused = true;
+for (const card of cardsByStage.read.slice(0, 199)) {
+  gateFixture.cards[card.id] = { ...settledCard, due: new Date(Date.now() + DAY), state: 1 };
+}
+localStorage.setItem(key, JSON.stringify(gateFixture));
+await go('course/base');
+assert.match(get('[data-pack-signal="2"]').textContent, /Осталось · 1/, 'пауза не засчитывает новое слово как введённое');
+assert.match(get('[data-pack-signal="1"]').textContent, /199 \/ 200/);
+assert(get('[data-pack-signal="1"] button').disabled);
+await go('course/base/module2');
+assert(!get('a[href="#tagged"]'), 'прямая ссылка соблюдает порог модуля 2');
+
+gateFixture.passed[lastBaseNew.id] = true;
+const thresholdCard = cardsByStage.read[199];
+gateFixture.cards[thresholdCard.id] = { ...settledCard, due: new Date(Date.now() + DAY), state: 3 };
+localStorage.setItem(key, JSON.stringify(gateFixture));
+await go('course/base');
+assert.match(get('[data-pack-signal="1"]').textContent, /200 \/ 200/);
+assert(get('a[href="#course/base/module2"]'));
+assert.match(get('[data-pack-signal="2"]').textContent, /Все слова введены/);
+assert.match(get('[data-pack-signal="3"]').textContent, /Осталось · 1/);
+await go('course/base/module2');
+assert(get('a[href="#tagged"]') && get('a[href="#problems"]') && get('a[href="#decks"]'));
+await go('course');
+const secondPack = '[data-pack-id="2"]';
+assert(get(secondPack + ' button').disabled);
+const reason = get(secondPack + ' button').getAttribute('aria-describedby');
+assert.match(get('#' + reason).textContent, /оставшихся диалогах/);
+for (const route of ['course/voa', 'course/voa-read', 'dialogue/' + blocks[1].dialogues[0].id]) {
+  await go(route);
+  assert.match(content(), /Ступень пока закрыта/);
+  assert.match(content(), /оставшихся диалогах/);
+}
+
+delete gateFixture.passed[lastBaseActive.id];
+localStorage.setItem(key, JSON.stringify(gateFixture));
+await go('dialogue/' + lastBaseDialogue.id + '/steps');
+assert.match(content(), /Шаг 7 из 7/);
+await click('[data-action="next-dialogue-step"]');
+await wait();
+await go('course');
+assert(get(secondPack + ' button').disabled);
+assert.match(get(secondPack).textContent, /Перевод в актив/);
+const completedFixture = saved();
+completedFixture.passed[lastBaseActive.id] = true;
+localStorage.setItem(key, JSON.stringify(completedFixture));
+await go('course/voa');
+assert.doesNotMatch(content(), /Ступень пока закрыта/);
+await go('course');
+assert.equal(get('[data-pack-id="1"]').dataset.packState, 'complete');
+assert(get(secondPack + ' a[href="#course/voa"]'));
+
+const originalDialogues = packs[0].dialogues;
+try {
+  packs[0].dialogues = [];
+  await go('course/base');
+  assert(get('[data-pack-signal="1"]') && get('[data-pack-signal="2"]'));
+  assert(!get('[data-pack-signal="3"]'), 'у ступени без диалогов нет сигнала 3');
+} finally {
+  packs[0].dialogues = originalDialogues;
+}
+
 assert.deepEqual(errors, []);
 window.close();
 process.stdout.write('Pilot journey, three listening passes, order task, independent FSRS, timed checks, resume, in-session return and v2 data verified.\n');
 process.stdout.write('Dialogue progress, seven guided steps, Lite gating and sequence, looping background audio, and unchanged FSRS schedules verified.\n');
 process.stdout.write('Card tags, consolidation limits, common queue, exclusions, and isolated deck reset verified.\n');
+process.stdout.write('Cumulative packs, reserved cards, milestone threshold, and sequential pack gates verified.\n');
 
 function getAll(selector) { return [...document.querySelectorAll(selector)]; }
