@@ -453,9 +453,180 @@ assert.equal(clips.length, stoppedClips);
 assert.equal(saved().dialogues[legacyDialogue.id].next_review_date, dayKey());
 assert.deepEqual(saved().cards, guidedSchedule, 'Лайт и фон оставляют расписание FSRS прежним');
 
+await go('course/read');
+await click('[data-mode="practice-words"]');
+await wait();
+await click('[data-action="reveal"]');
+assert.deepEqual(getAll('#card-tag option').map(option => option.textContent), ['Без метки', 'Путаю', 'Не идёт', 'Хочу в речь']);
+await change('#card-tag', 'lilac');
+await go('review');
+assert(get('a[href="#tagged"]'));
+const selectedRank = recallCards[0].id;
+for (const [result, streak] of [['success', 1], ['again', 0], ['success', 1], ['success', 2], ['success', 3]]) {
+  await go('tagged');
+  assert.equal(getAll('.word-list li').length, 1);
+  assert.match(content(), /Путаю/);
+  assert.doesNotMatch(content(), /Можно снять метку/);
+  await click('[data-mode="practice-tagged"]');
+  await wait();
+  assert.equal(get('.session-prompt').textContent, recallCards[0].prompt);
+  await click('[data-action="reveal"]');
+  await click('[data-action="next-practice"][data-value="' + result + '"]');
+  assert.equal(saved().tags[selectedRank].consecutive_successful_reviews, streak);
+}
+assert.match(get('#toast').textContent, /Можно снять метку/);
+await go('tagged');
+assert.match(content(), /Три успешных ответа подряд. Можно снять метку/);
+await click('[data-action="remove-tag"]');
+assert.equal(saved().tags[selectedRank], undefined);
+assert.deepEqual(saved().cards, guidedSchedule, 'метки и свободный прогон не влияют на расписание');
+
+const consolidationFixture = saved();
+const knownWords = cardsByStage.read.slice(0, 30);
+const consolidationTime = new Date();
+for (const card of knownWords) {
+  consolidationFixture.cards[card.id] = { ...settledCard, due: new Date(+consolidationTime + DAY), last_review: consolidationTime };
+}
+consolidationFixture.cards[knownWords[0].id].problem_category = 'repeated_again';
+consolidationFixture.tags[knownWords[1].id] = { tag_color: 'peach', consecutive_successful_reviews: 0 };
+localStorage.setItem(key, JSON.stringify(consolidationFixture));
+const consolidationSchedule = saved().cards;
+await go('problems/repeated_again');
+assert.equal(getAll('.word-list li').length, 1);
+assert.match(get('.word-list li').textContent, /Три ошибки за две недели/);
+await go('problems/peach');
+assert.equal(getAll('.word-list li').length, 1);
+assert.match(get('.word-list li').textContent, /Не идёт/);
+const consolidationStart = '[data-mode="practice-consolidate"]';
+await click(consolidationStart);
+await wait();
+await click('[data-action="reveal"]');
+shiftClock(6 * MINUTE);
+window.dispatchEvent(new window.Event('focus'));
+assert.match(content(), /Закреп завершён/);
+assert.equal(saved().days[dayKey()]?.consolidated?.length ?? 0, 0);
+
+await go('problems');
+await click(consolidationStart);
+await wait();
+const consolidationPrompts = [];
+for (let index = 0; index < 27; index++) {
+  consolidationPrompts.push(get('.session-prompt').textContent);
+  await click('[data-action="reveal"]');
+  await click('[data-action="next-practice"][data-value="' + (index % 2 ? 'again' : 'success') + '"]');
+}
+assert.equal(new Set(consolidationPrompts.slice(0, 25)).size, 25);
+assert.deepEqual(consolidationPrompts.slice(-2), knownWords.slice(0, 2).map(card => card.prompt));
+assert.match(content(), /Закреп завершён/);
+assert.equal(saved().days[dayKey()].consolidated.length, 25);
+assert.equal(saved().days[dayKey()].consolidation_bonus.length, 2);
+assert.deepEqual(saved().cards, consolidationSchedule, 'закреп не меняет ни одной даты FSRS');
+await go('problems');
+assert(!get(consolidationStart), 'дневной лимит сохраняется при повторном входе');
+shiftClock(DAY);
+await go('review');
+await go('problems');
+assert(get(consolidationStart), 'на следующий день закреп доступен снова');
+
+const deckFixture = saved();
+const resetCard = knownWords[0];
+const keepCard = cardsByStage.write[1];
+const pastDue = new Date(Date.now() - DAY);
+deckFixture.cards = {
+  [resetCard.id]: { ...settledCard, due: pastDue, difficulty: 9 },
+  [keepCard.id]: { ...settledCard, due: pastDue, difficulty: 2 },
+};
+deckFixture.passed[resetCard.id] = true;
+deckFixture.passed[keepCard.id] = true;
+delete deckFixture.passed[knownWords[3].id];
+deckFixture.tags[resetCard.id] = { tag_color: 'lilac', consecutive_successful_reviews: 1 };
+deckFixture.tags[keepCard.id] = { tag_color: 'lime', consecutive_successful_reviews: 0 };
+deckFixture.days[dayKey()] = { introduced: 0, answers: 0 };
+localStorage.setItem(key, JSON.stringify(deckFixture));
+await go('decks/read');
+await change('#deck-limit', '2');
+assert.equal(get('[data-effective-deck-limit]').textContent, '2');
+await go('decks');
+await change('#dailyLimit', '4');
+assert.match(content(), /К повторению · 2. Новых сегодня · 2/);
+await change('#dailyLimit', '0');
+assert.match(content(), /К повторению · 2. Новых сегодня · 0/);
+await change('#dailyLimit', '4');
+await go('decks/read');
+await click('[data-deck-pause]');
+assert.equal(get('[data-effective-deck-limit]').textContent, '0');
+await go('decks');
+assert.match(content(), /К повторению · 2. Новых сегодня · 0/);
+await click('[data-mode="common"]');
+await wait();
+assert.equal(get('.session-prompt').textContent, resetCard.prompt);
+await click('[data-action="reveal"]');
+await click('[data-action="exclude-card"]');
+assert.equal(get('.session-prompt').textContent, keepCard.prompt, 'общая очередь собрана из двух колод');
+await click('[data-action="reveal"]');
+await click('[data-action="grade"][data-value="4"]');
+assert.match(content(), /Тренировка завершена/, 'в общей очереди не осталось дублей');
+assert.deepEqual(saved().cards[resetCard.id], JSON.parse(JSON.stringify(deckFixture.cards[resetCard.id])),
+  'исключение оставляет историю карточки');
+
+await go('decks/read');
+assert.match(content(), /Вернуть в колоду/);
+await go('decks');
+assert.match(content(), /К повторению · 0. Новых сегодня · 0/);
+await go('decks/read');
+await click('[data-action="restore-card"]');
+assert(!get('[data-action="restore-card"]'));
+await go('decks');
+assert.match(content(), /К повторению · 1. Новых сегодня · 0/);
+
+await go('decks/read');
+const beforeDeckReset = saved();
+const submitReset = async word => {
+  const form = get('#reset-deck');
+  form.elements.confirmation.value = word;
+  form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+  await locks;
+};
+await submitReset('сброс');
+assert.deepEqual(saved(), beforeDeckReset);
+await submitReset('СБРОС');
+const afterDeckReset = saved();
+assert.equal(afterDeckReset.cards[resetCard.id], undefined);
+assert.equal(afterDeckReset.tags[resetCard.id], undefined);
+assert(cardsByStage.read.every(card => !afterDeckReset.passed[card.id]));
+assert.deepEqual(afterDeckReset.cards[keepCard.id], beforeDeckReset.cards[keepCard.id]);
+assert.deepEqual(afterDeckReset.tags[keepCard.id], beforeDeckReset.tags[keepCard.id]);
+assert.equal(afterDeckReset.passed[keepCard.id], true);
+assert.deepEqual(afterDeckReset.dialogues, beforeDeckReset.dialogues);
+assert.deepEqual(afterDeckReset.pilot, beforeDeckReset.pilot);
+assert.equal(afterDeckReset.decks.read.new_limit, 2);
+assert.equal(afterDeckReset.decks.read.is_paused, true);
+
+await click('[data-deck-pause]');
+await go('decks');
+assert.match(content(), /К повторению · 0. Новых сегодня · 2/);
+await click('[data-mode="common"]');
+await wait();
+for (let index = 0; index < 2; index++) await click('[data-action="next-intro"]');
+for (let index = 0; index < 2; index++) {
+  await click('[data-action="reveal"]');
+  await click('[data-action="grade"][data-value="4"]');
+}
+assert.match(content(), /Тренировка завершена/);
+assert.equal(saved().days[dayKey()].introducedByDeck.read, 2);
+await go('decks');
+assert.match(content(), /К повторению · 0. Новых сегодня · 0/);
+
+const dialogueDeckReset = saved();
+await go('decks/dialogues');
+await submitReset('СБРОС');
+assert.equal(saved().dialogues[legacyDialogue.id], undefined, 'сброс колоды диалогов очищает шаги и сроки её диалогов');
+assert.deepEqual(saved().cards[keepCard.id], dialogueDeckReset.cards[keepCard.id]);
+
 assert.deepEqual(errors, []);
 window.close();
 process.stdout.write('Pilot journey, three listening passes, order task, independent FSRS, timed checks, resume, in-session return and v2 data verified.\n');
 process.stdout.write('Dialogue progress, seven guided steps, Lite gating and sequence, looping background audio, and unchanged FSRS schedules verified.\n');
+process.stdout.write('Card tags, consolidation limits, common queue, exclusions, and isolated deck reset verified.\n');
 
 function getAll(selector) { return [...document.querySelectorAll(selector)]; }
