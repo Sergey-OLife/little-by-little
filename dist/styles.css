@@ -269,3 +269,5 @@ input[type=text],select{min-width:0;min-height:43px;width:100%;padding:9px 11px;
 .pilot-tray { padding: 12px; border: 1px solid currentColor; border-radius: 12px; }
 .pilot-panel .response-form > div { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .pilot-panel .response-form input { flex: 1 1 12rem; }
+
+#progress-text{display:block;width:100%;min-height:70px;margin:6px 0 10px;padding:9px 11px;font:inherit;border:1px solid var(--line);border-radius:8px;resize:vertical}.import-preview{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f5f8ff}

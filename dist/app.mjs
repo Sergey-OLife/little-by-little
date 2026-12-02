@@ -36,6 +36,7 @@ const backgroundStop = document.querySelector('#dialogue-background-stop');
 let storageUnavailable = false;
 let state = getSaved() || { cards: {}, passed: {}, days: {}, dialogues: {}, tags: {}, decks: {}, settings: { ...DEFAULT_SETTINGS } };
 let session;
+let pendingImport = null;
 let toastTimer;
 let renderedMinute = -1;
 let speech;
@@ -779,6 +780,48 @@ function decksPage(id, now, active, due) {
     </details></section>`;
 }
 
+function progressPayload() {
+  return { app: 'little-by-little', schema: 2, exportedAt: new Date().toISOString(), state };
+}
+
+function readProgress(text) {
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    throw new Error('Файл не читается как JSON.');
+  }
+  const data = parsed?.state ?? parsed;
+  if (!data || typeof data !== 'object' || typeof data.cards !== 'object' || Array.isArray(data.cards)) {
+    throw new Error('В файле нет прогресса карточек.');
+  }
+  if (!data.settings || typeof data.settings !== 'object') throw new Error('В файле нет настроек.');
+  return data;
+}
+
+function describeProgress(data) {
+  const cards = Object.keys(data.cards).length;
+  const streak = streakFrom(data.days ?? {});
+  return 'Карточек в прогрессе: ' + number(cards) + '. Серия: ' + streak + ' дн.';
+}
+
+function exportProgress() {
+  if (typeof URL?.createObjectURL !== 'function') {
+    tell('Браузер не даёт скачать файл. Скопируйте текст вручную.');
+    return;
+  }
+  const blob = new Blob([JSON.stringify(progressPayload())], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'little-by-little-' + dayKey() + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  tell('Файл с прогрессом сохранён.');
+}
+
 function settingsPage() {
   return heading('Настройки', 'Изменения сохраняются в этом браузере.') +
     `<div class="settings-layout"><section class="panel">
@@ -796,6 +839,18 @@ function settingsPage() {
           `<option value="${minutes}" ${minutes === state.settings.pilotMinutes ? 'selected' : ''}>${minutes} мин</option>`).join('')}</select></div>
       <div class="settings-row"><h2 class="setting-title">Произношение</h2>
         <p>Встроенная озвучка слов, предложений и диалогов на британском английском.</p></div>
+      <div class="settings-row"><h2 class="setting-title">Сохранение прогресса</h2>
+        <p>Прогресс хранится в этом браузере. Скачайте копию перед чисткой кеша или переустановкой.</p>
+        <div class="lesson-actions">${button('Скачать прогресс', 'export-progress', '', 'light')}</div>
+        <label for="progress-text">Загрузить прогресс</label>
+        <p class="muted">Вставьте содержимое файла. Текущий прогресс заменится после подтверждения.</p>
+        <textarea id="progress-text" rows="3" spellcheck="false" placeholder="Содержимое файла прогресса"></textarea>
+        <div class="lesson-actions">${button('Проверить файл', 'check-progress', '', 'light')}</div>
+        ${pendingImport ? `<div class="import-preview" role="status">
+          <p><strong>Файл проверен.</strong> ${describeProgress(pendingImport)}</p>
+          <p class="muted">Замена удалит текущие сроки и историю ответов.</p>
+          <div class="lesson-actions">${button('Заменить прогресс', 'confirm-progress')}
+            ${button('Отменить', 'cancel-progress', '', 'light')}</div></div>` : ''}</div>
     </section></div>`;
 }
 
@@ -1545,6 +1600,33 @@ main.addEventListener('click', event => {
     case 'start': start(action.dataset); break;
     case 'exclude-card': excludeCurrentCard(action.dataset.id); break;
     case 'restore-card': restoreCard(action.dataset.id); break;
+    case 'export-progress': exportProgress(); break;
+    case 'check-progress':
+      try {
+        pendingImport = readProgress(main.querySelector('#progress-text').value);
+        tell('Файл проверен.');
+      } catch (error) {
+        pendingImport = null;
+        tell(error.message);
+      }
+      render();
+      break;
+    case 'cancel-progress':
+      pendingImport = null;
+      tell('Замена отменена.');
+      render();
+      break;
+    case 'confirm-progress':
+      if (pendingImport) {
+        const imported = pendingImport;
+        pendingImport = null;
+        state = { cards: {}, passed: {}, days: {}, dialogues: {}, tags: {}, decks: {}, ...imported,
+          settings: { ...DEFAULT_SETTINGS, ...imported.settings } };
+        persist();
+        tell('Прогресс заменён. Карточек: ' + number(Object.keys(state.cards).length) + '.');
+        render();
+      }
+      break;
     case 'remove-tag': setCardTag(action.dataset.id, '', true); break;
     case 'begin-dialogue-lesson':
       updateDialogueLesson(action.dataset.id, action.dataset.mode);

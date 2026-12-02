@@ -883,6 +883,26 @@ await wait();
 assert.equal(tracks[2].stopped, true, 'запоздавшее разрешение после выхода не запускает запись');
 assert.deepEqual(saved(), speechProgress, 'речевые техники и запись не меняют сохранённый прогресс');
 
+const exportedBlobs = [];
+URL.createObjectURL = blob => { exportedBlobs.push(blob); return 'blob:export-test'; };
+URL.revokeObjectURL = () => {};
+window.HTMLAnchorElement.prototype.click = function () {};
+await go('settings');
+await click('[data-action="export-progress"]');
+assert.equal(exportedBlobs.length, 1, 'файл прогресса сформирован');
+const exportedPayload = JSON.parse(await exportedBlobs[0].text());
+assert.equal(exportedPayload.app, 'little-by-little');
+assert.equal(Object.keys(exportedPayload.state.cards).length, Object.keys(saved().cards).length, 'в файле весь прогресс');
+exportedPayload.state.cards['import-check'] = { ...Object.values(exportedPayload.state.cards)[0] };
+get('#progress-text').value = JSON.stringify(exportedPayload);
+await click('[data-action="check-progress"]');
+assert.match(content(), /Файл проверен/);
+await click('[data-action="confirm-progress"]');
+assert(saved().cards['import-check'], 'импорт заменил прогресс');
+get('#progress-text').value = 'не json';
+await click('[data-action="check-progress"]');
+assert.match(get('#toast').textContent, /Файл не читается/, 'битый файл не принимается');
+
 assert.deepEqual(errors, []);
 window.close();
 process.stdout.write('Pilot journey, three listening passes, order task, independent FSRS, timed checks, resume, in-session return and v2 data verified.\n');
