@@ -31,6 +31,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 | [scripts/](scripts/) | Проверки курса и снимка, инструменты подготовки материалов |
 | [telegram/](telegram/) | Бот для замечаний и импорт согласованных материалов, отдельные тесты |
 | [docs/](docs/) и [AGENTS.md](AGENTS.md) | Исследования, разбор методологии и правила для участников и агентов |
+| [docs/START-HERE.md](docs/START-HERE.md) | Точка входа для агента: что прочитать, с чего начать, правила |
 | [docs/foundation-spec.md](docs/foundation-spec.md) | ТЗ для агента: этапы, карта файлов, проверки и критерии приёмки |
 | [docs/foundation-sequence.md](docs/foundation-sequence.md) | Последовательность из четырнадцати шагов, пять волн, точки остановки |
 | [docs/foundation-review.md](docs/foundation-review.md) | Разбор ТЗ коллегией критиков: дефекты, правки, вердикт |
