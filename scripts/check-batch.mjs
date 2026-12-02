@@ -52,6 +52,7 @@ const checks = {
   ipa: { label: 'Допустимые знаки и неротическое IPA', lines: [] },
   source: { label: 'Допустимый источник IPA', lines: [] },
   stress: { label: 'Одно ударение в многосложной IPA', lines: [] },
+  style: { label: 'Широкая запись без əː, ɪj, ʊw, ɹ и лигатур', lines: [] },
 };
 const seen = new Set();
 let hasBritishVowel = false;
@@ -77,6 +78,7 @@ for (const [index, row] of rows.entries()) {
     const vowelCount = transcription.match(vowelNuclei)?.length ?? 0;
     const stressCount = transcription.match(/ˈ/gu)?.length ?? 0;
     if (stressCount > 1 || (vowelCount > 1 && stressCount !== 1)) checks.stress.lines.push(rank);
+    if (/əː|ɪj|ʊw|[ɹ.͡]/u.test(transcription)) checks.style.lines.push(rank);
     hasBritishVowel ||= britishVowel.test(transcription);
   }
   for (const [label, value] of Object.entries({ translation, definition, exampleRu })) {
