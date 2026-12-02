@@ -6,6 +6,7 @@ import { Rating, DEFAULT_SETTINGS, DAY, MINUTE, dayKey, shiftDay, streakFrom,
   nextDialogueReview, isDialogueReviewRecommended } from './schedule.mjs';
 import { budgets, phrases, phrasesForWord, pilotDue, listenMap, matchesPhrase } from './pilot.mjs';
 import { createPilotUI } from './pilot-ui.mjs';
+import { createSpeechPractice } from './speech-practice.mjs';
 
 const KEY = 'little-by-little:v2';
 const dialogueRates = [0.75, 1, 1.25];
@@ -17,7 +18,7 @@ const destinations = [
 ];
 const pageNames = { ...Object.fromEntries(destinations.map(([id, label]) => [id, label])),
   method: 'Как это работает', settings: 'Настройки', dialogue: 'Диалог', session: 'Тренировка', pilot: 'Английский в ситуациях', coverage: 'Слова в диалогах',
-  tagged: 'Выбранные', problems: 'Проблемные слова', decks: 'Колоды' };
+  tagged: 'Выбранные', problems: 'Проблемные слова', decks: 'Колоды', speaking: 'Речевые техники' };
 const cardTags = { lilac: 'Путаю', peach: 'Не идёт', lime: 'Хочу в речь' };
 const problemFilters = { all: 'Все', repeated_again: 'Три ошибки за две недели', lilac: 'Путаю', peach: 'Не идёт' };
 const CONSOLIDATION_LIMIT = 25;
@@ -119,6 +120,7 @@ const pilot = createPilotUI({
     renderSessionStep();
   },
 });
+const speechPractice = createSpeechPractice({ main, render, back, heading, link, button, aud, ipa, esc });
 
 function situationLink(now) {
   const due = pilotDue(state.cards, now).length;
@@ -133,7 +135,7 @@ function route() {
 }
 
 function updateNavigation(page, count, now) {
-  const active = page === 'dialogue' ? 'course' : page;
+  const active = page === 'dialogue' || page === 'speaking' ? 'course' : page;
   const nav = destinations.map(([id, label, symbol]) => `<a class="nav-link${active === id ? ' active' : ''}" href="#${id}" ${active === id ? 'aria-current="page"' : ''}>${icon(symbol)}<span>${label}</span>${id === 'review' && count ? `<span class="nav-count" title="Карточек к повторению">${count}</span>` : ''}</a>`).join('');
   document.querySelector('#nav').innerHTML = nav;
   document.querySelector('#mobile-nav').innerHTML = nav;
@@ -293,7 +295,8 @@ function packTile(pack, active) {
 
 function coursePage(active) {
   return heading('Курс английского', 'Число на ступени показывает общий словарный запас.') +
-    `<div class="lesson-grid">${packs.map(pack => packTile(pack, active)).join('')}</div>`;
+    `<div class="lesson-grid">${packs.map(pack => packTile(pack, active)).join('')}</div>
+    <div class="lesson-actions">${link('Речевые техники', 'speaking', 'light')}</div>`;
 }
 
 function packSignals(pack, block) {
@@ -380,7 +383,8 @@ function wordPage(stage, section, now, active) {
   const base = 'course/' + stage.id + '/';
   const recognition = stage.kind === 'read';
   return back(block.title, 'course/' + block.id) + heading(stage.title, stage.description) + stageControls(stage, now, active) +
-    (stage.id === 'read' ? situationLink(now) : '') + `<section class="panel dictionary">
+    (stage.id === 'read' ? situationLink(now) : '') +
+    (!recognition ? `<div class="lesson-actions">${link('Речевые техники', 'speaking', 'light')}</div>` : '') + `<section class="panel dictionary">
       <div class="section-heading"><h2 class="level-title">Слова ${offset + 1}–${offset + pool.length} ${pill(pool[0].level, 'lime')}</h2>
       ${button('Свободная практика', 'start', `data-mode="practice-words" data-id="${stage.id}" data-section="${page}"`, 'light')}</div>
       <ol class="word-list indexed-words" start="${offset + 1}">${pool.map(word => `<li>
@@ -1373,6 +1377,7 @@ function render() {
     case 'settings': main.innerHTML = settingsPage(); break;
     case 'method': main.innerHTML = methodPage(); break;
     case 'pilot': main.innerHTML = pilot.page(id, section, now); break;
+    case 'speaking': main.innerHTML = speechPractice.page(id); break;
     case 'coverage': {
       let query = '';
       try { query = decodeURIComponent(id || ''); } catch {}
@@ -1531,6 +1536,10 @@ main.addEventListener('click', event => {
     pilot.handle(action.dataset.action.slice(6), action.dataset.value);
     return;
   }
+  if (action.dataset.action?.startsWith('speaking-')) {
+    speechPractice.handle(action.dataset.action.slice(9));
+    return;
+  }
   const now = new Date();
   switch (action.dataset.action) {
     case 'start': start(action.dataset); break;
@@ -1623,6 +1632,10 @@ main.addEventListener('submit', event => {
 });
 
 main.addEventListener('change', event => {
+  if (event.target.id === 'speech-duration') {
+    speechPractice.setDuration(Number(event.target.value));
+    return;
+  }
   const { deckLimit: limitDeckId, deckPause: pauseDeckId } = event.target.dataset;
   if (limitDeckId) {
     const value = event.target.valueAsNumber;
@@ -1675,13 +1688,23 @@ main.addEventListener('change', event => {
   });
 });
 
+main.addEventListener('input', event => {
+  if (event.target.hasAttribute('data-speech-draft')) speechPractice.setDraft(event.target.value);
+});
+
 window.addEventListener('hashchange', () => {
   if (route()[0] !== 'session') session = null;
+  speechPractice.reset();
   pilot.reset();
   readLatest();
   render();
   window.scrollTo(0, 0);
   main.focus({ preventScroll: true });
+});
+
+window.addEventListener('pagehide', speechPractice.reset);
+window.addEventListener('pageshow', event => {
+  if (event.persisted && route()[0] === 'speaking') render();
 });
 
 window.addEventListener('storage', event => {
@@ -1692,6 +1715,7 @@ window.addEventListener('storage', event => {
 
 function refreshTime() {
   const [page] = route();
+  if (page === 'speaking') speechPractice.tick();
   if (page === 'session' && endConsolidation(new Date())) return;
   if (['today', 'review', 'course', 'dialogue', 'progress', 'problems', 'decks'].includes(page) &&
     Math.floor(Date.now() / 60000) !== renderedMinute &&

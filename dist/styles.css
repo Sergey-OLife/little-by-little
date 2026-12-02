@@ -199,6 +199,17 @@ input[type=text],select{min-width:0;min-height:43px;width:100%;padding:9px 11px;
 .active-exercise p,.active-exercise label{margin-top:7px;font-size:.88rem}
 .active-exercise label{display:block;font-weight:650}
 .active-exercise textarea{display:block;width:100%;margin-top:5px;padding:8px;font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:8px;resize:vertical}
+.speaking-panel{max-width:680px}
+.speaking-panel p,.speaking-panel label{margin-top:10px}
+.speaking-cue{font-size:1.04rem;font-weight:650}
+.speaking-panel audio,.speaking-input{display:block;width:100%;max-width:480px}
+.speaking-panel audio{margin-top:8px}
+.speaking-panel textarea,.speaking-panel select{margin-top:6px;padding:8px;font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.speaking-panel textarea{resize:vertical}
+.speaking-turns{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.speaking-turns li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px}
+.speaking-turns li>div{width:100%}
+.speaking-turns li strong{display:block}
 .pack-tile button:disabled{align-self:flex-start;margin-top:auto}
 .dialogue-lesson .transcript{margin:14px 0}
 .dialogue-lesson .transcript li{grid-template-columns:27px minmax(0,1fr)}

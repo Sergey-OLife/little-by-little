@@ -767,11 +767,128 @@ assert.deepEqual(gradedWord, JSON.parse(JSON.stringify(
 )), 'срок рассчитывается только по оценке слова');
 assert.deepEqual(saved().cards[recognitionWord.id], JSON.parse(JSON.stringify(exerciseFixture.cards[recognitionWord.id])));
 
+const speechProgress = saved();
+const speechButton = name => '[data-action="speaking-' + name + '"]';
+const enterSpeechDraft = value => {
+  const field = get('#speech-draft');
+  field.value = value;
+  field.dispatchEvent(new window.Event('input', { bubbles: true }));
+};
+await go('course');
+assert(get('a[href="#speaking"]'));
+await go('speaking');
+assert.equal(getAll('a[href^="#speaking/"]').length, 4);
+await go('speaking/first');
+await click(speechButton('start'));
+assert.match(get('#speech-clock').textContent, /0:30/);
+enterSpeechDraft('Hello, do you work here?');
+shiftClock(29_000);
+window.dispatchEvent(new window.Event('focus'));
+assert.match(get('#speech-clock').textContent, /0:01/);
+shiftClock(1000);
+window.dispatchEvent(new window.Event('focus'));
+assert.match(content(), /Время вышло/);
+assert.match(content(), /Hello, do you work here\?/);
+assert(!get('#speech-draft'));
+
+await go('speaking/mini');
+const miniDialogue = blocks[0].dialogues[0];
+assert(!content().includes(miniDialogue.turns[1].en));
+assert(!content().includes(miniDialogue.turns[2].en));
+enterSpeechDraft('Very well, thank you.');
+await click(speechButton('panic'));
+assert(get('#panic-reply').textContent.includes(miniDialogue.turns[1].en));
+assert.equal(get('#speech-draft').value, 'Very well, thank you.');
+await click(speechButton('reveal'));
+assert.equal(getAll('.speaking-turns > li').length, 3);
+assert(content().includes(miniDialogue.turns[2].en));
+assert(get('[data-audio="dialogue:' + miniDialogue.id + ':2"]'));
+
+await go('speaking/aside');
+const asideExample = cardsByStage.read[4].word.example;
+assert(content().includes(asideExample.translation));
+assert(!content().includes(asideExample.sentence));
+await click(speechButton('reveal'));
+assert(content().includes(asideExample.sentence));
+assert(get('[data-audio="example:5"]'));
+await click(speechButton('next'));
+assert(!content().includes(asideExample.translation) && !get('[data-audio="example:5"]'));
+
+let microphoneRequests = 0;
+const tracks = [];
+const releasedAudio = [];
+const media = () => {
+  const track = { stopped: false, stop() { this.stopped = true; } };
+  tracks.push(track);
+  return { getTracks: () => [track] };
+};
+let resolveMicrophone;
+let deferMicrophone = false;
+Object.defineProperty(window.navigator, 'mediaDevices', {
+  value: { getUserMedia: constraints => {
+    assert.deepEqual(constraints, { audio: true });
+    microphoneRequests += 1;
+    return deferMicrophone ? new Promise(resolve => { resolveMicrophone = resolve; }) : Promise.resolve(media());
+  } },
+});
+window.MediaRecorder = class extends window.EventTarget {
+  state = 'inactive';
+  mimeType = 'audio/webm';
+  start() { this.state = 'recording'; }
+  stop() {
+    this.state = 'inactive';
+    queueMicrotask(() => {
+      const chunk = new window.Event('dataavailable');
+      Object.defineProperty(chunk, 'data', { value: new Blob(['voice']) });
+      this.dispatchEvent(chunk);
+      this.dispatchEvent(new window.Event('stop'));
+    });
+  }
+};
+window.URL.createObjectURL = blob => {
+  assert.equal(blob.type, 'audio/webm');
+  return 'blob:https://example.test/recording';
+};
+window.URL.revokeObjectURL = url => releasedAudio.push(url);
+await go('speaking/monologue');
+assert.deepEqual(getAll('#speech-duration option').map(option => Number(option.value)), [60, 120, 180]);
+await change('#speech-duration', '120');
+await click(speechButton('record'));
+assert.match(get('#speech-clock').textContent, /2:00/);
+assert.equal(microphoneRequests, 1);
+assert.equal(tracks[0].stopped, false);
+shiftClock(120_000);
+window.dispatchEvent(new window.Event('focus'));
+await wait();
+assert.match(content(), /Время вышло/);
+assert.equal(tracks[0].stopped, true);
+assert.equal(get('#speech-playback').getAttribute('src'), 'blob:https://example.test/recording');
+await click(speechButton('retry'));
+assert.deepEqual(releasedAudio, ['blob:https://example.test/recording']);
+await click(speechButton('start'));
+assert.equal(microphoneRequests, 1, 'монолог без записи не запрашивает доступ');
+await go('speaking');
+await go('speaking/monologue');
+await click(speechButton('record'));
+await go('speaking');
+assert.equal(tracks[1].stopped, true, 'выход останавливает микрофон до истечения времени');
+
+deferMicrophone = true;
+await go('speaking/monologue');
+await click(speechButton('record'));
+assert.match(content(), /Доступ к микрофону/);
+await go('speaking');
+resolveMicrophone(media());
+await wait();
+assert.equal(tracks[2].stopped, true, 'запоздавшее разрешение после выхода не запускает запись');
+assert.deepEqual(saved(), speechProgress, 'речевые техники и запись не меняют сохранённый прогресс');
+
 assert.deepEqual(errors, []);
 window.close();
 process.stdout.write('Pilot journey, three listening passes, order task, independent FSRS, timed checks, resume, in-session return and v2 data verified.\n');
 process.stdout.write('Dialogue progress, seven guided steps, Lite gating and sequence, looping background audio, and unchanged FSRS schedules verified.\n');
 process.stdout.write('Card tags, consolidation limits, common queue, exclusions, and isolated deck reset verified.\n');
 process.stdout.write('Cumulative packs, reserved cards, milestone threshold, and sequential pack gates verified.\n');
+process.stdout.write('Active exercise gating, independent word ratings, speech timers, and local recording cleanup verified.\n');
 
 function getAll(selector) { return [...document.querySelectorAll(selector)]; }
