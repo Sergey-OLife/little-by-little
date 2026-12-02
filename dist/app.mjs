@@ -16,11 +16,13 @@ const destinations = [
 ];
 const pageNames = { ...Object.fromEntries(destinations.map(([id, label]) => [id, label])),
   method: 'Как это работает', settings: 'Настройки', dialogue: 'Диалог', session: 'Тренировка', pilot: 'Английский в ситуациях', coverage: 'Слова в диалогах',
-  tagged: 'Выбранные', problems: 'Проблемные слова' };
+  tagged: 'Выбранные', problems: 'Проблемные слова', decks: 'Колоды' };
 const cardTags = { lilac: 'Путаю', peach: 'Не идёт', lime: 'Хочу в речь' };
 const problemFilters = { all: 'Все', repeated_again: 'Три ошибки за две недели', lilac: 'Путаю', peach: 'Не идёт' };
 const CONSOLIDATION_LIMIT = 25;
 const CONSOLIDATION_MINUTES = 6;
+const DEFAULT_DECK_LIMIT = 15;
+const DAILY_LIMITS = [0, 4, 8, 12, 16, 24, 32];
 const dateFormatter = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', weekday: 'long' });
 const nextFormatter = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const shortDate = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' });
@@ -30,7 +32,7 @@ const main = document.querySelector('#main');
 const toast = document.querySelector('#toast');
 const backgroundStop = document.querySelector('#dialogue-background-stop');
 let storageUnavailable = false;
-let state = getSaved() || { cards: {}, passed: {}, days: {}, dialogues: {}, tags: {}, settings: { ...DEFAULT_SETTINGS } };
+let state = getSaved() || { cards: {}, passed: {}, days: {}, dialogues: {}, tags: {}, decks: {}, settings: { ...DEFAULT_SETTINGS } };
 let session;
 let toastTimer;
 let renderedMinute = -1;
@@ -40,7 +42,7 @@ function getSaved() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
     if (!saved || !saved.cards || !saved.passed || !saved.days) return null;
-    return { cards: saved.cards, passed: saved.passed, days: saved.days, pilot: saved.pilot, dialogues: saved.dialogues ?? {}, tags: saved.tags ?? {},
+    return { cards: saved.cards, passed: saved.passed, days: saved.days, pilot: saved.pilot, dialogues: saved.dialogues ?? {}, tags: saved.tags ?? {}, decks: saved.decks ?? {},
       settings: {
         dialogueRate: dialogueRates.includes(saved.settings?.dialogueRate) ? saved.settings.dialogueRate : 1,
         pilotMinutes: budgets.includes(saved.settings?.pilotMinutes) ? saved.settings.pilotMinutes : DEFAULT_SETTINGS.pilotMinutes,
@@ -98,7 +100,8 @@ const cardCount = n => countText(n, 'карточка', 'карточки', 'к�
 const dayCount = n => countText(n, 'день', 'дня', 'дней');
 const stageCount = stage => number(stage.size) + ' ' + stage.unit;
 const listeningUses = listenMap(dialogues);
-const scheduledCards = [...allCards, ...phrases];
+const commonCards = [...new Map(stages.flatMap(stage => cardsByStage[stage.id]).map(card => [card.id, card])).values()];
+const scheduledCards = [...commonCards, ...phrases];
 const pilot = createPilotUI({
   esc, icon, ipa, aud, button, link, back, heading, examplePanel, analysisPanel, exampleCaption, sceneImage, render,
   state: () => state,
@@ -143,9 +146,11 @@ function updateNavigation(page, count, now) {
 
 function stageProgress(stage) {
   const block = blockById.get(stage.blockId);
+  const excluded = deckSettings(stage.id).excluded;
+  const handled = id => state.passed[id] || excluded?.[id];
   const done = stage.kind === 'dialogues' ?
-    block.dialogues.filter(dialogue => dialogueCardIds(dialogue.id).every(id => state.passed[id])).length :
-    cardsByStage[stage.id].filter(card => state.passed[card.id]).length;
+    block.dialogues.filter(dialogue => dialogueCardIds(dialogue.id).every(handled)).length :
+    cardsByStage[stage.id].filter(card => handled(card.id)).length;
   return { done, total: stage.size };
 }
 
@@ -161,13 +166,32 @@ function statusOf(stage, active) {
   return stage === active ? 'active' : 'locked';
 }
 
-function newAllowance(now) {
-  return Math.max(0, state.settings.dailyLimit - (state.days[dayKey(now)]?.introduced || 0));
+function deckSettings(id) {
+  return state.decks[id] ?? {};
 }
 
-function newCards(now, active, pool = allCards) {
+function excludedCard(card) {
+  return deckSettings(card.stage).excluded?.[card.id] === true;
+}
+
+function deckDue(pool, now) {
+  return dueCards(pool.filter(card => !excludedCard(card)), state.cards, now);
+}
+
+function deckLimit(deck) {
+  return deck.is_paused ? 0 : deck.new_limit ?? DEFAULT_DECK_LIMIT;
+}
+
+function newAllowance(now, stageId) {
+  const day = state.days[dayKey(now)];
+  const common = state.settings.dailyLimit - (day?.introduced ?? 0);
+  const deck = deckLimit(deckSettings(stageId)) - (day?.introducedByDeck?.[stageId] ?? 0);
+  return Math.max(0, Math.min(common, deck));
+}
+
+function newCards(now, active, pool = commonCards) {
   if (!active) return [];
-  return pool.filter(card => card.stage === active.id && !state.cards[card.id]).slice(0, newAllowance(now));
+  return pool.filter(card => card.stage === active.id && !state.cards[card.id] && !excludedCard(card)).slice(0, newAllowance(now, active.id));
 }
 
 function stat(symbol, tone, amount, label) {
@@ -255,7 +279,7 @@ const PAGE_SIZE = 25;
 
 function stageControls(stage, now, active) {
   const pool = cardsByStage[stage.id];
-  const due = dueCards(pool, state.cards, now).length;
+  const due = deckDue(pool, now).length;
   const fresh = newCards(now, active, pool).length;
   const { done, total } = stageProgress(stage);
   return `<section class="panel stage-summary"><div>
@@ -395,7 +419,7 @@ function dialoguePage(id, section, now, active) {
   }
   const block = blockById.get(dialogue.blockId);
   const pool = dialogueCardIds(id).map(id => cardById.get(id));
-  const due = dueCards(pool, state.cards, now).length;
+  const due = deckDue(pool, now).length;
   const fresh = newCards(now, active, pool).length;
   const progress = pool.filter(card => state.passed[card.id]).length;
   const review = isDialogueReviewRecommended(dialogueReviewProgress(id), now);
@@ -439,8 +463,8 @@ function dialoguePage(id, section, now, active) {
     </section></div>`;
 }
 
-function nextDue(now, pool = allCards) {
-  return pool.map(card => state.cards[card.id]).filter(card => card && timeOf(card.due) > +now)
+function nextDue(now, pool = commonCards) {
+  return pool.filter(card => !excludedCard(card)).map(card => state.cards[card.id]).filter(card => card && timeOf(card.due) > +now)
     .map(card => timeOf(card.due)).sort((a, b) => a - b)[0];
 }
 
@@ -459,7 +483,7 @@ function yearPlan(now, future) {
 
 function reviewPage(now, due) {
   const phrasesDue = pilotDue(state.cards, now);
-  const future = scheduledCards.filter(c => state.cards[c.id] && timeOf(state.cards[c.id].due) > +now);
+  const future = scheduledCards.filter(c => !excludedCard(c) && state.cards[c.id] && timeOf(state.cards[c.id].due) > +now);
   const upcoming = new Map();
   for (const card of future) {
     const key = dayKey(new Date(state.cards[card.id].due));
@@ -472,7 +496,7 @@ function reviewPage(now, due) {
       <p class="muted">${due.length ? 'Сначала появятся самые давно ожидающие карточки.' :
         closest ? 'Ближайшее повторение — ' + nextFormatter.format(closest) + '.' : 'Карточки появятся здесь после первой тренировки.'}</p>
       <div class="lesson-actions">${due.length ? button(icon('play_arrow') + ' Начать повторение', 'start', 'data-mode="review"') : link('Открыть уроки', 'course', 'light')}
-        ${link('Выбранные', 'tagged', 'light')}${link('Проблемные слова', 'problems', 'light')}</div>
+        ${link('Общая колода', 'decks', 'light')}${link('Выбранные', 'tagged', 'light')}${link('Проблемные слова', 'problems', 'light')}</div>
     </section>` + `<section class="panel pilot-panel pilot-invite"><div><h2>Фразы из ситуаций</h2>
     <p class="muted">${phrasesDue.length ? 'К повторению · ' + phrasesDue.length : 'Сейчас нет фраз к повторению.'}</p></div>
     ${phrasesDue.length ? link('Повторить фразы', 'pilot/due') : link('К ситуациям', 'pilot', 'light')}</section>` + (upcoming.size ? `<section class="panel empty" style="margin-top:14px;text-align:left"><h2>Ближайшие повторения</h2>
@@ -483,7 +507,7 @@ function reviewPage(now, due) {
 }
 
 function selectedCards() {
-  return allCards.filter(card => Object.hasOwn(cardTags, state.tags[card.id]?.tag_color));
+  return allCards.filter(card => !excludedCard(card) && Object.hasOwn(cardTags, state.tags[card.id]?.tag_color));
 }
 
 function cardTitle(card) {
@@ -526,7 +550,7 @@ function consolidationPlan(now) {
   const day = state.days[dayKey(now)];
   const seen = new Set(day?.consolidated);
   const repeated = new Set(day?.consolidation_bonus);
-  const ranked = allCards.filter(card => card.word && state.cards[card.id])
+  const ranked = allCards.filter(card => card.word && state.cards[card.id] && !excludedCard(card))
     .map(card => ({ card, problem: problemCategories(card).length > 0, last: timeOf(state.cards[card.id].last_review) }))
     .sort((a, b) => Number(b.problem) - Number(a.problem) || b.last - a.last);
   const words = new Map();
@@ -547,7 +571,7 @@ function problemsPage(filter, now) {
   if (!Object.hasOwn(problemFilters, filter)) filter = 'all';
   const groups = new Map();
   for (const card of allCards) {
-    if (!card.word) continue;
+    if (!card.word || excludedCard(card)) continue;
     const categories = problemCategories(card);
     if (!categories.length) continue;
     const group = groups.get(card.word.rank) ?? { card, categories: new Set() };
@@ -621,13 +645,58 @@ function coveragePage(query = '') {
       '<p class="muted">В доступных диалогах этого слова пока нет.</p>' : ''}</section>`;
 }
 
+function dailyLimitSelect() {
+  return `<select id="dailyLimit" data-setting="dailyLimit">${DAILY_LIMITS.map(value =>
+    `<option value="${value}" ${value === state.settings.dailyLimit ? 'selected' : ''}>${value ? cardCount(value) : '0 · только повторение'}</option>`).join('')}</select>`;
+}
+
+function decksPage(id, now, active, due) {
+  const stage = stageById.get(id);
+  if (!stage) {
+    const fresh = newCards(now, active).length;
+    return back('К повторению', 'review') + heading('Общая колода') +
+      `<section class="panel">
+        <p>Карточки по расписанию из начатых колод и новые карточки текущего этапа.</p>
+        <p class="muted">К повторению · ${due.length}. Новых сегодня · ${fresh}.</p>
+        <div class="settings-row"><label for="dailyLimit">Общий лимит новых в день</label>${dailyLimitSelect()}</div>
+        <div class="lesson-actions">${due.length || fresh ? button('Начать общую тренировку', 'start', 'data-mode="common"') : ''}</div>
+      </section>
+      <section class="panel"><h2>Настройки колод</h2><ul class="word-list">${stages.map(item =>
+        `<li><span><strong>${item.title}</strong><small>${blockById.get(item.blockId).title}</small></span>
+          ${link('Настроить', 'decks/' + item.id, 'light')}</li>`).join('')}</ul></section>`;
+  }
+  const deck = deckSettings(id);
+  const excluded = cardsByStage[id].filter(excludedCard);
+  return back('К колодам', 'decks') + heading(stage.title, blockById.get(stage.blockId).title) +
+    `<section class="panel"><h2>Новые карточки</h2>
+      <p class="muted">Лимит этой колоды · <span data-effective-deck-limit>${deckLimit(deck)}</span> в день. Пауза оставляет повторения по расписанию.</p>
+      <div class="settings-row"><label for="deck-limit">Лимит новых в день</label>
+        <input id="deck-limit" type="number" min="0" max="32" step="1" value="${deck.new_limit ?? DEFAULT_DECK_LIMIT}" data-deck-limit="${id}">
+        <label><input type="checkbox" data-deck-pause="${id}"${deck.is_paused ? ' checked' : ''}> Пауза новых карточек</label>
+      </div>
+    </section>
+    <section class="panel"><h2>Исключённые карточки</h2>
+      ${excluded.length ? `<ul class="word-list">${excluded.map(card =>
+        `<li><strong lang="en-GB">${cardTitle(card)}</strong>
+          ${button('Вернуть в колоду', 'restore-card', `data-id="${card.id}"`, 'light')}</li>`).join('')}</ul>` :
+        '<p class="muted">Здесь появятся карточки, которые вы исключите во время тренировки.</p>'}
+    </section>
+    <section class="panel"><details class="dialogue-script"><summary>Сбросить прогресс колоды</summary>
+      <form class="settings-row" id="reset-deck" data-id="${id}">
+        <p>Будут удалены оценки, сроки и метки карточек этой колоды. Чтобы подтвердить, введите «СБРОС».</p>
+        <label for="reset-word">Подтверждение сброса</label>
+        <input type="text" name="confirmation" id="reset-word" required autocomplete="off">
+        <button type="submit" class="btn">Сбросить прогресс</button>
+      </form>
+    </details></section>`;
+}
+
 function settingsPage() {
   return heading('Настройки', 'Изменения сохраняются в этом браузере.') +
     `<div class="settings-layout"><section class="panel">
       <div class="settings-row"><label for="dailyLimit">Новых карточек в день</label>
         <p>Лимит действует на текущем этапе. Для повторений дневного лимита нет.</p>
-        <select id="dailyLimit" data-setting="dailyLimit">${[0, 4, 8, 12, 16, 24, 32].map(value =>
-          `<option value="${value}" ${value === state.settings.dailyLimit ? 'selected' : ''}>${value ? cardCount(value) : '0 · только повторение'}</option>`).join('')}</select></div>
+        ${dailyLimitSelect()} ${link('К настройкам колод', 'decks', 'light')}</div>
       <div class="settings-row"><label for="explanationLanguage">Язык пояснений</label>
         <select id="explanationLanguage" data-setting="explanationLanguage">
           <option value="ru" ${state.settings.explanationLanguage === 'ru' ? 'selected' : ''}>Русский</option>
@@ -694,7 +763,7 @@ function start({ mode, id, section }) {
   const active = currentStage();
   const practice = mode.startsWith('practice-');
   const consolidation = mode === 'practice-consolidate' ? consolidationPlan(now) : null;
-  let pool = allCards;
+  let pool = commonCards;
   if (mode === 'practice-tagged') pool = selectedCards();
   if (mode === 'stage' || mode === 'practice-words') {
     const stage = stageById.get(id);
@@ -710,9 +779,10 @@ function start({ mode, id, section }) {
     if (!dialogue || statusOf(stageById.get(dialogue.stageId), active) === 'locked') return;
     pool = dialogueCardIds(id).map(cardId => cardById.get(cardId));
   }
+  if (practice) pool = pool.filter(card => !excludedCard(card));
 
   // dueCards sorts by due time, which stable sorting retains for equal scores.
-  const due = practice ? [] : dueCards(pool, state.cards, now)
+  const due = practice ? [] : deckDue(pool, now)
     .sort((a, b) => difficultyScore(b, state.cards) - difficultyScore(a, state.cards));
   const fresh = practice || mode === 'review' ? [] : newCards(now, active, pool);
   const total = consolidation?.length ?? (practice ? pool.length : due.length + fresh.length);
@@ -744,13 +814,15 @@ function prepareCurrent(now) {
   while (session.index < session.items.length) {
     const { card, kind, notBefore } = session.items[session.index];
     const saved = state.cards[card.id];
-    if (!session.practice && ((notBefore && notBefore > +now) || (saved ? kind === 'intro' || timeOf(saved.due) > +now : !newAllowance(now)))) {
+    if (excludedCard(card) || (!session.practice && ((notBefore && notBefore > +now) ||
+      (saved ? kind === 'intro' || timeOf(saved.due) > +now : !newAllowance(now, card.stage))))) {
       session.index += 1;
       if (kind === 'prompt' && !notBefore) session.skipped += 1;
       continue;
     }
     session.stage = kind;
     session.expectedReps = saved?.reps || 0;
+    session.expectedDeckReset = deckSettings(card.stage).resets ?? 0;
     return;
   }
   session.stage = 'done';
@@ -762,7 +834,7 @@ function sessionPage(now, active) {
   if (session.phraseOffer) return '<div class="session">' + pilot.inline(session.phraseOffer) + '</div>';
   if (stage === 'done') {
     const closest = nextDue(now);
-    const due = dueCards(allCards, state.cards, now).length;
+    const due = deckDue(commonCards, now).length;
     const nextStage = !practice && session.initialStage && active && active.id !== session.initialStage ? active : null;
     return `<div class="session"><section class="panel empty">
       <span class="stat-icon empty-icon tone-lime">${icon('check')}</span><h2>${session.consolidation ? 'Закреп завершён' : nextStage ? 'Открылся следующий этап' : 'Тренировка завершена'}</h2>
@@ -785,6 +857,8 @@ function sessionPage(now, active) {
       ${card.word ? pill(card.word.level, 'lime') : ''}</header>
     ${stage === 'intro' ? introCard(card) : stage === 'answer' ? shownAnswer(card) : promptCard(card)}
     ${stage === 'answer' ? cardTagControl(card) : ''}
+    ${stage === 'answer' && !session.consolidation ? `<button type="button" class="text-link exclude-card"
+      data-action="exclude-card" data-id="${card.id}">Исключить из колоды</button>` : ''}
   </section>
   ${stage === 'answer' ? (practice ? practiceActions(session.mode) : ratings(card, now)) : ''}
   </div>`;
@@ -1007,7 +1081,8 @@ function grade(rating) {
   const { card } = session.items[session.index];
   const now = new Date();
   const saved = state.cards[card.id];
-  if ((saved?.reps || 0) !== session.expectedReps || (!saved && !newAllowance(now))) {
+  if (excludedCard(card) || (deckSettings(card.stage).resets ?? 0) !== session.expectedDeckReset ||
+    (saved?.reps || 0) !== session.expectedReps || (!saved && (!newAllowance(now, card.stage) || currentStage()?.id !== card.stage))) {
     session.skipped += 1;
     tell('Расписание обновилось в другом окне. Карточка пропущена.');
   } else {
@@ -1038,6 +1113,8 @@ function grade(rating) {
     day.answers += 1;
     if (!saved) {
       day.introduced += 1;
+      day.introducedByDeck ??= {};
+      day.introducedByDeck[card.stage] = (day.introducedByDeck[card.stage] ?? 0) + 1;
       session.started += 1;
     }
     state.days[date] = day;
@@ -1158,7 +1235,7 @@ function render() {
   const [page, id, section] = route();
   const now = new Date();
   renderedMinute = Math.floor(+now / 60000);
-  const due = dueCards(allCards, state.cards, now);
+  const due = deckDue(commonCards, now);
   const active = currentStage();
   updateNavigation(page, due.length + pilotDue(state.cards, now).length, now);
   switch (page) {
@@ -1177,6 +1254,7 @@ function render() {
     case 'review': main.innerHTML = reviewPage(now, due); break;
     case 'tagged': main.innerHTML = taggedPage(); break;
     case 'problems': main.innerHTML = problemsPage(id, now); break;
+    case 'decks': main.innerHTML = decksPage(id, now, active, due); break;
     case 'progress': main.innerHTML = progressPage(now, due); break;
     case 'settings': main.innerHTML = settingsPage(); break;
     case 'method': main.innerHTML = methodPage(); break;
@@ -1199,6 +1277,79 @@ function updateProgress(callback) {
   } else {
     callback();
   }
+}
+
+function updateDeck(id, change, after = () => {}) {
+  if (!stageById.has(id)) return;
+  updateProgress(() => {
+    readLatest();
+    const deck = state.decks[id] ??= {};
+    change(deck);
+    persist();
+    const [page, deckId] = route();
+    if (page === 'decks' && deckId === id) after(deck);
+  });
+}
+
+function refreshDeckScreen() {
+  render();
+  main.focus({ preventScroll: true });
+}
+
+function showDeckLimit(deck) {
+  const limit = main.querySelector('[data-effective-deck-limit]');
+  if (limit) limit.textContent = deckLimit(deck);
+}
+
+function excludeCurrentCard(id) {
+  const current = session;
+  const index = current?.index;
+  const card = current?.items[index]?.card;
+  if (current?.stage !== 'answer' || card?.id !== id) return;
+  updateProgress(() => {
+    if (current !== session || session.index !== index || session.stage !== 'answer') return;
+    readLatest();
+    const deck = state.decks[card.stage] ??= {};
+    deck.excluded ??= {};
+    deck.excluded[id] = true;
+    persist();
+    session.skipped += 1;
+    advance(new Date());
+    renderSessionStep();
+  });
+}
+
+function restoreCard(id) {
+  const card = cardById.get(id);
+  if (!card || !excludedCard(card)) return;
+  updateDeck(card.stage, deck => {
+    if (deck.excluded) delete deck.excluded[id];
+  }, refreshDeckScreen);
+}
+
+function resetDeck(id) {
+  const stage = stageById.get(id);
+  if (!stage) return;
+  updateDeck(id, deck => {
+    deck.resets = (deck.resets ?? 0) + 1;
+    for (const card of cardsByStage[id]) {
+      delete state.cards[card.id];
+      delete state.passed[card.id];
+      delete state.tags[card.id];
+    }
+    if (stage.kind === 'dialogues') {
+      for (const dialogue of blockById.get(stage.blockId).dialogues) delete state.dialogues[dialogue.id];
+    }
+    for (const day of Object.values(state.days)) {
+      const introduced = day.introducedByDeck?.[id];
+      if (!introduced) continue;
+      day.introduced = Math.max(0, day.introduced - introduced);
+      delete day.introducedByDeck[id];
+    }
+  }, () => {
+    tell('Прогресс колоды сброшен.');
+    refreshDeckScreen();
+  });
 }
 
 function setExplanationLanguage(language) {
@@ -1269,6 +1420,8 @@ main.addEventListener('click', event => {
   const now = new Date();
   switch (action.dataset.action) {
     case 'start': start(action.dataset); break;
+    case 'exclude-card': excludeCurrentCard(action.dataset.id); break;
+    case 'restore-card': restoreCard(action.dataset.id); break;
     case 'remove-tag': setCardTag(action.dataset.id, '', true); break;
     case 'begin-dialogue-lesson':
       updateDialogueLesson(action.dataset.id, action.dataset.mode);
@@ -1323,6 +1476,17 @@ main.addEventListener('click', event => {
 });
 
 main.addEventListener('submit', event => {
+  if (event.target.id === 'reset-deck') {
+    event.preventDefault();
+    const input = event.target.elements.confirmation;
+    if (input.value !== 'СБРОС') {
+      tell('Введите «СБРОС», чтобы подтвердить сброс этой колоды.');
+      input.focus();
+      return;
+    }
+    resetDeck(event.target.dataset.id);
+    return;
+  }
   if (event.target.id === 'pilot-answer') {
     event.preventDefault();
     pilot.submit(event.target.elements.answer.value);
@@ -1345,6 +1509,18 @@ main.addEventListener('submit', event => {
 });
 
 main.addEventListener('change', event => {
+  const { deckLimit: limitDeckId, deckPause: pauseDeckId } = event.target.dataset;
+  if (limitDeckId) {
+    const value = event.target.valueAsNumber;
+    if (event.target.validity.valid && Number.isInteger(value)) updateDeck(limitDeckId, deck => { deck.new_limit = value; }, showDeckLimit);
+    else event.target.value = deckSettings(limitDeckId).new_limit ?? DEFAULT_DECK_LIMIT;
+    return;
+  }
+  if (pauseDeckId) {
+    const paused = event.target.checked;
+    updateDeck(pauseDeckId, deck => { deck.is_paused = paused; }, showDeckLimit);
+    return;
+  }
   if (event.target.dataset.cardTag) {
     setCardTag(event.target.dataset.cardTag, event.target.value);
     return;
@@ -1374,9 +1550,13 @@ main.addEventListener('change', event => {
   }
   updateProgress(() => {
     readLatest();
-    if (setting === 'dailyLimit') state.settings.dailyLimit = Number(value);
+    if (setting === 'dailyLimit' && DAILY_LIMITS.includes(Number(value))) state.settings.dailyLimit = Number(value);
     else if (setting === 'pilotMinutes' && budgets.includes(Number(value))) state.settings.pilotMinutes = Number(value);
     persist();
+    if (setting === 'dailyLimit' && route()[0] === 'decks') {
+      render();
+      main.querySelector('#dailyLimit')?.focus({ preventScroll: true });
+    }
     if (!storageUnavailable) tell('Настройки сохранены.');
   });
 });
@@ -1399,7 +1579,7 @@ window.addEventListener('storage', event => {
 function refreshTime() {
   const [page] = route();
   if (page === 'session' && endConsolidation(new Date())) return;
-  if (['today', 'review', 'course', 'dialogue', 'progress', 'problems'].includes(page) &&
+  if (['today', 'review', 'course', 'dialogue', 'progress', 'problems', 'decks'].includes(page) &&
     Math.floor(Date.now() / 60000) !== renderedMinute &&
     !document.activeElement?.matches('a, button, input, select, summary')) render();
 }
