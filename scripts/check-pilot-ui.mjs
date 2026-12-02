@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { blocks, cardsByStage } from '../dist/course.mjs';
+import { blocks, cardsByStage, dialogueById, dialogueCardIds } from '../dist/course.mjs';
 import { scenes } from '../dist/pilot.mjs';
+import { DAY, MINUTE, Rating, dayKey, reviewChoices, shiftDay } from '../dist/schedule.mjs';
 const { JSDOM, VirtualConsole } = createRequire(import.meta.url)('jsdom');
 const errors = [];
 const console = new VirtualConsole();
@@ -203,6 +204,120 @@ await type('#response', 'неверно');
 await click('[data-action=grade][data-value="1"]');
 await wait();
 assert.equal(get('.session-prompt').textContent, firstPrompt, 'карточка вернулась в сессию после минутного шага');
+
+const priorityState = saved();
+const [older, newer, difficult] = recallCards;
+const priorityNow = Date.now();
+const settledCard = { ...template, state: 2, reps: 4, learning_steps: 0 };
+priorityState.cards = {
+  [newer.id]: { ...settledCard, due: new Date(priorityNow - 3 * MINUTE), difficulty: 4, lapses: 0 },
+  [older.id]: { ...settledCard, due: new Date(priorityNow - 5 * MINUTE), difficulty: 3, lapses: 1,
+    again_reviews: [priorityNow - 15 * DAY, priorityNow - 2 * DAY] },
+  [difficult.id]: { ...settledCard, due: new Date(priorityNow - MINUTE), difficulty: 8, lapses: 1,
+    again_reviews: [priorityNow - 14 * DAY + MINUTE, priorityNow - DAY] },
+};
+localStorage.setItem(key, JSON.stringify(priorityState));
+await go('review');
+await click('[data-mode=review]');
+await wait();
+assert.equal(get('.session-prompt').textContent, difficult.prompt, 'трудная карточка идёт первой');
+await click('[data-action=reveal]');
+await click('[data-action=grade][data-value="1"]');
+const flagged = saved().cards[difficult.id];
+assert.equal(flagged.problem_category, 'repeated_again');
+assert.equal(flagged.again_reviews.length, 3);
+assert.equal(flagged.due, reviewChoices(priorityState.cards[difficult.id], new Date(flagged.last_review))[Rating.Again]
+  .card.due.toISOString(), 'пометка сохраняет рассчитанный FSRS срок');
+assert.equal(get('.session-prompt').textContent, older.prompt, 'при равной сложности более ранний срок идёт первым');
+await click('[data-action=reveal]');
+await click('[data-action=grade][data-value="1"]');
+assert.equal(saved().cards[older.id].problem_category, undefined);
+assert.equal(saved().cards[older.id].again_reviews.length, 2, 'провал за пределами двух недель не учитывается');
+assert.equal(get('.session-prompt').textContent, newer.prompt);
+
+const dialogue = dialogueById.get('1');
+const dialogueReplies = dialogueCardIds(dialogue.id);
+const dialogueTopic = blocks[0].topics.indexOf(dialogue.topic) + 1;
+const catalogRoute = 'course/' + dialogue.stageId + '/' + dialogueTopic;
+const detailRoute = 'dialogue/' + dialogue.id;
+const dialogueTile = 'a[href="#' + detailRoute + '"]';
+const reminder = /Рекомендуем повторить/;
+const dialogueState = saved();
+delete dialogueState.dialogues;
+dialogueState.cards = {};
+for (const id of dialogueReplies) {
+  delete dialogueState.passed[id];
+  dialogueState.cards[id] = { ...settledCard, due: new Date(Date.now() - DAY) };
+}
+localStorage.setItem(key, JSON.stringify(dialogueState));
+await go(catalogRoute);
+assert.doesNotMatch(get(dialogueTile).textContent, reminder, 'непройденный диалог не напоминает о повторении');
+await go(detailRoute);
+await click('[data-mode=dialogue]');
+await wait();
+await click('[data-action=reveal]');
+await click('[data-action=grade][data-value="3"]');
+assert.equal(saved().dialogues?.[dialogue.id], undefined, 'одной реплики недостаточно');
+await click('[data-action=reveal]');
+await click('[data-action=grade][data-value="3"]');
+const dialogueProgress = () => saved().dialogues?.[dialogue.id];
+const nextDate = days => dayKey(shiftDay(new Date(), days));
+assert.deepEqual(dialogueProgress(), { reviews_done: 0, next_review_date: nextDate(2) });
+const replySchedule = saved().cards;
+shiftClock(DAY);
+await go(catalogRoute);
+assert.doesNotMatch(get(dialogueTile).textContent, reminder, 'первый день ещё рано');
+shiftClock(DAY);
+await go(detailRoute);
+assert.match(content(), reminder, 'на второй день пометка видна на карточке диалога');
+await go(catalogRoute);
+assert.match(get(dialogueTile).textContent, reminder, 'пометка также видна в списке');
+await go(detailRoute);
+await click('[data-audio^="sequence:"]:not([data-dialogue-review])');
+end(dialogue.turns.length);
+await locks;
+assert.equal(dialogueProgress().reviews_done, 0, 'обычное прослушивание не двигает расписание');
+await click('[data-dialogue-review]');
+end(dialogue.turns.length - 1);
+assert.equal(dialogueProgress().reviews_done, 0, 'прерванное повторение не засчитывается');
+end();
+await locks;
+assert.deepEqual(dialogueProgress(), { reviews_done: 1, next_review_date: nextDate(7) });
+assert.deepEqual(saved().cards, replySchedule, 'повторение диалога не меняет FSRS реплик');
+
+shiftClock(7 * DAY);
+await go(catalogRoute);
+assert.match(get(dialogueTile).textContent, reminder, 'в назначенный день пометка видна');
+shiftClock(DAY);
+await go(detailRoute);
+assert.doesNotMatch(content(), reminder, 'при просрочке меньше четверти интервала пометка скрыта');
+shiftClock(DAY);
+await go(catalogRoute);
+assert.match(get(dialogueTile).textContent, reminder, 'после четверти интервала пометка снова видна');
+
+for (const [index, days] of [21, 60, 180, null].entries()) {
+  await go(detailRoute);
+  await click('[data-dialogue-review]');
+  end(dialogue.turns.length);
+  await locks;
+  assert.deepEqual(dialogueProgress(), { reviews_done: index + 2, next_review_date: days === null ? null : nextDate(days) });
+  if (days !== null) {
+    shiftClock(days * DAY);
+    await go(catalogRoute);
+    assert.match(get(dialogueTile).textContent, reminder);
+  }
+}
+assert.doesNotMatch(content(), reminder, 'лестница завершается после пятого возврата');
+
+const legacyDialogue = dialogueById.get('2');
+const legacy = saved();
+for (const id of dialogueCardIds(legacyDialogue.id)) {
+  legacy.passed[id] = true;
+  legacy.cards[id] = { ...settledCard, last_review: new Date(Date.now() - 2 * DAY) };
+}
+localStorage.setItem(key, JSON.stringify(legacy));
+await go('dialogue/' + legacyDialogue.id);
+assert.match(content(), reminder, 'старый прогресс без новых полей сохраняет срок от последней оценки');
 
 assert.deepEqual(errors, []);
 window.close();
