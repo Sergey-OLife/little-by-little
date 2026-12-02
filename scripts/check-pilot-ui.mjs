@@ -481,6 +481,52 @@ await click('[data-action="remove-tag"]');
 assert.equal(saved().tags[selectedRank], undefined);
 assert.deepEqual(saved().cards, guidedSchedule, 'метки и свободный прогон не влияют на расписание');
 
+const consolidationFixture = saved();
+const knownWords = cardsByStage.read.slice(0, 30);
+for (const card of knownWords) {
+  consolidationFixture.cards[card.id] = { ...settledCard, due: new Date(Date.now() + DAY), last_review: new Date() };
+}
+consolidationFixture.cards[knownWords[0].id].problem_category = 'repeated_again';
+consolidationFixture.tags[knownWords[1].id] = { tag_color: 'peach', consecutive_successful_reviews: 0 };
+localStorage.setItem(key, JSON.stringify(consolidationFixture));
+const consolidationSchedule = saved().cards;
+await go('problems/repeated_again');
+assert.equal(getAll('.word-list li').length, 1);
+assert.match(get('.word-list li').textContent, /Три ошибки за две недели/);
+await go('problems/peach');
+assert.equal(getAll('.word-list li').length, 1);
+assert.match(get('.word-list li').textContent, /Не идёт/);
+const consolidationStart = '[data-mode="practice-consolidate"]';
+await click(consolidationStart);
+await wait();
+await click('[data-action="reveal"]');
+shiftClock(6 * MINUTE);
+window.dispatchEvent(new window.Event('focus'));
+assert.match(content(), /Закреп завершён/);
+assert.equal(saved().days[dayKey()]?.consolidated?.length ?? 0, 0);
+
+await go('problems');
+await click(consolidationStart);
+await wait();
+const consolidationPrompts = [];
+for (let index = 0; index < 27; index++) {
+  consolidationPrompts.push(get('.session-prompt').textContent);
+  await click('[data-action="reveal"]');
+  await click('[data-action="next-practice"][data-value="' + (index % 2 ? 'again' : 'success') + '"]');
+}
+assert.equal(new Set(consolidationPrompts.slice(0, 25)).size, 25);
+assert.deepEqual(consolidationPrompts.slice(-2), knownWords.slice(0, 2).map(card => card.prompt));
+assert.match(content(), /Закреп завершён/);
+assert.equal(saved().days[dayKey()].consolidated.length, 25);
+assert.equal(saved().days[dayKey()].consolidation_bonus.length, 2);
+assert.deepEqual(saved().cards, consolidationSchedule, 'закреп не меняет ни одной даты FSRS');
+await go('problems');
+assert(!get(consolidationStart), 'дневной лимит сохраняется при повторном входе');
+shiftClock(DAY);
+await go('review');
+await go('problems');
+assert(get(consolidationStart), 'на следующий день закреп доступен снова');
+
 assert.deepEqual(errors, []);
 window.close();
 process.stdout.write('Pilot journey, three listening passes, order task, independent FSRS, timed checks, resume, in-session return and v2 data verified.\n');

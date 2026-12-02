@@ -16,8 +16,11 @@ const destinations = [
 ];
 const pageNames = { ...Object.fromEntries(destinations.map(([id, label]) => [id, label])),
   method: 'Как это работает', settings: 'Настройки', dialogue: 'Диалог', session: 'Тренировка', pilot: 'Английский в ситуациях', coverage: 'Слова в диалогах',
-  tagged: 'Выбранные' };
+  tagged: 'Выбранные', problems: 'Проблемные слова' };
 const cardTags = { lilac: 'Путаю', peach: 'Не идёт', lime: 'Хочу в речь' };
+const problemFilters = { all: 'Все', repeated_again: 'Три ошибки за две недели', lilac: 'Путаю', peach: 'Не идёт' };
+const CONSOLIDATION_LIMIT = 25;
+const CONSOLIDATION_MINUTES = 6;
 const dateFormatter = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', weekday: 'long' });
 const nextFormatter = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const shortDate = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' });
@@ -469,7 +472,7 @@ function reviewPage(now, due) {
       <p class="muted">${due.length ? 'Сначала появятся самые давно ожидающие карточки.' :
         closest ? 'Ближайшее повторение — ' + nextFormatter.format(closest) + '.' : 'Карточки появятся здесь после первой тренировки.'}</p>
       <div class="lesson-actions">${due.length ? button(icon('play_arrow') + ' Начать повторение', 'start', 'data-mode="review"') : link('Открыть уроки', 'course', 'light')}
-        ${link('Выбранные', 'tagged', 'light')}</div>
+        ${link('Выбранные', 'tagged', 'light')}${link('Проблемные слова', 'problems', 'light')}</div>
     </section>` + `<section class="panel pilot-panel pilot-invite"><div><h2>Фразы из ситуаций</h2>
     <p class="muted">${phrasesDue.length ? 'К повторению · ' + phrasesDue.length : 'Сейчас нет фраз к повторению.'}</p></div>
     ${phrasesDue.length ? link('Повторить фразы', 'pilot/due') : link('К ситуациям', 'pilot', 'light')}</section>` + (upcoming.size ? `<section class="panel empty" style="margin-top:14px;text-align:left"><h2>Ближайшие повторения</h2>
@@ -509,6 +512,63 @@ function cardTagControl(card) {
       ${Object.entries(cardTags).map(([value, name]) =>
         `<option value="${value}"${color === value ? ' selected' : ''}>${name}</option>`).join('')}
     </select></p>`;
+}
+
+function problemCategories(card) {
+  const categories = [];
+  if (state.cards[card.id]?.problem_category === 'repeated_again') categories.push('repeated_again');
+  const color = state.tags[card.id]?.tag_color;
+  if (color === 'lilac' || color === 'peach') categories.push(color);
+  return categories;
+}
+
+function consolidationPlan(now) {
+  const day = state.days[dayKey(now)];
+  const seen = new Set(day?.consolidated);
+  const repeated = new Set(day?.consolidation_bonus);
+  const ranked = allCards.filter(card => card.word && state.cards[card.id])
+    .map(card => ({ card, problem: problemCategories(card).length > 0, last: timeOf(state.cards[card.id].last_review) }))
+    .sort((a, b) => Number(b.problem) - Number(a.problem) || b.last - a.last);
+  const words = new Map();
+  for (const item of ranked) {
+    if (!words.has(item.card.word.rank)) words.set(item.card.word.rank, item);
+  }
+  const base = [...words.values()].filter(({ card }) => !seen.has(card.word.rank))
+    .slice(0, Math.max(0, CONSOLIDATION_LIMIT - seen.size));
+  const bonus = [...words.values()].filter(({ card, problem }) => problem && seen.has(card.word.rank) && !repeated.has(card.word.rank))
+    .concat(base.filter(({ problem }) => problem));
+  return [
+    ...base.map(({ card }) => ({ card, kind: 'prompt' })),
+    ...bonus.map(({ card }) => ({ card, kind: 'prompt', bonus: true })),
+  ];
+}
+
+function problemsPage(filter, now) {
+  if (!Object.hasOwn(problemFilters, filter)) filter = 'all';
+  const groups = new Map();
+  for (const card of allCards) {
+    if (!card.word) continue;
+    const categories = problemCategories(card);
+    if (!categories.length) continue;
+    const group = groups.get(card.word.rank) ?? { card, categories: new Set() };
+    for (const category of categories) group.categories.add(category);
+    groups.set(card.word.rank, group);
+  }
+  const words = [...groups.values()].filter(({ categories }) => filter === 'all' || categories.has(filter));
+  const queue = consolidationPlan(now);
+  const done = state.days[dayKey(now)]?.consolidated?.length ?? 0;
+  return back('К повторению', 'review') + heading('Проблемные слова') +
+    `<section class="panel"><h2>Вечерний закреп</h2>
+      <p class="muted">До ${CONSOLIDATION_LIMIT} знакомых слов за день, ${CONSOLIDATION_MINUTES} минут на проход. Трудные слова прозвучат ещё раз.</p>
+      <p class="muted">Сегодня повторено слов · ${done} из ${CONSOLIDATION_LIMIT}.</p>
+      <div class="lesson-actions">${queue.length ? button('Начать закреп', 'start', 'data-mode="practice-consolidate"') :
+        '<p class="muted">На сегодня карточек для закрепа больше нет.</p>'}</div>
+    </section>
+    <nav class="tabs" aria-label="Категории проблемных слов">${Object.entries(problemFilters).map(([id, label]) =>
+      `<a class="tab${id === filter ? ' active' : ''}" href="#problems/${id}"${id === filter ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
+    <section class="panel">${words.length ? `<ul class="word-list">${words.map(({ card, categories }) =>
+      `<li><strong lang="en-GB">${cardTitle(card)}</strong><span>${[...categories].map(id => problemFilters[id]).join(' · ')}</span></li>`).join('')}</ul>` :
+      '<p class="muted">В этой категории пока нет слов.</p>'}</section>`;
 }
 
 function progressPage(now, due) {
@@ -633,6 +693,7 @@ function start({ mode, id, section }) {
   const now = new Date();
   const active = currentStage();
   const practice = mode.startsWith('practice-');
+  const consolidation = mode === 'practice-consolidate' ? consolidationPlan(now) : null;
   let pool = allCards;
   if (mode === 'practice-tagged') pool = selectedCards();
   if (mode === 'stage' || mode === 'practice-words') {
@@ -654,13 +715,13 @@ function start({ mode, id, section }) {
   const due = practice ? [] : dueCards(pool, state.cards, now)
     .sort((a, b) => difficultyScore(b, state.cards) - difficultyScore(a, state.cards));
   const fresh = practice || mode === 'review' ? [] : newCards(now, active, pool);
-  const total = practice ? pool.length : due.length + fresh.length;
+  const total = consolidation?.length ?? (practice ? pool.length : due.length + fresh.length);
   if (!total) {
     tell('Пока нет карточек для этой тренировки.');
     render();
     return;
   }
-  const items = (practice ? pool : due).map(card => ({ card, kind: 'prompt' }));
+  const items = consolidation ?? (practice ? pool : due).map(card => ({ card, kind: 'prompt' }));
   for (let i = 0; i < fresh.length; i += 4) {
     const group = fresh.slice(i, i + 4);
     items.push(...group.map(card => ({ card, kind: 'intro' })), ...group.map(card => ({ card, kind: 'prompt' })));
@@ -668,6 +729,7 @@ function start({ mode, id, section }) {
   session = { items, total, index: 0, typed: '', origin: location.hash.slice(1) || 'today',
     requeued: {},
     mode, practice, initialStage: active?.id, started: 0, answered: 0, skipped: 0 };
+  if (consolidation) session.consolidation = { day: dayKey(now), until: +now + CONSOLIDATION_MINUTES * MINUTE };
   prepareCurrent(now);
   location.hash = 'session';
 }
@@ -703,7 +765,7 @@ function sessionPage(now, active) {
     const due = dueCards(allCards, state.cards, now).length;
     const nextStage = !practice && session.initialStage && active && active.id !== session.initialStage ? active : null;
     return `<div class="session"><section class="panel empty">
-      <span class="stat-icon empty-icon tone-lime">${icon('check')}</span><h2>${nextStage ? 'Открылся следующий этап' : 'Тренировка завершена'}</h2>
+      <span class="stat-icon empty-icon tone-lime">${icon('check')}</span><h2>${session.consolidation ? 'Закреп завершён' : nextStage ? 'Открылся следующий этап' : 'Тренировка завершена'}</h2>
       <p class="muted">Ответов — ${session.answered}.${session.started ? ' Новых карточек — ' + session.started + '.' : ''}${session.skipped ? ' Пропущено — ' + session.skipped + '.' : ''}</p>
       ${practice ? '<p class="muted">Расписание не изменилось.</p>' : nextStage ? '<p class="muted">' + blockById.get(nextStage.blockId).title + ' · ' + nextStage.title + '</p>' :
         due ? '<p class="muted">Ещё к повторению — ' + due + '.</p>' : closest ? '<p class="muted">Ближайшее повторение — ' + nextFormatter.format(closest) + '.</p>' : ''}
@@ -729,7 +791,7 @@ function sessionPage(now, active) {
 }
 
 function practiceActions(mode) {
-  const actions = mode === 'practice-tagged' ?
+  const actions = mode === 'practice-tagged' || mode === 'practice-consolidate' ?
     button('Не вспомнил', 'next-practice', 'data-value="again"', 'light') + button('Вспомнил', 'next-practice', 'data-value="success"') :
     button('Дальше', 'next-practice');
   return `<div class="lesson-actions centered">${actions}</div>`;
@@ -882,10 +944,28 @@ function ratings(c, now) {
 
 function reveal(value) {
   if (session?.stage !== 'prompt') return;
+  if (endConsolidation(new Date())) return;
   session.typed = value.trim();
   session.stage = 'answer';
   render();
   main.querySelector('.session-prompt')?.focus({ preventScroll: true });
+}
+
+function endConsolidation(now) {
+  const limit = session?.consolidation;
+  if (!limit || session.stage === 'done' || (+now < limit.until && dayKey(now) === limit.day)) return false;
+  session.stage = 'done';
+  renderSessionStep();
+  return true;
+}
+
+function recordConsolidation({ card, bonus }, now) {
+  const date = dayKey(now);
+  const day = state.days[date] ?? { introduced: 0, answers: 0 };
+  const list = bonus ? 'consolidation_bonus' : 'consolidated';
+  day[list] ??= [];
+  if (!day[list].includes(card.word.rank) && (bonus || day[list].length < CONSOLIDATION_LIMIT)) day[list].push(card.word.rank);
+  state.days[date] = day;
 }
 
 function requeueIfSoon(card, next, now) {
@@ -1096,6 +1176,7 @@ function render() {
     case 'dialogue': main.innerHTML = dialoguePage(id, section, now, active); break;
     case 'review': main.innerHTML = reviewPage(now, due); break;
     case 'tagged': main.innerHTML = taggedPage(); break;
+    case 'problems': main.innerHTML = problemsPage(id, now); break;
     case 'progress': main.innerHTML = progressPage(now, due); break;
     case 'settings': main.innerHTML = settingsPage(); break;
     case 'method': main.innerHTML = methodPage(); break;
@@ -1222,14 +1303,18 @@ main.addEventListener('click', event => {
       const index = current?.index;
       if (current?.stage !== 'answer' || !current.practice) return;
       updateProgress(() => {
-        if (current !== session || index !== session.index) return;
-        if (session.mode === 'practice-tagged') {
+        if (current !== session || index !== session.index || session.stage !== 'answer') return;
+        const now = new Date();
+        if (endConsolidation(now)) return;
+        if (session.mode === 'practice-tagged' || session.consolidation) {
           readLatest();
-          markTagAnswer(session.items[index].card.id, action.dataset.value === 'success');
+          const item = session.items[index];
+          if (session.consolidation) recordConsolidation(item, now);
+          else markTagAnswer(item.card.id, action.dataset.value === 'success');
           persist();
         }
         session.answered += 1;
-        advance(new Date());
+        advance(now);
         renderSessionStep();
       });
       break;
@@ -1313,7 +1398,8 @@ window.addEventListener('storage', event => {
 
 function refreshTime() {
   const [page] = route();
-  if (['today', 'review', 'course', 'dialogue', 'progress'].includes(page) &&
+  if (page === 'session' && endConsolidation(new Date())) return;
+  if (['today', 'review', 'course', 'dialogue', 'progress', 'problems'].includes(page) &&
     Math.floor(Date.now() / 60000) !== renderedMinute &&
     !document.activeElement?.matches('a, button, input, select, summary')) render();
 }
