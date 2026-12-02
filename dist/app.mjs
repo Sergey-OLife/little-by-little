@@ -283,13 +283,22 @@ function wordPage(stage, section, now, active) {
 }
 
 function dialogueReviewProgress(id) {
-  if (state.dialogues[id]) return state.dialogues[id];
+  if (Number.isInteger(state.dialogues[id]?.reviews_done)) return state.dialogues[id];
   const replies = dialogueCardIds(id);
   if (!replies.every(cardId => state.passed[cardId])) return null;
   // Older saves only record completion and the reply cards' last review times.
   const last = Math.max(...replies.map(cardId => timeOf(state.cards[cardId]?.last_review)).filter(Number.isFinite));
   return Number.isFinite(last) ? nextDialogueReview(0, new Date(last)) : null;
 }
+
+function saveDialogueProgress(id, changes) {
+  state.dialogues[id] = { ...dialogueReviewProgress(id), ...state.dialogues[id], ...changes };
+}
+
+const dialogueStepCount = 7;
+const dialogueStep = id => state.dialogues[id]?.current_step ?? 1;
+const dialogueStepProgress = (step, total = dialogueStepCount) => `<div class="level-progress">
+  <p><strong>Шаг ${step} из ${total}</strong></p>${bar(step, total, 'Шаги диалога')}</div>`;
 
 function dialogueCatalog(stage, section, now, active) {
   const block = blockById.get(stage.blockId);
@@ -332,9 +341,11 @@ function dialoguePage(id, now, active) {
   return back('К диалогам', 'course/' + stage.id + '/' + (block.topics.indexOf(dialogue.topic) + 1)) +
     heading(dialogue.title, dialogue.topic) + `<div class="lesson-layout"><section class="panel">
     <h2>Поймите две реплики на слух</h2><p class="muted">Сначала послушайте диалог целиком, затем проверьте себя в тренировке.</p>
+    ${dialogueStepProgress(dialogueStep(id))}
     ${review ? '<p>' + pill('Рекомендуем повторить', 'lilac') + '</p>' : ''}
     <div class="level-progress"><p><span>Пройдено</span><strong>${progress} из 2</strong></p>${bar(progress, 2, 'Пройдено реплик')}</div>
     <div class="lesson-actions">
+      ${button('Начать по шагам', 'begin-dialogue-lesson', `data-id="${id}"`)}
       ${due || fresh ? button(icon('play_arrow') + ' Начать тренировку', 'start', `data-mode="dialogue" data-id="${id}"`) : ''}
       ${button('Свободная практика', 'start', `data-mode="practice-dialogue" data-id="${id}"`, 'light')}
     </div></section><section class="panel"><h2>Послушайте</h2>
@@ -791,8 +802,9 @@ function grade(rating) {
     requeueIfSoon(card, next, now);
     if (rating !== Rating.Again) {
       state.passed[card.id] = true;
-      if (dialogueId && dialogueCardIds(dialogueId).every(cardId => state.passed[cardId])) {
-        state.dialogues[dialogueId] ??= earlierDialogueReview ?? nextDialogueReview(0, now);
+      if (dialogueId && dialogueCardIds(dialogueId).every(cardId => state.passed[cardId]) &&
+        !Number.isInteger(state.dialogues[dialogueId]?.reviews_done)) {
+        saveDialogueProgress(dialogueId, earlierDialogueReview ?? nextDialogueReview(0, now));
       }
     }
     const date = dayKey(now);
@@ -852,7 +864,7 @@ function completeDialogueReview(id, expectedDate) {
     const progress = dialogueReviewProgress(id);
     const now = new Date();
     if (progress?.next_review_date !== expectedDate || dayKey(now) < expectedDate) return;
-    state.dialogues[id] = nextDialogueReview(progress.reviews_done + 1, now);
+    saveDialogueProgress(id, nextDialogueReview(progress.reviews_done + 1, now));
     persist();
     render();
   });
@@ -981,6 +993,14 @@ main.addEventListener('click', event => {
   const now = new Date();
   switch (action.dataset.action) {
     case 'start': start(action.dataset); break;
+    case 'begin-dialogue-lesson':
+      updateProgress(() => {
+        const { id } = action.dataset;
+        readLatest();
+        saveDialogueProgress(id, { current_step: dialogueStep(id) });
+        persist();
+      });
+      break;
     case 'next-intro':
       if (session?.stage !== 'intro') return;
       advance(now);

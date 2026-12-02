@@ -319,6 +319,14 @@ localStorage.setItem(key, JSON.stringify(legacy));
 await go('dialogue/' + legacyDialogue.id);
 assert.match(content(), reminder, 'старый прогресс без новых полей сохраняет срок от последней оценки');
 
+assert.match(content(), /Шаг 1 из 7/);
+const dialogueSteps = get('[role="progressbar"][aria-label="Шаги диалога"]');
+assert.equal(dialogueSteps.getAttribute('aria-valuenow'), '1');
+assert.equal(dialogueSteps.getAttribute('aria-valuemax'), '7');
+assert(get('.dialogue-script') && get('[data-mode="practice-dialogue"]'));
+await click('[data-action="begin-dialogue-lesson"]');
+assert.deepEqual(saved().dialogues[legacyDialogue.id], { current_step: 1, reviews_done: 0, next_review_date: dayKey() });
+
 assert.deepEqual(errors, []);
 window.close();
 process.stdout.write('Pilot journey, three listening passes, order task, independent FSRS, timed checks, resume, in-session return and v2 data verified.\n');
