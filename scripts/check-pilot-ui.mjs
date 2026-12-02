@@ -12,11 +12,12 @@ const dom = new JSDOM(readFileSync(new URL('../dist/index.html', import.meta.url
   { url: 'https://example.test/#today', virtualConsole: console });
 const { window } = dom;
 const clips = [];
+const pauses = [];
 let playback;
 class AudioProbe extends window.EventTarget {
   constructor(src) { super(); this.src = src; }
   play() { clips.push([this.src, this.playbackRate]); playback = this; return Promise.resolve(); }
-  pause() {}
+  pause() { pauses.push(this); }
 }
 window.scrollTo = () => {};
 let locks = Promise.resolve();
@@ -381,8 +382,80 @@ assert(saved().dialogues[legacyDialogue.id].full_algorithm_completed);
 assert.equal(saved().dialogues[legacyDialogue.id].next_review_date, dayKey());
 assert.deepEqual(saved().cards, guidedSchedule, 'семь шагов оставляют расписание FSRS прежним');
 
+const liteToggle = '[data-action="begin-dialogue-lesson"][data-mode="lite"]';
+await go('dialogue/3');
+assert(get(liteToggle)?.disabled, 'Лайт закрыт до полного прохода');
+const liteHint = get(liteToggle).getAttribute('aria-describedby');
+assert.match(get('#' + liteHint).textContent, /семь шагов/);
+await go('dialogue/3/lite');
+assert(get(liteToggle)?.disabled, 'прямая ссылка не открывает Лайт');
+assert(!get('[data-action="next-dialogue-step"]'));
+
+const completedRoute = 'dialogue/' + legacyDialogue.id;
+await go(completedRoute);
+assert(get('[data-dialogue-main-play]'));
+assert(get('.dialogue-script') && !get('.dialogue-script').open);
+assert.equal(get(liteToggle).disabled, false);
+await click(liteToggle);
+await wait();
+const liteRoute = completedRoute + '/lite';
+assert.equal(location.hash, '#' + liteRoute);
+assert.match(content(), /Шаг 1 из 4/);
+assert.match(content(), /Послушайте без текста/);
+assert(!get('.transcript'));
+await click('[data-action="next-dialogue-step"]');
+assert.match(content(), /Шаг 2 из 4/);
+assert.match(content(), /Послушайте с текстом/);
+assert(get('.transcript'));
+
+await go(completedRoute);
+const previousClips = clips.length;
+const backgroundButton = '[data-dialogue-background]';
+const backgroundStop = '#dialogue-background-stop';
+await click(backgroundButton);
+const backgroundPlayer = playback;
+assert.equal(get(backgroundButton).getAttribute('aria-pressed'), 'true');
+assert.equal(get(backgroundStop).hidden, false);
+const previousPauses = pauses.length;
+await go('today');
+assert.equal(pauses.length, previousPauses, 'навигация не ставит фоновый звук на паузу');
+end(legacyDialogue.turns.length);
+await locks;
+assert.deepEqual(clips.slice(previousClips).map(([src]) => src), [
+  ...legacyDialogue.turns.map((_, index) => 'assets/audio-gb/dialogue/' + legacyDialogue.id + '-' + index + '.mp3'),
+  'assets/audio-gb/dialogue/' + legacyDialogue.id + '-0.mp3',
+]);
+assert.equal(playback, backgroundPlayer);
+await go(liteRoute);
+assert.match(content(), /Шаг 2 из 4/, 'фон сохраняет текущий шаг');
+await click('[data-action="next-dialogue-step"]');
+assert.match(content(), /Шаг 3 из 4/);
+assert.match(content(), /Послушайте ещё раз с текстом/);
+assert(get('.transcript'));
+await click('[data-action="next-dialogue-step"]');
+assert.match(content(), /Шаг 4 из 4/);
+assert.match(content(), /Послушайте и повторите без текста/);
+assert(!get('.transcript'));
+assert.equal(pauses.length, previousPauses, 'смена шага сохраняет фоновый звук');
+await click('[data-action="next-dialogue-step"]');
+await wait();
+assert.equal(location.hash, '#' + completedRoute);
+assert(get('[data-dialogue-main-play]'));
+assert.equal(get(backgroundButton).getAttribute('aria-pressed'), 'true');
+assert.equal(saved().dialogues[legacyDialogue.id].lite_step, 1);
+await go('today');
+await click(backgroundStop);
+assert.equal(get(backgroundStop).hidden, true);
+assert.equal(pauses.at(-1), backgroundPlayer);
+const stoppedClips = clips.length;
+end(legacyDialogue.turns.length);
+assert.equal(clips.length, stoppedClips);
+assert.equal(saved().dialogues[legacyDialogue.id].next_review_date, dayKey());
+assert.deepEqual(saved().cards, guidedSchedule, 'Лайт и фон оставляют расписание FSRS прежним');
+
 assert.deepEqual(errors, []);
 window.close();
 process.stdout.write('Pilot journey, three listening passes, order task, independent FSRS, timed checks, resume, in-session return and v2 data verified.\n');
+process.stdout.write('Dialogue progress, seven guided steps, Lite gating and sequence, looping background audio, and unchanged FSRS schedules verified.\n');
 
 function getAll(selector) { return [...document.querySelectorAll(selector)]; }
