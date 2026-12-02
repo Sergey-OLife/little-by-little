@@ -71,6 +71,8 @@
 
 Владельцу нужна ссылка, которую можно открыть с любого устройства, а не только с этого компьютера.
 
+Бета публикуется на том же сайте, что и текущее приложение: `https://little-by-little-english.aasellplus.chatgpt.site/`. Адрес беты — `https://little-by-little-english.aasellplus.chatgpt.site/beta.html`. Публикация тем же способом, которым туда попало текущее приложение.
+
 1. Страница работает по относительным путям: `./beta.mjs`, `./data/beta-words.mjs`, `./assets/fsrs.mjs`. Тогда она открывается и с GitHub Pages, и локально.
 2. Добавь `.github/workflows/pages.yml`: публикация каталога `dist/` через `actions/upload-pages-artifact` и `actions/deploy-pages`.
 3. Если Pages в репозитории не включён, workflow завершится ошибкой. В этом случае не блокируй работу: сообщи, что владельцу нужно включить Pages с источником «GitHub Actions», и приложи адрес страницы.
