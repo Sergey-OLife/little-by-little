@@ -3,6 +3,10 @@ import { readFileSync } from 'node:fs';
 
 const [path, ...extra] = process.argv.slice(2);
 assert(path && extra.length === 0, 'Usage: node scripts/check-batch.mjs <batch.tsv>');
+const stoplistFile = new URL('../reproducibility/lexicon/stoplist.tsv', import.meta.url);
+const stoplist = new Set(readFileSync(stoplistFile, 'utf8').trim().split(/\r?\n/)
+  .filter(line => line && !line.startsWith('#'))
+  .map(line => line.split('\t')[0]));
 const [header, ...rows] = readFileSync(path, 'utf8').replace(/\r?\n$/, '').split(/\r?\n/);
 assert.equal(header, 'rank\tword\tipa\ttranslation\tdefinition\texample_en\texample_ru\tanalysis', 'Invalid batch header');
 assert(rows.length, 'Expected at least one row');
@@ -21,6 +25,7 @@ for (const [index, row] of rows.entries()) {
   const [rank, word, ipa, translation, definition, example, exampleRu, analysis] = fields;
   assert.equal(rank, String(index + 1), 'Expected the next consecutive rank at ' + location);
   assert.match(word, token, 'Expected one lowercase word form at ' + location);
+  assert(!stoplist.has(word), 'Stoplist word at ' + location + ': ' + word);
   const canonical = tokensOf(word)[0];
   assert(!seen.has(canonical), 'Duplicate word form at ' + location + ': ' + word);
   seen.add(canonical);
