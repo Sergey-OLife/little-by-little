@@ -1,7 +1,11 @@
 import { blocks as sourceBlocks, cardsByStage as sourceCardsByStage } from './course.mjs';
+import { State } from './assets/fsrs.mjs';
 
 const targets = [1000, 2000, 2600, 3300, 4100, 4800, 5500, 6200];
 const packForRank = rank => targets.findIndex(target => rank <= target) + 1;
+// This milestone is a course decision.
+export const REVIEW_MILESTONE = 200;
+const reviewing = new Set([State.Learning, State.Review, State.Relearning]);
 
 // Keep the source dictionaries intact. Ranks 2601–2620 seed the next pack.
 export const blocks = sourceBlocks.map(block => {
@@ -32,13 +36,24 @@ export const packCardsByStage = Object.fromEntries(stages.map(stage => [
 export const packs = targets.map((target, index) => {
   const id = index + 1;
   const firstRank = (targets[index - 1] ?? 0) + 1;
+  const size = target - firstRank + 1;
   const blocksInPack = blocks.filter(block => block.pack_id === id);
   const stagesInPack = blocksInPack.flatMap(block => block.stages);
-  const readCards = allCards.filter(card => card.pack_id === id && stageById.get(card.stage).kind === 'read');
+  const wordCards = allCards.filter(card => card.pack_id === id && card.word);
+  const readCards = wordCards.filter(card => stageById.get(card.stage).kind === 'read');
   return {
-    id, target, size: target - firstRank + 1, readCards,
+    id, target, size, readCards, writeCards: wordCards.filter(card => stageById.get(card.stage).kind === 'write'),
     blocks: blocksInPack, stages: stagesInPack,
     dialogues: blocksInPack.flatMap(block => block.dialogues),
-    ready: readCards.length === target - firstRank + 1,
+    ready: readCards.length === size && blocksInPack.length > 0,
   };
 });
+
+export function packProgress(pack, progress, isExcluded) {
+  const inReview = pack.readCards.filter(card => !isExcluded(card) && reviewing.has(progress.cards[card.id]?.state)).length;
+  const handled = card => progress.passed[card.id] || isExcluded(card);
+  const newLeft = pack.readCards.filter(card => !progress.cards[card.id] && !handled(card)).length;
+  const dialoguesLeft = pack.dialogues.filter(dialogue => progress.dialogues[dialogue.id]?.full_algorithm_completed !== true).length;
+  const activeLeft = pack.writeCards.filter(card => !handled(card)).length;
+  return { inReview, newLeft, dialoguesLeft, activeLeft, complete: pack.ready && !newLeft && !dialoguesLeft && !activeLeft };
+}

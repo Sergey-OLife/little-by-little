@@ -661,10 +661,79 @@ await wait();
 assert.equal(get('.session-prompt').textContent, reservedWord.prompt, 'начатая карточка из четвёртой партии возвращается по прежнему ID');
 assert.deepEqual(saved().cards[reservedWord.id], JSON.parse(JSON.stringify(packFixture.cards[reservedWord.id])));
 
+const gateFixture = saved();
+const lastBaseDialogue = blocks[0].dialogues.at(-1);
+const lastBaseNew = cardsByStage.read.at(-1);
+const lastBaseActive = cardsByStage.write.at(-1);
+gateFixture.dialogues[lastBaseDialogue.id] = { current_step: 7 };
+delete gateFixture.passed[lastBaseNew.id];
+gateFixture.decks.read.is_paused = true;
+for (const card of cardsByStage.read.slice(0, 199)) {
+  gateFixture.cards[card.id] = { ...settledCard, due: new Date(Date.now() + DAY), state: 1 };
+}
+localStorage.setItem(key, JSON.stringify(gateFixture));
+await go('course/base');
+assert.match(get('[data-pack-signal="2"]').textContent, /Осталось · 1/, 'пауза не засчитывает новое слово как введённое');
+assert.match(get('[data-pack-signal="1"]').textContent, /199 \/ 200/);
+assert(get('[data-pack-signal="1"] button').disabled);
+await go('course/base/module2');
+assert(!get('a[href="#tagged"]'), 'прямая ссылка соблюдает порог модуля 2');
+
+gateFixture.passed[lastBaseNew.id] = true;
+const thresholdCard = cardsByStage.read[199];
+gateFixture.cards[thresholdCard.id] = { ...settledCard, due: new Date(Date.now() + DAY), state: 3 };
+localStorage.setItem(key, JSON.stringify(gateFixture));
+await go('course/base');
+assert.match(get('[data-pack-signal="1"]').textContent, /200 \/ 200/);
+assert(get('a[href="#course/base/module2"]'));
+assert.match(get('[data-pack-signal="2"]').textContent, /Все слова введены/);
+assert.match(get('[data-pack-signal="3"]').textContent, /Осталось · 1/);
+await go('course/base/module2');
+assert(get('a[href="#tagged"]') && get('a[href="#problems"]') && get('a[href="#decks"]'));
+await go('course');
+const secondPack = '[data-pack-id="2"]';
+assert(get(secondPack + ' button').disabled);
+const reason = get(secondPack + ' button').getAttribute('aria-describedby');
+assert.match(get('#' + reason).textContent, /оставшихся диалогах/);
+for (const route of ['course/voa', 'course/voa-read', 'dialogue/' + blocks[1].dialogues[0].id]) {
+  await go(route);
+  assert.match(content(), /Ступень пока закрыта/);
+  assert.match(content(), /оставшихся диалогах/);
+}
+
+delete gateFixture.passed[lastBaseActive.id];
+localStorage.setItem(key, JSON.stringify(gateFixture));
+await go('dialogue/' + lastBaseDialogue.id + '/steps');
+assert.match(content(), /Шаг 7 из 7/);
+await click('[data-action="next-dialogue-step"]');
+await wait();
+await go('course');
+assert(get(secondPack + ' button').disabled);
+assert.match(get(secondPack).textContent, /Перевод в актив/);
+const completedFixture = saved();
+completedFixture.passed[lastBaseActive.id] = true;
+localStorage.setItem(key, JSON.stringify(completedFixture));
+await go('course/voa');
+assert.doesNotMatch(content(), /Ступень пока закрыта/);
+await go('course');
+assert.equal(get('[data-pack-id="1"]').dataset.packState, 'complete');
+assert(get(secondPack + ' a[href="#course/voa"]'));
+
+const originalDialogues = packs[0].dialogues;
+try {
+  packs[0].dialogues = [];
+  await go('course/base');
+  assert(get('[data-pack-signal="1"]') && get('[data-pack-signal="2"]'));
+  assert(!get('[data-pack-signal="3"]'), 'у ступени без диалогов нет сигнала 3');
+} finally {
+  packs[0].dialogues = originalDialogues;
+}
+
 assert.deepEqual(errors, []);
 window.close();
 process.stdout.write('Pilot journey, three listening passes, order task, independent FSRS, timed checks, resume, in-session return and v2 data verified.\n');
 process.stdout.write('Dialogue progress, seven guided steps, Lite gating and sequence, looping background audio, and unchanged FSRS schedules verified.\n');
 process.stdout.write('Card tags, consolidation limits, common queue, exclusions, and isolated deck reset verified.\n');
+process.stdout.write('Cumulative packs, reserved cards, milestone threshold, and sequential pack gates verified.\n');
 
 function getAll(selector) { return [...document.querySelectorAll(selector)]; }

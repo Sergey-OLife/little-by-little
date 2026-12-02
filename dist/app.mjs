@@ -1,5 +1,6 @@
 import { dialogueById, dialogueCardIds, dialogues } from './course.mjs';
-import { blocks, blockById, stages, stageById, cardsByStage, packCardsByStage, allCards, cardById, packs } from './packs.mjs';
+import { blocks, blockById, stages, stageById, cardsByStage, packCardsByStage, allCards, cardById, packs,
+  packProgress, REVIEW_MILESTONE } from './packs.mjs';
 import { Rating, DEFAULT_SETTINGS, DAY, MINUTE, dayKey, shiftDay, streakFrom,
   dueCards, difficultyScore, timeOf, intervalText, normalize, reviewChoices, scheduledYear,
   nextDialogueReview, isDialogueReviewRecommended } from './schedule.mjs';
@@ -155,15 +156,36 @@ function stageProgress(stage) {
 }
 
 function currentStage() {
-  return stages.find(stage => {
-    const progress = stageProgress(stage);
-    return progress.done < progress.total;
-  });
+  for (const pack of packs) {
+    if (!pack.ready) break;
+    if (packProgress(pack, state, excludedCard).complete) continue;
+    return pack.stages.find(stage => {
+      const progress = stageProgress(stage);
+      return progress.done < progress.total;
+    }) ?? pack.stages.find(stage => stage.kind === 'dialogues');
+  }
+}
+
+function packBlocking(packId, active) {
+  const firstUnfinished = active ? packs[active.pack_id - 1] : packs.find(pack => !pack.ready);
+  return firstUnfinished?.id < packId ? firstUnfinished : null;
+}
+
+function packBlockReason(pack) {
+  const prefix = 'Ступень ' + pack.id + '. ';
+  if (!pack.ready) return prefix + 'Материалы готовятся.';
+  const { newLeft, dialoguesLeft, activeLeft } = packProgress(pack, state, excludedCard);
+  if (newLeft) return prefix + 'Введите оставшиеся новые слова в разделе «Запомнить».';
+  if (dialoguesLeft) return prefix + 'Завершите все семь шагов в оставшихся диалогах.';
+  if (activeLeft) return prefix + 'Завершите раздел «Перевод в актив».';
+  return prefix + 'Завершите все этапы.';
 }
 
 function statusOf(stage, active) {
-  if (!active || stage.position < active.position) return 'done';
-  return stage === active ? 'active' : 'locked';
+  if (packBlocking(stage.pack_id, active)) return 'locked';
+  if (stage === active) return 'active';
+  const { done, total } = stageProgress(stage);
+  return done === total ? 'done' : 'locked';
 }
 
 function deckSettings(id) {
@@ -226,15 +248,18 @@ function blockTile(block, active) {
 function dashboard(now, due, active) {
   const upcoming = newCards(now, active);
   const canStudy = due.length || upcoming.length;
-  const heroTitle = due.length ? 'Время повторить' : upcoming.length ? active.title : 'На сегодня всё';
+  const finishDialogues = active?.kind === 'dialogues' &&
+    packProgress(packs[active.pack_id - 1], state, excludedCard).dialoguesLeft > 0;
+  const heroTitle = due.length ? 'Время повторить' : upcoming.length ? active.title : finishDialogues ? 'Завершите диалоги' : 'На сегодня всё';
   const heroBody = due.length ? 'Сначала вспомните карточки, для которых подошёл срок повторения.' :
-    upcoming.length ? active.description : active ?
+    upcoming.length ? active.description : finishDialogues ? 'Пройдите семь шагов в каждом диалоге текущей ступени.' : active ?
       'Загляните в расписание, чтобы увидеть ближайшие повторения.' : 'Все три блока пройдены. Возвращайтесь к карточкам по расписанию.';
   return `<header class="page-heading today-heading"><div><h1>План на сегодня</h1><p>Сначала повторение, затем новые карточки.</p></div><time class="date" datetime="${dayKey(now)}">${icon('calendar_today')}${dateFormatter.format(now)}</time></header>
     <section class="hero" aria-label="Тренировка на сегодня">
       <div class="hero-content"><div class="hero-tag">${icon('stacked_cards')} ${due.length ? 'Повторение' : upcoming.length ? blockById.get(active.blockId).title + ' · ' + stageCount(active) : 'План выполнен'}</div>
         <h2>${heroTitle}</h2><p>${heroBody}</p>
-        ${canStudy ? button(icon('play_arrow') + ' Начать тренировку', 'start', 'data-mode="today"') : link('Открыть расписание', 'review')}
+        ${canStudy ? button(icon('play_arrow') + ' Начать тренировку', 'start', 'data-mode="today"') :
+          finishDialogues ? link('К диалогам', 'course/' + active.id) : link('Открыть расписание', 'review')}
       </div>
       <div class="hero-art" aria-hidden="true"><img src="assets/hero.webp" alt="" fetchpriority="high"><span class="art-star">✦</span></div>
     </section>
@@ -250,27 +275,73 @@ function dashboard(now, due, active) {
     <div class="course-tip">${icon('info')}<span>Сначала вспомните ответ, затем проверьте себя.</span><a class="text-link" href="#method">О методе</a></div>`;
 }
 
-function packTile(pack) {
+function packTile(pack, active) {
   const title = `Ступень ${pack.id} · ${number(pack.target)} слов`;
   if (!pack.ready) return `<article class="lesson-tile pack-tile" data-pack-id="${pack.id}" data-pack-state="soon">
     <h2>${title}</h2><p>Скоро</p></article>`;
-  return `<article class="lesson-tile pack-tile" data-pack-id="${pack.id}" data-pack-state="ready">
+  const blocker = packBlocking(pack.id, active);
+  if (blocker) return `<article class="lesson-tile pack-tile" data-pack-id="${pack.id}" data-pack-state="locked">
+    <h2>${title}</h2><p id="pack-reason-${pack.id}">${packBlockReason(blocker)}</p>
+    <button type="button" class="btn light" disabled aria-describedby="pack-reason-${pack.id}">Ступень закрыта</button></article>`;
+  const complete = packProgress(pack, state, excludedCard).complete;
+  return `<article class="lesson-tile pack-tile" data-pack-id="${pack.id}" data-pack-state="${complete ? 'complete' : 'ready'}">
     <h2>${title}</h2><p>${number(pack.size)} новых слов</p>
+    ${complete ? '<p>' + pill('Ступень пройдена', 'lime') + '</p>' : ''}
     <div class="lesson-actions">${pack.blocks.map(block => link(block.title, 'course/' + block.id, 'light')).join('')}</div>
   </article>`;
 }
 
-function coursePage() {
+function coursePage(active) {
   return heading('Курс английского', 'Число на ступени показывает общий словарный запас.') +
-    `<div class="lesson-grid">${packs.map(packTile).join('')}</div>`;
+    `<div class="lesson-grid">${packs.map(pack => packTile(pack, active)).join('')}</div>`;
 }
 
-function blockPage(block, active) {
-  return back('Все блоки', 'course') + heading(block.title, block.description) +
-    `<div class="lesson-grid">${block.stages.map(stage => stageTile(stage, active)).join('')}</div>`;
+function packSignals(pack, block) {
+  const { inReview, newLeft, dialoguesLeft, activeLeft } = packProgress(pack, state, excludedCard);
+  const moduleOpen = inReview >= REVIEW_MILESTONE;
+  return `<section class="panel pack-signals"><h2>Сигналы ступени</h2>
+    <ul class="word-list">
+      <li data-pack-signal="1"><span><strong>Сигнал 1 · Карточки в повторении</strong>
+        <small id="module-2-count">${number(inReview)} / ${REVIEW_MILESTONE}</small></span>
+        ${moduleOpen ? link('Открыть модуль 2', 'course/' + block.id + '/module2', 'light') :
+          '<button type="button" class="btn light" disabled aria-describedby="module-2-count">Модуль 2</button>'}</li>
+      <li data-pack-signal="2"><strong>Сигнал 2 · Новые слова</strong><span>${newLeft ? 'Осталось · ' + number(newLeft) : 'Все слова введены'}</span></li>
+      ${pack.dialogues.length ? `<li data-pack-signal="3"><strong>Сигнал 3 · Диалоги</strong>
+        <span>${dialoguesLeft ? 'Осталось · ' + number(dialoguesLeft) : 'Все диалоги пройдены'}</span></li>` : ''}
+      <li><strong>Перевод в актив</strong><span>${activeLeft ? 'Осталось · ' + number(activeLeft) : 'Этап пройден'}</span></li>
+    </ul></section>`;
+}
+
+function moduleTwoPage(pack, block) {
+  const { inReview } = packProgress(pack, state, excludedCard);
+  return back('К ступени', 'course/' + block.id) + heading('Модуль 2', 'Дополнительная практика') +
+    `<section class="panel">${inReview >= REVIEW_MILESTONE ?
+      `<div class="lesson-actions">${link('Выбранные', 'tagged', 'light')}${link('Проблемные слова и вечерний закреп', 'problems', 'light')}
+        ${link('Общая колода', 'decks', 'light')}</div>` :
+      `<p>Модуль откроется, когда в повторении будет ${REVIEW_MILESTONE} карточек из раздела «Запомнить».</p>
+        <p class="muted">Сейчас · ${number(inReview)}.</p>`}</section>`;
+}
+
+function lockedPackPage(title, blocker) {
+  return back('Карта ступеней', 'course') + heading(title) +
+    `<section class="panel empty"><h2>Ступень пока закрыта</h2><p class="muted">${packBlockReason(blocker)}</p>
+      ${blocker.blocks.length ? `<div class="lesson-actions">${link('К незавершённой ступени', 'course/' + blocker.blocks[0].id)}</div>` : ''}
+    </section>`;
+}
+
+function blockPage(block, active, section) {
+  const blocker = packBlocking(block.pack_id, active);
+  if (blocker) return lockedPackPage(block.title, blocker);
+  const pack = packs[block.pack_id - 1];
+  if (section === 'module2') return moduleTwoPage(pack, block);
+  return back('Карта ступеней', 'course') + heading(block.title, block.description) +
+    `<div class="lesson-grid">${block.stages.map(stage => stageTile(stage, active)).join('')}</div>` +
+    packSignals(pack, block);
 }
 
 function lockedPage(stage, active) {
+  const blocker = packBlocking(stage.pack_id, active);
+  if (blocker) return lockedPackPage(stage.title, blocker);
   const previous = stages[stage.position - 1];
   const { done, total } = stageProgress(active);
   const title = blockById.get(stage.blockId).title;
@@ -374,7 +445,8 @@ function dialogueCatalog(stage, section, now, active) {
       const review = isDialogueReviewRecommended(dialogueReviewProgress(dialogue.id), now);
       return `<a class="lesson-tile dialogue-tile" href="#dialogue/${dialogue.id}"><div class="tile-top">
         <span class="tile-icon tone-lilac">${icon('volume_up')}</span>${review ? pill('Рекомендуем повторить', 'lilac') : ''}</div><h3>${dialogue.title}</h3>
-        <div class="tile-bottom"><span>${progress} из 2 реплик</span>${icon('chevron_right')}</div></a>`;
+        <div class="tile-bottom"><span>${progress} из 2 реплик</span>
+          ${dialogueCompleted(dialogue.id) ? '<span>Диалог пройден</span>' : icon('chevron_right')}</div></a>`;
     }).join('')}</div>`;
 }
 
@@ -421,7 +493,7 @@ function dialogueLesson(dialogue, mode) {
 
 function dialoguePage(id, section, now, active) {
   const dialogue = dialogueById.get(id);
-  if (!dialogue) return coursePage();
+  if (!dialogue) return coursePage(active);
   const stage = stageById.get(dialogue.stageId);
   if (statusOf(stage, active) === 'locked') return lockedPage(stage, active);
   const completed = dialogueCompleted(id);
@@ -848,7 +920,8 @@ function sessionPage(now, active) {
   if (stage === 'done') {
     const closest = nextDue(now);
     const due = deckDue(commonCards, now).length;
-    const nextStage = !practice && session.initialStage && active && active.id !== session.initialStage ? active : null;
+    const initialStage = stageById.get(session.initialStage);
+    const nextStage = !practice && initialStage && active && active.position > initialStage.position ? active : null;
     return `<div class="session"><section class="panel empty">
       <span class="stat-icon empty-icon tone-lime">${icon('check')}</span><h2>${session.consolidation ? 'Закреп завершён' : nextStage ? 'Открылся следующий этап' : 'Тренировка завершена'}</h2>
       <p class="muted">Ответов — ${session.answered}.${session.started ? ' Новых карточек — ' + session.started + '.' : ''}${session.skipped ? ' Пропущено — ' + session.skipped + '.' : ''}</p>
@@ -1256,7 +1329,7 @@ function render() {
       const stage = stageById.get(id);
       if (!stage) {
         const block = blockById.get(id);
-        main.innerHTML = block ? blockPage(block, active) : coursePage();
+        main.innerHTML = block ? blockPage(block, active, section) : coursePage(active);
       }
       else if (statusOf(stage, active) === 'locked') main.innerHTML = lockedPage(stage, active);
       else if (stage.kind === 'dialogues') main.innerHTML = dialogueCatalog(stage, section, now, active);
