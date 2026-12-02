@@ -13,25 +13,22 @@
 | dryrun-read-535 | prime | [praɪm] | Cost was the prime reason for our decision. | главный |
 | dryrun-read-536 | programme | [ˈprəʊɡræm] | That programme about gardens starts after the news. | передача |
 | dryrun-read-540 | terms | [tɜːmz] | Check the terms before you sign the agreement. | условия |
-| dryrun-read-558 | centre | [ˈsentə] | Put the bowl in the centre of the table. | середина |
+| dryrun-read-558 | centre | [ˈsentəː] | Put the bowl in the centre of the table. | середина |
 | dryrun-read-578 | players | [ˈpleɪəz] | Both players shook hands after the final point. | игроки |
 | dryrun-read-580 | auction | [ˈɔːkʃən] | We bought that old chair at an auction. | аукцион |
 | dryrun-read-597 | jobs | [dʒɒbz] | She applied for three jobs near the station. | вакансии |
 | dryrun-read-621 | biggest | [ˈbɪɡɪst] | The biggest suitcase would not fit under my bed. | самый большой |
 | dryrun-read-622 | bid | [bɪd] | Her first bid was too low for the seller. | ставка |
 | dryrun-read-629 | council | [ˈkaʊnsəl] | The council repaired the broken steps outside our library. | местный совет |
-| dryrun-read-642 | favourite | [ˈfeɪvərɪt] | My favourite mug has a tiny chip on it. | любимый |
 | dryrun-read-658 | Scottish | [ˈskɒtɪʃ] | A Scottish tune played softly in the shop. | шотландский |
-| dryrun-read-666 | earlier | [ˈɜːliə] | The bus came earlier than we had expected. | раньше |
+| dryrun-read-666 | earlier | [ˈɜːlɪə] | The bus came earlier than we had expected. | раньше |
 | dryrun-read-690 | built | [bɪlt] | We built a small shelf for the kitchen. | построил |
 | dryrun-read-697 | northern | [ˈnɔːðən] | We followed the path along the northern shore. | северный |
 | dryrun-read-706 | hopefully | [ˈhəʊpfəli] | Hopefully, the rain will stop before we leave. | надеюсь |
-| dryrun-read-715 | particularly | [pəˈtɪkjələli] | This road gets particularly busy after school finishes. | особенно |
 | dryrun-read-724 | became | [bɪˈkeɪm] | The room became quiet when the music stopped. | стало |
 | dryrun-read-726 | hoping | [ˈhəʊpɪŋ] | We were hoping to catch the last bus. | надеялись |
 | dryrun-read-727 | election | [ɪˈlekʃən] | She helped count the votes after the election. | выборы |
 | dryrun-read-735 | places | [ˈpleɪsɪz] | We marked three places to visit on the map. | места |
-| dryrun-read-743 | European | [ˌjʊərəˈpiːən] | We joined a European film group at the library. | европейский |
 | dryrun-read-754 | colour | [ˈkʌlə] | I like the colour of that blue door. | цвет |
 | dryrun-read-766 | services | [ˈsɜːvɪsɪz] | The shop offers repair services for old watches. | услуги |
 | dryrun-read-775 | animals | [ˈænɪməlz] | The animals came closer when we stood still. | животные |
@@ -39,20 +36,23 @@
 | dryrun-read-782 | members | [ˈmembəz] | Several members stayed behind to stack the chairs. | участники |
 | dryrun-read-784 | cuts | [kʌts] | I washed the cuts on my left hand. | порезы |
 | dryrun-read-795 | thousands | [ˈθaʊzəndz] | The archive holds thousands of letters and photographs. | тысячи |
-| dryrun-read-798 | bigger | [ˈbɪɡə] | This box is bigger than the one upstairs. | больше |
+| dryrun-read-798 | bigger | [ˈbɪɡəː] | This box is bigger than the one upstairs. | больше |
 | dryrun-read-807 | weakest | [ˈwiːkɪst] | The weakest runner set the pace for everyone. | самый слабый |
 | dryrun-read-814 | jack | [dʒæk] | Use the jack to lift the car slowly. | домкрат |
 | dryrun-read-835 | selling | [ˈselɪŋ] | She is selling her old bike this weekend. | продаёт |
 | dryrun-read-836 | gives | [ɡɪvz] | This lamp gives enough light for reading at night. | даёт |
 | dryrun-read-838 | sold | [səʊld] | He sold the spare desk to a neighbour. | продал |
-| dryrun-read-840 | areas | [ˈeəriəz] | The shaded areas stay cool in the afternoon. | участки |
 | dryrun-read-841 | slightly | [ˈslaɪtli] | Leave the window slightly open while you cook. | слегка |
 | dryrun-read-846 | spending | [ˈspendɪŋ] | We cut our spending by cooking at home. | расходы |
-| dryrun-read-851 | issues | [ˈɪʃuːz] | We found two issues with the new printer. | проблемы |
 | dryrun-read-852 | plans | [plænz] | Our plans changed when the train was cancelled. | планы |
 | dryrun-read-859 | teams | [tiːmz] | Both teams trained indoors because the pitch was wet. | команды |
 | dryrun-read-869 | shows | [ʃəʊz] | This photo shows the crack in the wall. | показывает |
-| dryrun-read-875 | families | [ˈfæməliz] | Several families shared a picnic table by the river. | семьи |
 | dryrun-read-882 | including | [ɪnˈkluːdɪŋ] | Six people came, including the two new neighbours. | в том числе |
+| dryrun-read-892 | ways | [weɪz] | There are two ways to open this jar. | способы |
+| dryrun-read-894 | winning | [ˈwɪnɪŋ] | She scored the winning goal just before half time. | победный |
+| dryrun-read-901 | league | [liːɡ] | Our team plays in a small local league. | лига |
+| dryrun-read-913 | changes | [ˈtʃeɪndʒɪz] | The changes to the timetable start next week. | изменения |
+| dryrun-read-923 | countries | [ˈkʌntriz] | We met people from different countries on the train. | страны |
+| dryrun-read-936 | sector | [ˈsektə] | She found her first job in the public sector. | сектор |
 
 Проверка пройдена. Подтверждены 50 уникальных ID и словоформ, отсутствие совпадений с действующими карточками, возрастающий порядок рангов и точная форма слова в каждом примере по токенизации курса.

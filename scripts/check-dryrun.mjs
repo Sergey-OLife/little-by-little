@@ -14,7 +14,7 @@ assert.equal(batchRows.length, 50, 'Expected 50 rows for the dry run');
 
 let previousRank = 0;
 const forms = new Set();
-const cards = batchRows.map(([rank, word, ipa, translation, , example], index) => {
+const cards = batchRows.map(([rank, word, ipa, , translation, , example], index) => {
   const form = spelling(word);
   const candidateRank = candidateRanks.get(form);
   assert.equal(Number(rank), index + 1, 'Expected consecutive batch ranks');
