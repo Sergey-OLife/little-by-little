@@ -7,6 +7,7 @@ import { budgets, phrases, phrasesForWord, pilotDue, listenMap, matchesPhrase } 
 import { createPilotUI } from './pilot-ui.mjs';
 
 const KEY = 'little-by-little:v2';
+const dialogueRates = [0.75, 1, 1.25];
 const destinations = [
   ['today', 'Сегодня', 'home'],
   ['course', 'Курс', 'auto_stories'],
@@ -22,6 +23,7 @@ const weekdayFormatter = new Intl.DateTimeFormat('ru-RU', { weekday: 'short' });
 const number = value => value.toLocaleString('ru-RU');
 const main = document.querySelector('#main');
 const toast = document.querySelector('#toast');
+const backgroundStop = document.querySelector('#dialogue-background-stop');
 let storageUnavailable = false;
 let state = getSaved() || { cards: {}, passed: {}, days: {}, dialogues: {}, settings: { ...DEFAULT_SETTINGS } };
 let session;
@@ -35,6 +37,7 @@ function getSaved() {
     if (!saved || !saved.cards || !saved.passed || !saved.days) return null;
     return { cards: saved.cards, passed: saved.passed, days: saved.days, pilot: saved.pilot, dialogues: saved.dialogues ?? {},
       settings: {
+        dialogueRate: dialogueRates.includes(saved.settings?.dialogueRate) ? saved.settings.dialogueRate : 1,
         pilotMinutes: budgets.includes(saved.settings?.pilotMinutes) ? saved.settings.pilotMinutes : DEFAULT_SETTINGS.pilotMinutes,
         dailyLimit: saved.settings?.dailyLimit ?? DEFAULT_SETTINGS.dailyLimit,
         explanationLanguage: saved.settings?.explanationLanguage === 'en' ? 'en' : DEFAULT_SETTINGS.explanationLanguage,
@@ -283,13 +286,41 @@ function wordPage(stage, section, now, active) {
 }
 
 function dialogueReviewProgress(id) {
-  if (state.dialogues[id]) return state.dialogues[id];
+  if (Number.isInteger(state.dialogues[id]?.reviews_done)) return state.dialogues[id];
   const replies = dialogueCardIds(id);
   if (!replies.every(cardId => state.passed[cardId])) return null;
   // Older saves only record completion and the reply cards' last review times.
   const last = Math.max(...replies.map(cardId => timeOf(state.cards[cardId]?.last_review)).filter(Number.isFinite));
   return Number.isFinite(last) ? nextDialogueReview(0, new Date(last)) : null;
 }
+
+function saveDialogueProgress(id, changes) {
+  state.dialogues[id] = { ...dialogueReviewProgress(id), ...state.dialogues[id], ...changes };
+}
+
+const dialogueSteps = [
+  { title: 'Послушайте без текста', instruction: 'Постарайтесь уловить, о чём говорят.', audio: true },
+  { title: 'Послушайте с текстом', instruction: 'Следите глазами за английскими репликами.', audio: true, text: true },
+  { title: 'Прочитайте про себя', instruction: 'Прочитайте реплики. Если смысл ускользает, откройте перевод.', text: true, translation: true },
+  { title: 'Послушайте ещё раз с текстом', instruction: 'Заметьте, какие слова дикторы произносят слитно.', audio: true, text: true },
+  { title: 'Прочитайте вслух за диктором', instruction: 'Выберите реплику, послушайте её и прочитайте вслух следом за диктором.', audio: true, text: true, repeat: true },
+  { title: 'Прочитайте вслух самостоятельно', instruction: 'Прочитайте обе роли в своём темпе.', text: true },
+  { title: 'Послушайте и повторите без текста', instruction: 'Послушайте реплики по одной и повторите каждую вслух по памяти.', audio: true, repeat: true },
+];
+const dialogueLessons = {
+  steps: { field: 'current_step', tasks: dialogueSteps },
+  lite: { field: 'lite_step', tasks: [dialogueSteps[0], dialogueSteps[1], dialogueSteps[3], dialogueSteps[6]] },
+};
+const dialogueStepCount = dialogueSteps.length;
+const dialogueCompleted = id => state.dialogues[id]?.full_algorithm_completed === true;
+function dialogueStep(id, mode = 'steps') {
+  const { field, tasks } = dialogueLessons[mode];
+  const step = state.dialogues[id]?.[field];
+  return Number.isInteger(step) && step > 0 && step <= tasks.length ? step : 1;
+}
+const dialogueRate = () => state.settings.dialogueRate ?? 1;
+const dialogueStepProgress = (step, total = dialogueStepCount) => `<div class="level-progress">
+  <p><strong>Шаг ${step} из ${total}</strong></p>${bar(step, total, 'Шаги диалога')}</div>`;
 
 function dialogueCatalog(stage, section, now, active) {
   const block = blockById.get(stage.blockId);
@@ -306,42 +337,100 @@ function dialogueCatalog(stage, section, now, active) {
     }).join('')}</div>`;
 }
 
-const listen = (id, line, label, review = false) =>
-  `<button type="button" class="btn listen-btn" data-audio="sequence:${id}:${line}"${review ? ' data-dialogue-review' : ''} aria-pressed="false">
+const listen = (id, line, label, attributes = '') =>
+  `<button type="button" class="btn listen-btn" data-audio="sequence:${id}:${line}" ${attributes} aria-pressed="false">
     ${icon('volume_up')} <span>${label}</span></button>`;
 
-function transcript(dialogue, upto = dialogue.turns.length, translations = true) {
-  return `<ol class="transcript" aria-label="Реплики диалога">${dialogue.turns.slice(0, upto).map((turn, index) => `<li>
+function transcript(dialogue, { translation = 'shown', audio = true } = {}) {
+  return `<ol class="transcript" aria-label="Реплики диалога">${dialogue.turns.map((turn, index) => `<li>
     <span class="speaker tone-${index % 2 ? 'lilac' : 'lime'}">${index % 2 ? 'Б' : 'А'}</span>
-    <span><strong lang="en-GB">${esc(turn.en)}</strong>${turn.keyword ? `<small class="dialogue-keyword" lang="en-GB">${esc(turn.keyword)}</small>` : ''}${translations ? `<small>${esc(turn.ru)}</small>` : ''}</span>
-    ${aud('dialogue:' + dialogue.id + ':' + index, 'Прослушать реплику ' + (index + 1))}
+    <span><strong lang="en-GB">${esc(turn.en)}</strong>${turn.keyword ? `<small class="dialogue-keyword" lang="en-GB">${esc(turn.keyword)}</small>` : ''}
+    ${translation === 'none' ? '' : `<small${translation === 'hidden' ? ' data-dialogue-translation hidden' : ''}>${esc(turn.ru)}</small>`}</span>
+    ${audio ? aud('dialogue:' + dialogue.id + ':' + index, 'Прослушать реплику ' + (index + 1)) : ''}
   </li>`).join('')}</ol>`;
 }
 
-function dialoguePage(id, now, active) {
+function dialogueLesson(dialogue, mode) {
+  const { id } = dialogue;
+  const { tasks } = dialogueLessons[mode];
+  const step = dialogueStep(id, mode);
+  const task = tasks[step - 1];
+  return `<section class="panel dialogue-lesson">
+    ${dialogueStepProgress(step, tasks.length)}
+    <h2>${task.title}</h2>
+    <p class="muted">${task.instruction}</p>
+    ${task.audio ? `<div class="lesson-actions">
+      ${listen(id, dialogue.turns.length - 1, 'Слушать диалог', 'data-dialogue-lesson-audio')}
+      <label class="dialogue-rate" for="dialogue-rate">Скорость
+        <select id="dialogue-rate">${dialogueRates.map(rate => `<option value="${rate}"${rate === dialogueRate() ? ' selected' : ''}>${number(rate)}×</option>`).join('')}</select>
+      </label>
+    </div>` : ''}
+    ${task.text ? transcript(dialogue, { translation: task.translation ? 'hidden' : 'none', audio: false }) : ''}
+    ${task.repeat ? `<div class="lesson-actions" role="group" aria-label="Повторение по репликам">
+      ${dialogue.turns.map((_, index) => `<button type="button" class="btn light" data-dialogue-lesson-audio
+        data-audio="dialogue:${id}:${index}" aria-pressed="false">${icon('volume_up')} Реплика ${index + 1}</button>`).join('')}
+    </div>` : ''}
+    <div class="lesson-actions">
+      ${task.translation ? button('Показать перевод', 'toggle-dialogue-translation', 'aria-expanded="false"', 'light') : ''}
+      ${button(step === tasks.length ? 'Завершить диалог' : 'Дальше', 'next-dialogue-step',
+        `data-id="${id}" data-mode="${mode}" data-step="${step}"`)}
+    </div>
+  </section>`;
+}
+
+function dialoguePage(id, section, now, active) {
   const dialogue = dialogueById.get(id);
   if (!dialogue) return coursePage(active);
   const stage = stageById.get(dialogue.stageId);
   if (statusOf(stage, active) === 'locked') return lockedPage(stage, active);
+  const completed = dialogueCompleted(id);
+  if (section === 'steps' || (section === 'lite' && completed)) {
+    const subtitle = dialogue.topic + (section === 'lite' ? ' · Лайт' : '');
+    return back('К диалогу', 'dialogue/' + id) + heading(dialogue.title, subtitle) + dialogueLesson(dialogue, section);
+  }
   const block = blockById.get(dialogue.blockId);
   const pool = dialogueCardIds(id).map(id => cardById.get(id));
   const due = dueCards(pool, state.cards, now).length;
   const fresh = newCards(now, active, pool).length;
   const progress = pool.filter(card => state.passed[card.id]).length;
   const review = isDialogueReviewRecommended(dialogueReviewProgress(id), now);
-  return back('К диалогам', 'course/' + stage.id + '/' + (block.topics.indexOf(dialogue.topic) + 1)) +
-    heading(dialogue.title, dialogue.topic) + `<div class="lesson-layout"><section class="panel">
-    <h2>Поймите две реплики на слух</h2><p class="muted">Сначала послушайте диалог целиком, затем проверьте себя в тренировке.</p>
-    ${review ? '<p>' + pill('Рекомендуем повторить', 'lilac') + '</p>' : ''}
-    <div class="level-progress"><p><span>Пройдено</span><strong>${progress} из 2</strong></p>${bar(progress, 2, 'Пройдено реплик')}</div>
+  const startLabel = dialogueStep(id) > 1 ? 'Продолжить по шагам' : completed ? 'Пройти семь шагов ещё раз' : 'Начать по шагам';
+  const lessonButtons = `<div class="lesson-actions">
+    ${button(startLabel, 'begin-dialogue-lesson', `data-id="${id}" data-mode="steps"`, completed ? 'light' : '')}
+    ${button('Лайт', 'begin-dialogue-lesson',
+      `data-id="${id}" data-mode="lite"${completed ? '' : ' disabled aria-describedby="dialogue-lite-hint"'}`, 'light')}
+  </div>`;
+  const practice = `<div class="level-progress"><p><span>Пройдено</span><strong>${progress} из 2</strong></p>${bar(progress, 2, 'Пройдено реплик')}</div>
     <div class="lesson-actions">
       ${due || fresh ? button(icon('play_arrow') + ' Начать тренировку', 'start', `data-mode="dialogue" data-id="${id}"`) : ''}
       ${button('Свободная практика', 'start', `data-mode="practice-dialogue" data-id="${id}"`, 'light')}
-    </div></section><section class="panel"><h2>Послушайте</h2>
-      ${listen(dialogue.id, dialogue.turns.length - 1, 'Слушать весь диалог')}
-      ${review ? listen(dialogue.id, dialogue.turns.length - 1, 'Повторить диалог по расписанию', true) : ''}
-      <details class="dialogue-script"><summary>Текст и перевод</summary>${transcript(dialogue)}</details>
-      <details class="dialogue-script"><summary>Примеры реплик и разбор</summary>${pool.map(replyExample).join('')}</details>
+    </div>`;
+  const last = dialogue.turns.length - 1;
+  const player = `<div class="lesson-actions dialogue-playback">
+    ${listen(id, last, 'Слушать весь диалог', completed ? 'data-dialogue-main-play' : '')}
+    ${listen(id, last, 'Слушать по кругу в фоне', 'data-dialogue-background')}
+    ${review ? listen(id, last, 'Повторить диалог по расписанию', 'data-dialogue-review') : ''}
+  </div>
+  <details class="dialogue-script"><summary>Текст и перевод</summary>${transcript(dialogue)}</details>
+  <details class="dialogue-script"><summary>Примеры реплик и разбор</summary>${pool.map(replyExample).join('')}</details>`;
+  const title = back('К диалогам', 'course/' + stage.id + '/' + (block.topics.indexOf(dialogue.topic) + 1)) + heading(dialogue.title, dialogue.topic);
+  const reminder = review ? '<p>' + pill('Рекомендуем повторить', 'lilac') + '</p>' : '';
+  if (completed) return title + `<section class="panel dialogue-lesson">
+    <p>${pill('Диалог пройден', 'lime')}</p>
+    ${reminder}
+    ${player}
+    ${lessonButtons}
+    <details class="dialogue-script"><summary>Тренировка реплик</summary>${practice}</details>
+  </section>`;
+  return title + `<div class="lesson-layout"><section class="panel">
+    <h2>Поймите две реплики на слух</h2><p class="muted">Пройдите шаги и проверьте себя в тренировке.</p>
+    ${dialogueStepProgress(dialogueStep(id))}
+    ${lessonButtons}
+    <p id="dialogue-lite-hint" class="muted">Лайт откроется, когда вы пройдёте все семь шагов.</p>
+    ${reminder}
+    ${practice}
+    </section><section class="panel"><h2>Послушайте</h2>
+    ${player}
     </section></div>`;
 }
 
@@ -791,8 +880,9 @@ function grade(rating) {
     requeueIfSoon(card, next, now);
     if (rating !== Rating.Again) {
       state.passed[card.id] = true;
-      if (dialogueId && dialogueCardIds(dialogueId).every(cardId => state.passed[cardId])) {
-        state.dialogues[dialogueId] ??= earlierDialogueReview ?? nextDialogueReview(0, now);
+      if (dialogueId && dialogueCardIds(dialogueId).every(cardId => state.passed[cardId]) &&
+        !Number.isInteger(state.dialogues[dialogueId]?.reviews_done)) {
+        saveDialogueProgress(dialogueId, earlierDialogueReview ?? nextDialogueReview(0, now));
       }
     }
     const date = dayKey(now);
@@ -823,10 +913,18 @@ function renderSessionStep() {
 
 function stopSpeech() {
   if (!speech) return;
-  const { player, button } = speech;
+  const { player, button, background } = speech;
   speech = null;
   player.pause();
   button.setAttribute('aria-pressed', 'false');
+  if (background) syncBackgroundPlayback();
+}
+
+function syncBackgroundPlayback() {
+  backgroundStop.hidden = !speech?.background;
+  for (const button of main.querySelectorAll('[data-dialogue-background]')) {
+    button.setAttribute('aria-pressed', String(Boolean(speech?.background && speech.ref === button.dataset.audio)));
+  }
 }
 
 function recordHeard(turns) {
@@ -852,21 +950,23 @@ function completeDialogueReview(id, expectedDate) {
     const progress = dialogueReviewProgress(id);
     const now = new Date();
     if (progress?.next_review_date !== expectedDate || dayKey(now) < expectedDate) return;
-    state.dialogues[id] = nextDialogueReview(progress.reviews_done + 1, now);
+    saveDialogueProgress(id, nextDialogueReview(progress.reviews_done + 1, now));
     persist();
     render();
   });
 }
 
 function playSpeech(button) {
-  if (speech?.button === button) {
-    if (button.dataset.audio.startsWith('pilot:') && /-check-(7|28)$/.test(button.dataset.audio)) return;
+  const ref = button.dataset.audio;
+  const background = button.hasAttribute('data-dialogue-background');
+  if (speech?.button === button || (background && speech?.background && speech.ref === ref)) {
+    if (ref.startsWith('pilot:') && /-check-(7|28)$/.test(ref)) return;
     stopSpeech();
     return;
   }
   stopSpeech();
-  const ref = button.dataset.audio;
   const [kind, id, index] = ref.split(':');
+  const rate = background || button.hasAttribute('data-dialogue-lesson-audio') ? dialogueRate : () => pilot.rate(ref);
   const reviewDate = button.hasAttribute('data-dialogue-review') ? dialogueReviewProgress(id)?.next_review_date : null;
   const root = 'assets/audio-gb/';
   const sequence = kind === 'sequence' ? 'dialogue' : kind === 'pilot-sequence' ? 'pilot' : '';
@@ -875,9 +975,10 @@ function playSpeech(button) {
     [root + kind + '/' + id + (kind === 'dialogue' ? '-' + index : '') + '.mp3'];
   let next = 1;
   const player = new Audio(clips[0]);
-  player.playbackRate = pilot.rate(ref);
-  speech = { player, button };
+  player.playbackRate = rate();
+  speech = { player, button, background, ref };
   button.setAttribute('aria-pressed', 'true');
+  if (background) syncBackgroundPlayback();
   const finish = error => {
     if (speech?.player !== player) return;
     stopSpeech();
@@ -886,17 +987,18 @@ function playSpeech(button) {
   player.addEventListener('ended', () => {
     if (speech?.player !== player) return;
     if (next === clips.length) {
-      finish(false);
+      if (!background) finish(false);
       pilot.reached(ref);
       if (kind === 'sequence' || kind === 'dialogue') {
         const turns = dialogueById.get(id).turns;
         recordHeard(kind === 'sequence' ? turns.slice(0, Number(index) + 1) : [turns[Number(index)]]);
         if (reviewDate && kind === 'sequence' && Number(index) + 1 === turns.length) completeDialogueReview(id, reviewDate);
       }
-      return;
+      if (!background) return;
+      next = 0;
     }
     player.src = clips[next++];
-    player.playbackRate = pilot.rate(ref);
+    player.playbackRate = rate();
     player.play().catch(() => finish(true));
   });
   player.addEventListener('error', () => finish(true), { once: true });
@@ -904,7 +1006,7 @@ function playSpeech(button) {
 }
 
 function render() {
-  stopSpeech();
+  if (!speech?.background) stopSpeech();
   const [page, id, section] = route();
   const now = new Date();
   renderedMinute = Math.floor(+now / 60000);
@@ -923,7 +1025,7 @@ function render() {
       else main.innerHTML = wordPage(stage, section, now, active);
       break;
     }
-    case 'dialogue': main.innerHTML = dialoguePage(id, now, active); break;
+    case 'dialogue': main.innerHTML = dialoguePage(id, section, now, active); break;
     case 'review': main.innerHTML = reviewPage(now, due); break;
     case 'progress': main.innerHTML = progressPage(now, due); break;
     case 'settings': main.innerHTML = settingsPage(); break;
@@ -938,6 +1040,7 @@ function render() {
     case 'session': main.innerHTML = sessionPage(now, active); break;
     default: main.innerHTML = dashboard(now, due, active);
   }
+  syncBackgroundPlayback();
 }
 
 function updateProgress(callback) {
@@ -963,6 +1066,41 @@ function setExplanationLanguage(language) {
   });
 }
 
+function updateDialogueLesson(id, mode, expectedStep) {
+  if (!Object.hasOwn(dialogueLessons, mode)) return;
+  updateProgress(() => {
+    const [page, currentId, section] = route();
+    if (page !== 'dialogue' || id !== currentId) return;
+    readLatest();
+    if (mode === 'lite' && !dialogueCompleted(id)) return;
+    const { field, tasks } = dialogueLessons[mode];
+    const step = dialogueStep(id, mode);
+    if (expectedStep === undefined) {
+      saveDialogueProgress(id, { [field]: step });
+      persist();
+      location.hash = 'dialogue/' + id + '/' + mode;
+      return;
+    }
+    if (section !== mode || step !== expectedStep) return;
+    if (step === tasks.length) {
+      saveDialogueProgress(id, { [field]: 1, full_algorithm_completed: true });
+      persist();
+      location.hash = 'dialogue/' + id;
+      return;
+    }
+    saveDialogueProgress(id, { [field]: step + 1 });
+    persist();
+    render();
+    main.focus({ preventScroll: true });
+  });
+}
+
+backgroundStop.addEventListener('click', () => {
+  if (!speech?.background) return;
+  stopSpeech();
+  main.focus({ preventScroll: true });
+});
+
 main.addEventListener('click', event => {
   const action = event.target.closest('button');
   if (!action) return;
@@ -981,6 +1119,19 @@ main.addEventListener('click', event => {
   const now = new Date();
   switch (action.dataset.action) {
     case 'start': start(action.dataset); break;
+    case 'begin-dialogue-lesson':
+      updateDialogueLesson(action.dataset.id, action.dataset.mode);
+      break;
+    case 'next-dialogue-step':
+      updateDialogueLesson(action.dataset.id, action.dataset.mode, Number(action.dataset.step));
+      break;
+    case 'toggle-dialogue-translation': {
+      const show = action.getAttribute('aria-expanded') === 'false';
+      action.setAttribute('aria-expanded', String(show));
+      action.textContent = show ? 'Скрыть перевод' : 'Показать перевод';
+      for (const translation of main.querySelectorAll('[data-dialogue-translation]')) translation.hidden = !show;
+      break;
+    }
     case 'next-intro':
       if (session?.stage !== 'intro') return;
       advance(now);
@@ -1028,9 +1179,20 @@ main.addEventListener('submit', event => {
 });
 
 main.addEventListener('change', event => {
+  if (event.target.id === 'dialogue-rate') {
+    const rate = Number(event.target.value);
+    if (!dialogueRates.includes(rate)) return;
+    updateProgress(() => {
+      readLatest();
+      state.settings.dialogueRate = rate;
+      persist();
+      if (speech?.background || speech?.button.hasAttribute('data-dialogue-lesson-audio')) speech.player.playbackRate = rate;
+    });
+    return;
+  }
   if (event.target.id === 'pilot-rate') {
     pilot.speed(event.target.value);
-    if (speech) speech.player.playbackRate = Number(event.target.value);
+    if (speech?.ref.startsWith('pilot')) speech.player.playbackRate = pilot.rate(speech.ref);
     return;
   }
   const { setting } = event.target.dataset;
