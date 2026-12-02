@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { blocks, cardsByStage } from '../dist/course.mjs';
 import { scenes } from '../dist/pilot.mjs';
+import { DAY, MINUTE, Rating, reviewChoices } from '../dist/schedule.mjs';
 const { JSDOM, VirtualConsole } = createRequire(import.meta.url)('jsdom');
 const errors = [];
 const console = new VirtualConsole();
@@ -203,6 +204,36 @@ await type('#response', 'неверно');
 await click('[data-action=grade][data-value="1"]');
 await wait();
 assert.equal(get('.session-prompt').textContent, firstPrompt, 'карточка вернулась в сессию после минутного шага');
+
+const priorityState = saved();
+const [older, newer, difficult] = recallCards;
+const priorityNow = Date.now();
+const settledCard = { ...template, state: 2, reps: 4, learning_steps: 0 };
+priorityState.cards = {
+  [newer.id]: { ...settledCard, due: new Date(priorityNow - 3 * MINUTE), difficulty: 4, lapses: 0 },
+  [older.id]: { ...settledCard, due: new Date(priorityNow - 5 * MINUTE), difficulty: 3, lapses: 1,
+    again_reviews: [priorityNow - 15 * DAY, priorityNow - 2 * DAY] },
+  [difficult.id]: { ...settledCard, due: new Date(priorityNow - MINUTE), difficulty: 8, lapses: 1,
+    again_reviews: [priorityNow - 14 * DAY + MINUTE, priorityNow - DAY] },
+};
+localStorage.setItem(key, JSON.stringify(priorityState));
+await go('review');
+await click('[data-mode=review]');
+await wait();
+assert.equal(get('.session-prompt').textContent, difficult.prompt, 'трудная карточка идёт первой');
+await click('[data-action=reveal]');
+await click('[data-action=grade][data-value="1"]');
+const flagged = saved().cards[difficult.id];
+assert.equal(flagged.problem_category, 'repeated_again');
+assert.equal(flagged.again_reviews.length, 3);
+assert.equal(flagged.due, reviewChoices(priorityState.cards[difficult.id], new Date(flagged.last_review))[Rating.Again]
+  .card.due.toISOString(), 'пометка сохраняет рассчитанный FSRS срок');
+assert.equal(get('.session-prompt').textContent, older.prompt, 'при равной сложности более ранний срок идёт первым');
+await click('[data-action=reveal]');
+await click('[data-action=grade][data-value="1"]');
+assert.equal(saved().cards[older.id].problem_category, undefined);
+assert.equal(saved().cards[older.id].again_reviews.length, 2, 'провал за пределами двух недель не учитывается');
+assert.equal(get('.session-prompt').textContent, newer.prompt);
 
 assert.deepEqual(errors, []);
 window.close();

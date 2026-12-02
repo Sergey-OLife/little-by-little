@@ -54,6 +54,11 @@ export function dueCards(cards, saved, now = new Date()) {
     .sort((a, b) => timeOf(saved[a.id].due) - timeOf(saved[b.id].due));
 }
 
+export function difficultyScore(card, saved) {
+  const progress = saved[card.id];
+  return (progress?.difficulty ?? 0) + (progress?.lapses ?? 0);
+}
+
 export function timeOf(date) {
   return new Date(date).getTime();
 }

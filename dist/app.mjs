@@ -1,7 +1,7 @@
 import { blocks, blockById, stages, stageById, dialogueById, cardsByStage,
   allCards, cardById, dialogueCardIds, dialogues } from './course.mjs';
-import { Rating, DEFAULT_SETTINGS, MINUTE, dayKey, shiftDay, streakFrom,
-  dueCards, timeOf, intervalText, normalize, reviewChoices, scheduledYear } from './schedule.mjs';
+import { Rating, DEFAULT_SETTINGS, DAY, MINUTE, dayKey, shiftDay, streakFrom,
+  dueCards, difficultyScore, timeOf, intervalText, normalize, reviewChoices, scheduledYear } from './schedule.mjs';
 import { budgets, phrases, phrasesForWord, pilotDue, listenMap, matchesPhrase } from './pilot.mjs';
 import { createPilotUI } from './pilot-ui.mjs';
 
@@ -511,7 +511,9 @@ function start({ mode, id, section }) {
     pool = dialogueCardIds(id).map(cardId => cardById.get(cardId));
   }
 
-  const due = practice ? [] : dueCards(pool, state.cards, now);
+  // dueCards sorts by due time, which stable sorting retains for equal scores.
+  const due = practice ? [] : dueCards(pool, state.cards, now)
+    .sort((a, b) => difficultyScore(b, state.cards) - difficultyScore(a, state.cards));
   const fresh = practice || mode === 'review' ? [] : newCards(now, active, pool);
   const total = practice ? pool.length : due.length + fresh.length;
   if (!total) {
@@ -759,9 +761,18 @@ function grade(rating) {
     session.skipped += 1;
     tell('Расписание обновилось в другом окне. Карточка пропущена.');
   } else {
-    const result = reviewChoices(saved, now)[rating];
-    state.cards[card.id] = result.card;
-    if (!session.practice) requeueIfSoon(card, result.card, now);
+    const next = reviewChoices(saved, now)[rating].card;
+    const previousFailures = Array.isArray(saved?.again_reviews) ? saved.again_reviews : [];
+    if (previousFailures.length || rating === Rating.Again) {
+      // The course marks a card after three failures within fourteen days.
+      const failures = previousFailures.filter(at => at >= +now - 14 * DAY && at <= +now);
+      if (rating === Rating.Again) failures.push(+now);
+      next.again_reviews = failures.slice(-3);
+      if (failures.length >= 3) next.problem_category = 'repeated_again';
+    }
+    if (saved?.problem_category) next.problem_category = saved.problem_category;
+    state.cards[card.id] = next;
+    requeueIfSoon(card, next, now);
     if (rating !== Rating.Again) state.passed[card.id] = true;
     const date = dayKey(now);
     const day = state.days[date] || { introduced: 0, answers: 0 };
