@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { blocks, cardsByStage, dialogueById, dialogueCardIds } from '../dist/course.mjs';
+import { blocks as packedBlocks, cardsByStage as packedCardsByStage, packs } from '../dist/packs.mjs';
 import { scenes } from '../dist/pilot.mjs';
 import { DAY, MINUTE, Rating, dayKey, reviewChoices, shiftDay } from '../dist/schedule.mjs';
 const { JSDOM, VirtualConsole } = createRequire(import.meta.url)('jsdom');
@@ -622,6 +623,43 @@ await go('decks/dialogues');
 await submitReset('СБРОС');
 assert.equal(saved().dialogues[legacyDialogue.id], undefined, 'сброс колоды диалогов очищает шаги и сроки её диалогов');
 assert.deepEqual(saved().cards[keepCard.id], dialogueDeckReset.cards[keepCard.id]);
+
+await go('course');
+const packTiles = getAll('[data-pack-id]');
+assert.equal(packTiles.length, 8);
+assert.deepEqual(packTiles.map(tile => Number(tile.querySelector('h2').textContent.split('·')[1].replace(/\D/g, ''))),
+  [1000, 2000, 2600, 3300, 4100, 4800, 5500, 6200]);
+assert.equal(getAll('[data-pack-state="soon"]').length, 5);
+for (const tile of getAll('[data-pack-state="soon"]')) {
+  assert.match(tile.textContent, /Скоро/);
+  assert.doesNotMatch(tile.textContent, /%|Закрыто|lock/);
+  assert(!tile.querySelector('a, button, [role="progressbar"]'));
+}
+assert.deepEqual(packedBlocks.map(block => [block.pack_id, block.words.length]), [[1, 1000], [2, 1000], [3, 620]]);
+assert.deepEqual(packs.map(pack => pack.readCards.length), [1000, 1000, 600, 20, 0, 0, 0, 0]);
+for (const stageId of ['spoken-read', 'spoken-write']) {
+  assert.deepEqual(packedCardsByStage[stageId].map(card => card.id), cardsByStage[stageId].map(card => card.id));
+  assert(packedCardsByStage[stageId].slice(600).every(card => card.pack_id === 4));
+}
+
+const packFixture = saved();
+for (const block of blocks.slice(0, 2)) {
+  for (const stage of block.stages) {
+    for (const card of cardsByStage[stage.id]) packFixture.passed[card.id] = true;
+  }
+  for (const item of block.dialogues) packFixture.dialogues[item.id] = { full_algorithm_completed: true };
+}
+const reservedWord = cardsByStage['spoken-read'][600];
+packFixture.cards = { [reservedWord.id]: { ...settledCard, due: pastDue } };
+localStorage.setItem(key, JSON.stringify(packFixture));
+await go('course/spoken-read/24');
+assert.equal(getAll('.indexed-words > li').at(-1).querySelector('.word-rank').textContent, '600');
+assert.match(content(), /Страница 24 из 24/);
+await go('review');
+await click('[data-mode="review"]');
+await wait();
+assert.equal(get('.session-prompt').textContent, reservedWord.prompt, 'начатая карточка из четвёртой партии возвращается по прежнему ID');
+assert.deepEqual(saved().cards[reservedWord.id], JSON.parse(JSON.stringify(packFixture.cards[reservedWord.id])));
 
 assert.deepEqual(errors, []);
 window.close();

@@ -1,5 +1,5 @@
-import { blocks, blockById, stages, stageById, dialogueById, cardsByStage,
-  allCards, cardById, dialogueCardIds, dialogues } from './course.mjs';
+import { dialogueById, dialogueCardIds, dialogues } from './course.mjs';
+import { blocks, blockById, stages, stageById, cardsByStage, packCardsByStage, allCards, cardById, packs } from './packs.mjs';
 import { Rating, DEFAULT_SETTINGS, DAY, MINUTE, dayKey, shiftDay, streakFrom,
   dueCards, difficultyScore, timeOf, intervalText, normalize, reviewChoices, scheduledYear,
   nextDialogueReview, isDialogueReviewRecommended } from './schedule.mjs';
@@ -150,7 +150,7 @@ function stageProgress(stage) {
   const handled = id => state.passed[id] || excluded?.[id];
   const done = stage.kind === 'dialogues' ?
     block.dialogues.filter(dialogue => dialogueCardIds(dialogue.id).every(handled)).length :
-    cardsByStage[stage.id].filter(card => handled(card.id)).length;
+    packCardsByStage[stage.id].filter(card => handled(card.id)).length;
   return { done, total: stage.size };
 }
 
@@ -191,7 +191,8 @@ function newAllowance(now, stageId) {
 
 function newCards(now, active, pool = commonCards) {
   if (!active) return [];
-  return pool.filter(card => card.stage === active.id && !state.cards[card.id] && !excludedCard(card)).slice(0, newAllowance(now, active.id));
+  return pool.filter(card => card.stage === active.id && card.pack_id === active.pack_id && !state.cards[card.id] && !excludedCard(card))
+    .slice(0, newAllowance(now, active.id));
 }
 
 function stat(symbol, tone, amount, label) {
@@ -217,7 +218,7 @@ function blockTile(block, active) {
   return `<a class="lesson-tile stage-tile ${current ? 'active' : complete ? 'done' : 'locked'}" href="#course/${block.id}">
     <div class="tile-top"><span class="tile-icon tone-${block.color}">${icon(block.icon)}</span>${pill('Блок ' + block.number, block.color)}</div>
     <h3>${block.title}</h3><p>${block.description}</p>
-    <div class="tile-bottom"><span>${number(block.size)} слов</span><span class="tile-status">${label}</span></div>
+    <div class="tile-bottom"><span>${number(block.stages[0].size)} слов</span><span class="tile-status">${label}</span></div>
     ${current || complete ? bar(complete, block.stages.length, 'Пройдено этапов блока') : ''}
   </a>`;
 }
@@ -249,9 +250,19 @@ function dashboard(now, due, active) {
     <div class="course-tip">${icon('info')}<span>Сначала вспомните ответ, затем проверьте себя.</span><a class="text-link" href="#method">О методе</a></div>`;
 }
 
-function coursePage(active) {
-  return heading('Курс английского', '2 620 слов в трёх блоках. В каждом — запоминание, диалоги на слух и перевод в актив.') +
-    `<div class="lesson-grid">${blocks.map(block => blockTile(block, active)).join('')}</div>`;
+function packTile(pack) {
+  const title = `Ступень ${pack.id} · ${number(pack.target)} слов`;
+  if (!pack.ready) return `<article class="lesson-tile pack-tile" data-pack-id="${pack.id}" data-pack-state="soon">
+    <h2>${title}</h2><p>Скоро</p></article>`;
+  return `<article class="lesson-tile pack-tile" data-pack-id="${pack.id}" data-pack-state="ready">
+    <h2>${title}</h2><p>${number(pack.size)} новых слов</p>
+    <div class="lesson-actions">${pack.blocks.map(block => link(block.title, 'course/' + block.id, 'light')).join('')}</div>
+  </article>`;
+}
+
+function coursePage() {
+  return heading('Курс английского', 'Число на ступени показывает общий словарный запас.') +
+    `<div class="lesson-grid">${packs.map(packTile).join('')}</div>`;
 }
 
 function blockPage(block, active) {
@@ -290,10 +301,11 @@ function stageControls(stage, now, active) {
 
 function wordPage(stage, section, now, active) {
   const block = blockById.get(stage.blockId);
-  const pages = Math.ceil(block.words.length / PAGE_SIZE);
+  const words = packCardsByStage[stage.id].map(card => card.word);
+  const pages = Math.ceil(words.length / PAGE_SIZE);
   const page = countPage(section, pages);
   const offset = (page - 1) * PAGE_SIZE;
-  const pool = block.words.slice(offset, offset + PAGE_SIZE);
+  const pool = words.slice(offset, offset + PAGE_SIZE);
   const base = 'course/' + stage.id + '/';
   const recognition = stage.kind === 'read';
   return back(block.title, 'course/' + block.id) + heading(stage.title, stage.description) + stageControls(stage, now, active) +
@@ -409,7 +421,7 @@ function dialogueLesson(dialogue, mode) {
 
 function dialoguePage(id, section, now, active) {
   const dialogue = dialogueById.get(id);
-  if (!dialogue) return coursePage(active);
+  if (!dialogue) return coursePage();
   const stage = stageById.get(dialogue.stageId);
   if (statusOf(stage, active) === 'locked') return lockedPage(stage, active);
   const completed = dialogueCompleted(id);
@@ -770,6 +782,7 @@ function start({ mode, id, section }) {
     if (!stage || statusOf(stage, active) === 'locked') return;
     pool = cardsByStage[id];
     if (mode === 'practice-words') {
+      pool = packCardsByStage[id];
       const offset = (countPage(section, Math.ceil(pool.length / PAGE_SIZE)) - 1) * PAGE_SIZE;
       pool = pool.slice(offset, offset + PAGE_SIZE);
     }
@@ -1243,7 +1256,7 @@ function render() {
       const stage = stageById.get(id);
       if (!stage) {
         const block = blockById.get(id);
-        main.innerHTML = block ? blockPage(block, active) : coursePage(active);
+        main.innerHTML = block ? blockPage(block, active) : coursePage();
       }
       else if (statusOf(stage, active) === 'locked') main.innerHTML = lockedPage(stage, active);
       else if (stage.kind === 'dialogues') main.innerHTML = dialogueCatalog(stage, section, now, active);
