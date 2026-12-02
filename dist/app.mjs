@@ -15,7 +15,9 @@ const destinations = [
   ['progress', 'Прогресс', 'analytics'],
 ];
 const pageNames = { ...Object.fromEntries(destinations.map(([id, label]) => [id, label])),
-  method: 'Как это работает', settings: 'Настройки', dialogue: 'Диалог', session: 'Тренировка', pilot: 'Английский в ситуациях', coverage: 'Слова в диалогах' };
+  method: 'Как это работает', settings: 'Настройки', dialogue: 'Диалог', session: 'Тренировка', pilot: 'Английский в ситуациях', coverage: 'Слова в диалогах',
+  tagged: 'Выбранные' };
+const cardTags = { lilac: 'Путаю', peach: 'Не идёт', lime: 'Хочу в речь' };
 const dateFormatter = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', weekday: 'long' });
 const nextFormatter = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const shortDate = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' });
@@ -25,7 +27,7 @@ const main = document.querySelector('#main');
 const toast = document.querySelector('#toast');
 const backgroundStop = document.querySelector('#dialogue-background-stop');
 let storageUnavailable = false;
-let state = getSaved() || { cards: {}, passed: {}, days: {}, dialogues: {}, settings: { ...DEFAULT_SETTINGS } };
+let state = getSaved() || { cards: {}, passed: {}, days: {}, dialogues: {}, tags: {}, settings: { ...DEFAULT_SETTINGS } };
 let session;
 let toastTimer;
 let renderedMinute = -1;
@@ -35,7 +37,7 @@ function getSaved() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
     if (!saved || !saved.cards || !saved.passed || !saved.days) return null;
-    return { cards: saved.cards, passed: saved.passed, days: saved.days, pilot: saved.pilot, dialogues: saved.dialogues ?? {},
+    return { cards: saved.cards, passed: saved.passed, days: saved.days, pilot: saved.pilot, dialogues: saved.dialogues ?? {}, tags: saved.tags ?? {},
       settings: {
         dialogueRate: dialogueRates.includes(saved.settings?.dialogueRate) ? saved.settings.dialogueRate : 1,
         pilotMinutes: budgets.includes(saved.settings?.pilotMinutes) ? saved.settings.pilotMinutes : DEFAULT_SETTINGS.pilotMinutes,
@@ -466,7 +468,8 @@ function reviewPage(now, due) {
       <h2>${due.length ? 'К повторению · ' + cardCount(due.length) : phrasesDue.length ? 'Слова и реплики на сегодня повторены' : 'Сейчас повторять нечего'}</h2>
       <p class="muted">${due.length ? 'Сначала появятся самые давно ожидающие карточки.' :
         closest ? 'Ближайшее повторение — ' + nextFormatter.format(closest) + '.' : 'Карточки появятся здесь после первой тренировки.'}</p>
-      <div class="lesson-actions">${due.length ? button(icon('play_arrow') + ' Начать повторение', 'start', 'data-mode="review"') : link('Открыть уроки', 'course', 'light')}</div>
+      <div class="lesson-actions">${due.length ? button(icon('play_arrow') + ' Начать повторение', 'start', 'data-mode="review"') : link('Открыть уроки', 'course', 'light')}
+        ${link('Выбранные', 'tagged', 'light')}</div>
     </section>` + `<section class="panel pilot-panel pilot-invite"><div><h2>Фразы из ситуаций</h2>
     <p class="muted">${phrasesDue.length ? 'К повторению · ' + phrasesDue.length : 'Сейчас нет фраз к повторению.'}</p></div>
     ${phrasesDue.length ? link('Повторить фразы', 'pilot/due') : link('К ситуациям', 'pilot', 'light')}</section>` + (upcoming.size ? `<section class="panel empty" style="margin-top:14px;text-align:left"><h2>Ближайшие повторения</h2>
@@ -474,6 +477,38 @@ function reviewPage(now, due) {
         const [year, month, day] = key.split('-').map(Number);
         return `<li><strong>${dateFormatter.format(new Date(year, month - 1, day))}</strong><span>${cardCount(count)}</span></li>`;
       }).join('')}</ul></section>` : '') + yearPlan(now, future);
+}
+
+function selectedCards() {
+  return allCards.filter(card => Object.hasOwn(cardTags, state.tags[card.id]?.tag_color));
+}
+
+function cardTitle(card) {
+  return esc(card.word?.en ?? card.dialogue.turns[card.turn].en);
+}
+
+function taggedPage() {
+  const cards = selectedCards();
+  return back('К повторению', 'review') + heading('Выбранные', 'Повторяйте карточки с метками в удобный момент.') +
+    `<section class="panel">${cards.length ?
+      `${button('Повторить выбранные', 'start', 'data-mode="practice-tagged"')}
+      <ul class="word-list">${cards.map(card => {
+        const { tag_color, consecutive_successful_reviews } = state.tags[card.id];
+        return `<li><span><strong lang="en-GB">${cardTitle(card)}</strong><small>${stageById.get(card.stage).title}</small>
+          ${consecutive_successful_reviews >= 3 ? '<small>Три успешных ответа подряд. Можно снять метку.</small>' : ''}</span>
+          ${pill(cardTags[tag_color], tag_color)} ${button('Снять метку', 'remove-tag', `data-id="${card.id}"`, 'light')}</li>`;
+      }).join('')}</ul>` :
+      '<p class="muted">Поставьте метку на карточке после показа ответа, чтобы добавить её сюда.</p>'}</section>`;
+}
+
+function cardTagControl(card) {
+  const color = state.tags[card.id]?.tag_color;
+  return `<p class="card-tag"><label for="card-tag">Метка</label>
+    <select id="card-tag" data-card-tag="${card.id}">
+      <option value="">Без метки</option>
+      ${Object.entries(cardTags).map(([value, name]) =>
+        `<option value="${value}"${color === value ? ' selected' : ''}>${name}</option>`).join('')}
+    </select></p>`;
 }
 
 function progressPage(now, due) {
@@ -599,6 +634,7 @@ function start({ mode, id, section }) {
   const active = currentStage();
   const practice = mode.startsWith('practice-');
   let pool = allCards;
+  if (mode === 'practice-tagged') pool = selectedCards();
   if (mode === 'stage' || mode === 'practice-words') {
     const stage = stageById.get(id);
     if (!stage || statusOf(stage, active) === 'locked') return;
@@ -631,7 +667,7 @@ function start({ mode, id, section }) {
   }
   session = { items, total, index: 0, typed: '', origin: location.hash.slice(1) || 'today',
     requeued: {},
-    practice, initialStage: active?.id, started: 0, answered: 0, skipped: 0 };
+    mode, practice, initialStage: active?.id, started: 0, answered: 0, skipped: 0 };
   prepareCurrent(now);
   location.hash = 'session';
 }
@@ -686,11 +722,18 @@ function sessionPage(now, active) {
     <header>${pill('Этап ' + courseStage.number, courseStage.color)}<span class="muted">${card.dialogue ? card.dialogue.title : courseStage.title}</span>
       ${card.word ? pill(card.word.level, 'lime') : ''}</header>
     ${stage === 'intro' ? introCard(card) : stage === 'answer' ? shownAnswer(card) : promptCard(card)}
+    ${stage === 'answer' ? cardTagControl(card) : ''}
   </section>
-  ${stage === 'answer' ? (practice ? `<div class="lesson-actions centered">${button('Дальше', 'next-practice')}</div>` : ratings(card, now)) : ''}
+  ${stage === 'answer' ? (practice ? practiceActions(session.mode) : ratings(card, now)) : ''}
   </div>`;
 }
 
+function practiceActions(mode) {
+  const actions = mode === 'practice-tagged' ?
+    button('Не вспомнил', 'next-practice', 'data-value="again"', 'light') + button('Вспомнил', 'next-practice', 'data-value="success"') :
+    button('Дальше', 'next-practice');
+  return `<div class="lesson-actions centered">${actions}</div>`;
+}
 
 function explanationCopy(ru, en, language) {
   return `<p class="example-copy" lang="ru" data-explanation-copy="ru" ${language === 'ru' ? '' : 'hidden'}>${esc(ru)}</p>
@@ -854,6 +897,30 @@ function requeueIfSoon(card, next, now) {
   session.total += 1;
 }
 
+function markTagAnswer(id, success) {
+  const tag = state.tags[id];
+  if (!tag) return;
+  const streak = success ? Math.min((tag.consecutive_successful_reviews ?? 0) + 1, 3) : 0;
+  if (streak === 3 && tag.consecutive_successful_reviews !== 3) {
+    tell('Три успешных ответа подряд. Можно снять метку в разделе «Выбранные».');
+  }
+  tag.consecutive_successful_reviews = streak;
+}
+
+function setCardTag(id, color, fromList = false) {
+  if (!cardById.has(id) || (color && !Object.hasOwn(cardTags, color))) return;
+  updateProgress(() => {
+    readLatest();
+    if (color && state.tags[id]?.tag_color !== color) state.tags[id] = { tag_color: color, consecutive_successful_reviews: 0 };
+    else if (!color) delete state.tags[id];
+    persist();
+    if (fromList && route()[0] === 'tagged') {
+      render();
+      main.focus({ preventScroll: true });
+    }
+  });
+}
+
 function grade(rating) {
   if (session?.stage !== 'answer' || session.practice || ![1, 2, 3, 4].includes(rating)) return;
   readLatest();
@@ -877,6 +944,7 @@ function grade(rating) {
     }
     if (saved?.problem_category) next.problem_category = saved.problem_category;
     state.cards[card.id] = next;
+    markTagAnswer(card.id, rating !== Rating.Again);
     requeueIfSoon(card, next, now);
     if (rating !== Rating.Again) {
       state.passed[card.id] = true;
@@ -1027,6 +1095,7 @@ function render() {
     }
     case 'dialogue': main.innerHTML = dialoguePage(id, section, now, active); break;
     case 'review': main.innerHTML = reviewPage(now, due); break;
+    case 'tagged': main.innerHTML = taggedPage(); break;
     case 'progress': main.innerHTML = progressPage(now, due); break;
     case 'settings': main.innerHTML = settingsPage(); break;
     case 'method': main.innerHTML = methodPage(); break;
@@ -1119,6 +1188,7 @@ main.addEventListener('click', event => {
   const now = new Date();
   switch (action.dataset.action) {
     case 'start': start(action.dataset); break;
+    case 'remove-tag': setCardTag(action.dataset.id, '', true); break;
     case 'begin-dialogue-lesson':
       updateDialogueLesson(action.dataset.id, action.dataset.mode);
       break;
@@ -1147,12 +1217,23 @@ main.addEventListener('click', event => {
       });
       break;
     }
-    case 'next-practice':
-      if (session?.stage !== 'answer' || !session.practice) return;
-      session.answered += 1;
-      advance(now);
-      renderSessionStep();
+    case 'next-practice': {
+      const current = session;
+      const index = current?.index;
+      if (current?.stage !== 'answer' || !current.practice) return;
+      updateProgress(() => {
+        if (current !== session || index !== session.index) return;
+        if (session.mode === 'practice-tagged') {
+          readLatest();
+          markTagAnswer(session.items[index].card.id, action.dataset.value === 'success');
+          persist();
+        }
+        session.answered += 1;
+        advance(new Date());
+        renderSessionStep();
+      });
       break;
+    }
   }
 });
 
@@ -1179,6 +1260,10 @@ main.addEventListener('submit', event => {
 });
 
 main.addEventListener('change', event => {
+  if (event.target.dataset.cardTag) {
+    setCardTag(event.target.dataset.cardTag, event.target.value);
+    return;
+  }
   if (event.target.id === 'dialogue-rate') {
     const rate = Number(event.target.value);
     if (!dialogueRates.includes(rate)) return;

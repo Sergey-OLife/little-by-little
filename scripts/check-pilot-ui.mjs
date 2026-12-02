@@ -453,6 +453,34 @@ assert.equal(clips.length, stoppedClips);
 assert.equal(saved().dialogues[legacyDialogue.id].next_review_date, dayKey());
 assert.deepEqual(saved().cards, guidedSchedule, 'Лайт и фон оставляют расписание FSRS прежним');
 
+await go('course/read');
+await click('[data-mode="practice-words"]');
+await wait();
+await click('[data-action="reveal"]');
+assert.deepEqual(getAll('#card-tag option').map(option => option.textContent), ['Без метки', 'Путаю', 'Не идёт', 'Хочу в речь']);
+await change('#card-tag', 'lilac');
+await go('review');
+assert(get('a[href="#tagged"]'));
+const selectedRank = recallCards[0].id;
+for (const [result, streak] of [['success', 1], ['again', 0], ['success', 1], ['success', 2], ['success', 3]]) {
+  await go('tagged');
+  assert.equal(getAll('.word-list li').length, 1);
+  assert.match(content(), /Путаю/);
+  assert.doesNotMatch(content(), /Можно снять метку/);
+  await click('[data-mode="practice-tagged"]');
+  await wait();
+  assert.equal(get('.session-prompt').textContent, recallCards[0].prompt);
+  await click('[data-action="reveal"]');
+  await click('[data-action="next-practice"][data-value="' + result + '"]');
+  assert.equal(saved().tags[selectedRank].consecutive_successful_reviews, streak);
+}
+assert.match(get('#toast').textContent, /Можно снять метку/);
+await go('tagged');
+assert.match(content(), /Три успешных ответа подряд. Можно снять метку/);
+await click('[data-action="remove-tag"]');
+assert.equal(saved().tags[selectedRank], undefined);
+assert.deepEqual(saved().cards, guidedSchedule, 'метки и свободный прогон не влияют на расписание');
+
 assert.deepEqual(errors, []);
 window.close();
 process.stdout.write('Pilot journey, three listening passes, order task, independent FSRS, timed checks, resume, in-session return and v2 data verified.\n');
