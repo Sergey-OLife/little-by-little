@@ -27,6 +27,9 @@ for (const [index, line] of lines.entries()) {
 }
 
 const modals = ['may', 'might', 'must', 'shall', 'will', 'would', 'can', 'could', 'should'];
-const missing = modals.filter(word => !words.has(word));
-assert.equal(missing.length, 0, 'Missing required modal forms: ' + missing.join(', '));
-console.log('Verified 6,200 candidate forms and all nine required modals.');
+// These forms are written in capitals in the cleaned corpus and were filtered as abbreviations.
+const everyday = ['ok', 'tv'];
+const required = [...modals, ...everyday];
+const missing = required.filter(word => !words.has(word));
+assert.equal(missing.length, 0, 'Missing required forms: ' + missing.join(', '));
+console.log('Verified 6,200 candidate forms, nine modals and everyday forms.');
