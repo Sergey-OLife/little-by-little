@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { dialogues, words } from '../dist/course.mjs';
+import { scenes } from '../dist/pilot.mjs';
 
 const [path, ...extra] = process.argv.slice(2);
 assert(path && extra.length === 0, 'Usage: node scripts/check-batch.mjs <batch.tsv>');
@@ -21,6 +23,32 @@ const properAdjectives = new Map(
 const phonemes = /^(?=.*[aeiuæɑɒɔəɜɪʊʌpbtdkɡfvθðsʃzʒhmnŋlrwjx])[aeiuæɑɒɔəɜɪʊʌpbtdkɡfvθðsʃzʒhmnŋlrwjxːˈˌ.]+$/u;
 const nonRhoticR = /r(?![aeiuæɑɒɔəɜɪʊʌ])/u;
 const britishVowel = /ɑː|ɒ|əʊ/u;
+const brackets = /^\[([^\[\]]+)\]$/u;
+const exampleKey = value => tokensOf(value).map(canonicalSpelling).join(' ');
+const courseExamples = new Set([
+  ...words.flatMap(({ example }) => [example.sentence, example.extra?.phrase]),
+  ...dialogues.flatMap(({ turns }) => turns.map(({ en }) => en)),
+  ...scenes.flatMap(({ practice, transfer, phrases }) => [
+    ...[practice, transfer].flatMap(dialogue => dialogue.lines.map(([en]) => en)),
+    ...phrases.flatMap(({ answer, alternatives }) => [answer, ...alternatives]),
+  ]),
+].filter(Boolean).map(exampleKey));
+const batchExampleCounts = new Map();
+for (const row of rows) {
+  const example = row.split('\t')[5];
+  if (example === undefined) continue;
+  const key = exampleKey(example);
+  batchExampleCounts.set(key, (batchExampleCounts.get(key) ?? 0) + 1);
+}
+const checks = {
+  length: { label: 'Длина примера 6–12 слов', lines: [] },
+  unique: { label: 'Уникальность примера в партии и курсе', lines: [] },
+  sentences: { label: 'Разбор из 1–3 предложений', lines: [] },
+  translation: { label: 'Переводы без латиницы', lines: [] },
+  exact: { label: 'Точная форма слова в примере', lines: [] },
+  brackets: { label: 'Одна пара квадратных скобок в IPA', lines: [] },
+  ipa: { label: 'Допустимые знаки и неротическое IPA', lines: [] },
+};
 const seen = new Set();
 let hasBritishVowel = false;
 for (const [index, row] of rows.entries()) {
@@ -37,21 +65,32 @@ for (const [index, row] of rows.entries()) {
   assert.equal(word, expectedCase, 'Incorrect word casing at ' + location + ': expected ' + expectedCase);
   assert(!seen.has(canonical), 'Duplicate word form at ' + location + ': ' + word);
   seen.add(canonical);
-  const transcription = ipa.match(/^\[([^\[\]]+)\]$/u)?.[1];
-  assert(transcription && phonemes.test(transcription) && !nonRhoticR.test(transcription),
-    'Expected bracketed non-rhotic British IPA at ' + location + ': ' + ipa);
-  hasBritishVowel ||= britishVowel.test(transcription);
-  for (const [label, value] of Object.entries({ translation, definition, exampleRu, analysis })) {
+  const transcription = ipa.match(brackets)?.[1];
+  if (!transcription) checks.brackets.lines.push(rank);
+  else {
+    if (!phonemes.test(transcription) || nonRhoticR.test(transcription)) checks.ipa.lines.push(rank);
+    hasBritishVowel ||= britishVowel.test(transcription);
+  }
+  for (const [label, value] of Object.entries({ translation, definition, exampleRu })) {
     assert(value.trim(), 'Missing ' + label + ' at ' + location);
   }
   const exampleTokens = tokensOf(example);
-  assert(exampleTokens.length >= 6 && exampleTokens.length <= 12, 'Expected a 6–12-word example at ' + location);
+  if (exampleTokens.length < 6 || exampleTokens.length > 12) checks.length.lines.push(rank);
+  const key = exampleKey(example);
+  if (batchExampleCounts.get(key) > 1 || courseExamples.has(key)) checks.unique.lines.push(rank);
+  const sentences = analysis.trim().split(/[.!?…]+[»”"')\]]*(?:\s+|$)/u).filter(text => text.trim()).length;
+  if (sentences < 1 || sentences > 3) checks.sentences.lines.push(rank);
+  if (/\p{Script=Latin}/u.test(translation) || /\p{Script=Latin}/u.test(exampleRu)) checks.translation.lines.push(rank);
   const occurrences = exampleTokens.filter(token => token.toLowerCase() === canonical);
-  assert(occurrences.length, 'Exact word form missing from the example at ' + location + ': ' + word);
-  if (properAdjective) {
-    assert(occurrences.every(token => token === properAdjective),
-      'Incorrect adjective casing in the example at ' + location + ': expected ' + properAdjective);
+  if (!occurrences.length || (properAdjective && occurrences.some(token => token !== properAdjective))) {
+    checks.exact.lines.push(rank);
   }
 }
+let failed = false;
+for (const { label, lines } of Object.values(checks)) {
+  console.log(`${label} · не прошли ${lines.length} из ${rows.length}${lines.length ? ' (ранги ' + lines.join(', ') + ')' : ''}`);
+  failed ||= lines.length > 0;
+}
+if (failed) process.exit(1);
 assert(hasBritishVowel, 'Expected ɑː, ɒ or əʊ somewhere in the batch where its pronunciation calls for it');
 console.log('Verified ' + rows.length + ' batch rows with British IPA and exact-form examples.');
