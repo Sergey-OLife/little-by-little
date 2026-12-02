@@ -7,6 +7,7 @@ import { budgets, phrases, phrasesForWord, pilotDue, listenMap, matchesPhrase } 
 import { createPilotUI } from './pilot-ui.mjs';
 
 const KEY = 'little-by-little:v2';
+const dialogueRates = [0.75, 1, 1.25];
 const destinations = [
   ['today', 'Сегодня', 'home'],
   ['course', 'Курс', 'auto_stories'],
@@ -35,6 +36,7 @@ function getSaved() {
     if (!saved || !saved.cards || !saved.passed || !saved.days) return null;
     return { cards: saved.cards, passed: saved.passed, days: saved.days, pilot: saved.pilot, dialogues: saved.dialogues ?? {},
       settings: {
+        dialogueRate: dialogueRates.includes(saved.settings?.dialogueRate) ? saved.settings.dialogueRate : 1,
         pilotMinutes: budgets.includes(saved.settings?.pilotMinutes) ? saved.settings.pilotMinutes : DEFAULT_SETTINGS.pilotMinutes,
         dailyLimit: saved.settings?.dailyLimit ?? DEFAULT_SETTINGS.dailyLimit,
         explanationLanguage: saved.settings?.explanationLanguage === 'en' ? 'en' : DEFAULT_SETTINGS.explanationLanguage,
@@ -295,8 +297,18 @@ function saveDialogueProgress(id, changes) {
   state.dialogues[id] = { ...dialogueReviewProgress(id), ...state.dialogues[id], ...changes };
 }
 
-const dialogueStepCount = 7;
+const dialogueSteps = [
+  { title: 'Послушайте без текста', instruction: 'Постарайтесь уловить, о чём говорят.', audio: true },
+  { title: 'Послушайте с текстом', instruction: 'Следите глазами за английскими репликами.', audio: true, text: true },
+  { title: 'Прочитайте про себя', instruction: 'Прочитайте реплики. Если смысл ускользает, откройте перевод.', text: true, translation: true },
+  { title: 'Послушайте ещё раз с текстом', instruction: 'Заметьте, какие слова дикторы произносят слитно.', audio: true, text: true },
+  { title: 'Прочитайте вслух за диктором', instruction: 'Выберите реплику, послушайте её и прочитайте вслух следом за диктором.', audio: true, text: true, repeat: true },
+  { title: 'Прочитайте вслух самостоятельно', instruction: 'Прочитайте обе роли в своём темпе.', text: true },
+  { title: 'Послушайте и повторите без текста', instruction: 'Послушайте реплики по одной и повторите каждую вслух по памяти.', audio: true, repeat: true },
+];
+const dialogueStepCount = dialogueSteps.length;
 const dialogueStep = id => state.dialogues[id]?.current_step ?? 1;
+const dialogueRate = () => state.settings.dialogueRate ?? 1;
 const dialogueStepProgress = (step, total = dialogueStepCount) => `<div class="level-progress">
   <p><strong>Шаг ${step} из ${total}</strong></p>${bar(step, total, 'Шаги диалога')}</div>`;
 
@@ -315,42 +327,73 @@ function dialogueCatalog(stage, section, now, active) {
     }).join('')}</div>`;
 }
 
-const listen = (id, line, label, review = false) =>
-  `<button type="button" class="btn listen-btn" data-audio="sequence:${id}:${line}"${review ? ' data-dialogue-review' : ''} aria-pressed="false">
+const listen = (id, line, label, attributes = '') =>
+  `<button type="button" class="btn listen-btn" data-audio="sequence:${id}:${line}" ${attributes} aria-pressed="false">
     ${icon('volume_up')} <span>${label}</span></button>`;
 
-function transcript(dialogue, upto = dialogue.turns.length, translations = true) {
-  return `<ol class="transcript" aria-label="Реплики диалога">${dialogue.turns.slice(0, upto).map((turn, index) => `<li>
+function transcript(dialogue, { translation = 'shown', audio = true } = {}) {
+  return `<ol class="transcript" aria-label="Реплики диалога">${dialogue.turns.map((turn, index) => `<li>
     <span class="speaker tone-${index % 2 ? 'lilac' : 'lime'}">${index % 2 ? 'Б' : 'А'}</span>
-    <span><strong lang="en-GB">${esc(turn.en)}</strong>${turn.keyword ? `<small class="dialogue-keyword" lang="en-GB">${esc(turn.keyword)}</small>` : ''}${translations ? `<small>${esc(turn.ru)}</small>` : ''}</span>
-    ${aud('dialogue:' + dialogue.id + ':' + index, 'Прослушать реплику ' + (index + 1))}
+    <span><strong lang="en-GB">${esc(turn.en)}</strong>${turn.keyword ? `<small class="dialogue-keyword" lang="en-GB">${esc(turn.keyword)}</small>` : ''}
+    ${translation === 'none' ? '' : `<small${translation === 'hidden' ? ' data-dialogue-translation hidden' : ''}>${esc(turn.ru)}</small>`}</span>
+    ${audio ? aud('dialogue:' + dialogue.id + ':' + index, 'Прослушать реплику ' + (index + 1)) : ''}
   </li>`).join('')}</ol>`;
 }
 
-function dialoguePage(id, now, active) {
+function dialogueLesson(dialogue) {
+  const { id } = dialogue;
+  const step = dialogueStep(id);
+  const task = dialogueSteps[step - 1];
+  return `<section class="panel dialogue-lesson">
+    ${dialogueStepProgress(step)}
+    <h2>${task.title}</h2>
+    <p class="muted">${task.instruction}</p>
+    ${task.audio ? `<div class="lesson-actions">
+      ${listen(id, dialogue.turns.length - 1, 'Слушать диалог', 'data-dialogue-lesson-audio')}
+      <label class="dialogue-rate" for="dialogue-rate">Скорость
+        <select id="dialogue-rate">${dialogueRates.map(rate => `<option value="${rate}"${rate === dialogueRate() ? ' selected' : ''}>${number(rate)}×</option>`).join('')}</select>
+      </label>
+    </div>` : ''}
+    ${task.text ? transcript(dialogue, { translation: task.translation ? 'hidden' : 'none', audio: false }) : ''}
+    ${task.repeat ? `<div class="lesson-actions" role="group" aria-label="Повторение по репликам">
+      ${dialogue.turns.map((_, index) => `<button type="button" class="btn light" data-dialogue-lesson-audio
+        data-audio="dialogue:${id}:${index}" aria-pressed="false">${icon('volume_up')} Реплика ${index + 1}</button>`).join('')}
+    </div>` : ''}
+    <div class="lesson-actions">
+      ${task.translation ? button('Показать перевод', 'toggle-dialogue-translation', 'aria-expanded="false"', 'light') : ''}
+      ${button(step === dialogueStepCount ? 'Завершить диалог' : 'Дальше', 'next-dialogue-step', `data-id="${id}" data-step="${step}"`)}
+    </div>
+  </section>`;
+}
+
+function dialoguePage(id, section, now, active) {
   const dialogue = dialogueById.get(id);
   if (!dialogue) return coursePage(active);
   const stage = stageById.get(dialogue.stageId);
   if (statusOf(stage, active) === 'locked') return lockedPage(stage, active);
+  if (section === 'steps') return back('К диалогу', 'dialogue/' + id) + heading(dialogue.title, dialogue.topic) + dialogueLesson(dialogue);
   const block = blockById.get(dialogue.blockId);
   const pool = dialogueCardIds(id).map(id => cardById.get(id));
   const due = dueCards(pool, state.cards, now).length;
   const fresh = newCards(now, active, pool).length;
   const progress = pool.filter(card => state.passed[card.id]).length;
   const review = isDialogueReviewRecommended(dialogueReviewProgress(id), now);
+  const completed = state.dialogues[id]?.full_algorithm_completed;
+  const startLabel = dialogueStep(id) > 1 ? 'Продолжить по шагам' : completed ? 'Пройти по шагам ещё раз' : 'Начать по шагам';
   return back('К диалогам', 'course/' + stage.id + '/' + (block.topics.indexOf(dialogue.topic) + 1)) +
     heading(dialogue.title, dialogue.topic) + `<div class="lesson-layout"><section class="panel">
     <h2>Поймите две реплики на слух</h2><p class="muted">Сначала послушайте диалог целиком, затем проверьте себя в тренировке.</p>
-    ${dialogueStepProgress(dialogueStep(id))}
+    ${completed ? '<p>' + pill('Диалог пройден', 'lime') + '</p>' : ''}
+    ${!completed || dialogueStep(id) > 1 ? dialogueStepProgress(dialogueStep(id)) : ''}
     ${review ? '<p>' + pill('Рекомендуем повторить', 'lilac') + '</p>' : ''}
     <div class="level-progress"><p><span>Пройдено</span><strong>${progress} из 2</strong></p>${bar(progress, 2, 'Пройдено реплик')}</div>
     <div class="lesson-actions">
-      ${button('Начать по шагам', 'begin-dialogue-lesson', `data-id="${id}"`)}
+      ${button(startLabel, 'begin-dialogue-lesson', `data-id="${id}"`)}
       ${due || fresh ? button(icon('play_arrow') + ' Начать тренировку', 'start', `data-mode="dialogue" data-id="${id}"`) : ''}
       ${button('Свободная практика', 'start', `data-mode="practice-dialogue" data-id="${id}"`, 'light')}
     </div></section><section class="panel"><h2>Послушайте</h2>
       ${listen(dialogue.id, dialogue.turns.length - 1, 'Слушать весь диалог')}
-      ${review ? listen(dialogue.id, dialogue.turns.length - 1, 'Повторить диалог по расписанию', true) : ''}
+      ${review ? listen(dialogue.id, dialogue.turns.length - 1, 'Повторить диалог по расписанию', 'data-dialogue-review') : ''}
       <details class="dialogue-script"><summary>Текст и перевод</summary>${transcript(dialogue)}</details>
       <details class="dialogue-script"><summary>Примеры реплик и разбор</summary>${pool.map(replyExample).join('')}</details>
     </section></div>`;
@@ -879,6 +922,7 @@ function playSpeech(button) {
   stopSpeech();
   const ref = button.dataset.audio;
   const [kind, id, index] = ref.split(':');
+  const rate = button.hasAttribute('data-dialogue-lesson-audio') ? dialogueRate : () => pilot.rate(ref);
   const reviewDate = button.hasAttribute('data-dialogue-review') ? dialogueReviewProgress(id)?.next_review_date : null;
   const root = 'assets/audio-gb/';
   const sequence = kind === 'sequence' ? 'dialogue' : kind === 'pilot-sequence' ? 'pilot' : '';
@@ -887,7 +931,7 @@ function playSpeech(button) {
     [root + kind + '/' + id + (kind === 'dialogue' ? '-' + index : '') + '.mp3'];
   let next = 1;
   const player = new Audio(clips[0]);
-  player.playbackRate = pilot.rate(ref);
+  player.playbackRate = rate();
   speech = { player, button };
   button.setAttribute('aria-pressed', 'true');
   const finish = error => {
@@ -908,7 +952,7 @@ function playSpeech(button) {
       return;
     }
     player.src = clips[next++];
-    player.playbackRate = pilot.rate(ref);
+    player.playbackRate = rate();
     player.play().catch(() => finish(true));
   });
   player.addEventListener('error', () => finish(true), { once: true });
@@ -935,7 +979,7 @@ function render() {
       else main.innerHTML = wordPage(stage, section, now, active);
       break;
     }
-    case 'dialogue': main.innerHTML = dialoguePage(id, now, active); break;
+    case 'dialogue': main.innerHTML = dialoguePage(id, section, now, active); break;
     case 'review': main.innerHTML = reviewPage(now, due); break;
     case 'progress': main.innerHTML = progressPage(now, due); break;
     case 'settings': main.innerHTML = settingsPage(); break;
@@ -975,6 +1019,32 @@ function setExplanationLanguage(language) {
   });
 }
 
+function updateDialogueLesson(id, expectedStep) {
+  updateProgress(() => {
+    const [page, currentId, section] = route();
+    if (page !== 'dialogue' || id !== currentId) return;
+    readLatest();
+    const step = dialogueStep(id);
+    if (expectedStep === undefined) {
+      saveDialogueProgress(id, { current_step: step });
+      persist();
+      location.hash = 'dialogue/' + id + '/steps';
+      return;
+    }
+    if (section !== 'steps' || step !== expectedStep) return;
+    if (step === dialogueStepCount) {
+      saveDialogueProgress(id, { current_step: 1, full_algorithm_completed: true });
+      persist();
+      location.hash = 'dialogue/' + id;
+      return;
+    }
+    saveDialogueProgress(id, { current_step: step + 1 });
+    persist();
+    render();
+    main.focus({ preventScroll: true });
+  });
+}
+
 main.addEventListener('click', event => {
   const action = event.target.closest('button');
   if (!action) return;
@@ -994,13 +1064,18 @@ main.addEventListener('click', event => {
   switch (action.dataset.action) {
     case 'start': start(action.dataset); break;
     case 'begin-dialogue-lesson':
-      updateProgress(() => {
-        const { id } = action.dataset;
-        readLatest();
-        saveDialogueProgress(id, { current_step: dialogueStep(id) });
-        persist();
-      });
+      updateDialogueLesson(action.dataset.id);
       break;
+    case 'next-dialogue-step':
+      updateDialogueLesson(action.dataset.id, Number(action.dataset.step));
+      break;
+    case 'toggle-dialogue-translation': {
+      const show = action.getAttribute('aria-expanded') === 'false';
+      action.setAttribute('aria-expanded', String(show));
+      action.textContent = show ? 'Скрыть перевод' : 'Показать перевод';
+      for (const translation of main.querySelectorAll('[data-dialogue-translation]')) translation.hidden = !show;
+      break;
+    }
     case 'next-intro':
       if (session?.stage !== 'intro') return;
       advance(now);
@@ -1048,6 +1123,17 @@ main.addEventListener('submit', event => {
 });
 
 main.addEventListener('change', event => {
+  if (event.target.id === 'dialogue-rate') {
+    const rate = Number(event.target.value);
+    if (!dialogueRates.includes(rate)) return;
+    updateProgress(() => {
+      readLatest();
+      state.settings.dialogueRate = rate;
+      persist();
+      if (speech?.button.hasAttribute('data-dialogue-lesson-audio')) speech.player.playbackRate = rate;
+    });
+    return;
+  }
   if (event.target.id === 'pilot-rate') {
     pilot.speed(event.target.value);
     if (speech) speech.player.playbackRate = Number(event.target.value);

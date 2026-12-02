@@ -327,6 +327,60 @@ assert(get('.dialogue-script') && get('[data-mode="practice-dialogue"]'));
 await click('[data-action="begin-dialogue-lesson"]');
 assert.deepEqual(saved().dialogues[legacyDialogue.id], { current_step: 1, reviews_done: 0, next_review_date: dayKey() });
 
+const guidedRoute = 'dialogue/' + legacyDialogue.id + '/steps';
+const guidedSchedule = saved().cards;
+const guidedAudio = '[data-dialogue-lesson-audio]';
+for (const step of [1, 2, 3, 4, 5, 6, 7]) {
+  if (step === 1) await wait();
+  assert.equal(location.hash, '#' + guidedRoute);
+  assert.match(content(), new RegExp('Шаг ' + step + ' из 7'));
+  assert.equal(Boolean(get('.transcript')), step !== 1 && step !== 7);
+  assert.equal(Boolean(get(guidedAudio)), step !== 3 && step !== 6);
+  assert.equal(getAll('.transcript [data-audio]').length, 0);
+  assert.equal(saved().dialogues[legacyDialogue.id].current_step, step);
+  if (step === 2) {
+    await go('today');
+    await go(guidedRoute);
+    assert.match(content(), /Шаг 2 из 7/);
+    assert.deepEqual(getAll('#dialogue-rate option').map(option => Number(option.value)), [0.75, 1, 1.25]);
+    await change('#dialogue-rate', '0.75');
+  }
+  if (step === 3) {
+    const revealTranslation = '[data-action="toggle-dialogue-translation"]';
+    const translations = getAll('[data-dialogue-translation]');
+    assert.equal(translations.length, legacyDialogue.turns.length);
+    assert(translations.every(node => node.hidden));
+    await click(revealTranslation);
+    assert(translations.every(node => !node.hidden));
+    assert.equal(translations[0].textContent, legacyDialogue.turns[0].ru);
+    await click(revealTranslation);
+    assert(translations.every(node => node.hidden));
+  } else {
+    assert(!get('[data-dialogue-translation]'));
+  }
+  if (get(guidedAudio)) {
+    const previousClips = clips.length;
+    await click(guidedAudio);
+    end(legacyDialogue.turns.length);
+    await locks;
+    assert.deepEqual(clips.slice(previousClips).map(([, speed]) => speed),
+      legacyDialogue.turns.map(() => step === 1 ? 1 : 0.75));
+  }
+  if (step === 5 || step === 7) {
+    const singleReply = '[data-audio="dialogue:' + legacyDialogue.id + ':1"]';
+    await click(singleReply);
+    assert.deepEqual(clips.at(-1), ['assets/audio-gb/dialogue/' + legacyDialogue.id + '-1.mp3', 0.75]);
+    end();
+    await locks;
+  }
+  await click('[data-action="next-dialogue-step"]');
+}
+await wait();
+assert.match(content(), /Диалог пройден/);
+assert(saved().dialogues[legacyDialogue.id].full_algorithm_completed);
+assert.equal(saved().dialogues[legacyDialogue.id].next_review_date, dayKey());
+assert.deepEqual(saved().cards, guidedSchedule, 'семь шагов оставляют расписание FSRS прежним');
+
 assert.deepEqual(errors, []);
 window.close();
 process.stdout.write('Pilot journey, three listening passes, order task, independent FSRS, timed checks, resume, in-session return and v2 data verified.\n');

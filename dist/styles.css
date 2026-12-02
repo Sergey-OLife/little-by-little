@@ -191,6 +191,11 @@ input[type=text],select{min-width:0;min-height:43px;width:100%;padding:9px 11px;
 .dialogue-script summary{width:max-content;cursor:pointer;color:#486522;font-weight:700;font-size:.87rem;padding:5px 0}
 .session-card .dialogue-script summary{margin:0 auto}
 .dialogue-script .transcript{margin-top:8px}
+.dialogue-lesson{max-width:680px}
+.dialogue-lesson .transcript{margin:14px 0}
+.dialogue-lesson .transcript li{grid-template-columns:27px minmax(0,1fr)}
+.dialogue-rate{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:.87rem}
+.dialogue-rate select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px}
 .progress-block+.progress-block{margin-top:19px;padding-top:15px;border-top:1px solid var(--line)}
 .dialogue-keyword{color:#53688a!important;font-weight:750}
 .heard-summary{margin-bottom:15px}
