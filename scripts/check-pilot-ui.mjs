@@ -729,6 +729,44 @@ try {
   packs[0].dialogues = originalDialogues;
 }
 
+const activeWord = cardsByStage.write[1];
+const recognitionWord = cardsByStage.read[1];
+const exerciseFixture = saved();
+exerciseFixture.cards = {
+  [activeWord.id]: { ...settledCard, due: pastDue },
+  [recognitionWord.id]: { ...settledCard, due: new Date(Date.now() + DAY) },
+};
+localStorage.setItem(key, JSON.stringify(exerciseFixture));
+await go('review');
+await click('[data-mode="review"]');
+await wait();
+await click('[data-action="reveal"]');
+const closedExercise = '[data-active-exercise-closed]';
+assert(get(closedExercise).disabled);
+await click(closedExercise);
+assert(!get('#active-exercise') && !get('#active-phrase'), 'показ ответа закрывает доступ к упражнению');
+assert.deepEqual(saved().cards, JSON.parse(JSON.stringify(exerciseFixture.cards)));
+
+await go('review');
+await click('[data-mode="review"]');
+await wait();
+assert.equal(get('#active-exercise').open, false);
+get('#active-exercise').open = true;
+assert.match(get('#active-exercise strong').textContent, /./);
+assert(!get('#active-exercise').textContent.includes(activeWord.word.example.sentence), 'английский образец скрыт до ответа');
+get('#active-phrase').value = 'An unfinished sentence';
+await type('#response', activeWord.word.en);
+assert(get(closedExercise).disabled && !get('#active-phrase'));
+assert.match(content(), /An unfinished sentence/);
+assert.match(content(), /Подходит ли слово по смыслу/);
+assert.deepEqual(saved().cards, JSON.parse(JSON.stringify(exerciseFixture.cards)));
+await click('[data-action="grade"][data-value="3"]');
+const gradedWord = saved().cards[activeWord.id];
+assert.deepEqual(gradedWord, JSON.parse(JSON.stringify(
+  reviewChoices(exerciseFixture.cards[activeWord.id], new Date(gradedWord.last_review))[Rating.Good].card
+)), 'срок рассчитывается только по оценке слова');
+assert.deepEqual(saved().cards[recognitionWord.id], JSON.parse(JSON.stringify(exerciseFixture.cards[recognitionWord.id])));
+
 assert.deepEqual(errors, []);
 window.close();
 process.stdout.write('Pilot journey, three listening passes, order task, independent FSRS, timed checks, resume, in-session return and v2 data verified.\n');

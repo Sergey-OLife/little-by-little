@@ -892,6 +892,7 @@ function start({ mode, id, section }) {
 function advance(now) {
   session.index += 1;
   session.typed = '';
+  session.exercise = null;
   prepareCurrent(now);
 }
 
@@ -1079,7 +1080,30 @@ function promptCard(card) {
     <form class="response" id="response">
     <input type="text" name="answer" aria-label="Ответ ${card.lang === 'ru' ? 'на русском' : 'на английском'}" aria-describedby="prompt" placeholder="${dialogue ? 'Смысл реплики' : 'Ваш ответ'}" lang="${card.lang === 'en' ? 'en-GB' : 'ru'}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="250">
     <button type="submit" class="btn">Проверить</button></form>
+    ${card.lang === 'en' ? activeExercise(card.word) : ''}
     <button type="button" class="text-link reveal-action" data-action="reveal">${dialogue ? 'Показать текст и перевод' : 'Показать ответ'}</button>`;
+}
+
+function activeExercise(word) {
+  return `<details class="dialogue-script active-exercise" id="active-exercise">
+    <summary>Упражнение</summary>
+    <p id="active-exercise-tip">Если вспомнили слово, переведите предложение вслух или придумайте с этим словом свою фразу.</p>
+    <p><strong>${esc(word.example.translation)}</strong></p>
+    <label for="active-phrase">Ваша фраза (по желанию)</label>
+    <textarea id="active-phrase" lang="en-GB" rows="2" maxlength="350" aria-describedby="active-exercise-tip" spellcheck="false"></textarea>
+  </details>`;
+}
+
+function activeExerciseReview(word) {
+  const phrase = session.exercise?.phrase;
+  return `<section class="active-exercise">
+    <button type="button" class="btn light" data-active-exercise-closed disabled aria-describedby="active-exercise-closed">Упражнение</button>
+    <p class="muted" id="active-exercise-closed">Упражнение открывается до показа ответа.</p>
+    ${session.exercise ? `<p>${phrase ? 'Ваша фраза · <span lang="en-GB">' + esc(phrase) + '</span>' : 'Вспомните свою фразу.'}</p>
+      <p class="muted">${phrase && matchesPhrase(phrase, { answer: word.example.sentence }) ? 'Фраза совпала с примером.' :
+        'Сверьтесь с примером ниже. Подходит ли слово по смыслу? Понятно ли, что вы хотели сказать?'}
+        Оцените только то, как вспомнили слово.</p>` : ''}
+  </section>`;
 }
 
 function shownAnswer(card) {
@@ -1088,6 +1112,7 @@ function shownAnswer(card) {
   const correct = typed && (accepted.has(typed) || (card.lang === 'ru' &&
     session.typed.split(/[,;/]+/).map(normalize).filter(Boolean).every(value => accepted.has(value))));
   return `<p class="eyebrow">Ответ</p><h2 class="session-prompt" tabindex="-1" lang="${card.dialogue || card.lang === 'en' ? 'ru' : 'en-GB'}">${esc(card.prompt)}</h2>
+    ${card.lang === 'en' ? activeExerciseReview(card.word) : ''}
     ${model(card)}
     ${typed ? `<p class="feedback${correct ? ' correct' : ''}" role="status">${correct ? 'Совпало!' : 'Ваш вариант · ' + esc(session.typed) + '. Сверьте смысл с образцом.'}</p>` : ''}`;
 }
@@ -1106,6 +1131,9 @@ function reveal(value) {
   if (session?.stage !== 'prompt') return;
   if (endConsolidation(new Date())) return;
   session.typed = value.trim();
+  const exercise = main.querySelector('#active-exercise');
+  const phrase = exercise?.querySelector('textarea').value.trim();
+  session.exercise = exercise?.open || phrase ? { phrase } : null;
   session.stage = 'answer';
   render();
   main.querySelector('.session-prompt')?.focus({ preventScroll: true });
@@ -1527,7 +1555,7 @@ main.addEventListener('click', event => {
       advance(now);
       renderSessionStep();
       break;
-    case 'reveal': reveal(main.querySelector('input')?.value || ''); break;
+    case 'reveal': reveal(main.querySelector('#response input')?.value || ''); break;
     case 'grade': {
       const current = session;
       const index = current?.index;

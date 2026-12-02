@@ -194,6 +194,11 @@ input[type=text],select{min-width:0;min-height:43px;width:100%;padding:9px 11px;
 .dialogue-lesson{max-width:680px}
 .pack-tile h2{font-size:1.04rem}
 .pack-signals{margin-top:16px}
+.active-exercise{width:min(100%,520px);margin:14px auto;padding:12px;border:1px solid var(--line);border-radius:11px;text-align:left}
+.active-exercise summary{margin:0}
+.active-exercise p,.active-exercise label{margin-top:7px;font-size:.88rem}
+.active-exercise label{display:block;font-weight:650}
+.active-exercise textarea{display:block;width:100%;margin-top:5px;padding:8px;font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:8px;resize:vertical}
 .pack-tile button:disabled{align-self:flex-start;margin-top:auto}
 .dialogue-lesson .transcript{margin:14px 0}
 .dialogue-lesson .transcript li{grid-template-columns:27px minmax(0,1fr)}
