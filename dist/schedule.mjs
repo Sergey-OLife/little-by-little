@@ -5,6 +5,7 @@ export const MINUTE = 60_000;
 export const DAY = 24 * 60 * MINUTE;
 export const MAX_REVIEW_INTERVAL = 3650;
 export const DEFAULT_SETTINGS = { dailyLimit: 12, explanationLanguage: 'ru', pilotMinutes: 10 };
+const DIALOGUE_REVIEW_DAYS = [2, 7, 21, 60, 180];
 
 const engine = fsrs({
   request_retention: 0.9,
@@ -36,6 +37,22 @@ export function dayKey(date = new Date()) {
 
 export function shiftDay(date, days) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+}
+
+export function nextDialogueReview(reviewsDone, now) {
+  const days = DIALOGUE_REVIEW_DAYS[reviewsDone];
+  return {
+    reviews_done: reviewsDone,
+    next_review_date: days === undefined ? null : dayKey(shiftDay(now, days)),
+  };
+}
+
+export function isDialogueReviewRecommended(progress, now) {
+  const interval = DIALOGUE_REVIEW_DAYS[progress?.reviews_done];
+  if (!interval || !progress.next_review_date) return false;
+  const daysLate = (Date.parse(dayKey(now)) - Date.parse(progress.next_review_date)) / DAY;
+  // The due day is visible. The course hides the reminder during the short overdue grace period.
+  return daysLate === 0 || daysLate >= interval / 4;
 }
 
 export function streakFrom(days, now = new Date()) {
