@@ -62,6 +62,17 @@ py -3 scripts/render-gb-audio.py reproducibility/pilot-alan.tsv rendered --model
 
 При изменении реплики послушайте новый клип и проверьте IPA. Затем замените соответствующий файл в `dist/assets/audio-gb/pilot`. Скрипт пропускает существующие клипы в выходной папке, поэтому используйте свежую директорию для повторной озвучки. Генератор может варьировать синтез при одинаковом тексте. Точность снимка сохраняется готовыми MP3.
 
+## Озвучка британского курса
+
+Манифест `lexicon/audio-manifest.tsv` берёт слово и пример из каждой карточки в `dist/data/beta-words.mjs` по глобальному рангу. Cori medium читает тексты на британском английском. Рендер использует громкость 0,82 и сохраняет моно MP3, 22 050 Гц, 32 кбит/с.
+
+```bash
+node scripts/build-audio-manifest.mjs
+python scripts/render-gb-audio.py reproducibility/lexicon/audio-manifest.tsv rendered-course --model models/en_GB-cori-medium.onnx
+```
+
+Используйте пустую папку `rendered-course`, поскольку рендер пропускает готовые файлы. Подпапки `word/` и `example/` из неё входят в `dist/assets/audio-beta/`. После переноса запустите `npm run check`, `npm run snapshot` и `npm run verify`. Точные байты поставляемой озвучки сверяются по `SHA256SUMS.txt`.
+
 ## Права и источники
 
 Частотные данные SUBTLEX-US включены на условиях CC BY-SA 4.0 с указанием источника в `dist/data/SUBTLEX-US.txt`. Лицензии Onest, шрифтового набора значков и FSRS поставляются в `dist/assets`. Piper Cori использует записи LibriVox из общественного достояния. Модель Alan дообучена на голосе Alan Pope из Mimic 3, атрибуция в `dist/assets/audio-gb/VOICE-SOURCES.txt`. [Cori](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_GB/cori/medium/MODEL_CARD) · [Alan](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_GB/alan/medium/MODEL_CARD) · [Лицензия датасета Mimic 3](https://github.com/MycroftAI/mimic3-voices/blob/master/LICENSE)
