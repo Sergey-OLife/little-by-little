@@ -1,11 +1,15 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const fields = 'rank\tword\tipa\tipa_source\ttranslation\tdefinition\texample_en\texample_ru\tanalysis';
+const source = new URL('../reproducibility/lexicon/', import.meta.url);
+const batchFiles = readdirSync(source).filter(name => /^batch-\d{2}\.tsv$/.test(name)).sort();
+assert(batchFiles.length >= 5, 'Expected at least five batches');
 const cards = [];
-for (let batch = 1; batch <= 5; batch += 1) {
-  const name = `batch-0${batch}.tsv`;
-  const input = new URL(`../reproducibility/lexicon/${name}`, import.meta.url);
+for (const [index, name] of batchFiles.entries()) {
+  const batch = index + 1;
+  assert.equal(name, `batch-${String(batch).padStart(2, '0')}.tsv`, 'Expected contiguous batches');
+  const input = new URL(name, source);
   const [header, ...rows] = readFileSync(input, 'utf8').trimEnd().split(/\r?\n/);
   assert.equal(header, fields, name);
   assert.equal(rows.length, 200, name);

@@ -14,7 +14,7 @@ const tokens = value => normal(value).match(/[a-z]+(?:'[a-z]+)*/g) ?? [];
 const textFields = ['word', 'ipa', 'source', 'translation', 'definition', 'example', 'exampleRu', 'analysis'];
 
 execFileSync(process.execPath, [fileURLToPath(new URL('./build-beta-words.mjs', import.meta.url)), '--check']);
-assert.equal(betaWords.length, 1000);
+assert(betaWords.length >= 1000 && betaWords.length % 200 === 0, 'Expected complete beta batches');
 assert.equal(new Set(betaWords.map(card => normal(card.word))).size, betaWords.length);
 betaWords.forEach((card, index) => {
   assert.equal(card.id, `beta-${index + 1}`);
@@ -124,4 +124,4 @@ try {
   globalThis.Date = DateOriginal;
   dom.window.close();
 }
-console.log('Verified 1000 beta cards, voice selection, assessment, one- and ten-minute returns, and isolated progress.');
+console.log(`Verified ${betaWords.length} beta cards, voice selection, assessment, one- and ten-minute returns, and isolated progress.`);
