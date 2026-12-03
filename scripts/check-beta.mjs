@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import { betaWords } from '../dist/data/beta-words.mjs';
+import { courseWords, previousBetaWords } from '../dist/data/course-words.mjs';
+import { dayKey } from '../dist/schedule.mjs';
 import { words as classicWords } from '../dist/course.mjs';
 
 const path = name => new URL('../dist/' + name, import.meta.url);
@@ -34,17 +37,45 @@ betaWords.forEach((card, index) => {
   assert(['wiktionary', 'wiktionary+beep'].includes(card.source));
   assert(tokens(card.example).includes(normal(card.word)), card.word);
 });
+execFileSync(process.execPath, [fileURLToPath(new URL('./build-course-data.mjs', import.meta.url)), '--check']);
+assert.equal(courseWords.length, 6200);
+assert.deepEqual(previousBetaWords, betaWords.map(card => card.word));
+assert.equal(new Set(courseWords.map(card => normal(card.word))).size, courseWords.length);
+assert.equal(courseWords.filter(card => card.origin === 'classic').length, 2379);
+assert.equal(courseWords.filter(card => card.origin === 'new').length, 3821);
+courseWords.forEach((card, index) => {
+  assert.equal(card.id, `course-${index + 1}`);
+  assert.equal(card.rank, index + 1);
+  for (const field of textFields) assert(card[field]?.trim(), `${card.id} ${field}`);
+  assert.match(card.ipa, /^\[[^\[\]]+\]$/u);
+  const fields = [card.image, card.audioWord, card.audioExample];
+  if (card.origin === 'classic') {
+    assert.match(card.image, /^assets\/animation\/w-\d+\.webp$/u);
+    assert.match(card.audioWord, /^assets\/audio-gb\/word\/\d+\.mp3$/u);
+    assert.match(card.audioExample, /^assets\/audio-gb\/example\/\d+\.mp3$/u);
+    for (const link of fields) assert(statSync(path(link)).size > 1000, link);
+  } else {
+    assert.deepEqual(fields, ['', '', '']);
+  }
+});
+assert.equal(courseWords[0].word, 'the');
+const not = courseWords.find(card => card.word === 'not');
+assert.equal(not.image, 'assets/animation/w-27.webp');
+assert.equal(not.audioWord, 'assets/audio-gb/word/27.mp3');
+
 const html = read('beta.html');
 const js = read('beta.mjs');
 assert.equal(read('index.html'), html, 'The beta URL remains an alias of the British course');
 assert.match(html, /href="\.\/classic\.html"/);
 const classic = read('classic.html');
+assert.equal(createHash('sha256').update(classic.replaceAll('\r\n', '\n')).digest('hex'),
+  '96c1aac7c4e44200352b2801f9cf8a1daa7e29f973c6ed25e0945df26d011dff', 'Expected the original classic.html');
 assert.match(classic, /<script type="module" src="app\.mjs"><\/script>/);
 assert.match(classic, /href="\.\/index\.html"/);
 assert.match(html, /<script type="module" src="\.\/beta\.mjs"><\/script>/);
-assert.match(js, /from '\.\/data\/beta-words\.mjs'/);
+assert.match(js, /from '\.\/data\/course-words\.mjs'/);
 assert(js.includes(key));
-for (const name of ['beta.html', 'beta.mjs', 'beta.css', 'beta-link.mjs', 'data/beta-words.mjs']) {
+for (const name of ['beta.html', 'beta.mjs', 'beta.css', 'beta-link.mjs', 'data/beta-words.mjs', 'data/course-words.mjs']) {
   assert(!read(name).includes(legacy), name);
 }
 
@@ -105,53 +136,85 @@ for (const method of ['getItem', 'setItem', 'removeItem']) {
 storage.clear = () => assert.fail('The British course must not clear origin storage');
 const saved = () => JSON.parse(localStorage.getItem(key));
 
+const british = courseWords.find(card => card.word === 'British');
+const oldRating = { state: 2, reps: 6, due: '2026-12-03T06:00:00Z', lastGrade: 'Good' };
+const omittedRating = { ...oldRating, lastGrade: 'Hard' };
+const oldProgress = {
+  version: 1, updatedAt: '2026-12-03T07:00:00Z',
+  cards: { 'beta-1': oldRating, 'beta-3841': omittedRating },
+  session: { queue: ['beta-1', 'beta-3841'], size: 2, reviews: 0 },
+  daily: { date: dayKey(new Date()), ids: ['beta-1', 'beta-3841'] },
+  settings: { newLimit: 20, sound: true, pack: 1 },
+};
+localStorage.setItem(key, JSON.stringify(oldProgress));
+
+function assertMigrated() {
+  const progress = saved();
+  assert.equal(progress.catalog, 'course-6200');
+  assert.deepEqual(progress.cards, { [british.id]: oldRating });
+  assert.deepEqual(progress.archived, { 'beta-3841': { word: 'hurdles', state: omittedRating } });
+  assert.deepEqual(progress.migration, { moved: 1 });
+  assert.deepEqual(progress.session, { queue: [british.id], size: 1, reviews: 0 });
+  assert.deepEqual(progress.daily.ids, [british.id, 'beta-3841']);
+}
+
 try {
   const { packs } = await import('../dist/beta.mjs');
-  assert.equal(packs.length, 8);
+  assert.equal(packs.length, 13);
   assert.deepEqual(packs.map(({ number, start, end, words }) => [number, start, end, words.length]), [
-    [1, 1, 500, 500], [2, 501, 1000, 500], [3, 1001, 1500, 500], [4, 1501, 2000, 500],
-    [5, 2001, 2500, 500], [6, 2501, 3000, 500], [7, 3001, 3500, 500], [8, 3501, 3841, 341],
+    ...Array.from({ length: 12 }, (_, index) => [index + 1, 1 + index * 500, (index + 1) * 500, 500]),
+    [13, 6001, 6200, 200],
   ]);
-  assert.deepEqual(packs.flatMap(({ words }) => words.map(({ id }) => id)), betaWords.map(({ id }) => id));
+  assert.deepEqual(packs.flatMap(({ words }) => words.map(({ id }) => id)), courseWords.map(({ id }) => id));
   assert.equal(el('home').hidden, false);
+  assert.equal(el('total').textContent.replace(/\s/g, ''), '6200');
+  assertMigrated();
+  assert.equal(el('session-size').textContent, '18', 'The two previously shown cards still consume today’s quota');
+  click('open-settings');
+  assert.match(el('migration-report').textContent, /с оценками: 1\. В архиве: 1/u);
+  window.confirm = () => true;
+  click('reset-progress');
+  click('close-settings');
   assert.equal(el('due-today').textContent, '0');
   click('open-settings');
   assert.equal(el('new-limit').value, '20');
-  assert.match(el('estimate').textContent, /193/u);
+  assert.match(el('estimate').textContent, /310/u);
   el('new-limit').value = '12';
   el('new-limit').dispatchEvent(new dom.window.Event('input'));
   assert.equal(saved().settings.newLimit, 12);
   click('close-settings');
   click('continue');
-  assert.equal(el('word').textContent, betaWords[0].word);
+  assert.equal(el('word').textContent, courseWords[0].word);
   assert.equal(el('answer').hidden, true);
+  assert.equal(el('scene-image').hidden, false);
+  assert.equal(el('scene-image').getAttribute('src'), './assets/animation/w-3.webp');
   assert.equal(el('speak-word').hidden, false, 'A browser voice is not required for MP3 playback');
   assert.equal(el('voice-status').hidden, true);
   assert.equal(played.length, 0, 'Showing a card must not start audio');
   assert.deepEqual(prefetched.map(request => request.url), [
-    './assets/audio-beta/word/2.mp3',
-    './assets/audio-beta/example/2.mp3',
+    './' + courseWords[1].audioWord,
+    './' + courseWords[1].audioExample,
   ]);
 
   click('speak-word');
-  assert.equal(played.at(-1).src, './assets/audio-beta/word/1.mp3');
+  assert.equal(played.at(-1).src, './assets/audio-gb/word/3.mp3');
   assert.equal(spoken.length, 0, 'A working file takes precedence over speech synthesis');
   voices = [{ lang: 'en-US' }];
   played.at(-1).dispatchEvent(new window.Event('error'));
   assert.equal(spoken.at(-1).lang, 'en-US');
-  assert.equal(spoken.at(-1).text, betaWords[0].word);
+  assert.equal(spoken.at(-1).text, courseWords[0].word);
   assert.match(el('voice-status').textContent, /другим английским голосом/u);
 
   voices.push({ lang: 'en-GB' });
   click('reveal');
-  assert.equal(el('translation').textContent, betaWords[0].translation);
+  assert.equal(el('translation').textContent, courseWords[0].translation);
   rejectPlayback = true;
   click('speak-example');
-  assert.equal(played.at(-1).src, './assets/audio-beta/example/1.mp3');
+  assert.equal(played.at(-1).src, './assets/audio-gb/example/3.mp3');
   await Promise.resolve();
   rejectPlayback = false;
   assert.equal(spoken.at(-1).lang, 'en-GB');
-  assert.equal(spoken.at(-1).text, betaWords[0].example);
+  assert.equal(spoken.at(-1).text, courseWords[0].example);
   assert.match(el('voice-status').textContent, /Используется синтез речи/u);
   played.at(-1).dispatchEvent(new window.Event('error'));
   assert.equal(spoken.length, 2, 'Only one fallback per failed clip');
@@ -159,12 +222,12 @@ try {
   clickGrade('Again');
   assert.equal(el('voice-status').hidden, true);
   assert(prefetched[0].signal.aborted);
-  assert.equal(Date.parse(saved().cards['beta-1'].due) - now, 60_000);
-  assert.equal(saved().cards['beta-1'].lastGrade, 'Again');
+  assert.equal(Date.parse(saved().cards['course-1'].due) - now, 60_000);
+  assert.equal(saved().cards['course-1'].lastGrade, 'Again');
   click('reveal');
   clickGrade('Hard');
-  assert.equal(Date.parse(saved().cards['beta-2'].due) - now, 600_000);
-  assert.equal(saved().cards['beta-2'].lastGrade, 'Hard');
+  assert.equal(Date.parse(saved().cards['course-2'].due) - now, 600_000);
+  assert.equal(saved().cards['course-2'].lastGrade, 'Hard');
   for (let index = 2; index < 12; index += 1) {
     click('reveal');
     clickGrade('Easy');
@@ -172,17 +235,17 @@ try {
   assert.equal(el('message-title').textContent, 'Пауза до повторения');
   now += 60_000;
   rerender();
-  assert.equal(el('word').textContent, betaWords[0].word);
+  assert.equal(el('word').textContent, courseWords[0].word);
   click('reveal');
   clickGrade('Good');
-  assert.deepEqual(saved().session.queue, ['beta-2']);
+  assert.deepEqual(saved().session.queue, ['course-2']);
   now += 540_000;
   rerender();
-  assert.equal(el('word').textContent, betaWords[1].word);
+  assert.equal(el('word').textContent, courseWords[1].word);
   click('go-home');
   assert(Number(el('learned').textContent) >= 10);
   click('continue');
-  assert.equal(el('word').textContent, betaWords[1].word);
+  assert.equal(el('word').textContent, courseWords[1].word);
   click('reveal');
   clickGrade('Good');
   assert.equal(el('message-title').textContent, 'Сессия завершена');
@@ -197,11 +260,11 @@ try {
   el('new-limit').dispatchEvent(new dom.window.Event('input'));
   click('close-settings');
   click('start');
-  assert.deepEqual(saved().session.queue, ['beta-13']);
+  assert.deepEqual(saved().session.queue, ['course-13']);
   assert.equal(saved().daily.ids.length, 13);
   click('go-home');
   click('start');
-  assert.deepEqual(saved().session.queue, ['beta-13'], 'Showing an unanswered card twice uses one slot');
+  assert.deepEqual(saved().session.queue, ['course-13'], 'Showing an unanswered card twice uses one slot');
 
   click('go-home');
   click('open-settings');
@@ -210,37 +273,37 @@ try {
   click('close-settings');
   now += 86_400_000;
   const progress = saved();
-  const review = (due, lastGrade) => ({ ...progress.cards['beta-3'], due, lastGrade });
+  const review = (due, lastGrade) => ({ ...progress.cards['course-3'], due, lastGrade });
   progress.cards = {
-    'beta-1': review(new Date(now - 90_000_000).toISOString(), 'Good'),
-    'beta-2': review(new Date(now - 60_000).toISOString(), 'Good'),
-    'beta-3': review(new Date(now - 1).toISOString(), 'Hard'),
+    'course-1': review(new Date(now - 90_000_000).toISOString(), 'Good'),
+    'course-2': review(new Date(now - 60_000).toISOString(), 'Good'),
+    'course-3': review(new Date(now - 1).toISOString(), 'Hard'),
   };
   localStorage.setItem(key, JSON.stringify(progress));
   window.dispatchEvent(new window.StorageEvent('storage', { key }));
   click('start');
   assert.equal(saved().session.queue.length, 33, 'Due cards are additional to the 30 new cards');
   for (const index of [0, 2, 1]) {
-    assert.equal(el('word').textContent, betaWords[index].word);
+    assert.equal(el('word').textContent, courseWords[index].word);
     click('reveal');
     clickGrade('Easy');
   }
-  assert.equal(el('word').textContent, betaWords[3].word);
-  assert.deepEqual(saved().daily.ids, ['beta-4'], 'A new local day restores the allowance');
+  assert.equal(el('word').textContent, courseWords[3].word);
+  assert.deepEqual(saved().daily.ids, ['course-4'], 'A new local day restores the allowance');
 
   click('go-home');
   const picker = el('pack');
-  assert.equal(picker.options.length, 8);
+  assert.equal(picker.options.length, 13);
   assert.equal(el('pack-size').textContent, '500');
-  picker.value = '8';
+  picker.value = '13';
   picker.dispatchEvent(new dom.window.Event('change'));
-  assert.equal(el('pack-size').textContent, '341');
+  assert.equal(el('pack-size').textContent, '200');
   assert.equal(el('learned').textContent, '0');
   assert.equal(el('due-today').textContent, '0');
   assert.equal(el('session-size').textContent, '29', 'The allowance is shared across packages');
   click('start');
-  assert.equal(el('word').textContent, betaWords[3500].word);
-  assert.deepEqual(saved().session.queue, betaWords.slice(3500, 3529).map(card => card.id));
+  assert.equal(el('word').textContent, courseWords[6000].word);
+  assert.deepEqual(saved().session.queue, courseWords.slice(6000, 6029).map(card => card.id));
 
   click('go-home');
   click('open-settings');
@@ -302,19 +365,35 @@ try {
   assert.deepEqual(restored, { ...original, updatedAt: restored.updatedAt });
   assert.match(el('status').textContent, /Прогресс восстановлен/u);
   click('close-settings');
-  assert.equal(picker.value, '8');
-  assert.equal(el('pack-size').textContent, '341');
+  assert.equal(picker.value, '13');
+  assert.equal(el('pack-size').textContent, '200');
   const playedBefore = played.length;
   const spokenBefore = spoken.length;
   const prefetchedBefore = prefetched.length;
   click('continue');
-  assert.equal(el('word').textContent, betaWords[3500].word);
+  assert.equal(el('word').textContent, courseWords[6000].word);
   click('speak-word');
   assert.equal(played.length, playedBefore, 'Sound off prevents MP3 playback');
   assert.equal(spoken.length, spokenBefore, 'Sound off prevents the synthesis fallback');
   assert.equal(prefetched.length, prefetchedBefore, 'Sound off prevents media preloads');
+
+  click('go-home');
+  click('open-settings');
+  await importJson(JSON.stringify(oldProgress));
+  assertMigrated();
+  click('close-settings');
+  click('continue');
+  assert.equal(el('word').textContent, british.word);
+  assert.equal(el('scene-image').hidden, true);
+  assert.equal(el('scene-image').hasAttribute('src'), false);
+  assert.equal(el('voice-status').hidden, true);
+  const before = played.length;
+  click('speak-word');
+  assert.equal(played.length, before, 'A card without a recording goes straight to synthesis');
+  assert.equal(spoken.at(-1).text, british.word);
+  assert.match(el('voice-status').textContent, /Используется синтез речи/u);
 } finally {
   globalThis.Date = DateOriginal;
   dom.window.close();
 }
-console.log(`Verified ${betaWords.length} beta cards, eight packs, daily allowance, review order, MP3 playback, next-card preload, speech fallback, one- and ten-minute returns, export/import, and isolated classic progress.`);
+console.log(`Verified ${courseWords.length} course cards, 13 packs, migration and archive, old images and MP3, daily allowance, review order, MP3 playback, next-card preload, speech fallback, one- and ten-minute returns, export/import, and isolated classic progress.`);
