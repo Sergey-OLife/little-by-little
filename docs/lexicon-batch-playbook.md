@@ -38,9 +38,7 @@ node scripts/check-batch.mjs reproducibility/lexicon/batch-02.tsv && npm run che
 
 Партия видна на сайте только после публикации. Правило, адрес и способ проверки — в [site-publishing.md](site-publishing.md). Каждая партия заканчивается строкой в бете, поэтому после публикации приложите ссылку и снимок.
 
-Порядок для партии:
-
-1. Соберите `batch-NN.tsv`, прогоните валидатор и выборку.
+Порядок для партии:1. Соберите `batch-NN.tsv`, прогоните валидатор и выборку.
 2. Если в `main` уже есть `scripts/build-beta-words.mjs`, пересоберите `dist/data/beta-words.mjs` из всех принятых партий.
 3. Прогоните `npm run check`, `npm run snapshot`, `npm run verify`.
 4. Опубликуйте сайт и проверьте, что на бете видно новое число слов.
