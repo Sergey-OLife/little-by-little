@@ -72,21 +72,23 @@ const newCards = betaWords.map((card, index) => {
   assert.equal(card.id, `beta-${index + 1}`);
   const frequencyRank = frequencyRanks.get(normal(card.word));
   assert(Number.isInteger(frequencyRank) && frequencyRank > 0, 'Unknown frequency rank: ' + card.word);
-  return { card, frequencyRank };
+  return { ...card, betaRank: index + 1, frequencyRank };
 }).sort((a, b) => a.frequencyRank - b.frequencyRank);
 
-function addNew(rank, { word, ipa, source, translation, definition, example, exampleRu, analysis }) {
+function addNew(rank, { word, ipa, source, translation, definition, example, exampleRu, analysis, betaRank }) {
+  const audioWord = media(`assets/audio-beta/word/${betaRank}.mp3`);
+  const audioExample = media(`assets/audio-beta/example/${betaRank}.mp3`);
   addCard(rank, {
     word, ipa, source, translation, definition, example, exampleRu, analysis,
-    image: '', audioWord: '', audioExample: '', origin: 'new',
+    image: '', audioWord, audioExample, origin: 'new',
   });
 }
 
 const selected = newCards.slice(0, total - retained);
 const deferred = [];
-for (const { card, frequencyRank } of selected) {
-  if (frequencyRank > total || cards.has(frequencyRank)) deferred.push(card);
-  else addNew(frequencyRank, card);
+for (const card of selected) {
+  if (card.frequencyRank > total || cards.has(card.frequencyRank)) deferred.push(card);
+  else addNew(card.frequencyRank, card);
 }
 const ranks = Array.from({ length: total }, (_, index) => index + 1);
 const gaps = ranks.filter(rank => !cards.has(rank));
@@ -121,7 +123,7 @@ ${missing.length ? '\n' + missing.map(card => `- ${card.word} — ${card.absent.
 
 | Прежний ID | Слово | Ранг SUBTLEX-UK |
 | --- | --- | ---: |
-${omitted.map(({ card, frequencyRank }) => `| ${card.id} | ${card.word} | ${frequencyRank} |`).join('\n')}
+${omitted.map(({ id, word, frequencyRank }) => `| ${id} | ${word} | ${frequencyRank} |`).join('\n')}
 `;
 
 for (const [output, text] of [
