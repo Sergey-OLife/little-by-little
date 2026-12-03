@@ -65,6 +65,7 @@ function contactSheets(records) {
       `Make a production sheet of ${columns} equal columns by ${rows} equal rows. Each cell is an independent landscape 3:2 film frame. Divide at exact equal fractions on both axes with straight seams and no gutters.`,
       'Use original, refined family-feature 3D animation with cinematic light, tangible materials, strong expressions, and varied cast, framing and everyday settings. Keep people, gestures and meaning-bearing objects within the centre of each frame.',
       'Anatomy must be exact: one head, two arms and two legs per person, five fingers per hand. Every limb connects to the body without breaks. Never draw extra hands, floating arms, merged fingers or a third arm behind the body.',
+      'Each arm leaves its own shoulder on the same side of the chest, never the opposite shoulder, and never crosses behind the neck or through the torso. A hand never appears without a continuous arm.',
       'Use the example line as direction. Never print it, add a speech balloon or use a logo. A number on a clock, sign or other prop is fine when essential to the story.',
       'Place panels in reading order from left to right, then top to bottom. Do not combine or reorder scenes.',
       ...shotNotes,
