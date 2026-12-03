@@ -63,8 +63,24 @@ Object.defineProperties(voiceEvents, {
   cancel: { value: () => {} },
   speak: { value: item => spoken.push(item) },
 });
-const Utterance = class {
-  constructor(text) { this.text = text; }
+const Utterance = class extends dom.window.EventTarget {
+  constructor(text) { super(); this.text = text; }
+};
+const played = [];
+const prefetched = [];
+let rejectPlayback = false;
+dom.window.Audio = class extends dom.window.EventTarget {
+  constructor(src) { super(); this.src = src; }
+  play() {
+    played.push(this);
+    if (rejectPlayback) return Promise.reject(new Error('Cannot play the clip'));
+    return Promise.resolve();
+  }
+  pause() { this.paused = true; }
+};
+dom.window.fetch = async (url, { signal }) => {
+  prefetched.push({ url, signal });
+  return { arrayBuffer: async () => new ArrayBuffer(0) };
 };
 dom.window.speechSynthesis = voiceEvents;
 dom.window.SpeechSynthesisUtterance = Utterance;
@@ -109,23 +125,40 @@ try {
   click('continue');
   assert.equal(el('word').textContent, betaWords[0].word);
   assert.equal(el('answer').hidden, true);
-  assert.equal(el('speak-word').hidden, true);
-
-  voices = [{ lang: 'en-US' }];
-  voiceEvents.dispatchEvent(new dom.window.Event('voiceschanged'));
-  assert.equal(el('voice-status').hidden, false);
-  click('speak-word');
-  assert.equal(spoken.at(-1).lang, 'en-US');
-  voices.push({ lang: 'en-GB' });
-  voiceEvents.dispatchEvent(new dom.window.Event('voiceschanged'));
+  assert.equal(el('speak-word').hidden, false, 'A browser voice is not required for MP3 playback');
   assert.equal(el('voice-status').hidden, true);
+  assert.equal(played.length, 0, 'Showing a card must not start audio');
+  assert.deepEqual(prefetched.map(request => request.url), [
+    './assets/audio-beta/word/2.mp3',
+    './assets/audio-beta/example/2.mp3',
+  ]);
+
+  click('speak-word');
+  assert.equal(played.at(-1).src, './assets/audio-beta/word/1.mp3');
+  assert.equal(spoken.length, 0, 'A working file takes precedence over speech synthesis');
+  voices = [{ lang: 'en-US' }];
+  played.at(-1).dispatchEvent(new window.Event('error'));
+  assert.equal(spoken.at(-1).lang, 'en-US');
+  assert.equal(spoken.at(-1).text, betaWords[0].word);
+  assert.match(el('voice-status').textContent, /другим английским голосом/u);
+
+  voices.push({ lang: 'en-GB' });
   click('reveal');
   assert.equal(el('translation').textContent, betaWords[0].translation);
+  rejectPlayback = true;
   click('speak-example');
+  assert.equal(played.at(-1).src, './assets/audio-beta/example/1.mp3');
+  await Promise.resolve();
+  rejectPlayback = false;
   assert.equal(spoken.at(-1).lang, 'en-GB');
   assert.equal(spoken.at(-1).text, betaWords[0].example);
+  assert.match(el('voice-status').textContent, /Используется синтез речи/u);
+  played.at(-1).dispatchEvent(new window.Event('error'));
+  assert.equal(spoken.length, 2, 'Only one fallback per failed clip');
 
   clickGrade('Again');
+  assert.equal(el('voice-status').hidden, true);
+  assert(prefetched[0].signal.aborted);
   assert.equal(Date.parse(saved().cards['beta-1'].due) - now, 60_000);
   assert.equal(saved().cards['beta-1'].lastGrade, 'Again');
   click('reveal');
@@ -271,10 +304,17 @@ try {
   click('close-settings');
   assert.equal(picker.value, '8');
   assert.equal(el('pack-size').textContent, '341');
+  const playedBefore = played.length;
+  const spokenBefore = spoken.length;
+  const prefetchedBefore = prefetched.length;
   click('continue');
   assert.equal(el('word').textContent, betaWords[3500].word);
+  click('speak-word');
+  assert.equal(played.length, playedBefore, 'Sound off prevents MP3 playback');
+  assert.equal(spoken.length, spokenBefore, 'Sound off prevents the synthesis fallback');
+  assert.equal(prefetched.length, prefetchedBefore, 'Sound off prevents media preloads');
 } finally {
   globalThis.Date = DateOriginal;
   dom.window.close();
 }
-console.log(`Verified ${betaWords.length} beta cards, eight packs, daily allowance, review order, voice selection, one- and ten-minute returns, export/import, and isolated classic progress.`);
+console.log(`Verified ${betaWords.length} beta cards, eight packs, daily allowance, review order, MP3 playback, next-card preload, speech fallback, one- and ten-minute returns, export/import, and isolated classic progress.`);
