@@ -143,6 +143,46 @@ try {
   clickGrade('Good');
   assert.equal(el('message-title').textContent, 'Сессия завершена');
   assert.equal(Number(el('review-count').textContent), 14);
+  click('go-home');
+  assert.equal(el('session-size').textContent, '0');
+  click('start');
+  assert.equal(saved().session.queue.length, 0, 'Restarting must not replenish the daily quota');
+  click('go-home');
+  click('open-settings');
+  el('new-limit').value = '13';
+  el('new-limit').dispatchEvent(new dom.window.Event('input'));
+  click('close-settings');
+  click('start');
+  assert.deepEqual(saved().session.queue, ['beta-13']);
+  assert.equal(saved().daily.ids.length, 13);
+  click('go-home');
+  click('start');
+  assert.deepEqual(saved().session.queue, ['beta-13'], 'Showing an unanswered card twice uses one slot');
+
+  click('go-home');
+  click('open-settings');
+  el('new-limit').value = '30';
+  el('new-limit').dispatchEvent(new dom.window.Event('input'));
+  click('close-settings');
+  now += 86_400_000;
+  const progress = saved();
+  const review = (due, lastGrade) => ({ ...progress.cards['beta-3'], due, lastGrade });
+  progress.cards = {
+    'beta-1': review(new Date(now - 90_000_000).toISOString(), 'Good'),
+    'beta-2': review(new Date(now - 60_000).toISOString(), 'Good'),
+    'beta-3': review(new Date(now - 1).toISOString(), 'Hard'),
+  };
+  localStorage.setItem(key, JSON.stringify(progress));
+  window.dispatchEvent(new window.StorageEvent('storage', { key }));
+  click('start');
+  assert.equal(saved().session.queue.length, 33, 'Due cards are additional to the 30 new cards');
+  for (const index of [0, 2, 1]) {
+    assert.equal(el('word').textContent, betaWords[index].word);
+    click('reveal');
+    clickGrade('Easy');
+  }
+  assert.equal(el('word').textContent, betaWords[3].word);
+  assert.deepEqual(saved().daily.ids, ['beta-4'], 'A new local day restores the allowance');
 } finally {
   globalThis.Date = DateOriginal;
   dom.window.close();

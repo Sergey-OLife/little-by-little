@@ -1,6 +1,6 @@
 import { betaWords } from './data/beta-words.mjs';
 import { Rating, State } from './assets/fsrs.mjs';
-import { MINUTE, reviewChoices } from './schedule.mjs';
+import { dayKey, MINUTE, reviewChoices, shiftDay } from './schedule.mjs';
 
 const key = 'little-by-little:beta:v1';
 const cards = new Map(betaWords.map(card => [card.id, card]));
@@ -16,7 +16,9 @@ let revealed = false;
 let timer;
 
 function emptyProgress() {
-  return { version: 1, updatedAt: null, cards: {}, session: null, settings: { ...defaultSettings } };
+  return {
+    version: 1, updatedAt: null, cards: {}, session: null, daily: null, settings: { ...defaultSettings },
+  };
 }
 
 function validLimit(value) {
@@ -40,6 +42,10 @@ function parseProgress(saved, strict = true) {
   if (Array.isArray(session?.queue) && Number.isInteger(session.size) &&
       session.size >= session.queue.length && Number.isInteger(session.reviews) && session.reviews >= 0) {
     clean.session = { ...session, queue: [...new Set(session.queue.filter(id => cards.has(id)))] };
+  }
+  const daily = saved.daily;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(daily?.date) && Array.isArray(daily.ids)) {
+    clean.daily = { date: daily.date, ids: [...new Set(daily.ids.filter(id => cards.has(id)))] };
   }
   const settings = saved.settings;
   if (validLimit(settings?.newLimit)) clean.settings.newLimit = settings.newLimit;
@@ -82,10 +88,11 @@ function home() {
   el('settings').hidden = true;
   el('study').hidden = true;
   const now = new Date();
-  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const tomorrow = shiftDay(now, 1);
   const reviewed = Object.values(data.cards);
   el('total').textContent = numbers.format(cards.size);
-  el('session-size').textContent = data.settings.newLimit;
+  el('session-size').textContent = remainingNew(now);
+  el('daily-limit').textContent = data.settings.newLimit;
   el('due-today').textContent = numbers.format(reviewed.filter(card => Date.parse(card.due) < +tomorrow).length);
   el('learned').textContent = numbers.format(reviewed.filter(card => card.state === State.Review).length);
 }
@@ -108,16 +115,41 @@ function dueTime(id) {
   return data.cards[id] ? Date.parse(data.cards[id].due) : 0;
 }
 
+function introducedToday(now) {
+  return data.daily?.date === dayKey(now) ? data.daily.ids : [];
+}
+
+function remainingNew(now) {
+  return Math.max(0, data.settings.newLimit - introducedToday(now).length);
+}
+
+function difficult(id) {
+  const { lastGrade, state } = data.cards[id];
+  return lastGrade === 'Again' || lastGrade === 'Hard' || state !== State.Review;
+}
+
+function compareReviews(a, b) {
+  const first = dueTime(a);
+  const second = dueTime(b);
+  return dayKey(new Date(first)).localeCompare(dayKey(new Date(second))) ||
+    Number(difficult(b)) - Number(difficult(a)) || first - second;
+}
+
 function start(resume) {
   const now = new Date();
-  if (!resume || !data.session?.queue.length) {
-    const due = Object.keys(data.cards).filter(id => dueTime(id) <= +now)
-      .sort((a, b) => dueTime(a) - dueTime(b));
-    const unseen = betaWords.filter(({ id }) => !data.cards[id]).map(card => card.id);
-    const queue = [...due, ...unseen].slice(0, data.settings.newLimit);
-    data.session = { queue, size: queue.length, reviews: 0 };
-    save(now);
-  }
+  const tomorrow = shiftDay(now, 1);
+  const session = resume && data.session?.queue.length ? data.session : null;
+  const reviewed = Object.keys(data.cards);
+  const due = reviewed.filter(id => dueTime(id) <= +now ||
+    (dueTime(id) < +tomorrow && ['Again', 'Hard'].includes(data.cards[id].lastGrade)));
+  const introduced = new Set(introducedToday(now));
+  const pending = session?.queue ?? [...cards.keys()];
+  const seen = pending.filter(id => !data.cards[id] && introduced.has(id));
+  const unseen = pending.filter(id => !data.cards[id] && !introduced.has(id)).slice(0, remainingNew(now));
+  const queue = [...new Set([...due, ...(session?.queue.filter(id => data.cards[id]) ?? []), ...seen, ...unseen])];
+  const finished = session ? session.size - session.queue.length : 0;
+  data.session = { queue, size: finished + queue.length, reviews: session?.reviews ?? 0 };
+  save(now);
   study = true;
   el('home').hidden = true;
   el('study').hidden = false;
@@ -132,9 +164,16 @@ function advance(now = new Date(), focus = false) {
   el('progress').value = size - queue.length;
   el('progress-count').textContent = `Осталось ${queue.length} из ${size}`;
   el('review-count').textContent = reviews;
-  const ready = id => dueTime(id) <= +now;
-  const id = queue.includes(current) && ready(current) ? current : queue.find(ready);
+  const introduced = introducedToday(now);
+  const ready = id => dueTime(id) <= +now &&
+    (data.cards[id] || introduced.includes(id) || remainingNew(now) > 0);
+  const reviewsReady = queue.filter(id => data.cards[id] && ready(id)).sort(compareReviews);
+  const id = queue.includes(current) && ready(current) ? current : reviewsReady[0] ?? queue.find(ready);
   if (id) {
+    if (!data.cards[id] && !introduced.includes(id)) {
+      data.daily = { date: dayKey(now), ids: [...introduced, id] };
+      save(now);
+    }
     showCard(id, focus || current !== id);
     return;
   }
@@ -142,9 +181,9 @@ function advance(now = new Date(), focus = false) {
   el('card').hidden = true;
   el('grades').hidden = true;
   el('message').hidden = false;
-  const next = queue.length ? Math.min(...queue.map(dueTime)) : Infinity;
+  const next = Math.min(...queue.filter(id => data.cards[id]).map(dueTime));
   const nextDay = Object.keys(data.cards).length ? Math.min(...Object.keys(data.cards).map(dueTime)) : Infinity;
-  if (queue.length) {
+  if (Number.isFinite(next)) {
     const seconds = Math.max(1, Math.ceil((next - now) / 1000));
     const formatted = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
     el('message-title').textContent = 'Пауза до повторения';
@@ -154,7 +193,9 @@ function advance(now = new Date(), focus = false) {
     el('message-title').textContent = size ? 'Сессия завершена' : 'Карточек пока нет';
     el('message-text').textContent = !size && Number.isFinite(nextDay)
       ? 'Ближайшее повторение ' + new Date(nextDay).toLocaleString('ru-RU', { dateStyle: 'medium', timeStyle: 'short' }) + '.'
-      : 'Откройте старт, чтобы проверить сроки и начать следующую сессию.';
+      : remainingNew(now) === 0
+        ? 'Дневной лимит новых карточек исчерпан. Повторения доступны по расписанию.'
+        : 'Откройте старт, чтобы проверить сроки и начать следующую сессию.';
   }
   if (focus) el('message-title').focus();
 }
