@@ -2,46 +2,132 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f7f8f4">
-  <meta name="description" content="Английский A0–A2. 2 620 слов, британская озвучка, диалоги на слух и интервальное повторение.">
-  <title>Little by Little — английский A0–A2</title>
-  <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.mjs"></script>
-  <script type="module" src="./beta-link.mjs"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5ef">
+  <meta name="description" content="Британские словарные карточки с примерами и интервальным повторением.">
+  <title>Британский курс · Little by Little</title>
+  <link rel="icon" href="./assets/favicon.png">
+  <link rel="stylesheet" href="./beta.css">
+  <script type="module" src="./beta.mjs"></script>
 </head>
 <body>
-  <a class="skip" href="#main">К содержанию</a>
-  <div class="layout">
-    <aside class="sidebar" aria-label="Боковая панель">
-      <a class="brand" href="#today" aria-label="Little by Little, на главную"><span class="logo-mark" aria-hidden="true"><i></i><i></i></span><span>little<span class="brand-by"> by </span>little<span class="brand-dot">.</span></span></a>
-      <div class="nav-label">МЕНЮ</div>
-      <nav id="nav" aria-label="Основное меню"></nav>
-      <div class="sidebar-bottom">
-        <a class="method-link" href="#method"><span class="icon" aria-hidden="true">info</span> Как это работает</a>
-        <div class="course-label"><span class="course-icon">EN</span><span><strong>Английский</strong><small>2 620 слов и диалоги</small></span></div>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./index.html" aria-label="Little by Little, главная" lang="en">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        little by little<span class="brand-dot">.</span>
+      </a>
+      <a class="course-link" href="./classic.html">Классический курс</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="home" aria-labelledby="home-title">
+      <div class="intro">
+        <h1 id="home-title" tabindex="-1">Британский<br>курс</h1>
+        <p>Вспомните значение слова, проверьте себя и оцените, насколько легко дался ответ.</p>
       </div>
-    </aside>
-    <div class="workspace">
-      <header class="topbar">
-        <a class="brand mobile-brand" href="#today" aria-label="Little by Little, на главную"><span class="logo-mark" aria-hidden="true"><i></i><i></i></span><span>little<span class="brand-by"> by </span>little<span class="brand-dot">.</span></span></a>
-        <p class="breadcrumb"><span>Мой английский</span><span class="icon" aria-hidden="true">chevron_right</span><strong id="page-label">Сегодня</strong></p>
-        <div class="header-controls">
-          <button type="button" class="settings-button" id="dialogue-background-stop" aria-label="Остановить фоновое прослушивание" title="Остановить фоновое прослушивание" hidden></button>
-          <a class="streak" href="#progress" id="header-streak" aria-label="Серия занятий"></a><a class="settings-button" href="#settings" aria-label="Настройки"><span class="icon" aria-hidden="true">settings</span></a>
+      <div class="pack-picker">
+        <div>
+          <label for="pack">Пакет слов</label>
+          <select id="pack"></select>
         </div>
-      </header>
-      <main id="main" tabindex="-1"></main>
-    </div>
-  </div>
-  <nav id="mobile-nav" class="mobile-nav" aria-label="Основное меню"></nav>
-  <template id="beta-settings-entry">
-    <div class="settings-row beta-settings">
-      <h2 class="setting-title">Новые словарные карточки</h2>
-      <a href="./beta.html">Британская бета</a>
-    </div>
-  </template>
-  <div class="toast" id="toast" role="status" hidden></div>
+        <p>Всего в курсе <strong id="total">3 841</strong> слово</p>
+      </div>
+      <dl class="stats" aria-label="Прогресс пакета">
+        <div><dt>Слов в пакете</dt><dd id="pack-size">500</dd></div>
+        <div><dt>К повторению сегодня</dt><dd id="due-today">0</dd></div>
+        <div><dt>Выучено</dt><dd id="learned">0</dd></div>
+      </dl>
+      <div class="start-panel">
+        <p>Новых сегодня доступно <strong id="session-size">20</strong> из <span id="daily-limit">20</span></p>
+        <div class="actions">
+          <button type="button" class="button secondary" id="open-settings">Настройки</button>
+          <button type="button" class="button primary" id="continue">Продолжить</button>
+          <button type="button" class="button secondary" id="start">Новая сессия</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings" aria-labelledby="settings-title" hidden>
+      <button type="button" class="text-button" id="close-settings">К началу</button>
+      <div class="card">
+        <h1 id="settings-title" tabindex="-1">Настройки</h1>
+        <div class="setting-row">
+          <label for="new-limit">Новых карточек в день</label>
+          <input id="new-limit" type="number" min="12" max="30" step="1" value="20" required aria-describedby="estimate">
+          <p id="estimate" aria-live="polite"></p>
+        </div>
+        <div class="setting-row">
+          <strong>Порядок сессии</strong>
+          <p>Сначала повторение, потом новые карточки.</p>
+        </div>
+        <div class="setting-row">
+          <label><input id="sound" type="checkbox" checked> Озвучивать слова и примеры</label>
+        </div>
+        <div class="setting-row">
+          <h2>Прогресс</h2>
+          <button type="button" class="button secondary" id="settings-export">Экспортировать JSON</button>
+          <label for="import-file">Импортировать прогресс из JSON</label>
+          <input id="import-file" type="file" accept=".json,application/json">
+          <button type="button" class="text-button" id="reset-progress">Сбросить прогресс</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="study" aria-label="Словарная тренировка" hidden>
+      <div class="study-top">
+        <button type="button" class="text-button" id="go-home">К началу</button>
+        <div class="session-progress">
+          <span id="progress-count"></span>
+          <progress id="progress" value="0" max="1" aria-label="Прогресс сессии"></progress>
+        </div>
+        <p class="review-count">Попыток <strong id="review-count">0</strong></p>
+      </div>
+      <article id="card" class="card" aria-labelledby="word" hidden>
+        <div class="card-top">
+          <div class="headword">
+            <h1 id="word" lang="en-GB" tabindex="-1"></h1>
+            <p class="ipa" id="ipa"></p>
+          </div>
+          <button type="button" class="audio-button" id="speak-word" hidden>Прослушать слово</button>
+        </div>
+        <p class="voice-status" id="voice-status" hidden></p>
+        <button type="button" class="button primary reveal" id="reveal">Показать ответ</button>
+        <section class="answer" id="answer" aria-labelledby="translation" hidden>
+          <h2 id="translation" tabindex="-1"></h2>
+          <p id="definition"></p>
+          <div class="example">
+            <div class="example-top">
+              <h3>Пример</h3>
+              <button type="button" class="audio-button" id="speak-example" hidden>Прослушать пример</button>
+            </div>
+            <p class="example-en" id="example" lang="en-GB"></p>
+            <p id="example-ru"></p>
+          </div>
+          <div class="analysis">
+            <h3>Разбор</h3>
+            <p id="analysis"></p>
+          </div>
+        </section>
+      </article>
+      <div class="grades" id="grades" role="group" aria-label="Оценка ответа" hidden>
+        <button type="button" class="grade again" data-grade="Again">Снова</button>
+        <button type="button" class="grade hard" data-grade="Hard">Трудно</button>
+        <button type="button" class="grade good" data-grade="Good">Хорошо</button>
+        <button type="button" class="grade easy" data-grade="Easy">Легко</button>
+      </div>
+      <div class="card message" id="message" hidden>
+        <h1 id="message-title" tabindex="-1"></h1>
+        <p id="message-text"></p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Прогресс хранится в этом браузере.</p>
+      <button type="button" class="text-button" id="export">Скачать прогресс</button>
+    </footer>
+    <p id="status" role="status" hidden></p>
+  </main>
 </body>
 </html>

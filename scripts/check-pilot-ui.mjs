@@ -9,7 +9,7 @@ const { JSDOM, VirtualConsole } = createRequire(import.meta.url)('jsdom');
 const errors = [];
 const console = new VirtualConsole();
 console.on('jsdomError', error => errors.push(error));
-const dom = new JSDOM(readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'),
+const dom = new JSDOM(readFileSync(new URL('../dist/classic.html', import.meta.url), 'utf8'),
   { url: 'https://example.test/#today', virtualConsole: console });
 const { window } = dom;
 const clips = [];
