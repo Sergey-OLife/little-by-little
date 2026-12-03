@@ -18,7 +18,7 @@ assert(rows.length, 'Expected at least one row');
 const tokensOf = value => straightApostrophes(value).match(/[A-Za-z]+(?:'[A-Za-z]+)*/g) ?? [];
 const token = /^[A-Za-z]+(?:['’][A-Za-z]+)*$/;
 const properAdjectives = new Map(
-  ['African', 'Australian', 'British', 'Chinese', 'European', 'German', 'Greek', 'Indian', 'Irish', 'Italian', 'Japanese', 'Roman', 'Russian', 'Scottish', 'Spanish', 'Victorian'].map(word => [word.toLowerCase(), word]),
+  ['African', 'Australian', 'British', 'Chinese', 'Dutch', 'European', 'German', 'Greek', 'Indian', 'Irish', 'Italian', 'Japanese', 'Roman', 'Russian', 'Scottish', 'Spanish', 'Victorian'].map(word => [word.toLowerCase(), word]),
 );
 const phonemes = /^(?=.*[aeiuæɑɒɔəɜɪʊʌ])[aeiuæɑɒɔəɜɪʊʌpbtdkɡfvθðsʃzʒhmnŋlrwjxːˈˌ.]+$/u;
 const ipaSources = new Set(['wiktionary+beep', 'wiktionary']);
