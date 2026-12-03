@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      full:
+        description: 'Полная матрица: обе системы, Node 20 и 24, Python 3.11 и 3.13'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -19,8 +24,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        node: [20, 24]
+        # Полная матрица тратит минуты Actions. По умолчанию одна система и свежий Node.
+        os: ${{ fromJSON(github.event.inputs.full == 'true' && '["ubuntu-latest","windows-latest"]' || '["ubuntu-latest"]') }}
+        node: ${{ fromJSON(github.event.inputs.full == 'true' && '[20,24]' || '[24]') }}
     steps:
       - name: Включить core.autocrlf на Windows
         if: runner.os == 'Windows'
@@ -41,8 +47,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        python: ['3.11', '3.13']
+        os: ${{ fromJSON(github.event.inputs.full == 'true' && '["ubuntu-latest","windows-latest"]' || '["ubuntu-latest"]') }}
+        python: ${{ fromJSON(github.event.inputs.full == 'true' && '["3.11","3.13"]' || '["3.13"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
