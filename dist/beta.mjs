@@ -20,6 +20,9 @@ let study = false;
 let current = null;
 let revealed = false;
 let timer;
+let playingClip;
+let speaking;
+let preload;
 
 function emptyProgress() {
   return {
@@ -96,7 +99,8 @@ function home() {
   study = false;
   current = null;
   revealed = false;
-  synthesis?.cancel();
+  stopAudio();
+  preloadAudio();
   el('home').hidden = false;
   el('settings').hidden = true;
   el('study').hidden = true;
@@ -194,13 +198,17 @@ function advance(now = new Date(), focus = false) {
       save(now);
     }
     showCard(id, focus || current !== id);
+    preloadAudio(reviewsReady.find(other => other !== id) ?? queue.find(other => other !== id && ready(other)));
     return;
   }
+  stopAudio();
   current = null;
   el('card').hidden = true;
   el('grades').hidden = true;
   el('message').hidden = false;
-  const next = Math.min(...queue.filter(id => data.cards[id]).map(dueTime));
+  const nextReview = queue.filter(id => data.cards[id]).sort((a, b) => dueTime(a) - dueTime(b))[0];
+  const next = nextReview ? dueTime(nextReview) : Infinity;
+  preloadAudio(nextReview);
   const nextDay = Math.min(...selectedWords().filter(({ id }) => data.cards[id]).map(({ id }) => dueTime(id)));
   if (Number.isFinite(next)) {
     const seconds = Math.max(1, Math.ceil((next - now) / 1000));
@@ -220,7 +228,10 @@ function advance(now = new Date(), focus = false) {
 }
 
 function showCard(id, focus) {
-  if (current !== id) revealed = false;
+  if (current !== id) {
+    stopAudio();
+    revealed = false;
+  }
   current = id;
   const card = cards.get(id);
   for (const [field, target] of [
@@ -253,7 +264,6 @@ function grade(name, now = new Date()) {
   current = null;
   revealed = false;
   save(now);
-  synthesis?.cancel();
   advance(now, true);
 }
 
@@ -264,24 +274,83 @@ function voice() {
     voices.find(value => /^en(?:-|$)/.test(language(value)));
 }
 
+function clipPath(id, field) {
+  return `./assets/audio-beta/${field}/${id.slice('beta-'.length)}.mp3`;
+}
+
+function preloadAudio(id) {
+  if (preload?.id === id && data.settings.sound) return;
+  preload?.controller.abort();
+  preload = undefined;
+  if (!id || !data.settings.sound || !window.fetch) return;
+  const controller = new window.AbortController();
+  preload = { id, controller };
+  for (const field of ['word', 'example']) {
+    window.fetch(clipPath(id, field), { signal: controller.signal }).then(response => response.arrayBuffer())
+      .catch(() => { /* The play button can retry the request. */ });
+  }
+}
+
+function audioStatus(message = '') {
+  el('voice-status').hidden = !message;
+  el('voice-status').textContent = message;
+}
+
+function stopAudio() {
+  const clip = playingClip;
+  playingClip = undefined;
+  speaking = undefined;
+  clip?.pause();
+  synthesis?.cancel();
+  audioStatus();
+}
+
 function updateAudio() {
+  const enabled = data.settings.sound;
+  for (const id of ['speak-word', 'speak-example']) el(id).hidden = !enabled;
+  if (!enabled) {
+    stopAudio();
+    preloadAudio();
+  }
+}
+
+function speakFallback(text) {
+  const unavailable = 'Аудиофайл недоступен. Синтез речи тоже недоступен.';
+  const Utterance = window.SpeechSynthesisUtterance;
+  if (!synthesis || typeof Utterance !== 'function') {
+    audioStatus(unavailable);
+    return;
+  }
   const selected = voice();
-  const available = data.settings.sound && !!selected && typeof window.SpeechSynthesisUtterance === 'function';
-  for (const id of ['speak-word', 'speak-example']) el(id).hidden = !available;
-  const fallback = available && selected.lang.toLowerCase().replaceAll('_', '-') !== 'en-gb';
-  el('voice-status').hidden = !fallback;
-  el('voice-status').textContent = fallback ? 'Британский голос недоступен. Используется другой английский голос.' : '';
+  const utterance = new Utterance(text);
+  if (selected) utterance.voice = selected;
+  utterance.lang = selected?.lang ?? 'en-GB';
+  utterance.rate = 0.9;
+  speaking = utterance;
+  const british = utterance.lang.toLowerCase().replaceAll('_', '-') === 'en-gb';
+  audioStatus(british
+    ? 'Аудиофайл недоступен. Используется синтез речи.'
+    : 'Аудиофайл недоступен. Используется синтез речи с другим английским голосом.');
+  utterance.addEventListener('error', () => {
+    if (speaking === utterance) audioStatus(unavailable);
+  }, { once: true });
+  synthesis.speak(utterance);
 }
 
 function speak(field) {
-  const selected = voice();
-  if (!data.settings.sound || !current || !selected || typeof window.SpeechSynthesisUtterance !== 'function') return;
-  const utterance = new SpeechSynthesisUtterance(cards.get(current)[field]);
-  utterance.voice = selected;
-  utterance.lang = selected.lang;
-  utterance.rate = 0.9;
-  synthesis.cancel();
-  synthesis.speak(utterance);
+  if (!data.settings.sound || !current) return;
+  stopAudio();
+  const card = cards.get(current);
+  const clip = new window.Audio(clipPath(card.id, field));
+  playingClip = clip;
+  const fallback = () => {
+    if (playingClip !== clip) return;
+    playingClip = undefined;
+    clip.pause();
+    speakFallback(card[field]);
+  };
+  clip.addEventListener('error', fallback, { once: true });
+  clip.play().catch(fallback);
 }
 
 function exportProgress() {
@@ -332,7 +401,6 @@ el('new-limit').addEventListener('input', event => {
 el('new-limit').addEventListener('change', settings);
 el('sound').addEventListener('change', event => {
   data.settings.sound = event.target.checked;
-  if (!data.settings.sound) synthesis?.cancel();
   save();
   updateAudio();
 });
@@ -375,7 +443,6 @@ el('speak-word').addEventListener('click', () => speak('word'));
 el('speak-example').addEventListener('click', () => speak('example'));
 el('export').addEventListener('click', exportProgress);
 el('settings-export').addEventListener('click', exportProgress);
-synthesis?.addEventListener('voiceschanged', updateAudio);
 window.addEventListener('storage', event => {
   if (event.key !== key) return;
   data = load();
