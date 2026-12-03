@@ -35,8 +35,35 @@
       <div class="start-panel">
         <p>До <strong id="session-size">12</strong> карточек за сессию</p>
         <div class="actions">
+          <button type="button" class="button secondary" id="open-settings">Настройки</button>
           <button type="button" class="button primary" id="continue">Продолжить</button>
           <button type="button" class="button secondary" id="start">Новая сессия</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings" aria-labelledby="settings-title" hidden>
+      <button type="button" class="text-button" id="close-settings">К началу</button>
+      <div class="card">
+        <h1 id="settings-title" tabindex="-1">Настройки</h1>
+        <div class="setting-row">
+          <label for="new-limit">Новых карточек в день</label>
+          <input id="new-limit" type="number" min="12" max="30" step="1" value="20" required aria-describedby="estimate">
+          <p id="estimate" aria-live="polite"></p>
+        </div>
+        <div class="setting-row">
+          <strong>Порядок сессии</strong>
+          <p>Сначала повторение, потом новые карточки.</p>
+        </div>
+        <div class="setting-row">
+          <label><input id="sound" type="checkbox" checked> Озвучивать слова и примеры</label>
+        </div>
+        <div class="setting-row">
+          <h2>Прогресс</h2>
+          <button type="button" class="button secondary" id="settings-export">Экспортировать JSON</button>
+          <label for="import-file">Импортировать прогресс из JSON</label>
+          <input id="import-file" type="file" accept=".json,application/json">
+          <button type="button" class="text-button" id="reset-progress">Сбросить прогресс</button>
         </div>
       </div>
     </section>

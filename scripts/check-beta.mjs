@@ -88,6 +88,13 @@ try {
   await import('../dist/beta.mjs');
   assert.equal(el('home').hidden, false);
   assert.equal(el('due-today').textContent, '0');
+  click('open-settings');
+  assert.equal(el('new-limit').value, '20');
+  assert.match(el('estimate').textContent, /193/u);
+  el('new-limit').value = '12';
+  el('new-limit').dispatchEvent(new dom.window.Event('input'));
+  assert.equal(saved().settings.newLimit, 12);
+  click('close-settings');
   click('continue');
   assert.equal(el('word').textContent, betaWords[0].word);
   assert.equal(el('answer').hidden, true);
