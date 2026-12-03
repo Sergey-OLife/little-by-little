@@ -1728,15 +1728,15 @@
       0.5,
       0.5
     ],
-    "direction": "Disappointed cafe customer holds a cup of tea with no steam, while a companion gestures toward a brightly steaming kettle behind the table.",
+    "direction": "A disappointed man in a rust jumper raises a cup of tea with no steam; his other hand rests flat on the table. His companion in a blue jumper rests both hands separately on the table and watches him. A steaming kettle stands behind them, far from the cup. The two arms of each man visibly connect to his own shoulders.",
     "preserveComposition": false,
-    "sha256": "a74e2488f4c11a3f91a5f48731cbee9c80c9bcd6715c7045ad8b08838978d7ce",
-    "sheetSha256": "03c1cf541b5b0a0e53c7e2435fe49665935b390e8afeeba9e62e053fb71f96f4",
+    "sha256": "2f4f43741f843640933e35914e61fe9ea3dacdd197a48da06e0e0e38c442f834",
+    "sheetSha256": "bc1af4e6fd159eb1f7509b6aa50b60a22c1aa7eb797b510f7a4332cb7d2c3117",
     "sourceBounds": [
-      2,
-      2,
-      625,
-      416
+      0,
+      0,
+      1579,
+      996
     ],
     "text": "This tea is not hot."
   },
