@@ -32,7 +32,43 @@ for (const [id, review] of Object.entries(approved)) {
   assert.equal(review.text, expected.get(id), `Stale cinematic scene: ${id}`);
   assert(review.direction.length > 15 && /^[a-f\d]{64}$/.test(review.sheetSha256), id);
 }
-assert.equal(readdirSync(art).length, expected.size);
+const newFrames = readdirSync(art).filter(name => /^n-\d+\.webp$/u.test(name));
+const classicFrames = readdirSync(art).filter(name => !/^n-\d+\.webp$/u.test(name));
+assert.equal(classicFrames.length, expected.size, 'Classic frame count changed');
+
+function webpSize(bytes) {
+  const format = bytes.toString('ascii', 12, 16);
+  if (format === 'VP8 ') {
+    return [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff];
+  }
+  if (format === 'VP8L') {
+    const bits = bytes.readUInt32LE(21);
+    return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+  }
+  if (format === 'VP8X') {
+    return [bytes.readUIntLE(24, 3) + 1, bytes.readUIntLE(27, 3) + 1];
+  }
+  return [0, 0];
+}
+
+const newRanks = new Set();
+for (const name of newFrames) {
+  const rank = Number(name.slice(2, -5));
+  assert(rank >= 1 && rank <= 6200, 'Frame rank out of range: ' + name);
+  assert(!newRanks.has(rank), 'Duplicate new frame: ' + name);
+  newRanks.add(rank);
+  const bytes = readFileSync(new URL(name, art));
+  assert(bytes.length > 1800 && bytes.length <= 82 * 1024, 'New frame size out of budget: ' + name);
+  assert(bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP', 'Broken frame: ' + name);
+  const [width, height] = webpSize(bytes);
+  assert(width === 608 && height === 384, 'Wrong frame size: ' + name + ' ' + width + '×' + height);
+}
+const newCourse = (await import('../dist/data/course-words.mjs')).courseWords.filter(card => card.origin === 'new');
+const linked = newCourse.filter(card => card.image);
+assert.equal(linked.length, newFrames.length, 'Link count differs from frame count');
+for (const card of linked) assert.equal(card.image, `assets/animation/n-${card.rank}.webp`);
+console.log(`New frames: ${newFrames.length} of ${newCourse.length} new cards.`);
+
 const hashes = new Set();
 const locations = new Set();
 const props = new Set();

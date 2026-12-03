@@ -78,9 +78,10 @@ const newCards = betaWords.map((card, index) => {
 function addNew(rank, { word, ipa, source, translation, definition, example, exampleRu, analysis, betaRank }) {
   const audioWord = media(`assets/audio-beta/word/${betaRank}.mp3`);
   const audioExample = media(`assets/audio-beta/example/${betaRank}.mp3`);
+  const image = media(`assets/animation/n-${rank}.webp`);
   addCard(rank, {
     word, ipa, source, translation, definition, example, exampleRu, analysis,
-    image: '', audioWord, audioExample, origin: 'new',
+    image, audioWord, audioExample, origin: 'new',
   });
 }
 

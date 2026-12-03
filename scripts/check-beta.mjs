@@ -55,10 +55,12 @@ courseWords.forEach((card, index) => {
     assert.match(card.audioExample, /^assets\/audio-gb\/example\/\d+\.mp3$/u);
     for (const link of fields) assert(statSync(path(link)).size > 1000, link);
   } else {
-    assert.equal(card.image, '');
+    assert(card.image === '' || /^assets\/animation\/n-\d+\.webp$/u.test(card.image),
+      `${card.id} image`);
+    if (card.image) assert.equal(card.image, `assets/animation/n-${card.rank}.webp`);
     assert.match(card.audioWord, /^assets\/audio-beta\/word\/\d+\.mp3$/u);
     assert.match(card.audioExample, /^assets\/audio-beta\/example\/\d+\.mp3$/u);
-    for (const link of fields.slice(1)) assert(statSync(path(link)).size > 1000, link);
+    for (const link of fields.filter(Boolean).slice(card.image ? 0 : 1)) assert(statSync(path(link)).size > 1000, link);
   }
 });
 assert.equal(courseWords[0].word, 'the');
