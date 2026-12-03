@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import { betaWords } from '../dist/data/beta-words.mjs';
+import { words as classicWords } from '../dist/course.mjs';
 
 const path = name => new URL('../dist/' + name, import.meta.url);
 const read = name => readFileSync(path(name), 'utf8');
@@ -14,7 +15,9 @@ const tokens = value => normal(value).match(/[a-z]+(?:'[a-z]+)*/g) ?? [];
 const textFields = ['word', 'ipa', 'source', 'translation', 'definition', 'example', 'exampleRu', 'analysis'];
 
 execFileSync(process.execPath, [fileURLToPath(new URL('./build-beta-words.mjs', import.meta.url)), '--check']);
-assert(betaWords.length >= 1000, 'Expected at least five complete beta batches');
+assert.equal(betaWords.length, 3841, 'Expected all 19 batches of the British course');
+const classicForms = new Set(classicWords.map(card => normal(card.en)));
+for (const { word } of betaWords) assert(!classicForms.has(normal(word)), 'Form already in classic course: ' + word);
 assert.equal(new Set(betaWords.map(card => normal(card.word))).size, betaWords.length);
 betaWords.forEach((card, index) => {
   assert.equal(card.id, `beta-${index + 1}`);
@@ -70,13 +73,28 @@ Object.assign(globalThis, {
     static now() { return now; }
   },
 });
-localStorage.setItem(legacy, 'independent course progress');
+const storage = dom.window.Storage.prototype;
+for (const method of ['getItem', 'setItem', 'removeItem']) {
+  const original = storage[method];
+  storage[method] = function (item, ...args) {
+    assert.notEqual(item, legacy, 'The British course must not access classic progress');
+    return original.call(this, item, ...args);
+  };
+}
+storage.clear = () => assert.fail('The British course must not clear origin storage');
 const saved = () => JSON.parse(localStorage.getItem(key));
 
 try {
   await import('../dist/beta.mjs');
   assert.equal(el('home').hidden, false);
   assert.equal(el('due-today').textContent, '0');
+  click('open-settings');
+  assert.equal(el('new-limit').value, '20');
+  assert.match(el('estimate').textContent, /193/u);
+  el('new-limit').value = '12';
+  el('new-limit').dispatchEvent(new dom.window.Event('input'));
+  assert.equal(saved().settings.newLimit, 12);
+  click('close-settings');
   click('continue');
   assert.equal(el('word').textContent, betaWords[0].word);
   assert.equal(el('answer').hidden, true);
@@ -125,7 +143,6 @@ try {
   clickGrade('Good');
   assert.equal(el('message-title').textContent, 'Сессия завершена');
   assert.equal(Number(el('review-count').textContent), 14);
-  assert.equal(localStorage.getItem(legacy), 'independent course progress');
 } finally {
   globalThis.Date = DateOriginal;
   dom.window.close();

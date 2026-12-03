@@ -1,10 +1,10 @@
 import { betaWords } from './data/beta-words.mjs';
 import { Rating, State } from './assets/fsrs.mjs';
-import { DEFAULT_SETTINGS, MINUTE, reviewChoices } from './schedule.mjs';
+import { MINUTE, reviewChoices } from './schedule.mjs';
 
 const key = 'little-by-little:beta:v1';
 const cards = new Map(betaWords.map(card => [card.id, card]));
-const limit = DEFAULT_SETTINGS.dailyLimit;
+const defaultSettings = { newLimit: 20, sound: true };
 const el = id => document.getElementById(id);
 const numbers = new Intl.NumberFormat('ru-RU');
 const synthesis = window.speechSynthesis;
@@ -15,23 +15,46 @@ let current = null;
 let revealed = false;
 let timer;
 
-function load() {
-  const clean = { version: 1, updatedAt: null, cards: {}, session: null };
-  try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (saved?.version !== 1 || !saved.cards || typeof saved.cards !== 'object') return clean;
-    clean.updatedAt = saved.updatedAt ?? null;
-    clean.cards = Object.fromEntries(Object.entries(saved.cards)
-      .filter(([id, card]) => cards.has(id) && Number.isFinite(Date.parse(card?.due))));
-    const session = saved.session;
-    if (Array.isArray(session?.queue) && Number.isInteger(session.size) &&
-        session.size >= session.queue.length && Number.isInteger(session.reviews)) {
-      clean.session = { ...session, queue: [...new Set(session.queue.filter(id => cards.has(id)))] };
+function emptyProgress() {
+  return { version: 1, updatedAt: null, cards: {}, session: null, settings: { ...defaultSettings } };
+}
+
+function validLimit(value) {
+  return Number.isInteger(value) && value >= 12 && value <= 30;
+}
+
+function parseProgress(saved, strict = true) {
+  if (saved?.version !== 1 || !saved.cards || typeof saved.cards !== 'object' || Array.isArray(saved.cards)) {
+    throw new Error('Invalid progress document');
+  }
+  const clean = emptyProgress();
+  clean.updatedAt = saved.updatedAt ?? null;
+  for (const [id, card] of Object.entries(saved.cards)) {
+    if (!cards.has(id) || !Number.isFinite(Date.parse(card?.due))) {
+      if (strict) throw new Error('Invalid saved card');
+      continue;
     }
+    clean.cards[id] = card;
+  }
+  const session = saved.session;
+  if (Array.isArray(session?.queue) && Number.isInteger(session.size) &&
+      session.size >= session.queue.length && Number.isInteger(session.reviews) && session.reviews >= 0) {
+    clean.session = { ...session, queue: [...new Set(session.queue.filter(id => cards.has(id)))] };
+  }
+  const settings = saved.settings;
+  if (validLimit(settings?.newLimit)) clean.settings.newLimit = settings.newLimit;
+  if (typeof settings?.sound === 'boolean') clean.settings.sound = settings.sound;
+  return clean;
+}
+
+function load() {
+  try {
+    const stored = localStorage.getItem(key);
+    if (stored) return parseProgress(JSON.parse(stored), false);
   } catch {
     showStatus('Не удалось прочитать сохранённый прогресс.');
   }
-  return clean;
+  return emptyProgress();
 }
 
 function showStatus(message) {
@@ -56,14 +79,29 @@ function home() {
   revealed = false;
   synthesis?.cancel();
   el('home').hidden = false;
+  el('settings').hidden = true;
   el('study').hidden = true;
   const now = new Date();
   const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   const reviewed = Object.values(data.cards);
   el('total').textContent = numbers.format(cards.size);
-  el('session-size').textContent = limit;
+  el('session-size').textContent = data.settings.newLimit;
   el('due-today').textContent = numbers.format(reviewed.filter(card => Date.parse(card.due) < +tomorrow).length);
   el('learned').textContent = numbers.format(reviewed.filter(card => card.state === State.Review).length);
+}
+
+function settings() {
+  el('home').hidden = true;
+  el('study').hidden = true;
+  el('settings').hidden = false;
+  el('new-limit').value = data.settings.newLimit;
+  el('sound').checked = data.settings.sound;
+  updateEstimate();
+}
+
+function updateEstimate() {
+  const days = Math.ceil((cards.size - Object.keys(data.cards).length) / data.settings.newLimit);
+  el('estimate').textContent = `Дней до знакомства со всеми словами: примерно ${numbers.format(days)}.`;
 }
 
 function dueTime(id) {
@@ -76,7 +114,7 @@ function start(resume) {
     const due = Object.keys(data.cards).filter(id => dueTime(id) <= +now)
       .sort((a, b) => dueTime(a) - dueTime(b));
     const unseen = betaWords.filter(({ id }) => !data.cards[id]).map(card => card.id);
-    const queue = [...due, ...unseen].slice(0, limit);
+    const queue = [...due, ...unseen].slice(0, data.settings.newLimit);
     data.session = { queue, size: queue.length, reviews: 0 };
     save(now);
   }
@@ -168,7 +206,7 @@ function voice() {
 
 function updateAudio() {
   const selected = voice();
-  const available = !!selected && typeof window.SpeechSynthesisUtterance === 'function';
+  const available = data.settings.sound && !!selected && typeof window.SpeechSynthesisUtterance === 'function';
   for (const id of ['speak-word', 'speak-example']) el(id).hidden = !available;
   const fallback = available && selected.lang.toLowerCase().replaceAll('_', '-') !== 'en-gb';
   el('voice-status').hidden = !fallback;
@@ -177,7 +215,7 @@ function updateAudio() {
 
 function speak(field) {
   const selected = voice();
-  if (!current || !selected || typeof window.SpeechSynthesisUtterance !== 'function') return;
+  if (!data.settings.sound || !current || !selected || typeof window.SpeechSynthesisUtterance !== 'function') return;
   const utterance = new SpeechSynthesisUtterance(cards.get(current)[field]);
   utterance.voice = selected;
   utterance.lang = selected.lang;
@@ -198,6 +236,55 @@ function exportProgress() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+async function importProgress(event) {
+  const field = event.currentTarget;
+  const file = field.files?.[0];
+  if (!file) return;
+  try {
+    data = parseProgress(JSON.parse(await file.text()));
+  } catch {
+    showStatus('Не удалось импортировать прогресс. Выберите JSON, скачанный из этого курса.');
+    return;
+  } finally {
+    field.value = '';
+  }
+  save();
+  settings();
+  updateAudio();
+  if (el('status').hidden) showStatus('Прогресс восстановлен.');
+}
+
+el('open-settings').addEventListener('click', () => {
+  settings();
+  el('settings-title').focus();
+});
+el('close-settings').addEventListener('click', () => {
+  home();
+  el('open-settings').focus();
+});
+el('new-limit').addEventListener('input', event => {
+  const newLimit = event.target.valueAsNumber;
+  if (!validLimit(newLimit)) return;
+  data.settings.newLimit = newLimit;
+  save();
+  updateEstimate();
+});
+el('new-limit').addEventListener('change', settings);
+el('sound').addEventListener('change', event => {
+  data.settings.sound = event.target.checked;
+  if (!data.settings.sound) synthesis?.cancel();
+  save();
+  updateAudio();
+});
+el('import-file').addEventListener('change', importProgress);
+el('reset-progress').addEventListener('click', () => {
+  if (!window.confirm('Сбросить прогресс британского курса?')) return;
+  const selected = data.settings;
+  data = { ...emptyProgress(), settings: selected };
+  save();
+  settings();
+  if (el('status').hidden) showStatus('Прогресс британского курса сброшен.');
+});
 el('continue').addEventListener('click', () => start(true));
 el('start').addEventListener('click', () => start(false));
 el('go-home').addEventListener('click', () => {
@@ -215,6 +302,7 @@ for (const button of el('grades').querySelectorAll('[data-grade]')) {
 el('speak-word').addEventListener('click', () => speak('word'));
 el('speak-example').addEventListener('click', () => speak('example'));
 el('export').addEventListener('click', exportProgress);
+el('settings-export').addEventListener('click', exportProgress);
 synthesis?.addEventListener('voiceschanged', updateAudio);
 window.addEventListener('storage', event => {
   if (event.key !== key) return;
@@ -223,7 +311,9 @@ window.addEventListener('storage', event => {
     current = null;
     revealed = false;
     advance();
-  } else home();
+  } else if (!el('settings').hidden) settings();
+  else home();
+  updateAudio();
 });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && study) advance();
