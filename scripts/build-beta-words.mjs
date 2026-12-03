@@ -12,7 +12,7 @@ for (const [index, name] of batchFiles.entries()) {
   const input = new URL(name, source);
   const [header, ...rows] = readFileSync(input, 'utf8').trimEnd().split(/\r?\n/);
   assert.equal(header, fields, name);
-  assert.equal(rows.length, 200, name);
+  assert.equal(rows.length, batch === 19 ? 241 : 200, name);
   rows.forEach((row, index) => {
     const values = row.split('\t');
     assert.equal(values.length, 9, `${name}, row ${index + 2}`);

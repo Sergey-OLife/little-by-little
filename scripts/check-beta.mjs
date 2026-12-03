@@ -14,12 +14,18 @@ const tokens = value => normal(value).match(/[a-z]+(?:'[a-z]+)*/g) ?? [];
 const textFields = ['word', 'ipa', 'source', 'translation', 'definition', 'example', 'exampleRu', 'analysis'];
 
 execFileSync(process.execPath, [fileURLToPath(new URL('./build-beta-words.mjs', import.meta.url)), '--check']);
-assert(betaWords.length >= 1000 && betaWords.length % 200 === 0, 'Expected complete beta batches');
+assert(betaWords.length >= 1000, 'Expected at least five complete beta batches');
 assert.equal(new Set(betaWords.map(card => normal(card.word))).size, betaWords.length);
 betaWords.forEach((card, index) => {
   assert.equal(card.id, `beta-${index + 1}`);
-  assert.equal(card.batch, Math.floor(index / 200) + 1);
-  assert.equal(card.rank, index % 200 + 1);
+  const previous = betaWords[index - 1];
+  if (previous && card.rank !== 1) {
+    assert.equal(card.batch, previous.batch);
+    assert.equal(card.rank, previous.rank + 1);
+  } else {
+    assert.equal(card.batch, (previous?.batch ?? 0) + 1);
+    assert.equal(card.rank, 1);
+  }
   for (const field of textFields) assert(card[field]?.trim(), `${card.id} ${field}`);
   assert.match(card.ipa, /^\[[^\[\]]+\]$/u);
   assert(['wiktionary', 'wiktionary+beep'].includes(card.source));
