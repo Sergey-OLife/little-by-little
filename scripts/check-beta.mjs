@@ -55,7 +55,10 @@ courseWords.forEach((card, index) => {
     assert.match(card.audioExample, /^assets\/audio-gb\/example\/\d+\.mp3$/u);
     for (const link of fields) assert(statSync(path(link)).size > 1000, link);
   } else {
-    assert.equal(card.image, '');
+    if (card.image) {
+      assert.equal(card.image, `assets/animation/n-${card.rank}.webp`);
+      assert(statSync(path(card.image)).isFile(), card.image);
+    }
     assert.match(card.audioWord, /^assets\/audio-beta\/word\/\d+\.mp3$/u);
     assert.match(card.audioExample, /^assets\/audio-beta\/example\/\d+\.mp3$/u);
     for (const link of fields.slice(1)) assert(statSync(path(link)).size > 1000, link);
@@ -389,8 +392,8 @@ try {
   british.audioExample = '';
   click('continue');
   assert.equal(el('word').textContent, british.word);
-  assert.equal(el('scene-image').hidden, true);
-  assert.equal(el('scene-image').hasAttribute('src'), false);
+  assert.equal(el('scene-image').hidden, !british.image);
+  assert.equal(el('scene-image').getAttribute('src'), british.image ? './' + british.image : null);
   assert.equal(el('voice-status').hidden, true);
   const before = played.length;
   click('speak-word');

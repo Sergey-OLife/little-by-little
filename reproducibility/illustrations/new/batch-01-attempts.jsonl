@@ -1,0 +1,29 @@
+{"sheet": 1, "attempt": 1, "result": "accepted", "ranks": [578, 580, 597, 621], "sha256": "eeb4d2eb69321d579b69647a95a87e77bdc31e287cadc8f7d9d6df417e281412", "file": "sheet-007.png"}
+{"sheet": 2, "attempt": 1, "result": "accepted", "ranks": [622, 629, 658, 666], "sha256": "b3b2bbfeb59d23020eaf58bb3c7522806ca199c58ade8bfcbb651a8677448600", "file": "sheet-008.png"}
+{"sheet": 3, "attempt": 1, "result": "accepted", "ranks": [690, 941, 943, 947], "sha256": "329743e4c9b48a985030202a7ddc716cae36bb42a1a1cef9919cf3ac6a77f9b3", "file": "sheet-009.png"}
+{"sheet": 4, "attempt": 1, "result": "accepted", "ranks": [952, 956, 959, 962], "sha256": "36eb425a140bb64ab1b63c2c625f1aac1d0856a5873c4fe4b3070cb99ad7def5", "file": "sheet-010.png"}
+{"sheet": 5, "attempt": 1, "result": "accepted", "ranks": [967, 976, 981, 989], "sha256": "62be87b4f2580286bf305783453749375161679d8ffaf6bc4ea4ff5fa8a0d3e2", "file": "sheet-011.png"}
+{"sheet": 6, "attempt": 1, "result": "accepted", "ranks": [994, 1004, 1021, 1030], "sha256": "56078be6757616a16b9edeabdb2c79f7fdb23609765fd375db3dd5073bb1de41", "file": "sheet-012.png"}
+{"sheet": 7, "attempt": 1, "result": "accepted", "ranks": [1033, 1038, 1049, 1094], "sha256": "a271742a495370e5ef38ee68d2b7c2b9618af03fca5d160d4f54daa0b3796279", "file": "sheet-013.png"}
+{"sheet": 8, "attempt": 1, "result": "accepted", "ranks": [1098, 1099, 1103, 1110], "sha256": "3d2d7a89d16f6e101a0d5446d85bf4e5b6c9d1d212b2d727b1848213c0c9076a", "file": "sheet-014.png"}
+{"sheet": 9, "attempt": 1, "result": "accepted", "ranks": [1114, 1119, 1120, 1123], "sha256": "26eac42757d48bc8f543344a79ff6ff333aec89211b8d437b114d8167f71b2b0", "file": "sheet-015.png"}
+{"sheet": 10, "attempt": 1, "result": "accepted", "ranks": [1126, 1127, 1128, 1134], "sha256": "32536600a3ced757266eda08a80186b1f93c496a5733f5de9d62398241137b8a", "file": "sheet-016.png"}
+{"sheet": 11, "attempt": 1, "result": "accepted", "ranks": [1140, 1141, 1142, 1148], "sha256": "cb43f6b55bf36d7c7b90a050152698bba06ba256e3d7e124e0301eda1bfa344a", "file": "sheet-017.png"}
+{"sheet": 12, "attempt": 1, "result": "accepted", "ranks": [1150, 1160, 1163, 1165], "sha256": "cd834e6efd6beee0dbe0e196c341c82e942d824946e6d224fe0b69e6148212d7", "file": "sheet-018.png"}
+{"sheet": 13, "attempt": 1, "result": "accepted", "ranks": [1167, 1168, 1178, 1179], "sha256": "41a47420a3db796b9cfc9df99db9f118ac713282694bf75a0287cc5497d7aed4", "file": "sheet-019.png"}
+{"sheet": 14, "attempt": 1, "result": "rejected", "ranks": [1181, 1182, 1188, 1189], "sha256": "6c99b4eb20479f79eb49c2f8edd41a075c372fd5236fbc00bde677003a50d5ed", "reason": "R1C2, cars (1182). У ближайшего автомобиля видна круглая эмблема на крышке багажника."}
+{"sheet": 15, "attempt": 1, "result": "accepted", "ranks": [1195, 1196, 1200, 1208], "sha256": "4658c0fb22ee14e46cb14ffe8c2c2194a8ae089976262279a33ecfedae2572a7", "file": "sheet-020.png"}
+{"sheet": 16, "attempt": 1, "result": "accepted", "ranks": [1211, 1215, 1217, 1226], "sha256": "95494eaf1b130d6ca68e279da6ea4e3b2481536ab058b82394caebfa1b2eb19e", "file": "sheet-021.png"}
+{"sheet": 17, "attempt": 1, "result": "rejected", "ranks": [1227, 1236, 1237, 1251], "sha256": "61897826d7252ee6ce6630402fc8fac88a65a3eef0f312815552ad5d0a592bdd", "reason": "R2C2, officers (1251). У дальнего регулировщика три руки: две вытянуты в стороны, третья опущена."}
+{"sheet": 18, "attempt": 1, "result": "accepted", "ranks": [1252, 1258, 1260, 1267], "sha256": "933fa131ebcf4b162f81b9432136970708bc231b4111f3ee75c15d619d8bcf6c", "file": "sheet-022.png"}
+{"sheet": 19, "attempt": 1, "result": "accepted", "ranks": [1272, 1275, 1277, 1282], "sha256": "295d55657b5161d1a1a194a070406d3f7d51ee666c93c3f22e6eff54787e091c", "file": "sheet-023.png"}
+{"sheet": 20, "attempt": 1, "result": "accepted", "ranks": [1283, 1284, 1289, 1291], "sha256": "247df0b808a75bd3c4d5b1b62de5c60aca854c7e82b8ce383f34c3699a255ad1", "file": "sheet-024.png"}
+{"sheet": 21, "attempt": 1, "result": "rejected", "ranks": [1300, 1304, 1306, 1312], "sha256": "a407f54660dfdd2f51d17faf3412ed0c1649948cb5d344031fb5944608153d77", "reason": "R1C2, buying (1304). На воротнике зелёного пальто видна пришитая бирка с надписью."}
+{"sheet": 22, "attempt": 1, "result": "accepted", "ranks": [1317, 1320, 1323, 1326], "sha256": "32f967a10fe82119243218ac452d481050afeac70c16cab12aad434261b02a9a", "file": "sheet-025.png"}
+{"sheet": 23, "attempt": 1, "result": "accepted", "ranks": [1331, 1333, 1334, 1335], "sha256": "db03758ddd48de80867a407ba8bbf1bbfaf99a9d6dc7f50f7f64b843da26a398", "file": "sheet-026.png"}
+{"sheet": 24, "attempt": 1, "result": "rejected", "ranks": [1340, 1343, 1349, 1350], "sha256": "3de52656ad3e9d12e1767f804e4c2c9801cf739912e1234f0b3173a07d691e67", "reason": "R1C1, passed (1340). Видна успешная сдача, но в кадре нет признака второй попытки."}
+{"sheet": 25, "attempt": 1, "result": "rejected", "ranks": [1356, 1359, 1367, 1370], "sha256": "c37e4622f154a0758ba8ee682c2ec351fd545403fbb86219bfad94825c4bde5f", "reason": "R1C2, lines (1359). Две линии нарисованы на чистом листе: отсутствует итоговый ответ, который нужно подчеркнуть."}
+{"sheet": 26, "attempt": 1, "result": "accepted", "ranks": [1371, 1372, 1374, 1381], "sha256": "ec2201b6572c83a6a451b8b9c7a3f4690c09b76f95ce1af285c6c850552ef05e", "file": "sheet-027.png"}
+{"sheet": 27, "attempt": 1, "result": "accepted", "ranks": [1388, 1389, 1393, 1394], "sha256": "4d402c7d6805c5e33f0504a21943498f37b2140eecd122cbe311681e13dc22f4", "file": "sheet-028.png"}
+{"sheet": 28, "attempt": 1, "result": "rejected", "ranks": [1398, 1400, 1402, 1403], "sha256": "6387e78a0938199f2503039dac1ff57a7baf434f30ac6d963ae65574763b8566", "reason": "R1C2, details (1400). Между людьми появился выносной пузырь с сообщением. Постановка требует передать действие в самой сцене, без пузырей."}
+{"sheet": 30, "attempt": 1, "result": "accepted", "ranks": [1419, 1420, 1425, 1426], "sha256": "3668a95a81c4f2d263833cb0313e636e77c245e235d9ce7bec6717df169738f8", "file": "sheet-029.png"}

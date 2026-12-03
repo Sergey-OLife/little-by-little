@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { words as classicWords } from '../dist/course.mjs';
 import { betaWords } from '../dist/data/beta-words.mjs';
+import { readNewIllustrations } from './animation/new-illustrations.mjs';
 
 const total = 6200;
 const dist = new URL('../dist/', import.meta.url);
@@ -15,6 +16,13 @@ const scenes = new Map(readFileSync(new URL('../reproducibility/illustrations/sc
     return [id, text];
   }));
 const cards = new Map();
+const newIllustrations = new Map();
+for (const sheet of readNewIllustrations()) {
+  for (const card of sheet.cards.filter(Boolean)) {
+    assert(!newIllustrations.has(card.rank), 'Duplicate illustration rank: ' + card.rank);
+    newIllustrations.set(card.rank, card);
+  }
+}
 const missing = [];
 
 function readTsv(name, columns) {
@@ -78,9 +86,15 @@ const newCards = betaWords.map((card, index) => {
 function addNew(rank, { word, ipa, source, translation, definition, example, exampleRu, analysis, betaRank }) {
   const audioWord = media(`assets/audio-beta/word/${betaRank}.mp3`);
   const audioExample = media(`assets/audio-beta/example/${betaRank}.mp3`);
+  const illustration = newIllustrations.get(rank);
+  if (illustration) {
+    assert.equal(illustration.word, word, 'Illustration word mismatch: ' + rank);
+    assert.equal(illustration.text, example, 'Illustration example mismatch: ' + rank);
+    newIllustrations.delete(rank);
+  }
   addCard(rank, {
     word, ipa, source, translation, definition, example, exampleRu, analysis,
-    image: '', audioWord, audioExample, origin: 'new',
+    image: illustration ? `assets/animation/n-${rank}.webp` : '', audioWord, audioExample, origin: 'new',
   });
 }
 
@@ -95,6 +109,7 @@ const gaps = ranks.filter(rank => !cards.has(rank));
 assert.equal(gaps.length, deferred.length);
 gaps.forEach((rank, index) => addNew(rank, deferred[index]));
 
+assert.equal(newIllustrations.size, 0, 'Illustration without a new course card');
 const words = ranks.map(rank => cards.get(rank));
 assert.equal(cards.size, total);
 assert.equal(new Set(words.map(card => normal(card.word))).size, total, 'A spelling occurs more than once');

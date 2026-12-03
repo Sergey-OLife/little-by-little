@@ -1,5 +1,6 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { courseWords } from '../../dist/data/course-words.mjs';
 
 const root = new URL('../../reproducibility/illustrations/', import.meta.url);
 const inherent = readFileSync(new URL('scenes.jsonl', root), 'utf8').trim().split('\n').map(JSON.parse);
@@ -52,13 +53,23 @@ export function plan({ ids, directions = {} } = {}) {
   });
 }
 
-function contactSheets(records) {
-  const columns = 3;
-  const maximumRows = 3;
+function newCoursePlan({ ids, directions }) {
+  return courseWords.filter(card => card.origin === 'new' && !card.image)
+    .map(card => ({ id: `n-${card.rank}`, text: card.example }))
+    .filter(card => !ids || ids.has(card.id))
+    .map(({ id, text }, index) => {
+      const shot = directions[id] ?? `Use ${lenses[index % lenses.length]}. Show the actual people, action and specific objects from this exact line.`;
+      return { id, text, direction: `The teaching line is ${JSON.stringify(text)}. ${shot}` };
+    });
+}
+
+function contactSheets(records, grid) {
+  const columns = grid ?? 3;
+  const maximumRows = grid ?? 3;
   const capacity = columns * maximumRows;
   return Array.from({ length: Math.ceil(records.length / capacity) }, (_, index) => {
     const group = records.slice(index * capacity, (index + 1) * capacity);
-    const rows = Math.ceil(group.length / columns);
+    const rows = grid ?? Math.ceil(group.length / columns);
     const cards = Array.from({ length: rows * columns }, (_, panel) => group[panel] ?? null);
     const shotNotes = cards.map((card, index) => `${index + 1}. ${card ? card.direction : 'Leave this entire cell blank.'}`);
     const prompt = [
@@ -81,16 +92,25 @@ if (args.length) {
   const directions = {};
   const ids = new Set();
   let sheets = false;
+  let newCourse = false;
+  let grid;
   let limit;
   for (let index = 0; index < args.length; index++) {
     const arg = args[index];
     if (arg === '--directions') Object.assign(directions, JSON.parse(readFileSync(args[++index], 'utf8')));
     else if (arg === '--sheets') sheets = true;
+    else if (arg === '--course-new') newCourse = true;
+    else if (arg === '--grid') {
+      const option = args[++index];
+      if (!['1x1', '2x2'].includes(option)) throw new Error('Use grid 1x1 or 2x2.');
+      grid = Number(option[0]);
+    }
     else if (arg === '--limit') {
       limit = Number(args[++index]);
       if (!Number.isSafeInteger(limit) || limit <= 0) throw new Error('Use a positive integer with --limit.');
     } else if (arg !== '--all') ids.add(arg);
   }
-  const records = plan({ ids: ids.size ? ids : undefined, directions }).slice(0, limit);
-  for (const record of sheets ? contactSheets(records) : records) console.log(JSON.stringify(record));
+  const select = newCourse ? newCoursePlan : plan;
+  const records = select({ ids: ids.size ? ids : undefined, directions }).slice(0, limit);
+  for (const record of sheets ? contactSheets(records, newCourse ? grid ?? 2 : undefined) : records) console.log(JSON.stringify(record));
 }

@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { allCards, words } from '../dist/course.mjs';
 import { phrases } from '../dist/pilot.mjs';
+import { courseWords } from '../dist/data/course-words.mjs';
+import { newArt, readNewIllustrations } from './animation/new-illustrations.mjs';
 
 const art = new URL('../dist/assets/animation/', import.meta.url);
 const path = new URL('../reproducibility/illustrations/scenes.jsonl', import.meta.url);
@@ -32,7 +34,9 @@ for (const [id, review] of Object.entries(approved)) {
   assert.equal(review.text, expected.get(id), `Stale cinematic scene: ${id}`);
   assert(review.direction.length > 15 && /^[a-f\d]{64}$/.test(review.sheetSha256), id);
 }
-assert.equal(readdirSync(art).length, expected.size);
+const allFiles = readdirSync(art);
+const newFiles = allFiles.filter(file => /^n-\d+\.webp$/u.test(file));
+assert.equal(allFiles.length - newFiles.length, expected.size);
 const hashes = new Set();
 const locations = new Set();
 const props = new Set();
@@ -67,3 +71,42 @@ console.log(`Verified ${records.length} distinct WebP illustrations linked to ex
 const cinematicCount = featuredIds.size + Object.keys(approved).length;
 console.log(`Cinematic coverage: ${cinematicCount}/${records.length}.`);
 if (process.argv.includes('--require-cinematic')) assert.equal(cinematicCount, records.length, 'Cinematic coverage is incomplete');
+
+const newCards = courseWords.filter(card => card.origin === 'new');
+const newByRank = new Map(newCards.map(card => [card.rank, card]));
+const sheets = readNewIllustrations();
+const assets = new Set();
+let newBytes = 0;
+for (const sheet of sheets) {
+  const capture = readFileSync(new URL(sheet.file, newArt));
+  assert.equal(createHash('sha256').update(capture).digest('hex'), sheet.sha256, sheet.file);
+  assert.equal(capture.readUInt32BE(16), sheet.width, sheet.file);
+  assert.equal(capture.readUInt32BE(20), sheet.height, sheet.file);
+  assert(sheet.prompt?.trim(), sheet.file);
+  for (const cell of sheet.cards) {
+    if (!cell) continue;
+    const card = newByRank.get(cell.rank);
+    assert(card, 'Unknown new illustration rank: ' + cell.rank);
+    assert.equal(cell.word, card.word, sheet.file);
+    assert.equal(cell.text, card.example, sheet.file);
+    const filename = `n-${card.rank}.webp`;
+    assert.equal(card.image, 'assets/animation/' + filename);
+    const frame = readFileSync(new URL(filename, art));
+    assert(frame.length <= 80_000 && frame.toString('ascii', 0, 4) === 'RIFF' &&
+      frame.toString('ascii', 8, 16) === 'WEBPVP8 ', filename);
+    assert.equal(frame.readUInt16LE(26) & 0x3fff, 608, filename);
+    assert.equal(frame.readUInt16LE(28) & 0x3fff, 384, filename);
+    assert.equal(createHash('sha256').update(frame).digest('hex'), cell.sha256, filename);
+    assert(!assets.has(filename), 'Duplicate frame: ' + filename);
+    assets.add(filename);
+    newBytes += frame.length;
+  }
+}
+assert.deepEqual([...newFiles].sort(), [...assets].sort(), 'Extra or missing new animation files');
+for (const card of newCards) {
+  if (!assets.has(`n-${card.rank}.webp`)) assert.equal(card.image, '', card.word);
+}
+const artBytes = allFiles.reduce((sum, file) => sum + readFileSync(new URL(file, art)).length, 0);
+assert(artBytes <= 400_000_000, 'Animation exceeds 400 MB');
+console.log(`New course frames: ${assets.size}/${newCards.length}, ${newBytes} bytes. All animation: ${artBytes} bytes.`);
+if (process.argv.includes('--require-new')) assert.equal(assets.size, newCards.length);
