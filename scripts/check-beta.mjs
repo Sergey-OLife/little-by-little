@@ -55,7 +55,10 @@ courseWords.forEach((card, index) => {
     assert.match(card.audioExample, /^assets\/audio-gb\/example\/\d+\.mp3$/u);
     for (const link of fields) assert(statSync(path(link)).size > 1000, link);
   } else {
-    assert.deepEqual(fields, ['', '', '']);
+    assert.equal(card.image, '');
+    assert.match(card.audioWord, /^assets\/audio-beta\/word\/\d+\.mp3$/u);
+    assert.match(card.audioExample, /^assets\/audio-beta\/example\/\d+\.mp3$/u);
+    for (const link of fields.slice(1)) assert(statSync(path(link)).size > 1000, link);
   }
 });
 assert.equal(courseWords[0].word, 'the');
@@ -382,6 +385,8 @@ try {
   await importJson(JSON.stringify(oldProgress));
   assertMigrated();
   click('close-settings');
+  british.audioWord = '';
+  british.audioExample = '';
   click('continue');
   assert.equal(el('word').textContent, british.word);
   assert.equal(el('scene-image').hidden, true);
