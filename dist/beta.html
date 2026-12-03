@@ -27,8 +27,15 @@
         <h1 id="home-title" tabindex="-1">Британская<br>бета</h1>
         <p>Вспомните значение слова, проверьте себя и оцените, насколько легко дался ответ.</p>
       </div>
-      <dl class="stats">
-        <div><dt>Всего слов</dt><dd id="total">1 000</dd></div>
+      <div class="pack-picker">
+        <div>
+          <label for="pack">Пакет слов</label>
+          <select id="pack"></select>
+        </div>
+        <p>Всего в курсе <strong id="total">3 841</strong> слово</p>
+      </div>
+      <dl class="stats" aria-label="Прогресс пакета">
+        <div><dt>Слов в пакете</dt><dd id="pack-size">500</dd></div>
         <div><dt>К повторению сегодня</dt><dd id="due-today">0</dd></div>
         <div><dt>Выучено</dt><dd id="learned">0</dd></div>
       </dl>

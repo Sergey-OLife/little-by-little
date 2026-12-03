@@ -183,6 +183,20 @@ try {
   }
   assert.equal(el('word').textContent, betaWords[3].word);
   assert.deepEqual(saved().daily.ids, ['beta-4'], 'A new local day restores the allowance');
+
+  click('go-home');
+  const picker = el('pack');
+  assert.equal(picker.options.length, 8);
+  assert.equal(el('pack-size').textContent, '500');
+  picker.value = '8';
+  picker.dispatchEvent(new dom.window.Event('change'));
+  assert.equal(el('pack-size').textContent, '341');
+  assert.equal(el('learned').textContent, '0');
+  assert.equal(el('due-today').textContent, '0');
+  assert.equal(el('session-size').textContent, '29', 'The allowance is shared across packages');
+  click('start');
+  assert.equal(el('word').textContent, betaWords[3500].word);
+  assert.deepEqual(saved().session.queue, betaWords.slice(3500, 3529).map(card => card.id));
 } finally {
   globalThis.Date = DateOriginal;
   dom.window.close();

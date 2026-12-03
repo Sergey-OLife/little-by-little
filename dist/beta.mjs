@@ -4,7 +4,13 @@ import { dayKey, MINUTE, reviewChoices, shiftDay } from './schedule.mjs';
 
 const key = 'little-by-little:beta:v1';
 const cards = new Map(betaWords.map(card => [card.id, card]));
-const defaultSettings = { newLimit: 20, sound: true };
+const packSize = 500;
+export const packs = Array.from({ length: Math.ceil(betaWords.length / packSize) }, (_, index) => {
+  const offset = index * packSize;
+  const words = betaWords.slice(offset, offset + packSize);
+  return { number: index + 1, start: offset + 1, end: offset + words.length, words };
+});
+const defaultSettings = { newLimit: 20, sound: true, pack: 1 };
 const el = id => document.getElementById(id);
 const numbers = new Intl.NumberFormat('ru-RU');
 const synthesis = window.speechSynthesis;
@@ -50,6 +56,9 @@ function parseProgress(saved, strict = true) {
   const settings = saved.settings;
   if (validLimit(settings?.newLimit)) clean.settings.newLimit = settings.newLimit;
   if (typeof settings?.sound === 'boolean') clean.settings.sound = settings.sound;
+  if (Number.isInteger(settings?.pack) && settings.pack >= 1 && settings.pack <= packs.length) {
+    clean.settings.pack = settings.pack;
+  }
   return clean;
 }
 
@@ -78,6 +87,10 @@ function save(now = new Date()) {
   }
 }
 
+function selectedWords() {
+  return packs[data.settings.pack - 1].words;
+}
+
 function home() {
   window.clearTimeout(timer);
   study = false;
@@ -89,8 +102,11 @@ function home() {
   el('study').hidden = true;
   const now = new Date();
   const tomorrow = shiftDay(now, 1);
-  const reviewed = Object.values(data.cards);
+  const words = selectedWords();
+  const reviewed = words.map(({ id }) => data.cards[id]).filter(Boolean);
+  el('pack').value = data.settings.pack;
   el('total').textContent = numbers.format(cards.size);
+  el('pack-size').textContent = numbers.format(words.length);
   el('session-size').textContent = remainingNew(now);
   el('daily-limit').textContent = data.settings.newLimit;
   el('due-today').textContent = numbers.format(reviewed.filter(card => Date.parse(card.due) < +tomorrow).length);
@@ -139,14 +155,17 @@ function start(resume) {
   const now = new Date();
   const tomorrow = shiftDay(now, 1);
   const session = resume && data.session?.queue.length ? data.session : null;
-  const reviewed = Object.keys(data.cards);
+  const packIds = selectedWords().map(({ id }) => id);
+  const inPack = new Set(packIds);
+  const reviewed = packIds.filter(id => data.cards[id]);
   const due = reviewed.filter(id => dueTime(id) <= +now ||
     (dueTime(id) < +tomorrow && ['Again', 'Hard'].includes(data.cards[id].lastGrade)));
   const introduced = new Set(introducedToday(now));
-  const pending = session?.queue ?? [...cards.keys()];
+  const previous = session?.queue.filter(id => inPack.has(id));
+  const pending = previous ?? packIds;
   const seen = pending.filter(id => !data.cards[id] && introduced.has(id));
   const unseen = pending.filter(id => !data.cards[id] && !introduced.has(id)).slice(0, remainingNew(now));
-  const queue = [...new Set([...due, ...(session?.queue.filter(id => data.cards[id]) ?? []), ...seen, ...unseen])];
+  const queue = [...new Set([...due, ...(previous?.filter(id => data.cards[id]) ?? []), ...seen, ...unseen])];
   const finished = session ? session.size - session.queue.length : 0;
   data.session = { queue, size: finished + queue.length, reviews: session?.reviews ?? 0 };
   save(now);
@@ -182,7 +201,7 @@ function advance(now = new Date(), focus = false) {
   el('grades').hidden = true;
   el('message').hidden = false;
   const next = Math.min(...queue.filter(id => data.cards[id]).map(dueTime));
-  const nextDay = Object.keys(data.cards).length ? Math.min(...Object.keys(data.cards).map(dueTime)) : Infinity;
+  const nextDay = Math.min(...selectedWords().filter(({ id }) => data.cards[id]).map(({ id }) => dueTime(id)));
   if (Number.isFinite(next)) {
     const seconds = Math.max(1, Math.ceil((next - now) / 1000));
     const formatted = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
@@ -325,6 +344,18 @@ el('reset-progress').addEventListener('click', () => {
   save();
   settings();
   if (el('status').hidden) showStatus('Прогресс британского курса сброшен.');
+});
+for (const pack of packs) {
+  const option = document.createElement('option');
+  option.value = pack.number;
+  option.textContent = `Пакет ${pack.number} · ${numbers.format(pack.start)}–${numbers.format(pack.end)}`;
+  el('pack').append(option);
+}
+el('pack').addEventListener('change', event => {
+  data.settings.pack = Number(event.target.value);
+  data.session = null;
+  save();
+  home();
 });
 el('continue').addEventListener('click', () => start(true));
 el('start').addEventListener('click', () => start(false));
