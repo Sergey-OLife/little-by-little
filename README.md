@@ -36,7 +36,6 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 | [docs/foundation-sequence.md](docs/foundation-sequence.md) | Последовательность из четырнадцати шагов, пять волн, точки остановки |
 | [docs/foundation-review.md](docs/foundation-review.md) | Разбор ТЗ коллегией критиков: дефекты, правки, вердикт |
 | [docs/illustration-pipeline.md](docs/illustration-pipeline.md) | Конвейер кинематографичных кадров: порядок, ограничения, приёмка |
-| [docs/foundation-conversation.md](docs/foundation-conversation.md) | Разбор методологии: переписка с моделью, 39 реплик, размышления свёрнуты |
 | [SHA256SUMS.txt](SHA256SUMS.txt) | Контрольные суммы файлов снимка |
 
 ## Проверки
