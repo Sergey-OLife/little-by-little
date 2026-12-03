@@ -378,15 +378,15 @@
       0.5,
       0.5
     ],
-    "direction": "The exact teaching line is \"See you tomorrow.\". Street-level profile of a woman hoisting a canvas tote and waving goodbye to a friend from the open door of a community hall, pale afternoon light behind both. Use this exchange only to identify the exact line's speaker, referent and action: I need to go now. I need to go now. See you tomorrow. Will you be here at nine? Yes. See you then. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
-    "preserveComposition": true,
-    "sha256": "1794147bc7bd136c05b7644a8b7ebd8db7b435f00e130db963e2a91ceb64ca17",
-    "sheetSha256": "07916b9f3a039b9fbf27f32872aed6be3343fb2ea4107c9314c23e5edff4c103",
+    "direction": "At a neighbourhood classroom doorway, a woman in a rose hijab waves goodbye with a clearly visible arm while holding a tote in her other hand. An older woman in a plum cardigan returns the wave.",
+    "preserveComposition": false,
+    "sha256": "f06973b48a205fb2fbb86eefba717134e914d1ae9431624677451108f23cfe61",
+    "sheetSha256": "03550cc218fce9e9cb7323685cccaa0166b0918bb99eca187ceffec6b80e8cb9",
     "sourceBounds": [
-      791,
-      334,
-      1576,
-      662
+      0,
+      0,
+      1578,
+      996
     ],
     "text": "See you tomorrow."
   },
@@ -599,15 +599,15 @@
       0.5,
       0.5
     ],
-    "direction": "The exact teaching line is \"Can I try it on?\". A low shoe-shop angle catches a shopper holding a black shoe above one stockinged foot and looking up to seek the nearby sales assistant's permission. Use this exchange only to identify the exact line's speaker, referent and action: I like these black shoes. Would you like to try them on? Yes, please. How much are they? They are ten. You can pay by card. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "direction": "In a shoe shop the seated customer holds a black shoe and looks up at the assistant. Both feet are visible and separately planted on the floor.",
     "preserveComposition": false,
-    "sha256": "3a177d4902b7eb29d71d82ed2ed4294ed189faf5bd6deb7be001d6d0c57406f7",
-    "sheetSha256": "0fb88f95128cebe0cb28f4a51cf8cf1871346129c8022fbb80da93e2d5c9042e",
+    "sha256": "88d7214f8239ecfcbaabc9a1a0307f1ecdac044626cee1202b0dca9d0ea81c90",
+    "sheetSha256": "78c76f53c2ea19c067a878ad44f9a47ff8424cde3e2fb3ae5b92a240cb8828b0",
     "sourceBounds": [
-      2,
-      2,
-      625,
-      416
+      0,
+      0,
+      1579,
+      996
     ],
     "text": "Can I try it on?"
   },
@@ -1847,15 +1847,15 @@
       0.5,
       0.5
     ],
-    "direction": "The exact teaching line is \"It is small but comfortable.\". Seen through the open hatch of a very compact camper, two adults nestle comfortably on its snug bench among soft cushions, toast mugs and warm lamps; their relaxed expressions contrast with the close walls. If the line mentions a number, time, direction, possession or location, make that detail unmistakable using the scene itself.",
+    "direction": "The couple relaxes over drinks inside a small camper van. Both partners’ knees, lower legs and feet are clearly separated and visible.",
     "preserveComposition": false,
-    "sha256": "5a387545c681220cecdd051a96873aba4d7e5673df074a06f77b91ec4bb10e08",
-    "sheetSha256": "e8ecff35b457fd153a42c91a80db2bc86706cc378d33bca68bcd03bdbc511e9d",
+    "sha256": "fd1691cdf820eec2c12d9cacb735b9ae13963317195bcc35102fcc17335e2e29",
+    "sheetSha256": "0d135317cba87e4250d0452f8805e3f9ec7fd689936162e6e40b6a32bd0d38c7",
     "sourceBounds": [
-      629,
-      420,
-      1252,
-      834
+      0,
+      0,
+      1579,
+      996
     ],
     "text": "It is small but comfortable."
   },
