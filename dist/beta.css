@@ -61,6 +61,7 @@ progress::-moz-progress-bar { background: var(--forest); border-radius: 8px; }
 .card-top, .example-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .headword h1 { font-size: clamp(2.4rem, 9vw, 4.65rem); letter-spacing: -.07em; line-height: 1.05; overflow-wrap: anywhere; }
 .ipa { color: var(--forest); font-size: clamp(1.25rem, 3.4vw, 1.6rem); margin-top: 4px; }
+.scene-image { display: block; width: min(100%, 720px); height: auto; margin: 18px auto 0; border-radius: 12px; }
 .reveal { margin-top: 24px; }
 .voice-status { color: var(--muted); font-size: .875rem; padding-top: 5px; }
 .answer { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 17px; }

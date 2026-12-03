@@ -1,13 +1,17 @@
-import { betaWords } from './data/beta-words.mjs';
+import { courseWords, previousBetaWords } from './data/course-words.mjs';
 import { Rating, State } from './assets/fsrs.mjs';
 import { dayKey, MINUTE, reviewChoices, shiftDay } from './schedule.mjs';
 
 const key = 'little-by-little:beta:v1';
-const cards = new Map(betaWords.map(card => [card.id, card]));
+const catalog = 'course-6200';
+const cards = new Map(courseWords.map(card => [card.id, card]));
+const normal = word => word.replaceAll('’', "'").toLowerCase();
+const byWord = new Map(courseWords.map(card => [normal(card.word), card.id]));
+const byBetaId = new Map(previousBetaWords.map((word, index) => [`beta-${index + 1}`, word]));
 const packSize = 500;
-export const packs = Array.from({ length: Math.ceil(betaWords.length / packSize) }, (_, index) => {
+export const packs = Array.from({ length: Math.ceil(courseWords.length / packSize) }, (_, index) => {
   const offset = index * packSize;
-  const words = betaWords.slice(offset, offset + packSize);
+  const words = courseWords.slice(offset, offset + packSize);
   return { number: index + 1, start: offset + 1, end: offset + words.length, words };
 });
 const defaultSettings = { newLimit: 20, sound: true, pack: 1 };
@@ -26,7 +30,8 @@ let preload;
 
 function emptyProgress() {
   return {
-    version: 1, updatedAt: null, cards: {}, session: null, daily: null, settings: { ...defaultSettings },
+    version: 1, catalog, updatedAt: null, cards: {}, archived: {}, migration: null,
+    session: null, daily: null, settings: { ...defaultSettings },
   };
 }
 
@@ -35,26 +40,55 @@ function validLimit(value) {
 }
 
 function parseProgress(saved, strict = true) {
-  if (saved?.version !== 1 || !saved.cards || typeof saved.cards !== 'object' || Array.isArray(saved.cards)) {
+  if (saved?.version !== 1 || (saved.catalog !== undefined && saved.catalog !== catalog) ||
+      !saved.cards || typeof saved.cards !== 'object' || Array.isArray(saved.cards)) {
     throw new Error('Invalid progress document');
   }
   const clean = emptyProgress();
+  const upgrading = saved.catalog !== catalog;
+  const remap = id => {
+    if (!upgrading) return cards.has(id) ? id : undefined;
+    const word = byBetaId.get(id);
+    return word && byWord.get(normal(word));
+  };
   clean.updatedAt = saved.updatedAt ?? null;
+  let moved = 0;
   for (const [id, card] of Object.entries(saved.cards)) {
-    if (!cards.has(id) || !Number.isFinite(Date.parse(card?.due))) {
-      if (strict) throw new Error('Invalid saved card');
-      continue;
+    if (Number.isFinite(Date.parse(card?.due))) {
+      const currentId = remap(id);
+      if (currentId) {
+        clean.cards[currentId] = card;
+        moved += 1;
+        continue;
+      }
+      if (upgrading && byBetaId.has(id)) {
+        clean.archived[id] = { word: byBetaId.get(id), state: card };
+        continue;
+      }
     }
-    clean.cards[id] = card;
+    if (strict) throw new Error('Invalid saved card');
+  }
+  if (!upgrading && saved.archived && typeof saved.archived === 'object' && !Array.isArray(saved.archived)) {
+    for (const [id, entry] of Object.entries(saved.archived)) {
+      if (byBetaId.get(id) === entry?.word && Number.isFinite(Date.parse(entry?.state?.due))) {
+        clean.archived[id] = entry;
+      } else if (strict) throw new Error('Invalid archived card');
+    }
+  }
+  const previousCount = saved.migration?.moved;
+  if (upgrading || (Number.isInteger(previousCount) && previousCount >= 0)) {
+    clean.migration = { moved: upgrading ? moved : previousCount };
   }
   const session = saved.session;
   if (Array.isArray(session?.queue) && Number.isInteger(session.size) &&
       session.size >= session.queue.length && Number.isInteger(session.reviews) && session.reviews >= 0) {
-    clean.session = { ...session, queue: [...new Set(session.queue.filter(id => cards.has(id)))] };
+    const queue = [...new Set(session.queue.map(remap).filter(Boolean))];
+    clean.session = { queue, size: session.size - session.queue.length + queue.length, reviews: session.reviews };
   }
   const daily = saved.daily;
   if (/^\d{4}-\d{2}-\d{2}$/.test(daily?.date) && Array.isArray(daily.ids)) {
-    clean.daily = { date: daily.date, ids: [...new Set(daily.ids.filter(id => cards.has(id)))] };
+    const ids = daily.ids.map(id => remap(id) ?? (byBetaId.has(id) ? id : undefined)).filter(Boolean);
+    clean.daily = { date: daily.date, ids: [...new Set(ids)] };
   }
   const settings = saved.settings;
   if (validLimit(settings?.newLimit)) clean.settings.newLimit = settings.newLimit;
@@ -68,11 +102,21 @@ function parseProgress(saved, strict = true) {
 function load() {
   try {
     const stored = localStorage.getItem(key);
-    if (stored) return parseProgress(JSON.parse(stored), false);
+    if (!stored) return emptyProgress();
+    const saved = JSON.parse(stored);
+    const progress = parseProgress(saved, false);
+    if (saved.catalog !== catalog) {
+      try {
+        if (localStorage.getItem(key) === stored) localStorage.setItem(key, JSON.stringify(progress));
+      } catch {
+        showStatus('Браузер заблокировал сохранение. Скачайте прогресс перед закрытием страницы.');
+      }
+    }
+    return progress;
   } catch {
     showStatus('Не удалось прочитать сохранённый прогресс.');
+    return emptyProgress();
   }
-  return emptyProgress();
 }
 
 function showStatus(message) {
@@ -123,6 +167,11 @@ function settings() {
   el('settings').hidden = false;
   el('new-limit').value = data.settings.newLimit;
   el('sound').checked = data.settings.sound;
+  const report = el('migration-report');
+  report.hidden = !data.migration;
+  report.textContent = data.migration
+    ? `Перенесено карточек с оценками: ${numbers.format(data.migration.moved)}. В архиве: ${numbers.format(Object.keys(data.archived).length)}.`
+    : '';
   updateEstimate();
 }
 
@@ -158,9 +207,9 @@ function compareReviews(a, b) {
 function start(resume) {
   const now = new Date();
   const tomorrow = shiftDay(now, 1);
-  const session = resume && data.session?.queue.length ? data.session : null;
   const packIds = selectedWords().map(({ id }) => id);
   const inPack = new Set(packIds);
+  const session = resume && data.session?.queue.some(id => inPack.has(id)) ? data.session : null;
   const reviewed = packIds.filter(id => data.cards[id]);
   const due = reviewed.filter(id => dueTime(id) <= +now ||
     (dueTime(id) < +tomorrow && ['Again', 'Hard'].includes(data.cards[id].lastGrade)));
@@ -232,8 +281,14 @@ function showCard(id, focus) {
     stopAudio();
     revealed = false;
   }
-  current = id;
   const card = cards.get(id);
+  if (current !== id) {
+    const image = el('scene-image');
+    image.hidden = !card.image;
+    if (card.image) image.src = './' + card.image;
+    else image.removeAttribute('src');
+  }
+  current = id;
   for (const [field, target] of [
     ['word', 'word'], ['ipa', 'ipa'], ['translation', 'translation'], ['definition', 'definition'],
     ['example', 'example'], ['exampleRu', 'example-ru'], ['analysis', 'analysis'],
@@ -274,8 +329,9 @@ function voice() {
     voices.find(value => /^en(?:-|$)/.test(language(value)));
 }
 
-function clipPath(id, field) {
-  return `./assets/audio-beta/${field}/${id.slice('beta-'.length)}.mp3`;
+function clipPath(card, field) {
+  const path = field === 'word' ? card.audioWord : card.audioExample;
+  return path && './' + path;
 }
 
 function preloadAudio(id) {
@@ -286,7 +342,8 @@ function preloadAudio(id) {
   const controller = new window.AbortController();
   preload = { id, controller };
   for (const field of ['word', 'example']) {
-    window.fetch(clipPath(id, field), { signal: controller.signal }).then(response => response.arrayBuffer())
+    const path = clipPath(cards.get(id), field);
+    if (path) window.fetch(path, { signal: controller.signal }).then(response => response.arrayBuffer())
       .catch(() => { /* The play button can retry the request. */ });
   }
 }
@@ -341,7 +398,12 @@ function speak(field) {
   if (!data.settings.sound || !current) return;
   stopAudio();
   const card = cards.get(current);
-  const clip = new window.Audio(clipPath(card.id, field));
+  const path = clipPath(card, field);
+  if (!path) {
+    speakFallback(card[field]);
+    return;
+  }
+  const clip = new window.Audio(path);
   playingClip = clip;
   const fallback = () => {
     if (playingClip !== clip) return;

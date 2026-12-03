@@ -32,7 +32,7 @@
           <label for="pack">Пакет слов</label>
           <select id="pack"></select>
         </div>
-        <p>Всего в курсе <strong id="total">3 841</strong> слово</p>
+        <p>Всего в курсе <strong id="total">6 200</strong> слово</p>
       </div>
       <dl class="stats" aria-label="Прогресс пакета">
         <div><dt>Слов в пакете</dt><dd id="pack-size">500</dd></div>
@@ -67,6 +67,7 @@
         </div>
         <div class="setting-row">
           <h2>Прогресс</h2>
+          <p id="migration-report" hidden></p>
           <button type="button" class="button secondary" id="settings-export">Экспортировать JSON</button>
           <label for="import-file">Импортировать прогресс из JSON</label>
           <input id="import-file" type="file" accept=".json,application/json">
@@ -93,6 +94,7 @@
           <button type="button" class="audio-button" id="speak-word" hidden>Прослушать слово</button>
         </div>
         <p class="voice-status" id="voice-status" role="status" hidden></p>
+        <img id="scene-image" class="scene-image" alt="" hidden>
         <button type="button" class="button primary reveal" id="reveal">Показать ответ</button>
         <section class="answer" id="answer" aria-labelledby="translation" hidden>
           <h2 id="translation" tabindex="-1"></h2>
