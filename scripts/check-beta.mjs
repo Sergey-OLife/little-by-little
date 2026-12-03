@@ -36,6 +36,11 @@ betaWords.forEach((card, index) => {
 });
 const html = read('beta.html');
 const js = read('beta.mjs');
+assert.equal(read('index.html'), html, 'The beta URL remains an alias of the British course');
+assert.match(html, /href="\.\/classic\.html"/);
+const classic = read('classic.html');
+assert.match(classic, /<script type="module" src="app\.mjs"><\/script>/);
+assert.match(classic, /href="\.\/index\.html"/);
 assert.match(html, /<script type="module" src="\.\/beta\.mjs"><\/script>/);
 assert.match(js, /from '\.\/data\/beta-words\.mjs'/);
 assert(js.includes(key));
@@ -85,7 +90,13 @@ storage.clear = () => assert.fail('The British course must not clear origin stor
 const saved = () => JSON.parse(localStorage.getItem(key));
 
 try {
-  await import('../dist/beta.mjs');
+  const { packs } = await import('../dist/beta.mjs');
+  assert.equal(packs.length, 8);
+  assert.deepEqual(packs.map(({ number, start, end, words }) => [number, start, end, words.length]), [
+    [1, 1, 500, 500], [2, 501, 1000, 500], [3, 1001, 1500, 500], [4, 1501, 2000, 500],
+    [5, 2001, 2500, 500], [6, 2501, 3000, 500], [7, 3001, 3500, 500], [8, 3501, 3841, 341],
+  ]);
+  assert.deepEqual(packs.flatMap(({ words }) => words.map(({ id }) => id)), betaWords.map(({ id }) => id));
   assert.equal(el('home').hidden, false);
   assert.equal(el('due-today').textContent, '0');
   click('open-settings');
@@ -197,8 +208,73 @@ try {
   click('start');
   assert.equal(el('word').textContent, betaWords[3500].word);
   assert.deepEqual(saved().session.queue, betaWords.slice(3500, 3529).map(card => card.id));
+
+  click('go-home');
+  click('open-settings');
+  el('sound').checked = false;
+  el('sound').dispatchEvent(new window.Event('change'));
+  assert.equal(el('speak-word').hidden, true);
+
+  const nativeCreate = URL.createObjectURL;
+  const nativeClick = window.HTMLAnchorElement.prototype.click;
+  let exported;
+  let downloadName;
+  URL.createObjectURL = blob => {
+    exported = blob;
+    return 'blob:https://beta.example/check';
+  };
+  window.HTMLAnchorElement.prototype.click = function () { downloadName = this.download; };
+  try {
+    click('settings-export');
+  } finally {
+    URL.createObjectURL = nativeCreate;
+    window.HTMLAnchorElement.prototype.click = nativeClick;
+  }
+  assert.equal(downloadName, 'little-by-little-beta-progress.json');
+  assert.equal(exported.type, 'application/json');
+  const json = await exported.text();
+  const original = JSON.parse(json);
+  assert.deepEqual(original, saved());
+
+  window.confirm = () => false;
+  click('reset-progress');
+  assert.deepEqual(saved(), original);
+  window.confirm = () => true;
+  click('reset-progress');
+  assert.deepEqual(saved().cards, {});
+  assert.equal(saved().session, null);
+  assert.equal(saved().daily, null);
+  assert.deepEqual(saved().settings, original.settings);
+  el('new-limit').value = '20';
+  el('new-limit').dispatchEvent(new window.Event('input'));
+  el('sound').checked = true;
+  el('sound').dispatchEvent(new window.Event('change'));
+  click('close-settings');
+  picker.value = '1';
+  picker.dispatchEvent(new window.Event('change'));
+  click('open-settings');
+
+  const importJson = async text => {
+    const field = el('import-file');
+    Object.defineProperty(field, 'files', { configurable: true, value: [{ text: async () => text }] });
+    field.dispatchEvent(new window.Event('change'));
+    await new Promise(resolve => setImmediate(resolve));
+  };
+  const reset = saved();
+  await importJson('{"version":1,"cards":{"missing":{"due":"2026-12-03"}}}');
+  assert.deepEqual(saved(), reset, 'A rejected import must preserve current progress');
+  assert.match(el('status').textContent, /Не удалось импортировать/u);
+  await importJson(json);
+  const restored = saved();
+  assert.deepEqual(restored, { ...original, updatedAt: restored.updatedAt });
+  assert.match(el('status').textContent, /Прогресс восстановлен/u);
+  click('close-settings');
+  assert.equal(picker.value, '8');
+  assert.equal(el('pack-size').textContent, '341');
+  click('continue');
+  assert.equal(el('word').textContent, betaWords[3500].word);
 } finally {
   globalThis.Date = DateOriginal;
   dom.window.close();
 }
-console.log(`Verified ${betaWords.length} beta cards, voice selection, assessment, one- and ten-minute returns, and isolated progress.`);
+console.log(`Verified ${betaWords.length} beta cards, eight packs, daily allowance, review order, voice selection, one- and ten-minute returns, export/import, and isolated classic progress.`);
