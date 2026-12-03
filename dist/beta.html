@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5ef">
+  <meta name="description" content="Британские словарные карточки с примерами и интервальным повторением.">
+  <title>Британская бета · Little by Little</title>
+  <link rel="icon" href="./assets/favicon.png">
+  <link rel="stylesheet" href="./beta.css">
+  <script type="module" src="./beta.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./beta.html" aria-label="Little by Little, старт беты" lang="en">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        little by little<span class="brand-dot">.</span>
+      </a>
+      <a class="course-link" href="./index.html">Вернуться к курсу</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="home" aria-labelledby="home-title">
+      <div class="intro">
+        <h1 id="home-title" tabindex="-1">Британская<br>бета</h1>
+        <p>Вспомните значение слова, проверьте себя и оцените, насколько легко дался ответ.</p>
+      </div>
+      <dl class="stats">
+        <div><dt>Всего слов</dt><dd id="total">1 000</dd></div>
+        <div><dt>К повторению сегодня</dt><dd id="due-today">0</dd></div>
+        <div><dt>Выучено</dt><dd id="learned">0</dd></div>
+      </dl>
+      <div class="start-panel">
+        <p>До <strong id="session-size">12</strong> карточек за сессию</p>
+        <div class="actions">
+          <button type="button" class="button primary" id="continue">Продолжить</button>
+          <button type="button" class="button secondary" id="start">Новая сессия</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="study" aria-label="Словарная тренировка" hidden>
+      <div class="study-top">
+        <button type="button" class="text-button" id="go-home">К началу</button>
+        <div class="session-progress">
+          <span id="progress-count"></span>
+          <progress id="progress" value="0" max="1" aria-label="Прогресс сессии"></progress>
+        </div>
+        <p class="review-count">Попыток <strong id="review-count">0</strong></p>
+      </div>
+      <article id="card" class="card" aria-labelledby="word" hidden>
+        <div class="card-top">
+          <div class="headword">
+            <h1 id="word" lang="en-GB" tabindex="-1"></h1>
+            <p class="ipa" id="ipa"></p>
+          </div>
+          <button type="button" class="audio-button" id="speak-word" hidden>Прослушать слово</button>
+        </div>
+        <p class="voice-status" id="voice-status" hidden></p>
+        <button type="button" class="button primary reveal" id="reveal">Показать ответ</button>
+        <section class="answer" id="answer" aria-labelledby="translation" hidden>
+          <h2 id="translation" tabindex="-1"></h2>
+          <p id="definition"></p>
+          <div class="example">
+            <div class="example-top">
+              <h3>Пример</h3>
+              <button type="button" class="audio-button" id="speak-example" hidden>Прослушать пример</button>
+            </div>
+            <p class="example-en" id="example" lang="en-GB"></p>
+            <p id="example-ru"></p>
+          </div>
+          <div class="analysis">
+            <h3>Разбор</h3>
+            <p id="analysis"></p>
+          </div>
+        </section>
+      </article>
+      <div class="grades" id="grades" role="group" aria-label="Оценка ответа" hidden>
+        <button type="button" class="grade again" data-grade="Again">Снова</button>
+        <button type="button" class="grade hard" data-grade="Hard">Трудно</button>
+        <button type="button" class="grade good" data-grade="Good">Хорошо</button>
+        <button type="button" class="grade easy" data-grade="Easy">Легко</button>
+      </div>
+      <div class="card message" id="message" hidden>
+        <h1 id="message-title" tabindex="-1"></h1>
+        <p id="message-text"></p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Прогресс хранится в этом браузере.</p>
+      <button type="button" class="text-button" id="export">Скачать прогресс</button>
+    </footer>
+    <p id="status" role="status" hidden></p>
+  </main>
+</body>
+</html>
