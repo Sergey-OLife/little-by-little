@@ -64,8 +64,35 @@ def main():
         print('В папке нет листов: ' + sheets_dir)
         return 1
     manifest = []
-    index = 0
+    single = []
+    sheets = []
     for name in names:
+        if name.startswith('n-'):
+            single.append(name)
+        else:
+            sheets.append(name)
+    index = 0
+    for name in single:
+        rank = name[2:].split('.')[0]
+        if not rank.isdigit():
+            continue
+        with Image.open(os.path.join(sheets_dir, name)) as image:
+            image = image.convert('RGB')
+            width, height = image.size
+            ratio = TARGET[0] / TARGET[1]
+            if width / height > ratio:
+                new_width = round(height * ratio)
+                offset = (width - new_width) // 2
+                image = image.crop((offset, 0, offset + new_width, height))
+            else:
+                new_height = round(width / ratio)
+                offset = (height - new_height) // 2
+                image = image.crop((0, offset, width, offset + new_height))
+            panel = image.resize(TARGET, Image.Resampling.LANCZOS)
+            target = os.path.join(output_dir, 'n-' + rank + '.webp')
+            size, quality = encode(panel, target)
+            manifest.append((rank, '', 'n-' + rank + '.webp', size, quality, name, 1))
+    for name in sheets:
         with Image.open(os.path.join(sheets_dir, name)) as sheet:
             sheet = sheet.convert('RGB')
             for row in range(2):
@@ -83,7 +110,7 @@ def main():
         for row in manifest:
             handle.write('\t'.join(str(value) for value in row) + '\n')
     oversize = [row for row in manifest if row[3] > LIMIT]
-    print('листов: ' + str(len(names)) + ' | кадров: ' + str(len(manifest)))
+    print('листов: ' + str(len(sheets)) + ' | одиночных: ' + str(len(single)) + ' | кадров: ' + str(len(manifest)))
     print('средний вес: ' + str(round(sum(row[3] for row in manifest) / max(len(manifest), 1) / 1024, 1)) + ' КБ')
     print('выше лимита: ' + str(len(oversize)))
     for row in oversize[:5]:
