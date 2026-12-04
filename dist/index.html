@@ -44,9 +44,32 @@
         <div class="actions">
           <button type="button" class="button secondary" id="open-settings">Настройки</button>
           <button type="button" class="button primary" id="continue">Продолжить</button>
+          <a class="button secondary" id="open-dialogues" href="#dialogues">Диалоги</a>
           <button type="button" class="button secondary" id="start">Новая сессия</button>
         </div>
       </div>
+    </section>
+
+    <section id="dialogue-screen" aria-label="Диалоги" hidden>
+      <section id="dialogue-list" aria-labelledby="dialogues-title" hidden>
+        <a class="text-button" href="#">К началу</a>
+        <div class="card">
+          <h1 id="dialogues-title" tabindex="-1">Диалоги</h1>
+          <ul class="dialogue-links" id="dialogue-links"></ul>
+        </div>
+      </section>
+      <section id="dialogue-reader" aria-labelledby="dialogue-title" hidden>
+        <a class="text-button" href="#dialogues">К списку диалогов</a>
+        <article class="card">
+          <h1 id="dialogue-title" tabindex="-1"></h1>
+          <button type="button" class="button secondary" id="dialogue-play-all">Слушать весь диалог</button>
+          <p class="voice-status" id="dialogue-audio-status" role="status"></p>
+          <ol class="dialogue-turns" id="dialogue-turns" aria-label="Реплики"></ol>
+          <button type="button" class="button secondary" id="dialogue-next">Следующая реплика</button>
+          <button type="button" class="button primary" id="dialogue-finish" hidden>Отметить пройденным</button>
+          <p id="dialogue-completion" role="status" tabindex="-1" hidden></p>
+        </article>
+      </section>
     </section>
 
     <section id="settings" aria-labelledby="settings-title" hidden>
@@ -63,7 +86,7 @@
           <p>Сначала повторение, потом новые карточки.</p>
         </div>
         <div class="setting-row">
-          <label><input id="sound" type="checkbox" checked> Озвучивать слова и примеры</label>
+          <label><input id="sound" type="checkbox" checked> Озвучивать слова, примеры и диалоги</label>
         </div>
         <div class="setting-row">
           <h2>Прогресс</h2>

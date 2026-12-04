@@ -6,7 +6,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "check": "node scripts/check-curriculum.mjs && node scripts/check-pilot.mjs && node scripts/check-illustrations.mjs && node scripts/check-lexicon.mjs && node scripts/check-extension.mjs && node scripts/check-batch.mjs reproducibility/lexicon/batch-01.tsv && node scripts/check-beta.mjs && node scripts/check-audio.mjs",
+    "check": "node scripts/check-curriculum.mjs && node scripts/check-pilot.mjs && node scripts/check-illustrations.mjs && node scripts/check-lexicon.mjs && node scripts/check-extension.mjs && node scripts/check-batch.mjs reproducibility/lexicon/batch-01.tsv && node scripts/check-beta.mjs && node scripts/check-audio.mjs && node scripts/check-dialogues.mjs",
     "check:ui": "node scripts/check-pilot-ui.mjs",
     "snapshot": "node scripts/snapshot.mjs write",
     "check:snapshot": "node scripts/snapshot.mjs verify",
