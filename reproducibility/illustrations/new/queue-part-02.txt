@@ -1,0 +1,201 @@
+rank	word	example
+894	winning	She scored the winning goal just before half time.
+901	league	Our team plays in a small local league.
+913	changes	The changes to the timetable start next week.
+917	honour	It was an honour to open the village fair.
+923	countries	We met people from different countries on the train.
+936	sector	She found her first job in the public sector.
+941	cooking	I do most of the cooking at home.
+943	role	My role was to welcome guests at the door.
+947	economic	They discussed the economic impact of closing the factory.
+952	organisation	A local organisation runs our weekend repair cafe.
+956	dish	This dish goes well with warm bread and butter.
+959	parts	I laid all the parts out on a towel.
+962	figures	These figures show how much water we used.
+967	growing	A growing crowd gathered outside the ticket office.
+976	numbers	Write the numbers in order from smallest to largest.
+981	schools	Two schools share the same sports field near us.
+989	answers	Check your answers before you hand in the form.
+994	keeping	Try keeping the spare key in a dry place.
+1004	higher	The new shelf sits higher than the old one.
+1021	despite	We took the long route despite the heavy rain.
+1030	managed	We managed to carry the sofa upstairs together.
+1033	dancing	We spent the evening dancing in the kitchen.
+1038	starts	The film starts in ten minutes, so hurry.
+1049	companies	Three local companies share this small delivery depot.
+1059	confidence	A few short walks gave her more confidence.
+1060	parties	We used to have birthday parties in the garden.
+1061	potential	This little room has potential as a workshop.
+1064	houses	The houses on this street all have narrow gardens.
+1067	held	She held the door while I carried the boxes.
+1080	confident	He felt confident after practising the short speech.
+1082	pieces	Cut the bread into four pieces before serving it.
+1084	stories	My grandmother told stories while we washed the dishes.
+1086	seemed	The street seemed quiet until the café opened.
+1094	site	The team cleared the building site before lunch.
+1098	items	Check the items in your basket before you pay.
+1099	dogs	The dogs waited quietly by the front door.
+1103	ideas	We wrote our ideas on a large sheet of paper.
+1110	bits	There were bits of paper all over the floor.
+1114	began	The kettle began to whistle while I made toast.
+1119	legs	The legs of this table need a fresh coat.
+1120	impact	The road closure had an impact on nearby shops.
+1123	birds	Small birds often land on this garden fence.
+1126	normally	I normally walk to work along the canal.
+1127	written	Please send a written reply by the end of today.
+1128	conditions	The path becomes slippery in wet conditions.
+1134	fans	The fans waited outside for a chance to meet her.
+1140	banks	We walked along the banks of the river.
+1141	keen	She was keen to try the new recipe.
+1142	arrived	We arrived just before the shop closed.
+1148	hundreds	The shelf holds hundreds of tiny glass beads.
+1150	honourable	Returning the money was the honourable thing to do.
+1160	surprised	I was surprised by the size of the parcel.
+1163	led	The guide led us down a narrow path.
+1165	bringing	I am bringing a blanket for the evening.
+1167	fingers	My fingers were cold after holding the ice.
+1168	created	She created a simple sign from leftover cardboard.
+1178	homes	The charity finds new homes for unwanted pets.
+1179	joined	We joined the queue near the front entrance.
+1181	benefit	One benefit of walking is the fresh air.
+1182	cars	The cars slowed down as the fog thickened.
+1188	singing	I heard someone singing in the next room.
+1189	neighbour	Our neighbour lent us her ladder this morning.
+1195	eating	We finished eating before the film started.
+1196	latest	I checked the latest forecast before leaving home.
+1200	investment	A good winter coat can be a sensible investment.
+1208	paying	I prefer paying by card in busy shops.
+1211	helped	A neighbour helped me carry the bags upstairs.
+1215	names	Please write your names on separate slips of paper.
+1217	forces	Two forces pull the rope in opposite directions.
+1226	throughout	The lights stayed on throughout the whole evening.
+1227	streets	The narrow streets were quiet just after sunrise.
+1236	losing	She worries about losing the key on walks.
+1237	results	We compared the results at the end of class.
+1251	officers	Two officers directed traffic outside the school gates.
+1252	metres	The bench is a few metres from the gate.
+1258	loads	There are loads of blankets in the hall cupboard.
+1260	stars	We watched the stars from the garden bench.
+1267	leading	She took a leading role in the school play.
+1272	trees	The trees gave us shade on the way home.
+1275	greatest	Her greatest worry was missing the last train.
+1277	sauce	Add a little sauce while the pasta is hot.
+1282	region	Check when the last bus leaves in this region.
+1283	politicians	The politicians answered questions in the town hall.
+1284	skills	This job requires good writing and listening skills.
+1289	charity	We gave the spare blankets to a local charity.
+1291	commission	The agent earns a commission on each sale.
+1300	reckon	I reckon we can finish before it gets dark.
+1304	buying	I tried on both coats before buying one.
+1306	enjoyed	We enjoyed walking along the canal after lunch.
+1312	changing	I am thinking about changing the kitchen curtains.
+1317	website	Check the website before you set off tomorrow.
+1320	showing	Thanks for showing me how this lock works.
+1323	agreed	We agreed to meet outside the bakery at noon.
+1326	title	I wrote the title at the top of the page.
+1331	decisions	We made the final decisions after a short break.
+1333	balls	The children rolled the balls across the floor.
+1334	reveal	Lift the lid to reveal the cakes underneath.
+1335	workers	The workers moved the desks before opening time.
+1340	passed	I passed my driving test on the second attempt.
+1343	scored	She scored the only goal of the match.
+1349	rights	Tenants should know their rights before signing a lease.
+1350	events	The library holds events for children during the holidays.
+1356	German	I borrowed a German cookbook from the library.
+1359	lines	She drew two lines under the final answer.
+1367	failed	The old key failed to open the lock.
+1370	opened	I opened the curtains to let some light in.
+1371	allow	Please allow the bread to cool before slicing it.
+1372	older	This building is older than the one opposite.
+1374	frame	I put the photo in a wooden frame.
+1381	costs	We shared the travel costs between the three of us.
+1388	humour	Her dry humour made the long journey easier.
+1389	properly	First check that the lid is closed properly.
+1393	raised	She raised her hand to ask a question.
+1394	fairly	The path is fairly steep near the top.
+1398	sunshine	We sat in the sunshine outside the café.
+1400	details	Send me the details when you know more.
+1402	students	Several students stayed behind to ask more questions.
+1403	turns	We took turns carrying the bags up the stairs.
+1406	Victorian	The auction included a Victorian mirror with a cracked frame.
+1407	ended	The meeting ended before the rain started.
+1408	neighbourhood	We walked around the neighbourhood after our dinner.
+1412	organise	We can organise a lift for you tomorrow.
+1419	literally	The water in the bottle had literally frozen solid.
+1420	Irish	An Irish tune was playing quietly on the radio.
+1425	collection	She keeps a collection of postcards in that drawer.
+1426	eggs	Crack two eggs into the bowl and stir well.
+1431	doors	The glass doors slide open when you approach.
+1432	cases	In some cases, the bus is quicker than walking.
+1433	plants	The plants by the window need more water.
+1435	benefits	We discussed the benefits of working closer to home.
+1437	flowers	Put the flowers in fresh water before lunch.
+1439	ho	“Ho, ho, ho!” came a laugh from downstairs.
+1443	reasons	She explained her reasons for taking the earlier train.
+1445	gentleman	The gentleman at the door asked for directions.
+1449	aeroplane	An aeroplane passed over the school during lunch.
+1451	flavour	The lemon gives this soup a fresh flavour.
+1452	cooked	We cooked enough rice for everyone at the table.
+1453	heads	The dogs lifted their heads when the door opened.
+1455	opposition	There was strong opposition to closing the local library.
+1458	grown	The tomato plants have grown since last week.
+1459	reports	I read both reports before writing my reply.
+1463	wee	Can you wait here for a wee while?
+1466	rooms	The rooms upstairs get more light in the morning.
+1467	forgetting	She keeps forgetting her keys when she leaves early.
+1472	discovered	We discovered a loose tile behind the fridge.
+1480	standard	We bought a standard frame for the print.
+1483	review	I read a review before booking the room.
+1486	showed	My brother showed me how to mend the zip.
+1488	properties	We compared the properties of two kinds of glue.
+1489	scale	The map shows the farm on a smaller scale.
+1490	prices	We checked the prices before choosing a lamp.
+1501	previous	The previous owner left a note about the boiler.
+1502	falling	We watched the falling leaves from the porch.
+1506	development	The notebook tracks the development of each seedling.
+1510	quid	I paid five quid for this secondhand kettle.
+1511	views	We enjoyed the views from the upstairs window.
+1513	pub	We met at the pub after the walk.
+1515	films	The library lends films as well as books.
+1516	housing	New housing is going up near the station.
+1519	patients	Patients can wait in the room by reception.
+1522	arm	My arm felt sore after carrying the shopping.
+1523	rubbish	Please put the rubbish in the bin outside.
+1525	caused	A loose wire caused the lamp to flicker.
+1526	sides	Paint both sides of the shelf before fitting it.
+1530	chances	Leaving early improves our chances of finding seats.
+1531	impressive	She made an impressive shelf from leftover wood.
+1532	item	Check each item before you close the box.
+1533	sat	We sat on the steps until the rain stopped.
+1536	bedrooms	Both bedrooms have windows overlooking the back garden.
+1540	significant	A thicker curtain made a significant difference here.
+1543	chef	The chef tasted the soup before adding salt.
+1544	covered	I covered the bowl with a clean towel.
+1547	funding	The club needs funding to repair its roof.
+1553	colours	These colours look brighter near the kitchen window.
+1555	expecting	We are expecting a parcel before lunch today.
+1556	classic	She keeps a classic recipe for apple crumble.
+1558	designed	She designed a narrow shelf for the hallway.
+1560	Chinese	We borrowed a Chinese cookbook from the library.
+1561	fund	We started a fund to repair the playground.
+1563	carried	My neighbour carried the heavy boxes upstairs alone.
+1565	scheme	Our town has a scheme for borrowing tools.
+1568	leaders	The group leaders checked the route before we left.
+1575	drugs	The nurse checked which drugs were in the cupboard.
+1576	response	We received a response to our email yesterday.
+1577	realised	I realised my keys were still in the door.
+1582	sorts	We brought two sorts of bread to share.
+1584	oyster	He tried an oyster with lemon at the market.
+1588	squid	The café served grilled squid with a green salad.
+1590	brand	I usually buy this brand of black tea.
+1591	referendum	Neighbours discussed the referendum while waiting for the bus.
+1592	showers	We packed waterproof jackets in case of showers.
+1595	highest	Put the spare cups on the highest shelf.
+1596	lights	The garden lights switch on after it gets dark.
+1598	seasoned	She seasoned the soup with pepper before serving it.
+1599	harder	Push a little harder to close the drawer.
+1600	tobacco	The museum displays tools once used to dry tobacco.
+1602	keeps	She keeps the spare key in her coat.
+1607	brink	The shop was on the brink of closing permanently.
+1608	walked	We walked home together after the match.
+1609	judges	The judges tasted every cake before making their decision.
