@@ -1,0 +1,80 @@
+dialogue	meet-01-1	Hello, are you new here?
+dialogue	meet-01-2	Yes, I started this week.
+dialogue	meet-01-3	Would you like to sit with us?
+dialogue	meet-01-4	Thanks, I would like that.
+dialogue	meet-02-1	Hi, what is your name?
+dialogue	meet-02-2	My name is Rose. What is yours?
+dialogue	meet-02-3	I am Jack. Do you live near here?
+dialogue	meet-02-4	Yes, just down the road.
+dialogue	cafe-01-1	Can I have a cup of tea, please?
+dialogue	cafe-01-2	Of course. Would you like milk?
+dialogue	cafe-01-3	Yes, please, but no sugar.
+dialogue	cafe-01-4	Here you are. Enjoy your tea.
+dialogue	cafe-02-1	Is this table free?
+dialogue	cafe-02-2	Yes, you can sit here.
+dialogue	cafe-02-3	Can we order now, please?
+dialogue	cafe-02-4	Yes, I will be right with you.
+dialogue	road-01-1	Excuse me, where is the station?
+dialogue	road-01-2	Go straight and turn left at the bank.
+dialogue	road-01-3	Is it far from here?
+dialogue	road-01-4	No, it is about five minutes on foot.
+dialogue	road-02-1	Does this bus go to the town centre?
+dialogue	road-02-2	Yes, but you need to get off at the next stop.
+dialogue	road-02-3	Can you tell me when we get there?
+dialogue	road-02-4	Yes, I will let you know.
+dialogue	shop-01-1	How much is this dress?
+dialogue	shop-01-2	It is ten pounds today.
+dialogue	shop-01-3	Can I try it on?
+dialogue	shop-01-4	Yes, the room is over there.
+dialogue	shop-02-1	Do you have this in blue?
+dialogue	shop-02-2	Yes, here is a blue one.
+dialogue	shop-02-3	Great, I will take it.
+dialogue	shop-02-4	Would you like a bag?
+dialogue	work-01-1	Can we meet at ten?
+dialogue	work-01-2	I have a call at ten.
+dialogue	work-01-3	What about half past ten, then?
+dialogue	work-01-4	That works for me.
+dialogue	work-02-1	Have you finished the report?
+dialogue	work-02-2	Almost. I need one more hour.
+dialogue	work-02-3	Please send it before lunch.
+dialogue	work-02-4	I will send it as soon as I can.
+dialogue	doctor-01-1	What seems to be the problem?
+dialogue	doctor-01-2	I have a pain in my head, and I feel sick.
+dialogue	doctor-01-3	How long have you felt like this?
+dialogue	doctor-01-4	Since this morning. It started after breakfast.
+dialogue	doctor-02-1	Does it hurt when you walk?
+dialogue	doctor-02-2	Yes, but it feels better when I sit down.
+dialogue	doctor-02-3	Can you show me where the pain is?
+dialogue	doctor-02-4	Right here, just above my foot.
+dialogue	phone-01-1	Hello, can I speak to Rose, please?
+dialogue	phone-01-2	Sorry, she is not here right now.
+dialogue	phone-01-3	Could you ask her to call me back?
+dialogue	phone-01-4	Of course. I will tell her.
+dialogue	phone-02-1	Sorry, I did not hear you well.
+dialogue	phone-02-2	Shall I call you again?
+dialogue	phone-02-3	Yes, call me in five minutes.
+dialogue	phone-02-4	All right, speak to you soon.
+dialogue	weather-01-1	Is it still wet outside?
+dialogue	weather-01-2	Yes, we have had rain all morning.
+dialogue	weather-01-3	Shall we stay in today?
+dialogue	weather-01-4	Good idea. We can go out tomorrow.
+dialogue	weather-02-1	It looks cold out there.
+dialogue	weather-02-2	Take something warm with you.
+dialogue	weather-02-3	Do you think it will snow?
+dialogue	weather-02-4	Maybe, but the sky is clear now.
+dialogue	trip-01-1	What time does the train leave?
+dialogue	trip-01-2	It leaves at half past eight.
+dialogue	trip-01-3	Do we have time for a coffee?
+dialogue	trip-01-4	Yes, but we need to be quick.
+dialogue	trip-02-1	Did you bring your bag?
+dialogue	trip-02-2	Yes, it is in the car.
+dialogue	trip-02-3	Then we can leave now.
+dialogue	trip-02-4	Wait, I need my phone.
+dialogue	neighbour-01-1	Hi, could you help me with this box?
+dialogue	neighbour-01-2	Of course. Where does it go?
+dialogue	neighbour-01-3	Just inside the front door, please.
+dialogue	neighbour-01-4	There you go. Is that all?
+dialogue	neighbour-02-1	Sorry about the noise. Is the music a problem?
+dialogue	neighbour-02-2	A little. I am trying to sleep.
+dialogue	neighbour-02-3	I will turn it down now.
+dialogue	neighbour-02-4	Thank you. Have a good night.

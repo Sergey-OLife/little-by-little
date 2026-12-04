@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
+import { dialogues } from '../dist/data/dialogues.mjs';
 import { betaWords } from '../dist/data/beta-words.mjs';
 import { courseWords, previousBetaWords } from '../dist/data/course-words.mjs';
 import { dayKey } from '../dist/schedule.mjs';
@@ -80,7 +81,7 @@ assert.match(classic, /href="\.\/index\.html"/);
 assert.match(html, /<script type="module" src="\.\/beta\.mjs"><\/script>/);
 assert.match(js, /from '\.\/data\/course-words\.mjs'/);
 assert(js.includes(key));
-for (const name of ['beta.html', 'beta.mjs', 'beta.css', 'beta-link.mjs', 'data/beta-words.mjs', 'data/course-words.mjs']) {
+for (const name of ['beta.html', 'beta.mjs', 'beta.css', 'beta-link.mjs', 'dialogue-screen.mjs', 'data/beta-words.mjs', 'data/course-words.mjs']) {
   assert(!read(name).includes(legacy), name);
 }
 
@@ -399,8 +400,83 @@ try {
   assert.equal(played.length, before, 'A card without a recording goes straight to synthesis');
   assert.equal(spoken.at(-1).text, british.word);
   assert.match(el('voice-status').textContent, /Используется синтез речи/u);
+
+  click('go-home');
+  const route = hash => {
+    window.location.hash = hash;
+    window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+  };
+  assert.equal(el('open-dialogues').getAttribute('href'), '#dialogues');
+  route('#dialogues');
+  assert.equal(el('home').hidden, true);
+  assert.equal(el('dialogue-list').hidden, false);
+  assert.equal(el('dialogue-links').children.length, 20);
+  assert.match(el('dialogue-links').textContent, /4 реплики/u);
+  const sample = dialogues[0];
+  const sampleHash = '#dialogues/' + sample.id;
+  route(sampleHash);
+  assert.equal(el('dialogue-title').textContent, sample.title);
+  assert.equal(el('dialogue-turns').children.length, 1);
+  assert.equal(el('dialogue-finish').hidden, true);
+  assert.equal(el('dialogue-translation-1').hidden, true);
+  const speechCount = spoken.length;
+  el('dialogue-turns').querySelector('.audio-button').click();
+  assert.equal(played.at(-1).src, sample.turns[0].audio);
+  assert.equal(spoken.length, speechCount, 'A dialogue must play the file without synthesizing it');
+  const toggle = el('dialogue-turns').querySelector('.text-button');
+  toggle.click();
+  assert.equal(el('dialogue-translation-1').hidden, false);
+  assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+  assert.match(el('dialogue-translation-1').textContent, /Разбор/u);
+
+  click('dialogue-play-all');
+  const player = played.at(-1);
+  for (const [index, turn] of sample.turns.entries()) {
+    assert.equal(player.src, turn.audio);
+    assert.equal(el('dialogue-turns').children.length, index + 1);
+    player.dispatchEvent(new window.Event('ended'));
+  }
+  assert.equal(el('dialogue-play-all').textContent, 'Слушать весь диалог');
+  assert.equal(el('dialogue-finish').hidden, false);
+  const sessionBeforeDialogue = saved().session;
+  click('dialogue-finish');
+  assert.deepEqual(saved().dialogues, { [sample.id]: { completedAt: new Date().toISOString() } });
+  assert.deepEqual(saved().session, sessionBeforeDialogue, 'Completing a dialogue must preserve the word session');
+  assert.match(el('dialogue-completion').textContent, /Пройдено/u);
+
+  let dialogueExport;
+  URL.createObjectURL = blob => { dialogueExport = blob; return 'blob:https://beta.example/dialogues'; };
+  window.HTMLAnchorElement.prototype.click = () => {};
+  try { click('export'); } finally {
+    URL.createObjectURL = nativeCreate;
+    window.HTMLAnchorElement.prototype.click = nativeClick;
+  }
+  const dialogueJson = await dialogueExport.text();
+  assert.deepEqual(JSON.parse(dialogueJson).dialogues, saved().dialogues);
+  route('');
+  click('open-settings');
+  click('reset-progress');
+  assert.deepEqual(saved().dialogues, {});
+  await importJson(dialogueJson);
+  assert.equal(Object.keys(saved().dialogues).length, 1);
+
+  const reloaded = new JSDOM(html, { url: 'https://beta.example/beta.html' + sampleHash });
+  reloaded.window.localStorage.setItem(key, localStorage.getItem(key));
+  const previous = { window, document, localStorage };
+  Object.assign(globalThis, {
+    window: reloaded.window, document: reloaded.window.document, localStorage: reloaded.window.localStorage,
+  });
+  try {
+    await import('../dist/beta.mjs?dialogue-reload');
+    assert.match(document.getElementById('dialogue-completion').textContent, /Пройдено/u);
+    assert.equal(document.getElementById('dialogue-finish').hidden, true);
+    assert.equal(document.getElementById('dialogue-translation-1').hidden, true);
+  } finally {
+    Object.assign(globalThis, previous);
+    reloaded.window.close();
+  }
 } finally {
   globalThis.Date = DateOriginal;
   dom.window.close();
 }
-console.log(`Verified ${courseWords.length} course cards, 13 packs, migration and archive, old images and MP3, daily allowance, review order, MP3 playback, next-card preload, speech fallback, one- and ten-minute returns, export/import, and isolated classic progress.`);
+console.log(`Verified ${courseWords.length} course cards, 13 packs, migration and archive, old images and MP3, daily allowance, review order, MP3 playback, next-card preload, speech fallback, one- and ten-minute returns, export/import, dialogue playback and completion across reload and import, and isolated classic progress.`);

@@ -11,7 +11,7 @@ const root = new URL('../dist/assets/audio-beta/', import.meta.url);
 const kinds = ['example', 'word'];
 const directories = readdirSync(root, { withFileTypes: true });
 assert(directories.every(entry => entry.isDirectory()), 'Expected only clip directories in audio-beta');
-assert.deepEqual(directories.map(entry => entry.name).sort(), kinds, 'Unexpected audio-beta directories');
+assert.deepEqual(directories.map(entry => entry.name).sort(), ['dialogue', ...kinds], 'Unexpected audio-beta directories');
 
 const expected = new Set(betaWords.map((_, index) => `${index + 1}.mp3`));
 let count = 0;

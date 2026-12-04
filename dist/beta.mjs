@@ -1,4 +1,5 @@
 import { courseWords, previousBetaWords } from './data/course-words.mjs';
+import { createDialogueScreen, dialoguesById } from './dialogue-screen.mjs';
 import { Rating, State } from './assets/fsrs.mjs';
 import { dayKey, MINUTE, reviewChoices, shiftDay } from './schedule.mjs';
 
@@ -31,7 +32,7 @@ let preload;
 function emptyProgress() {
   return {
     version: 1, catalog, updatedAt: null, cards: {}, archived: {}, migration: null,
-    session: null, daily: null, settings: { ...defaultSettings },
+    session: null, daily: null, settings: { ...defaultSettings }, dialogues: {},
   };
 }
 
@@ -89,6 +90,16 @@ function parseProgress(saved, strict = true) {
   if (/^\d{4}-\d{2}-\d{2}$/.test(daily?.date) && Array.isArray(daily.ids)) {
     const ids = daily.ids.map(id => remap(id) ?? (byBetaId.has(id) ? id : undefined)).filter(Boolean);
     clean.daily = { date: daily.date, ids: [...new Set(ids)] };
+  }
+  if (saved.dialogues !== undefined) {
+    if (saved.dialogues && typeof saved.dialogues === 'object' && !Array.isArray(saved.dialogues)) {
+      for (const [id, entry] of Object.entries(saved.dialogues)) {
+        const completedAt = entry?.completedAt;
+        if (dialoguesById.has(id) && typeof completedAt === 'string' && Number.isFinite(Date.parse(completedAt))) {
+          clean.dialogues[id] = { completedAt };
+        } else if (strict) throw new Error('Invalid completed dialogue');
+      }
+    } else if (strict) throw new Error('Invalid dialogue progress');
   }
   const settings = saved.settings;
   if (validLimit(settings?.newLimit)) clean.settings.newLimit = settings.newLimit;
@@ -508,7 +519,8 @@ el('settings-export').addEventListener('click', exportProgress);
 window.addEventListener('storage', event => {
   if (event.key !== key) return;
   data = load();
-  if (study && data.session) {
+  if (!el('dialogue-screen').hidden) dialogueScreen.update();
+  else if (study && data.session) {
     current = null;
     revealed = false;
     advance();
@@ -520,5 +532,31 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && study) advance();
 });
 
+const dialogueScreen = createDialogueScreen({
+  getProgress: () => data.dialogues,
+  soundEnabled: () => data.settings.sound,
+  complete: id => {
+    if (data.dialogues[id]) return;
+    const now = new Date();
+    data.dialogues[id] = { completedAt: now.toISOString() };
+    save(now);
+  },
+});
+
+function routeDialogues() {
+  const route = /^#dialogues(?:\/([a-z]+-\d{2}))?$/u.exec(window.location.hash);
+  if (route) {
+    home();
+    el('home').hidden = true;
+    dialogueScreen.show(route[1]);
+  } else if (!el('dialogue-screen').hidden) {
+    dialogueScreen.hide();
+    home();
+    el('open-dialogues').focus();
+  }
+}
+
+window.addEventListener('hashchange', routeDialogues);
 home();
 updateAudio();
+routeDialogues();

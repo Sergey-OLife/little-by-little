@@ -111,3 +111,22 @@ progress::-moz-progress-bar { background: var(--forest); border-radius: 8px; }
   .grades { grid-template-columns: repeat(2, 1fr); gap: 7px; }
   .footer { flex-wrap: wrap; gap: 0 12px; }
 }
+
+#open-dialogues { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+#dialogue-screen { padding-top: 24px; }
+#dialogue-screen h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.15; }
+#dialogue-screen a.text-button { display: inline-block; }
+.dialogue-links, .dialogue-turns { list-style: none; padding: 0; margin: 18px 0; }
+.dialogue-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; }
+.dialogue-link { display: grid; gap: 3px; height: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; text-decoration: none; }
+.dialogue-link:hover { background: var(--soft); }
+.dialogue-meta { color: var(--muted); font-size: .875rem; }
+#dialogue-play-all { margin-top: 15px; }
+.dialogue-turns li { padding: 13px 0; border-top: 1px solid var(--line); }
+.dialogue-turns li:last-child { border-bottom: 1px solid var(--line); }
+.dialogue-en { font-size: 1.15rem; font-weight: 650; }
+.dialogue-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; }
+.dialogue-controls .audio-button { min-height: 40px; padding: 6px 12px; }
+.dialogue-details { margin-top: 10px; padding: 12px 14px; border-radius: 8px; background: var(--soft); }
+.dialogue-details h3 { margin-top: 6px; font-size: .95rem; }
+#dialogue-completion { color: var(--forest); font-weight: 650; }
