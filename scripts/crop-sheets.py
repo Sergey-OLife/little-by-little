@@ -1,10 +1,10 @@
 """Нарезать листы 2 × 2 в кадры курса.
 
 Использование:
-    py -3 scripts/crop-sheets.py <папка с листами> <файл очереди> <папка вывода>
+    py -3 scripts/crop-sheets.py <папка с листами> <файл очереди> <папка вывода> [карта]
 
-Листы берутся в порядке имён, кадры — слева-направо, сверху-вниз.
-Карточки берутся из очереди по порядку: первый лист — первые четыре карточки.
+Карта — TSV со столбцами sheet, cell, rank. Если карты нет, карточки
+берутся из очереди по порядку: первый лист — первые четыре карточки.
 """
 
 import os
@@ -21,6 +21,20 @@ def read_queue(path):
     with open(path, encoding='utf-8') as handle:
         header, *rows = handle.read().strip().split('\n')
     return [row.split('\t') for row in rows if row.strip()]
+
+
+def read_map(path):
+    mapping = {}
+    with open(path, encoding='utf-8-sig') as handle:
+        rows = [row.split('\t') for row in handle.read().strip().split('\n') if row.strip()]
+    for row in rows:
+        if len(row) < 3:
+            continue
+        sheet, cell, rank = row[0].strip().lstrip('\ufeff'), row[1].strip(), row[2].strip()
+        if not cell.isdigit():
+            continue
+        mapping[(sheet, int(cell))] = rank
+    return mapping
 
 
 def encode(image, target_path):
@@ -53,11 +67,13 @@ def crop_panel(sheet, column, row, columns, rows):
 
 
 def main():
-    if len(sys.argv) != 4:
+    if len(sys.argv) not in (4, 5):
         print(__doc__)
         return 1
-    sheets_dir, queue_path, output_dir = sys.argv[1:]
+    sheets_dir, queue_path, output_dir = sys.argv[1:4]
+    sheet_map = read_map(sys.argv[4]) if len(sys.argv) == 5 else {}
     cards = read_queue(queue_path)
+    words = {row[0]: row[1] for row in cards}
     os.makedirs(output_dir, exist_ok=True)
     names = sorted(name for name in os.listdir(sheets_dir) if name.lower().endswith(('.png', '.jpg', '.jpeg', '.webp')))
     if not names:
@@ -97,14 +113,21 @@ def main():
             sheet = sheet.convert('RGB')
             for row in range(2):
                 for column in range(2):
-                    if index >= len(cards):
-                        break
-                    rank, word = cards[index][0], cards[index][1]
+                    cell = row * 2 + column + 1
+                    if sheet_map:
+                        rank = sheet_map.get((name, cell))
+                        if not rank:
+                            continue
+                        word = words.get(rank, '')
+                    else:
+                        if index >= len(cards):
+                            break
+                        rank, word = cards[index][0], cards[index][1]
+                        index += 1
                     panel = crop_panel(sheet, column, row, 2, 2)
                     target = os.path.join(output_dir, 'n-' + rank + '.webp')
                     size, quality = encode(panel, target)
-                    manifest.append((rank, word, 'n-' + rank + '.webp', size, quality, name, row * 2 + column + 1))
-                    index += 1
+                    manifest.append((rank, word, 'n-' + rank + '.webp', size, quality, name, cell))
     with open(os.path.join(output_dir, 'manifest.tsv'), 'w', encoding='utf-8') as handle:
         handle.write('rank\tword\tfile\tbytes\tquality\tsheet\tcell\n')
         for row in manifest:
