@@ -390,6 +390,7 @@ try {
   click('close-settings');
   british.audioWord = '';
   british.audioExample = '';
+  british.image = '';
   click('continue');
   assert.equal(el('word').textContent, british.word);
   assert.equal(el('scene-image').hidden, true);
