@@ -1,10 +1,11 @@
-"""Нарезать листы 2 × 2 в кадры курса.
+"""Нарезать листы в кадры курса.
 
 Использование:
-    py -3 scripts/crop-sheets.py <папка с листами> <файл очереди> <папка вывода> [карта]
+    py -3 scripts/crop-sheets.py <папка с листами> <файл очереди> <папка вывода> [карта] [столбцы] [строки]
 
 Карта — TSV со столбцами sheet, cell, rank. Если карты нет, карточки
-берутся из очереди по порядку: первый лист — первые четыре карточки.
+берутся из очереди по порядку: первый лист — первые карточки.
+Сетка по умолчанию 2 x 2. Номер ячейки идёт слева-направо, сверху вниз.
 """
 
 import os
@@ -67,11 +68,24 @@ def crop_panel(sheet, column, row, columns, rows):
 
 
 def main():
-    if len(sys.argv) not in (4, 5):
+    args = sys.argv[1:]
+    if len(args) < 3:
         print(__doc__)
         return 1
-    sheets_dir, queue_path, output_dir = sys.argv[1:4]
-    sheet_map = read_map(sys.argv[4]) if len(sys.argv) == 5 else {}
+    sheets_dir, queue_path, output_dir = args[0], args[1], args[2]
+    rest = args[3:]
+    columns, rows_count = 2, 2
+    map_path = ''
+    index = 0
+    while index < len(rest):
+        item = rest[index]
+        if item == '--cols':
+            columns = int(rest[index + 1]); index += 2; continue
+        if item == '--rows':
+            rows_count = int(rest[index + 1]); index += 2; continue
+        map_path = item
+        index += 1
+    sheet_map = read_map(map_path) if map_path else {}
     cards = read_queue(queue_path)
     words = {row[0]: row[1] for row in cards}
     os.makedirs(output_dir, exist_ok=True)
@@ -111,9 +125,9 @@ def main():
     for name in sheets:
         with Image.open(os.path.join(sheets_dir, name)) as sheet:
             sheet = sheet.convert('RGB')
-            for row in range(2):
-                for column in range(2):
-                    cell = row * 2 + column + 1
+            for row in range(rows_count):
+                for column in range(columns):
+                    cell = row * columns + column + 1
                     if sheet_map:
                         rank = sheet_map.get((name, cell))
                         if not rank:
@@ -124,7 +138,7 @@ def main():
                             break
                         rank, word = cards[index][0], cards[index][1]
                         index += 1
-                    panel = crop_panel(sheet, column, row, 2, 2)
+                    panel = crop_panel(sheet, column, row, columns, rows_count)
                     target = os.path.join(output_dir, 'n-' + rank + '.webp')
                     size, quality = encode(panel, target)
                     manifest.append((rank, word, 'n-' + rank + '.webp', size, quality, name, cell))
