@@ -1,0 +1,152 @@
+[
+  {
+    "rank": 1,
+    "word": "the",
+    "partOfSpeech": "определённый артикль",
+    "isFunctionWord": true,
+    "idea": "предмет, о котором уже знают",
+    "level": "A1",
+    "collocations": [
+      { "chunk": "the last train", "translation": "последний поезд", "rule": "поезд один, оба знают какой", "examples": ["the first bus", "the next stop"] },
+      { "chunk": "at midnight", "translation": "в полночь", "rule": "с точкой времени идёт at", "examples": ["at noon", "at seven"] },
+      { "chunk": "leaves", "translation": "уходит", "rule": "о расписании говорят обычным настоящим", "examples": ["the shop opens at nine", "the bus arrives at six"] }
+    ],
+    "exampleParse": "the last train — о каком поезде, leaves — что он делает, at midnight — когда",
+    "exampleNote": "the ставим, потому что поезд один и оба знают какой"
+  },
+  {
+    "rank": 3,
+    "word": "a",
+    "partOfSpeech": "неопределённый артикль",
+    "isFunctionWord": true,
+    "idea": "один любой предмет, о котором ещё не знают",
+    "level": "A1",
+    "collocations": [
+      { "chunk": "a bicycle", "translation": "велосипед", "rule": "предмет один, но любой", "examples": ["a book", "a bag"] },
+      { "chunk": "an apple", "translation": "яблоко", "rule": "перед гласным звуком a становится an", "examples": ["an egg", "an old car"] },
+      { "chunk": "she has", "translation": "у неё есть", "rule": "о владении говорят have, не be", "examples": ["I have a pen", "he has a dog"] }
+    ],
+    "exampleParse": "she — кто, has — что имеет, a bicycle — что именно",
+    "exampleNote": "a ставим, потому что велосипед один и слушатель о нём ещё не знает"
+  },
+  {
+    "rank": 8,
+    "word": "of",
+    "partOfSpeech": "предлог",
+    "isFunctionWord": true,
+    "idea": "называет материал или принадлежность",
+    "level": "A1",
+    "collocations": [
+      { "chunk": "a cup of tea", "translation": "чашка чая", "rule": "сначала предмет, потом его содержимое", "examples": ["a glass of water", "a piece of cake"] },
+      { "chunk": "made of", "translation": "сделан из", "rule": "о материале говорят made of", "examples": ["made of wood", "made of glass"] },
+      { "chunk": "a lot of", "translation": "много", "rule": "устойчивое сочетание, запоминаем целиком", "examples": ["a lot of people", "a lot of time"] }
+    ],
+    "exampleParse": "this — что именно, is — что это есть, a cup of tea — что это",
+    "exampleNote": "of связывает чашку и чай: сначала предмет, потом его содержимое"
+  },
+  {
+    "rank": 2,
+    "word": "to",
+    "partOfSpeech": "предлог и частица",
+    "isFunctionWord": true,
+    "idea": "куда направлено движение или действие",
+    "level": "A1",
+    "collocations": [
+      { "chunk": "to school", "translation": "в школу", "rule": "to показывает направление", "examples": ["to work", "to the shop"] },
+      { "chunk": "to see", "translation": "увидеть", "rule": "перед действием to не переводится", "examples": ["to go", "to help"] },
+      { "chunk": "next to", "translation": "рядом с", "rule": "о месте говорят next to", "examples": ["next to me", "next to the door"] }
+    ],
+    "exampleParse": "we — кто, walk — что делают, to school — куда",
+    "exampleNote": "to показывает, куда идут; по-русски говорят просто «в школу»"
+  },
+  {
+    "rank": 6,
+    "word": "and",
+    "partOfSpeech": "союз",
+    "isFunctionWord": true,
+    "idea": "соединяет две вещи или два действия",
+    "level": "A1",
+    "collocations": [
+      { "chunk": "bread and milk", "translation": "хлеб и молоко", "rule": "два предмета в один ряд", "examples": ["tea and sugar", "a pen and paper"] },
+      { "chunk": "you and I", "translation": "ты и я", "rule": "два человека вместе", "examples": ["my mum and dad", "Tom and Anna"] },
+      { "chunk": "come and see", "translation": "приходи посмотреть", "rule": "после come второй глагол без to", "examples": ["come and sit", "go and ask"] }
+    ],
+    "exampleParse": "I — кто, bought — что сделал, bread and milk — что купил",
+    "exampleNote": "and ставит два предмета рядом, порядок слов как в русском"
+  },
+  {
+    "rank": 11,
+    "word": "in",
+    "partOfSpeech": "предлог",
+    "isFunctionWord": true,
+    "idea": "внутри чего-то",
+    "level": "A1",
+    "collocations": [
+      { "chunk": "in my bag", "translation": "в моей сумке", "rule": "in про внутри, а не сверху", "examples": ["in the box", "in the car"] },
+      { "chunk": "in the morning", "translation": "утром", "rule": "часть дня идёт с in", "examples": ["in the evening", "in the afternoon"] },
+      { "chunk": "live in", "translation": "жить в", "rule": "место жизни идёт с in", "examples": ["live in London", "work in a shop"] }
+    ],
+    "exampleParse": "the keys — что, are — где находятся, in my bag — где",
+    "exampleNote": "in про внутри: ключи внутри сумки, а не на ней"
+  },
+  {
+    "rank": 15,
+    "word": "on",
+    "partOfSpeech": "предлог",
+    "isFunctionWord": true,
+    "idea": "на поверхности",
+    "level": "A1",
+    "collocations": [
+      { "chunk": "on the table", "translation": "на столе", "rule": "on про поверхность", "examples": ["on the shelf", "on the floor"] },
+      { "chunk": "on Monday", "translation": "в понедельник", "rule": "с днями недели идёт on", "examples": ["on Friday", "on Sunday"] },
+      { "chunk": "turn on", "translation": "включить", "rule": "устойчивое сочетание, запоминаем целиком", "examples": ["turn on the light", "turn on the radio"] }
+    ],
+    "exampleParse": "your phone — что, is — где, on the table — где",
+    "exampleNote": "on про поверхность: телефон лежит сверху, а не внутри"
+  },
+  {
+    "rank": 13,
+    "word": "for",
+    "partOfSpeech": "предлог",
+    "isFunctionWord": true,
+    "idea": "кому или для чего предназначено",
+    "level": "A1",
+    "collocations": [
+      { "chunk": "for you", "translation": "для тебя", "rule": "for называет получателя", "examples": ["for me", "for him"] },
+      { "chunk": "wait for", "translation": "ждать", "rule": "после wait идёт for", "examples": ["wait for the bus", "wait for me"] },
+      { "chunk": "for two hours", "translation": "два часа", "rule": "for называют, сколько длится", "examples": ["for a week", "for a long time"] }
+    ],
+    "exampleParse": "this letter — что, is — что это, for you — кому",
+    "exampleNote": "for называет получателя; по-русски говорят «для тебя» или «тебе»"
+  },
+  {
+    "rank": 5,
+    "word": "it",
+    "partOfSpeech": "местоимение",
+    "isFunctionWord": true,
+    "idea": "заменяет уже названный предмет",
+    "level": "A1",
+    "collocations": [
+      { "chunk": "it is cold", "translation": "холодно", "rule": "о погоде говорят it", "examples": ["it is hot", "it is late"] },
+      { "chunk": "I like it", "translation": "мне нравится", "rule": "по-английски ты любишь вещь", "examples": ["I need it", "I want it"] },
+      { "chunk": "take it", "translation": "возьми это", "rule": "предмет уже назван, второй раз не повторяем", "examples": ["take it home", "put it there"] }
+    ],
+    "exampleParse": "it — о чём речь, is — какое состояние, cold — какое",
+    "exampleNote": "о погоде и времени говорят it, хотя предмета нет"
+  },
+  {
+    "rank": 4,
+    "word": "I",
+    "partOfSpeech": "местоимение",
+    "isFunctionWord": true,
+    "idea": "говорящий о себе",
+    "level": "A1",
+    "collocations": [
+      { "chunk": "I live", "translation": "я живу", "rule": "после I глагол без -s", "examples": ["I work", "I study"] },
+      { "chunk": "my bag", "translation": "моя сумка", "rule": "притяжательная форма от I — my", "examples": ["my phone", "my friend"] },
+      { "chunk": "I am", "translation": "я есть", "rule": "с I идёт am, не is", "examples": ["I am tired", "I am ready"] }
+    ],
+    "exampleParse": "I — кто, live — что делает, near the park — где",
+    "exampleNote": "I всегда с большой буквы, даже в середине фразы"
+  }
+]
