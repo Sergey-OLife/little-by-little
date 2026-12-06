@@ -18,7 +18,8 @@ const cards = new Map();
 const missing = [];
 
 function readTsv(name, columns) {
-  const [header, ...rows] = readFileSync(new URL(name, lexicon), 'utf8').trimEnd().split(/\r?\n/u);
+  const [header, ...rows] = readFileSync(new URL(name, lexicon), 'utf8')
+    .replace(/^\uFEFF/, '').trimEnd().split(/\r?\n/u);
   assert.equal(header, columns.join('\t'), name);
   return rows.map(line => {
     const fields = line.split('\t');
@@ -68,11 +69,20 @@ for (const name of ['candidates.tsv', 'candidates-extension.tsv']) {
   }
 }
 assert.equal(betaWords.length, 3841);
+
+const pinnedRanks = new Map();
+if (existsSync(new URL('rank-slots.tsv', lexicon))) {
+  for (const [rank, word] of readTsv('rank-slots.tsv', ['rank', 'word'])) {
+    pinnedRanks.set(normal(word), Number(rank));
+  }
+}
+
 const newCards = betaWords.map((card, index) => {
   assert.equal(card.id, `beta-${index + 1}`);
-  const frequencyRank = frequencyRanks.get(normal(card.word));
+  const pinned = pinnedRanks.get(normal(card.word));
+  const frequencyRank = pinned ?? frequencyRanks.get(normal(card.word));
   assert(Number.isInteger(frequencyRank) && frequencyRank > 0, 'Unknown frequency rank: ' + card.word);
-  return { ...card, betaRank: index + 1, frequencyRank };
+  return { ...card, betaRank: index + 1, frequencyRank, pinned: Boolean(pinned) };
 }).sort((a, b) => a.frequencyRank - b.frequencyRank);
 
 function addNew(rank, { word, ipa, source, translation, definition, example, exampleRu, analysis, betaRank }) {
