@@ -81,9 +81,10 @@ assert.match(classic, /href="\.\/index\.html"/);
 assert.match(html, /<script type="module" src="\.\/beta\.mjs"><\/script>/);
 assert.match(js, /from '\.\/data\/course-words\.mjs'/);
 assert(js.includes(key));
-for (const name of ['beta.html', 'beta.mjs', 'beta.css', 'beta-link.mjs', 'dialogue-screen.mjs', 'data/beta-words.mjs', 'data/course-words.mjs']) {
+for (const name of ['beta.html', 'beta.css', 'beta-link.mjs', 'dialogue-screen.mjs', 'data/beta-words.mjs', 'data/course-words.mjs']) {
   assert(!read(name).includes(legacy), name);
 }
+assert(js.includes('legacyKey'), 'The British course reads classic progress only through its explicit key');
 
 const dom = new JSDOM(html, { url: 'https://beta.example/beta.html' });
 const el = id => dom.window.document.getElementById(id);
@@ -132,15 +133,17 @@ Object.assign(globalThis, {
   },
 });
 const storage = dom.window.Storage.prototype;
-for (const method of ['getItem', 'setItem', 'removeItem']) {
+const nativeSetItem = storage.setItem;
+for (const method of ['setItem', 'removeItem']) {
   const original = storage[method];
   storage[method] = function (item, ...args) {
-    assert.notEqual(item, legacy, 'The British course must not access classic progress');
+    assert.notEqual(item, legacy, 'The British course must not modify classic progress');
     return original.call(this, item, ...args);
   };
 }
 storage.clear = () => assert.fail('The British course must not clear origin storage');
 const saved = () => JSON.parse(localStorage.getItem(key));
+const stageButton = name => dom.window.document.querySelector(`[data-stage="${name}"]`);
 
 const british = courseWords.find(card => card.word === 'British');
 const oldRating = { state: 2, reps: 6, due: '2026-12-03T06:00:00Z', lastGrade: 'Good' };
@@ -184,7 +187,16 @@ try {
   assert.equal(el('due-today').textContent, '0');
   click('open-settings');
   assert.equal(el('new-limit').value, '20');
+  assert.equal(el('new-limit').min, '12', 'The daily limit keeps one 12–30 scale');
+  assert.equal(el('new-limit').max, '30');
+  assert.equal(el('new-limit').step, '1');
+  assert.match(el('limit-hint').textContent, /От 12 до 30/u);
   assert.match(el('estimate').textContent, /310/u);
+  el('new-limit').value = '31';
+  el('new-limit').dispatchEvent(new dom.window.Event('input'));
+  assert.equal(saved().settings.newLimit, 20, 'A value above the scale is rejected');
+  assert.match(el('limit-hint').textContent, /Введите целое число от 12 до 30/u);
+  assert.equal(el('new-limit').getAttribute('aria-invalid'), 'true');
   el('new-limit').value = '12';
   el('new-limit').dispatchEvent(new dom.window.Event('input'));
   assert.equal(saved().settings.newLimit, 12);
@@ -420,22 +432,62 @@ try {
   assert.equal(el('dialogue-turns').children.length, 1);
   assert.equal(el('dialogue-finish').hidden, true);
   assert.equal(el('dialogue-translation-1').hidden, true);
+  const first = el('dialogue-turns').children[0];
+  const line = first.querySelector('.dialogue-en');
+  assert.equal(line.hidden, true, 'The English line stays hidden before the meaning answer');
+  const quiz = first.querySelector('.dialogue-quiz');
+  assert(quiz, 'Every dialogue turn asks one meaning question before showing the line');
+  assert(!quiz.textContent.includes(sample.turns[0].en), 'The meaning question must not leak the English line');
+  const options = [...quiz.querySelectorAll('.dialogue-quiz-options button')];
+  assert.equal(options.length, 3);
+  assert.equal(options.filter(option => option.textContent === sample.turns[0].ru).length, 1);
+  const toggle = first.querySelector('.text-button');
+  assert.equal(toggle.hidden, true, 'The translation toggle waits for the meaning answer');
   const speechCount = spoken.length;
-  el('dialogue-turns').querySelector('.audio-button').click();
+  first.querySelector('.audio-button').click();
   assert.equal(played.at(-1).src, sample.turns[0].audio);
   assert.equal(spoken.length, speechCount, 'A dialogue must play the file without synthesizing it');
-  const toggle = el('dialogue-turns').querySelector('.text-button');
+  options.find(option => option.textContent !== sample.turns[0].ru).click();
+  assert.equal(line.hidden, false, 'The English line appears after the answer');
+  assert.equal(line.textContent, sample.turns[0].en);
+  assert.equal(el('dialogue-translation-1').hidden, false, 'The translation and analysis appear after the answer');
+  assert.match(el('dialogue-translation-1').textContent, /Разбор/u);
+  assert.match(quiz.querySelector('.dialogue-quiz-feedback').textContent, /Правильный смысл:/u);
+  assert.equal(toggle.hidden, false);
+  assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+  toggle.click();
+  assert.equal(el('dialogue-translation-1').hidden, true);
   toggle.click();
   assert.equal(el('dialogue-translation-1').hidden, false);
-  assert.equal(toggle.getAttribute('aria-expanded'), 'true');
-  assert.match(el('dialogue-translation-1').textContent, /Разбор/u);
+
+  click('dialogue-next');
+  assert.equal(el('dialogue-turns').children.length, 2);
+  const second = el('dialogue-turns').children[1];
+  assert.equal(second.querySelector('.dialogue-en').hidden, true,
+    'The next reply also waits for its own meaning answer');
+  const secondQuiz = second.querySelector('.dialogue-quiz');
+  assert(secondQuiz);
+  [...secondQuiz.querySelectorAll('.dialogue-quiz-options button')]
+    .find(option => option.textContent === sample.turns[1].ru).click();
+  assert.equal(second.querySelector('.dialogue-en').hidden, false);
+  assert.equal(secondQuiz.querySelector('.dialogue-quiz-feedback').textContent, 'Верно.');
+  const turnsBeforeRepeat = el('dialogue-turns').children.length;
+  window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+  assert.equal(el('dialogue-turns').children.length, turnsBeforeRepeat,
+    'A repeated hash change keeps the visible dialogue turns');
 
   click('dialogue-play-all');
   const player = played.at(-1);
+  const shownBeforePlayAll = el('dialogue-turns').children.length;
   for (const [index, turn] of sample.turns.entries()) {
     assert.equal(player.src, turn.audio);
-    assert.equal(el('dialogue-turns').children.length, index + 1);
+    assert.equal(el('dialogue-turns').children.length, Math.max(shownBeforePlayAll, index + 1));
     player.dispatchEvent(new window.Event('ended'));
+  }
+  await new Promise(resolve => setImmediate(resolve));
+  for (const item of [...el('dialogue-turns').children].slice(shownBeforePlayAll)) {
+    assert.equal(item.querySelector('.dialogue-en').hidden, true,
+      'The whole-dialogue playback hides each new line until its meaning answer');
   }
   assert.equal(el('dialogue-play-all').textContent, 'Слушать весь диалог');
   assert.equal(el('dialogue-finish').hidden, false);
@@ -461,6 +513,179 @@ try {
   await importJson(dialogueJson);
   assert.equal(Object.keys(saved().dialogues).length, 1);
 
+  // D1: three stages, reverse translation, persisted stage choice.
+  click('close-settings');
+  assert.equal(stageButton('remember').getAttribute('aria-pressed'), 'true');
+  stageButton('listening').click();
+  assert.equal(saved().settings.stage, 'listening');
+  assert.equal(window.location.hash, '#dialogues');
+  assert.equal(el('home').hidden, true);
+  assert.equal(el('dialogue-list').hidden, false);
+  assert.equal(el('continue').hidden, true, 'Listening opens the dialogue screen instead of the card session');
+  route('');
+  assert.equal(el('home').hidden, false);
+  assert.equal(saved().settings.stage, 'listening');
+  stageButton('active').click();
+  assert.equal(saved().settings.stage, 'active');
+  assert.equal(stageButton('active').getAttribute('aria-pressed'), 'true');
+  assert.equal(stageButton('remember').getAttribute('aria-pressed'), 'false');
+  picker.value = '1';
+  picker.dispatchEvent(new dom.window.Event('change'));
+  assert.equal(el('pack-size').textContent, '500');
+  click('continue');
+  assert.equal(el('home').hidden, true);
+  assert.equal(el('active-prompt').hidden, false);
+  assert.equal(el('word').hidden, true, 'The English word stays hidden before the check');
+  assert.equal(el('ipa').hidden, true);
+  assert.equal(el('answer').hidden, true);
+  assert.equal(el('grades').hidden, true);
+  assert.equal(el('reveal').hidden, true, 'The reverse stage checks the typed answer instead of revealing it');
+  assert.equal(el('active-translation').textContent, courseWords[303].translation);
+  assert.equal(el('active-example-ru').textContent, courseWords[303].exampleRu);
+  assert.equal(el('card').getAttribute('aria-label'), 'Перевод в актив',
+    'The hidden word does not leak through the card label');
+  assert.equal(el('card').hasAttribute('aria-labelledby'), false);
+  const submit = () => el('translate').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  submit();
+  assert.equal(el('translate-result').textContent, 'Введите английское слово.', 'An empty check waits for a word');
+  assert.equal(el('answer').hidden, true);
+  el('translate-input').value = 'british';
+  submit();
+  assert.equal(el('word').hidden, false, 'A correct answer shows the word');
+  assert.equal(el('answer').hidden, false);
+  assert.equal(el('grades').hidden, false, 'The same four FSRS grades follow the check');
+  assert.equal(el('translate-result').textContent, 'Верно: British.');
+  clickGrade('Again');
+  assert.equal(saved().cards['course-304'].lastGrade, 'Again', 'The reverse stage writes the same course ID');
+
+  assert.equal(el('word').hidden, true);
+  assert.equal(el('scene-image').hidden, false, 'The picture stays visible in the reverse stage');
+  assert.equal(el('scene-image').getAttribute('src'), './assets/animation/w-3.webp');
+  assert.equal(el('active-translation').textContent, courseWords[0].translation);
+  el('translate-input').value = '  THE  ';
+  submit();
+  assert.equal(el('translate-result').textContent, 'Верно: the.', 'Case and outer spaces are normalized');
+  assert.equal(el('word').textContent, 'the');
+  assert.equal(el('example').textContent, courseWords[0].example, 'The example stays available after the check');
+  assert.equal(el('speak-example').hidden, false);
+  assert.equal(el('speak-word').hidden, false, 'Word audio returns with the answer');
+  clickGrade('Hard');
+  assert.equal(saved().cards['course-1'].lastGrade, 'Hard');
+
+  assert.equal(el('word').hidden, true);
+  el('translate-input').value = 'wrong';
+  submit();
+  assert.equal(el('word').textContent, 'to');
+  assert.equal(el('word').hidden, false);
+  assert.equal(el('translate-result').textContent, 'Правильный ответ: to.', 'A wrong answer shows the card word');
+  assert.equal(el('answer').hidden, false);
+  assert.equal(el('grades').hidden, false);
+  clickGrade('Good');
+  assert.equal(saved().cards['course-2'].lastGrade, 'Good');
+  assert.equal(saved().settings.stage, 'active');
+
+  // The chosen stage survives a page reload.
+  const originGlobals = { window, document, localStorage };
+  const stageReload = new JSDOM(html, { url: 'https://beta.example/beta.html' });
+  stageReload.window.localStorage.setItem(key, localStorage.getItem(key));
+  Object.assign(globalThis, {
+    window: stageReload.window, document: stageReload.window.document, localStorage: stageReload.window.localStorage,
+  });
+  try {
+    await import('../dist/beta.mjs?stage-reload');
+    assert.equal(document.querySelector('[data-stage="active"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(document.querySelector('[data-stage="remember"]').getAttribute('aria-pressed'), 'false');
+    document.getElementById('continue').click();
+    assert.equal(document.getElementById('active-prompt').hidden, false);
+    assert.equal(document.getElementById('word').hidden, true);
+    assert.equal(document.getElementById('translate-input').value, '');
+  } finally {
+    Object.assign(globalThis, originGlobals);
+    stageReload.window.close();
+  }
+
+  // M2: twelve-month schedule of the selected pack.
+  click('go-home');
+  const scheduled = due => ({
+    state: 2, reps: 2, difficulty: 5, stability: 30, elapsed_days: 1, scheduled_days: 30, lapses: 0, due,
+  });
+  const anchor = new Date(now);
+  const dueIn = months => new Date(anchor.getFullYear(), anchor.getMonth() + months, 15, 12).toISOString();
+  const monthProgress = saved();
+  monthProgress.cards = {
+    'course-101': scheduled(dueIn(-1)),
+    'course-102': scheduled(dueIn(0)),
+    'course-103': scheduled(dueIn(0)),
+    'course-104': scheduled(dueIn(1)),
+    'course-105': scheduled(dueIn(3)),
+    'course-106': scheduled(dueIn(12)),
+  };
+  localStorage.setItem(key, JSON.stringify(monthProgress));
+  window.dispatchEvent(new window.StorageEvent('storage', { key }));
+  click('open-schedule');
+  assert.equal(el('home').hidden, true);
+  assert.equal(el('schedule').hidden, false);
+  const scheduleRows = el('schedule-rows').children;
+  assert.equal(scheduleRows.length, 12);
+  assert.deepEqual([...scheduleRows].map(row => row.lastElementChild.textContent),
+    ['3', '1', '0', '1', ...Array(8).fill('0')]);
+  assert.equal(scheduleRows[0].firstElementChild.textContent,
+    new window.Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' }).format(new Date(now)));
+  assert.match(el('schedule-note').textContent, /Всего к повторению за 12 месяцев: 5/u);
+  click('close-schedule');
+  assert.equal(el('schedule').hidden, true);
+  assert.equal(el('home').hidden, false);
+
+  // H7: transfer classic progress by word, keep later British ratings, do not duplicate.
+  const classicBId = word => courseWords.find(card => normal(card.word) === normal(word))?.id;
+  const firstId = classicBId(classicWords[0].en);
+  const secondId = classicBId(classicWords[1].en);
+  const thirdId = classicBId(classicWords[2].en);
+  assert(firstId && secondId && thirdId && new Set([firstId, secondId, thirdId]).size === 3);
+  const keptDue = new Date(anchor.getFullYear(), anchor.getMonth() + 20, 15, 12).toISOString();
+  const beforeTransfer = saved();
+  beforeTransfer.cards[firstId] = scheduled(new Date(anchor.getFullYear(), anchor.getMonth() + 1, 1, 12).toISOString());
+  beforeTransfer.cards[secondId] = { ...scheduled(keptDue), lastGrade: 'Easy' };
+  localStorage.setItem(key, JSON.stringify(beforeTransfer));
+  window.dispatchEvent(new window.StorageEvent('storage', { key }));
+  const classicRating = due => ({
+    state: 2, reps: 4, difficulty: 5, stability: 40, elapsed_days: 3, scheduled_days: 40, lapses: 1,
+    due, last_review: '2026-11-20T08:00:00.000Z',
+  });
+  const classicProgress = {
+    cards: {
+      'read-1': classicRating('2027-02-01T08:00:00.000Z'),
+      'write-1': classicRating('2027-03-01T08:00:00.000Z'),
+      'read-2': classicRating('2027-02-01T08:00:00.000Z'),
+      'read-3': classicRating('2027-02-01T08:00:00.000Z'),
+      'dialogue-1-1': classicRating('2027-04-01T08:00:00.000Z'),
+    },
+    passed: {}, days: {}, settings: {},
+  };
+  const classicRaw = JSON.stringify(classicProgress);
+  nativeSetItem.call(localStorage, legacy, classicRaw);
+  click('open-settings');
+  assert.match(el('classic-preview').textContent, /Карточек с оценками: 5/u);
+  assert.match(el('classic-preview').textContent, /Совпало по слову с британским курсом: 4 \(3 слова\)/u);
+  assert.equal(el('classic-import').disabled, false);
+  click('classic-import');
+  assert.match(el('classic-status').textContent, /Перенесено новых: 1/u);
+  assert.match(el('classic-status').textContent, /Обновлено: 1/u);
+  assert.match(el('classic-status').textContent, /Сохранено более поздних оценок: 1/u);
+  const transferred = saved();
+  assert.equal(transferred.cards[firstId].due, '2027-03-01T08:00:00.000Z',
+    'The later of two classic cards for one word wins');
+  assert.equal(transferred.cards[thirdId].due, '2027-02-01T08:00:00.000Z', 'A missing word is created');
+  assert.equal(transferred.cards[secondId].due, keptDue, 'A later British rating is not overwritten');
+  assert.equal(transferred.cards[secondId].lastGrade, 'Easy');
+  assert.equal(localStorage.getItem(legacy), classicRaw, 'Classic progress stays untouched');
+  const countAfterFirst = Object.keys(transferred.cards).length;
+  click('classic-import');
+  assert.match(el('classic-status').textContent, /Все совпавшие оценки уже есть/u);
+  assert.deepEqual(saved().cards, transferred.cards, 'A repeated transfer changes nothing');
+  assert.equal(Object.keys(saved().cards).length, countAfterFirst, 'A repeated transfer does not duplicate cards');
+  assert.equal(localStorage.getItem(legacy), classicRaw);
+
   const reloaded = new JSDOM(html, { url: 'https://beta.example/beta.html' + sampleHash });
   reloaded.window.localStorage.setItem(key, localStorage.getItem(key));
   const previous = { window, document, localStorage };
@@ -480,4 +705,4 @@ try {
   globalThis.Date = DateOriginal;
   dom.window.close();
 }
-console.log(`Verified ${courseWords.length} course cards, 13 packs, migration and archive, old images and MP3, daily allowance, review order, MP3 playback, next-card preload, speech fallback, one- and ten-minute returns, export/import, dialogue playback and completion across reload and import, and isolated classic progress.`);
+console.log(`Verified ${courseWords.length} course cards, 13 packs, migration and archive, old images and MP3, daily allowance, review order, MP3 playback, next-card preload, speech fallback, one- and ten-minute returns, export/import, dialogue playback and completion across reload and import, isolated classic progress, three persisted stages, reverse translation into the same card IDs, a twelve-month schedule, hidden dialogue lines behind a meaning question, and a non-duplicating word-level classic transfer.`);

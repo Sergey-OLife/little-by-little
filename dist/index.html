@@ -27,6 +27,17 @@
         <h1 id="home-title" tabindex="-1">Британский<br>курс</h1>
         <p>Вспомните значение слова, проверьте себя и оцените, насколько легко дался ответ.</p>
       </div>
+      <div class="stage-picker" id="stage-picker" role="group" aria-label="Этап метода">
+        <button type="button" class="stage" data-stage="remember" aria-pressed="true">
+          <strong>Запомнить</strong><span>слово → значение</span>
+        </button>
+        <button type="button" class="stage" data-stage="listening" aria-pressed="false">
+          <strong>Развиваем слух</strong><span>диалоги</span>
+        </button>
+        <button type="button" class="stage" data-stage="active" aria-pressed="false">
+          <strong>Перевод в актив</strong><span>русский → английское слово</span>
+        </button>
+      </div>
       <div class="pack-picker">
         <div>
           <label for="pack">Пакет слов</label>
@@ -40,13 +51,30 @@
         <div><dt>Выучено</dt><dd id="learned">0</dd></div>
       </dl>
       <div class="start-panel">
-        <p>Новых сегодня доступно <strong id="session-size">20</strong> из <span id="daily-limit">20</span></p>
+        <div class="start-text">
+          <p id="stage-summary">Новых сегодня доступно <strong id="session-size">20</strong> из <span id="daily-limit">20</span></p>
+          <p id="stage-note" class="stage-note" hidden></p>
+        </div>
         <div class="actions">
           <button type="button" class="button secondary" id="open-settings">Настройки</button>
           <button type="button" class="button primary" id="continue">Продолжить</button>
           <a class="button secondary" id="open-dialogues" href="#dialogues">Диалоги</a>
+          <button type="button" class="button secondary" id="open-schedule">Расписание</button>
           <button type="button" class="button secondary" id="start">Новая сессия</button>
         </div>
+      </div>
+    </section>
+
+    <section id="schedule" aria-labelledby="schedule-title" hidden>
+      <button type="button" class="text-button" id="close-schedule">К началу</button>
+      <div class="card">
+        <h1 id="schedule-title" tabindex="-1">Расписание на 12 месяцев</h1>
+        <p class="schedule-intro">Сколько карточек выбранного пакета ждёт повторения в каждом месяце.</p>
+        <table class="schedule-table">
+          <thead><tr><th scope="col">Месяц</th><th scope="col">Карточек</th></tr></thead>
+          <tbody id="schedule-rows"></tbody>
+        </table>
+        <p id="schedule-note" class="schedule-note"></p>
       </div>
     </section>
 
@@ -78,7 +106,8 @@
         <h1 id="settings-title" tabindex="-1">Настройки</h1>
         <div class="setting-row">
           <label for="new-limit">Новых карточек в день</label>
-          <input id="new-limit" type="number" min="12" max="30" step="1" value="20" required aria-describedby="estimate">
+          <input id="new-limit" type="number" min="12" max="30" step="1" value="20" required aria-describedby="estimate limit-hint">
+          <p id="limit-hint" class="setting-hint">От 12 до 30 карточек в день.</p>
           <p id="estimate" aria-live="polite"></p>
         </div>
         <div class="setting-row">
@@ -87,6 +116,12 @@
         </div>
         <div class="setting-row">
           <label><input id="sound" type="checkbox" checked> Озвучивать слова, примеры и диалоги</label>
+        </div>
+        <div class="setting-row">
+          <h2>Перенос прогресса из классического курса</h2>
+          <p id="classic-preview">Проверяем прогресс классического курса…</p>
+          <p id="classic-status" role="status" tabindex="-1" hidden></p>
+          <button type="button" class="button secondary" id="classic-import" disabled>Перенести</button>
         </div>
         <div class="setting-row">
           <h2>Прогресс</h2>
@@ -118,6 +153,19 @@
         </div>
         <p class="voice-status" id="voice-status" role="status" hidden></p>
         <img id="scene-image" class="scene-image" alt="" hidden>
+        <section class="active-prompt" id="active-prompt" aria-labelledby="active-translation" hidden>
+          <p class="active-label">Переведите на английский</p>
+          <h2 id="active-translation"></h2>
+          <p class="active-example" id="active-example-ru"></p>
+          <form class="translate" id="translate" novalidate>
+            <label for="translate-input">Английское слово</label>
+            <div class="translate-row">
+              <input id="translate-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en-GB" required>
+              <button type="submit" class="button primary" id="translate-check">Проверить</button>
+            </div>
+          </form>
+          <p class="translate-result" id="translate-result" role="status" tabindex="-1" hidden></p>
+        </section>
         <button type="button" class="button primary reveal" id="reveal">Показать ответ</button>
         <section class="answer" id="answer" aria-labelledby="translation" hidden>
           <h2 id="translation" tabindex="-1"></h2>

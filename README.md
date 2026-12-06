@@ -44,11 +44,11 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 | Команда | Ожидаемый вывод | Код |
 | --- | --- | --- |
-| `npm run verify` | Завершается строкой `Snapshot verified: 8975 files.` | 0 |
+| `npm run verify` | Завершается строкой `Snapshot verified: 20671 files.` | 0 |
 | `npm run check` | `Verified 2620 unique words, 280 worked reply cards, IPA and notes, 140 dialogues, 560 exact-whitelist lines, all 5,800 audio clips, and year-long scheduling.`<br>`Verified six pilot scenarios, 12 dialogs, 20 phrase cards, 18 grammar tasks, 12 held-out checks and 110 MP3 files.`<br>`Verified 2920 distinct WebP illustrations linked to exact example text, 25 settings, 93 focal objects and 26 actions.` | 0 |
 | `npm run check:ui` | `Pilot journey, three listening passes, order task, independent FSRS, timed checks, resume and v2 data verified.` | 0 |
-| `npm run check:snapshot` | `Snapshot verified: 8975 files.` | 0 |
-| Windows: `py -3 scripts/verify-snapshot.py`<br>Linux: `python3 scripts/verify-snapshot.py` | `Snapshot verified: 8975 files.` | 0 |
+| `npm run check:snapshot` | `Snapshot verified: 20671 files.` | 0 |
+| Windows: `py -3 scripts/verify-snapshot.py`<br>Linux: `python3 scripts/verify-snapshot.py` | `Snapshot verified: 20671 files.` | 0 |
 | Windows: `py -3 -B telegram/check-inbox.py`<br>Linux: `python3 -B telegram/check-inbox.py` | `Telegram inbox verified with simulated Bot API messages and an owner-only export.` | 0 |
 | Windows: `py -3 -B telegram/check-import.py`<br>Linux: `python3 -B telegram/check-import.py` | `Licensed feed fixture verified, including duplicate detection and source-field minimization.` | 0 |
 
@@ -58,7 +58,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 ## Как устроен курс
 
-Курс содержит 2 620 слов в трёх блоках. В каждом блоке три этапа: знакомство со словами, понимание реплик на слух и перевод на английский. Повторения планируются по FSRS-6. В курсе 140 диалогов, в пилотной части — шесть ситуаций из повседневной жизни.
+Главная страница открывает британский курс из 6 200 карточек в 13 пакетах: двенадцать по 500 слов и последний на 200. Классический курс содержит 2 620 слов в трёх блоках. В каждом блоке три этапа: знакомство со словами, понимание реплик на слух и перевод на английский. Повторения планируются по FSRS-6. В классическом курсе 140 диалогов, в британском — 20; в пилотной части — шесть ситуаций из повседневной жизни.
 
 ## Честные ограничения
 

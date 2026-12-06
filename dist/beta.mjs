@@ -1,10 +1,15 @@
 import { courseWords, previousBetaWords } from './data/course-words.mjs';
+import { classicWords } from './data/classic-words.mjs';
 import { createDialogueScreen, dialoguesById } from './dialogue-screen.mjs';
 import { Rating, State } from './assets/fsrs.mjs';
 import { dayKey, MINUTE, reviewChoices, shiftDay } from './schedule.mjs';
 
 const key = 'little-by-little:beta:v1';
+const legacyKey = 'little-by-little:v2';
 const catalog = 'course-6200';
+const STAGES = ['remember', 'listening', 'active'];
+const MIN_NEW = 12;
+const MAX_NEW = 30;
 const cards = new Map(courseWords.map(card => [card.id, card]));
 const normal = word => word.replaceAll('’', "'").toLowerCase();
 const byWord = new Map(courseWords.map(card => [normal(card.word), card.id]));
@@ -15,9 +20,10 @@ export const packs = Array.from({ length: Math.ceil(courseWords.length / packSiz
   const words = courseWords.slice(offset, offset + packSize);
   return { number: index + 1, start: offset + 1, end: offset + words.length, words };
 });
-const defaultSettings = { newLimit: 20, sound: true, pack: 1 };
+const defaultSettings = { newLimit: 20, sound: true, pack: 1, stage: 'remember' };
 const el = id => document.getElementById(id);
 const numbers = new Intl.NumberFormat('ru-RU');
+const monthFormat = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' });
 const synthesis = window.speechSynthesis;
 
 let data = load();
@@ -37,7 +43,7 @@ function emptyProgress() {
 }
 
 function validLimit(value) {
-  return Number.isInteger(value) && value >= 12 && value <= 30;
+  return Number.isInteger(value) && value >= MIN_NEW && value <= MAX_NEW;
 }
 
 function parseProgress(saved, strict = true) {
@@ -107,6 +113,7 @@ function parseProgress(saved, strict = true) {
   if (Number.isInteger(settings?.pack) && settings.pack >= 1 && settings.pack <= packs.length) {
     clean.settings.pack = settings.pack;
   }
+  if (STAGES.includes(settings?.stage)) clean.settings.stage = settings.stage;
   return clean;
 }
 
@@ -149,6 +156,24 @@ function selectedWords() {
   return packs[data.settings.pack - 1].words;
 }
 
+const stageNotes = {
+  listening: 'Слушайте диалоги и проверяйте, что поняли смысл реплик.',
+  active: 'По русскому переводу введите английское слово и проверьте себя.',
+};
+
+function renderStages() {
+  const stage = data.settings.stage;
+  for (const button of el('stage-picker').querySelectorAll('[data-stage]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.stage === stage));
+  }
+  const listening = stage === 'listening';
+  el('stage-summary').hidden = listening;
+  el('continue').hidden = listening;
+  el('start').hidden = listening;
+  el('stage-note').hidden = !stageNotes[stage];
+  el('stage-note').textContent = stageNotes[stage] ?? '';
+}
+
 function home() {
   window.clearTimeout(timer);
   study = false;
@@ -158,6 +183,7 @@ function home() {
   preloadAudio();
   el('home').hidden = false;
   el('settings').hidden = true;
+  el('schedule').hidden = true;
   el('study').hidden = true;
   const now = new Date();
   const tomorrow = shiftDay(now, 1);
@@ -170,25 +196,158 @@ function home() {
   el('daily-limit').textContent = data.settings.newLimit;
   el('due-today').textContent = numbers.format(reviewed.filter(card => Date.parse(card.due) < +tomorrow).length);
   el('learned').textContent = numbers.format(reviewed.filter(card => card.state === State.Review).length);
+  renderStages();
+}
+
+function setStage(next) {
+  if (!STAGES.includes(next) || next === data.settings.stage) return;
+  data.settings.stage = next;
+  save();
+  home();
 }
 
 function settings() {
   el('home').hidden = true;
   el('study').hidden = true;
+  el('schedule').hidden = true;
   el('settings').hidden = false;
-  el('new-limit').value = data.settings.newLimit;
+  const limit = el('new-limit');
+  limit.min = String(MIN_NEW);
+  limit.max = String(MAX_NEW);
+  limit.step = '1';
+  limit.value = data.settings.newLimit;
+  limit.removeAttribute('aria-invalid');
+  el('limit-hint').textContent = `От ${MIN_NEW} до ${MAX_NEW} карточек в день.`;
   el('sound').checked = data.settings.sound;
   const report = el('migration-report');
   report.hidden = !data.migration;
   report.textContent = data.migration
     ? `Перенесено карточек с оценками: ${numbers.format(data.migration.moved)}. В архиве: ${numbers.format(Object.keys(data.archived).length)}.`
     : '';
+  el('classic-status').hidden = true;
+  renderClassicPreview();
   updateEstimate();
 }
 
 function updateEstimate() {
   const days = Math.ceil((cards.size - Object.keys(data.cards).length) / data.settings.newLimit);
   el('estimate').textContent = `Дней до знакомства со всеми словами: примерно ${numbers.format(days)}.`;
+}
+
+function classicMatches() {
+  const preview = { found: 0, matched: 0, cards: [], error: false, missing: true };
+  let saved;
+  try {
+    const raw = localStorage.getItem(legacyKey);
+    if (!raw) return preview;
+    saved = JSON.parse(raw);
+  } catch {
+    preview.error = true;
+    return preview;
+  }
+  preview.missing = false;
+  if (!saved || typeof saved.cards !== 'object' || Array.isArray(saved.cards)) return preview;
+  const latest = new Map();
+  for (const [id, state] of Object.entries(saved.cards)) {
+    const due = Date.parse(state?.due);
+    if (!Number.isFinite(due)) continue;
+    preview.found += 1;
+    const word = classicWords[id];
+    const target = word && byWord.get(normal(word));
+    if (!target) continue;
+    preview.matched += 1;
+    const card = { ...state, due: new Date(due).toISOString() };
+    const previous = latest.get(target);
+    if (!previous || Date.parse(previous.due) < due) latest.set(target, card);
+  }
+  preview.cards = [...latest.entries()].map(([id, card]) => ({ id, card }));
+  return preview;
+}
+
+function renderClassicPreview() {
+  const preview = classicMatches();
+  const button = el('classic-import');
+  const label = el('classic-preview');
+  button.disabled = preview.cards.length === 0;
+  if (preview.error) {
+    label.textContent = 'Не удалось прочитать прогресс классического курса.';
+  } else if (preview.missing) {
+    label.textContent = 'В этом браузере нет прогресса классического курса.';
+  } else if (preview.found === 0) {
+    label.textContent = 'В прогрессе классического курса пока нет оценок.';
+  } else {
+    const words = preview.cards.length;
+    label.textContent = `Карточек с оценками: ${numbers.format(preview.found)}. ` +
+      `Совпало по слову с британским курсом: ${numbers.format(preview.matched)} ` +
+      `(${numbers.format(words)} ${words === 1 ? 'слово' : words >= 2 && words <= 4 ? 'слова' : 'слов'}).`;
+  }
+  return preview;
+}
+
+function transferClassic() {
+  const preview = classicMatches();
+  if (preview.error) {
+    showStatus('Не удалось прочитать прогресс классического курса.');
+    return;
+  }
+  let created = 0;
+  let updated = 0;
+  let kept = 0;
+  for (const { id, card } of preview.cards) {
+    const existing = data.cards[id];
+    if (existing && Date.parse(existing.due) >= Date.parse(card.due)) {
+      kept += 1;
+      continue;
+    }
+    data.cards[id] = card;
+    if (existing) updated += 1;
+    else created += 1;
+  }
+  save();
+  settings();
+  if (!created && !updated) {
+    el('classic-status').textContent = kept
+      ? 'Все совпавшие оценки уже есть, более поздние оценки британского курса сохранены.'
+      : 'Переносить нечего: совпадений по слову нет.';
+  } else {
+    el('classic-status').textContent =
+      `Перенесено новых: ${numbers.format(created)}. Обновлено: ${numbers.format(updated)}. ` +
+      `Сохранено более поздних оценок: ${numbers.format(kept)}.`;
+  }
+  el('classic-status').hidden = false;
+  el('classic-status').focus();
+}
+
+function monthSchedule(now = new Date()) {
+  const months = Array.from({ length: 12 }, (_, index) => ({
+    from: new Date(now.getFullYear(), now.getMonth() + index, 1),
+    count: 0,
+  }));
+  const end = new Date(now.getFullYear(), now.getMonth() + 12, 1);
+  for (const { id } of selectedWords()) {
+    const due = Date.parse(data.cards[id]?.due);
+    if (!Number.isFinite(due) || due >= +end) continue;
+    let index = 0;
+    while (index < months.length - 1 && due >= +months[index + 1].from) index += 1;
+    months[index].count += 1;
+  }
+  return months;
+}
+
+function renderSchedule(now = new Date()) {
+  const months = monthSchedule(now);
+  el('schedule-rows').replaceChildren(...months.map(month => {
+    const row = document.createElement('tr');
+    const label = document.createElement('th');
+    label.scope = 'row';
+    label.textContent = monthFormat.format(month.from);
+    const cell = document.createElement('td');
+    cell.textContent = numbers.format(month.count);
+    row.append(label, cell);
+    return row;
+  }));
+  const total = months.reduce((sum, month) => sum + month.count, 0);
+  el('schedule-note').textContent = `Всего к повторению за 12 месяцев: ${numbers.format(total)}.`;
 }
 
 function dueTime(id) {
@@ -304,16 +463,63 @@ function showCard(id, focus) {
     ['word', 'word'], ['ipa', 'ipa'], ['translation', 'translation'], ['definition', 'definition'],
     ['example', 'example'], ['exampleRu', 'example-ru'], ['analysis', 'analysis'],
   ]) el(target).textContent = card[field];
+  el('active-translation').textContent = card.translation;
+  el('active-example-ru').textContent = card.exampleRu;
+  el('translate-input').value = '';
+  el('translate-input').removeAttribute('aria-invalid');
+  el('translate-result').hidden = true;
+  el('translate-result').textContent = '';
   el('message').hidden = true;
   el('card').hidden = false;
   renderAnswer();
-  if (focus) el('word').focus();
+  if (focus) (data.settings.stage === 'active' ? el('translate-input') : el('word')).focus();
 }
 
 function renderAnswer() {
+  const reverse = data.settings.stage === 'active';
+  const hiddenWord = reverse && !revealed;
+  const card = el('card');
+  if (hiddenWord) {
+    card.removeAttribute('aria-labelledby');
+    card.setAttribute('aria-label', 'Перевод в актив');
+  } else {
+    card.setAttribute('aria-labelledby', 'word');
+    card.removeAttribute('aria-label');
+  }
   el('answer').hidden = !revealed;
+  el('answer').setAttribute('aria-labelledby', reverse ? 'word' : 'translation');
   el('grades').hidden = !revealed;
-  el('reveal').hidden = revealed;
+  el('reveal').hidden = revealed || reverse;
+  el('active-prompt').hidden = !reverse;
+  el('word').hidden = hiddenWord;
+  el('ipa').hidden = hiddenWord;
+  el('speak-word').hidden = !data.settings.sound || hiddenWord;
+  el('translate').hidden = !reverse || revealed;
+  el('translation').hidden = reverse;
+  el('example-ru').hidden = reverse;
+}
+
+function checkTranslation(event) {
+  event?.preventDefault();
+  if (!current || revealed) return;
+  const field = el('translate-input');
+  const value = field.value.trim();
+  const result = el('translate-result');
+  if (!value) {
+    field.setAttribute('aria-invalid', 'true');
+    result.hidden = false;
+    result.textContent = 'Введите английское слово.';
+    field.focus();
+    return;
+  }
+  const card = cards.get(current);
+  const correct = normal(value) === normal(card.word);
+  field.removeAttribute('aria-invalid');
+  revealed = true;
+  result.hidden = false;
+  result.textContent = correct ? 'Верно: ' + card.word + '.' : 'Правильный ответ: ' + card.word + '.';
+  renderAnswer();
+  result.focus();
 }
 
 function grade(name, now = new Date()) {
@@ -380,6 +586,7 @@ function updateAudio() {
     stopAudio();
     preloadAudio();
   }
+  if (current) renderAnswer();
 }
 
 function speakFallback(text) {
@@ -466,7 +673,13 @@ el('close-settings').addEventListener('click', () => {
 });
 el('new-limit').addEventListener('input', event => {
   const newLimit = event.target.valueAsNumber;
-  if (!validLimit(newLimit)) return;
+  if (!validLimit(newLimit)) {
+    event.target.setAttribute('aria-invalid', 'true');
+    el('limit-hint').textContent = `Введите целое число от ${MIN_NEW} до ${MAX_NEW}.`;
+    return;
+  }
+  event.target.removeAttribute('aria-invalid');
+  el('limit-hint').textContent = `От ${MIN_NEW} до ${MAX_NEW} карточек в день.`;
   data.settings.newLimit = newLimit;
   save();
   updateEstimate();
@@ -516,6 +729,28 @@ el('speak-word').addEventListener('click', () => speak('word'));
 el('speak-example').addEventListener('click', () => speak('example'));
 el('export').addEventListener('click', exportProgress);
 el('settings-export').addEventListener('click', exportProgress);
+el('stage-picker').addEventListener('click', event => {
+  const button = event.target.closest?.('[data-stage]');
+  if (!button) return;
+  setStage(button.dataset.stage);
+  if (button.dataset.stage === 'listening') {
+    window.location.hash = '#dialogues';
+    routeDialogues();
+  }
+});
+el('open-schedule').addEventListener('click', () => {
+  home();
+  el('home').hidden = true;
+  renderSchedule();
+  el('schedule').hidden = false;
+  el('schedule-title').focus();
+});
+el('close-schedule').addEventListener('click', () => {
+  home();
+  el('home-title').focus();
+});
+el('translate').addEventListener('submit', checkTranslation);
+el('classic-import').addEventListener('click', transferClassic);
 window.addEventListener('storage', event => {
   if (event.key !== key) return;
   data = load();
@@ -543,13 +778,126 @@ const dialogueScreen = createDialogueScreen({
   },
 });
 
+const preparedTurns = new WeakSet();
+
+function dialogueForTurn(line) {
+  for (const dialogue of dialoguesById.values()) {
+    const index = dialogue.turns.findIndex(turn => turn.en === line);
+    if (index >= 0) return { dialogue, index };
+  }
+  return null;
+}
+
+function quizChoices(found, correct) {
+  const pool = found
+    ? found.dialogue.turns
+    : [...dialoguesById.values()].flatMap(dialogue => dialogue.turns);
+  const distractors = [];
+  for (const turn of pool) {
+    if (turn.ru !== correct && !distractors.includes(turn.ru)) distractors.push(turn.ru);
+    if (distractors.length === 2) break;
+  }
+  const choices = distractors.slice(0, 2);
+  choices.splice((found?.index ?? 0) % 3, 0, correct);
+  return choices;
+}
+
+function answerTurn(item, chosen, correct) {
+  const quiz = item.querySelector('.dialogue-quiz');
+  if (quiz.dataset.answered) return;
+  quiz.dataset.answered = 'true';
+  const line = item.querySelector('.dialogue-en');
+  const details = item.querySelector('.dialogue-details');
+  const toggle = item.querySelector('.text-button');
+  const feedback = quiz.querySelector('.dialogue-quiz-feedback');
+  for (const option of quiz.querySelectorAll('.dialogue-quiz-options button')) {
+    option.disabled = true;
+    if (option.textContent === correct) option.classList.add('is-correct');
+  }
+  chosen.classList.add(chosen.textContent === correct ? 'is-correct' : 'is-wrong');
+  feedback.hidden = false;
+  feedback.textContent = chosen.textContent === correct ? 'Верно.' : 'Правильный смысл: ' + correct;
+  line.hidden = false;
+  details.hidden = false;
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.textContent = 'Скрыть перевод';
+  }
+}
+
+function prepareTurn(item) {
+  if (!item || preparedTurns.has(item)) return;
+  const line = item.querySelector('.dialogue-en');
+  const details = item.querySelector('.dialogue-details');
+  const toggle = item.querySelector('.text-button');
+  if (!line || !details) return;
+  preparedTurns.add(item);
+  const found = dialogueForTurn(line.textContent);
+  const correct = details.querySelector('p').textContent;
+  const quiz = document.createElement('div');
+  quiz.className = 'dialogue-quiz';
+  const title = document.createElement('p');
+  title.className = 'dialogue-quiz-title';
+  title.textContent = 'Что означает эта реплика?';
+  title.tabIndex = -1;
+  const group = document.createElement('div');
+  group.className = 'dialogue-quiz-options';
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', 'Выберите смысл реплики');
+  for (const choice of quizChoices(found, correct)) {
+    const option = document.createElement('button');
+    option.type = 'button';
+    option.className = 'button secondary';
+    option.textContent = choice;
+    option.addEventListener('click', () => answerTurn(item, option, correct));
+    group.append(option);
+  }
+  const feedback = document.createElement('p');
+  feedback.className = 'dialogue-quiz-feedback';
+  feedback.setAttribute('role', 'status');
+  feedback.hidden = true;
+  quiz.append(title, group, feedback);
+  item.prepend(quiz);
+  line.hidden = true;
+  details.hidden = true;
+  if (toggle) toggle.hidden = true;
+}
+
+function prepareTurns() {
+  for (const item of el('dialogue-turns').children) prepareTurn(item);
+}
+
+if (window.MutationObserver) {
+  new window.MutationObserver(records => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (node.nodeType === 1 && node.tagName === 'LI') prepareTurn(node);
+      }
+    }
+  }).observe(el('dialogue-turns'), { childList: true });
+}
+
+el('dialogue-next').addEventListener('click', () => {
+  prepareTurns();
+  el('dialogue-turns').lastElementChild?.querySelector('.dialogue-quiz-title')?.focus();
+});
+
+let dialogueRoute;
+
 function routeDialogues() {
   const route = /^#dialogues(?:\/([a-z]+-\d{2}))?$/u.exec(window.location.hash);
+  const screen = el('dialogue-screen');
   if (route) {
+    const id = route[1] ?? '';
+    if (!screen.hidden && dialogueRoute === id) return;
+    dialogueRoute = id;
     home();
     el('home').hidden = true;
     dialogueScreen.show(route[1]);
-  } else if (!el('dialogue-screen').hidden) {
+    prepareTurns();
+  } else if (!screen.hidden) {
+    dialogueRoute = undefined;
     dialogueScreen.hide();
     home();
     el('open-dialogues').focus();

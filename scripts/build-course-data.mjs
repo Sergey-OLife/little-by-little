@@ -28,6 +28,97 @@ function readTsv(name, columns) {
   });
 }
 
+function readGa() {
+  const rows = readFileSync(new URL('ga-ipa.tsv', lexicon), 'utf8')
+    .replace(/^\uFEFF/, '').split(/\r?\n/u).filter(line => line && !line.startsWith('#'));
+  assert.equal(rows.shift(), 'word\tarpabet', 'ga-ipa.tsv');
+  return new Map(rows.map(line => {
+    const fields = line.split('\t');
+    assert.equal(fields.length, 2, 'ga-ipa.tsv: ' + line);
+    return [normal(fields[0]), fields[1]];
+  }));
+}
+
+const gaPronunciations = readGa();
+assert.equal(gaPronunciations.size, total, 'The GA table must list all course words');
+
+// CMU Pronouncing Dictionary ARPAbet to General American IPA.
+const vowelIpa = new Map([
+  ['AA', 'ɑ'], ['AE', 'æ'], ['AH', 'ʌ'], ['AO', 'ɔ'], ['AW', 'aʊ'], ['AY', 'aɪ'],
+  ['EH', 'e'], ['ER', 'ɜr'], ['EY', 'eɪ'], ['IH', 'ɪ'], ['IY', 'i'], ['OW', 'oʊ'],
+  ['OY', 'ɔɪ'], ['UH', 'ʊ'], ['UW', 'u'],
+]);
+const consonantIpa = {
+  B: 'b', CH: 'tʃ', D: 'd', DH: 'ð', F: 'f', G: 'ɡ', HH: 'h', JH: 'dʒ', K: 'k',
+  L: 'l', M: 'm', N: 'n', NG: 'ŋ', P: 'p', R: 'r', S: 's', SH: 'ʃ', T: 't',
+  TH: 'θ', V: 'v', W: 'w', Y: 'j', Z: 'z', ZH: 'ʒ',
+};
+const onsets = new Set([
+  ...Object.keys(consonantIpa).filter(phone => phone !== 'NG'),
+  'PR', 'PL', 'BR', 'BL', 'TR', 'DR', 'KR', 'KL', 'GR', 'GL', 'FR', 'FL', 'THR', 'SHR',
+  'SP', 'ST', 'SK', 'SM', 'SN', 'SL', 'SW', 'TW', 'KW', 'DW', 'GW', 'HHW',
+  'PY', 'BY', 'KY', 'MY', 'FY', 'VY', 'HHY', 'TY', 'DY', 'NY', 'LY', 'RY', 'ZY',
+  'SPR', 'SPL', 'STR', 'SKR', 'SKW', 'SKL', 'SKY',
+]);
+
+function onsetStart(tokens, vowelIndex, previousVowel) {
+  const cluster = tokens.slice(previousVowel + 1, vowelIndex);
+  for (let length = cluster.length; length > 0; length -= 1) {
+    const candidate = cluster.slice(cluster.length - length).map(token => token.phone).join('');
+    if (onsets.has(candidate)) return previousVowel + 1 + cluster.length - length;
+  }
+  return previousVowel + 1 + cluster.length;
+}
+
+function arpabetToIpa(text) {
+  const tokens = text.split(' ').map(token => {
+    const match = /^([A-Z]+)([0-2])?$/u.exec(token);
+    assert(match, 'Invalid ARPAbet token: ' + token);
+    return { phone: match[1], stress: match[2] === undefined ? undefined : Number(match[2]) };
+  });
+  const vowels = tokens.flatMap((token, index) => vowelIpa.has(token.phone) ? [index] : []);
+  if (!vowels.length) return null;
+  const marks = new Map();
+  let stressed = 0;
+  // A one-syllable word carries no stress mark, as in dictionary transcriptions.
+  if (vowels.length > 1) {
+    vowels.forEach((index, order) => {
+      const { stress } = tokens[index];
+      if (stress !== 1 && stress !== 2) return;
+      stressed += 1;
+      const start = onsetStart(tokens, index, order ? vowels[order - 1] : -1);
+      marks.set(start, (marks.get(start) ?? '') + (stress === 1 ? 'ˈ' : 'ˌ'));
+    });
+  }
+  let ipa = '';
+  tokens.forEach((token, index) => {
+    ipa += marks.get(index) ?? '';
+    if (vowelIpa.has(token.phone)) {
+      ipa += token.phone === 'AH' ? (token.stress === 0 ? 'ə' : 'ʌ') : vowelIpa.get(token.phone);
+    } else ipa += consonantIpa[token.phone];
+  });
+  assert.equal([...ipa].filter(letter => letter === 'ˈ' || letter === 'ˌ').length, stressed,
+    'Stress mark count for ' + text);
+  return ipa;
+}
+
+const missingGa = [];
+const vowelessGa = [];
+function gaFor(spelling) {
+  const arpabet = gaPronunciations.get(normal(spelling));
+  assert.notEqual(arpabet, undefined, 'Missing GA row: ' + spelling);
+  if (!arpabet) {
+    missingGa.push(spelling);
+    return '';
+  }
+  const ipa = arpabetToIpa(arpabet);
+  if (ipa === null) {
+    vowelessGa.push(spelling);
+    return '';
+  }
+  return `[${ipa}]`;
+}
+
 function media(path) {
   return existsSync(new URL(path, dist)) ? path : '';
 }
@@ -51,9 +142,11 @@ for (const [oldId, spelling, newRank, , status] of readTsv('mapping.tsv', mappin
   const absent = [!image && 'иллюстрация', !audioWord && 'слово', !audioExample && 'пример'].filter(Boolean);
   if (absent.length) missing.push({ word: spelling, image, audioWord, audioExample, absent });
   addCard(Number(newRank), {
-    word: spelling, ipa: `[${word.details[0]}]`, source: 'classic',
+    word: spelling, ipa: `[${word.details[0]}]`, ipaExample: `[${word.details[1]}]`,
+    ipaGa: gaFor(spelling), source: 'classic',
     translation: word.ru, definition: word.example.usageRu,
-    example: word.example.sentence, exampleRu: word.example.translation, analysis: word.example.usageRu,
+    example: word.example.sentence, exampleRu: word.example.translation,
+    analysis: word.details[2].map(([, ru]) => ru).join(' '),
     image, audioWord, audioExample, origin: 'classic',
   });
 }
@@ -90,7 +183,7 @@ function addNew(rank, { word, ipa, source, translation, definition, example, exa
   const audioExample = media(`assets/audio-beta/example/${betaRank}.mp3`);
   const image = media(`assets/animation/n-${rank}.webp`);
   addCard(rank, {
-    word, ipa, source, translation, definition, example, exampleRu, analysis,
+    word, ipa, ipaExample: '', ipaGa: gaFor(word), source, translation, definition, example, exampleRu, analysis,
     image, audioWord, audioExample, origin: 'new',
   });
 }
@@ -112,10 +205,30 @@ assert.equal(new Set(words.map(card => normal(card.word))).size, total, 'A spell
 const omitted = newCards.slice(total - retained);
 const missingImages = missing.filter(card => !card.image).length;
 const missingAudio = missing.filter(card => !card.audioWord || !card.audioExample).length;
+const sameDefinition = words.filter(card => card.definition === card.analysis).length;
+assert.equal(sameDefinition, 0, 'definition must differ from analysis');
+const withoutExampleIpa = words.filter(card => !card.ipaExample).length;
+assert.equal(withoutExampleIpa, words.filter(card => card.origin === 'new').length,
+  'Only new cards lack the example IPA');
+const withGa = words.filter(card => card.ipaGa).length;
+assert.equal(withGa + missingGa.length + vowelessGa.length, total, 'GA coverage mismatch');
 const moduleText = '// Generated by scripts/build-course-data.mjs.\nexport const courseWords = [\n' +
   words.map(card => '  ' + JSON.stringify(card)).join(',\n') +
   '\n];\n\n// The word at index n was stored as beta-(n + 1).\nexport const previousBetaWords = ' +
   JSON.stringify(betaWords.map(card => card.word), null, 2) + ';\n';
+// Compact word -> GA map for pages that must not import the whole course module.
+const gaModule = '// Generated by scripts/build-course-data.mjs.\nexport const ipaGa = ' +
+  JSON.stringify(Object.fromEntries(words.map(card => [card.word, card.ipaGa]))) + ';\n';
+const gaBytes = Buffer.byteLength(gaModule);
+// Compact classic card id -> word map for the transfer preview on the British page.
+// Classic ids (read-/write-/dialogue-/phrase-) live in packs.mjs, not in the course module.
+const { cardById } = await import(new URL('packs.mjs', dist).href);
+const classicMap = Object.fromEntries([...cardById.values()]
+  .filter(card => card?.id && card?.word?.en)
+  .map(card => [card.id, card.word.en]));
+const classicModule = '// Generated by scripts/build-course-data.mjs.\nexport const classicWords = ' +
+  JSON.stringify(classicMap) + ';\n';
+const classicBytes = Buffer.byteLength(classicModule);
 
 const report = `# Сборка курса на 6 200 слов
 
@@ -128,6 +241,14 @@ const report = `# Сборка курса на 6 200 слов
 - Без иллюстрации — ${missingImages}.
 - Без одного или обоих файлов озвучки — ${missingAudio}.
 ${missing.length ? '\n' + missing.map(card => `- ${card.word} — ${card.absent.join(', ')}\n`).join('') : ''}
+## Определение, разбор и транскрипция
+
+- Карточек, где definition совпадает с analysis, — ${sameDefinition}. Definition — смысловая справка, analysis — разбор порядка слов из cardDetails.
+- Без МФА целого примера — ${withoutExampleIpa}. У классических карточек поле ipaExample берётся из cardDetails[1], у новых карточек МФА примера в источнике нет.
+- GA-транскрипция из CMU Pronouncing Dictionary есть у ${withGa} из ${total}. Без словарной статьи — ${missingGa.length}, без гласного в словарной записи — ${vowelessGa.length}.
+- Компактный модуль dist/data/ipa-ga.mjs — ${Math.round(gaBytes / 1024)} КБ (${gaBytes} байт).
+- Слова без GA: ${[...missingGa, ...vowelessGa].join(', ')}.
+
 ## Формы беты за пределами курса
 
 Эти ${omitted.length} форм замыкают частотный список беты. Экспорт прогресса сохраняет их оценки в архиве.
@@ -139,6 +260,8 @@ ${omitted.map(({ id, word, frequencyRank }) => `| ${id} | ${word} | ${frequencyR
 
 for (const [output, text] of [
   [new URL('data/course-words.mjs', dist), moduleText],
+  [new URL('data/ipa-ga.mjs', dist), gaModule],
+  [new URL('data/classic-words.mjs', dist), classicModule],
   [new URL('course-6200-report.md', lexicon), report],
 ]) {
   if (process.argv.includes('--check')) {
@@ -148,4 +271,4 @@ for (const [output, text] of [
     writeFileSync(output, text);
   }
 }
-console.log(`Built ${total} course cards (${retained} classic, ${selected.length} new); ${omitted.length} omitted, ${missingImages} missing images, ${missingAudio} missing audio pairs.`);
+console.log(`Built ${total} course cards (${retained} classic, ${selected.length} new); ${omitted.length} omitted, ${missingImages} missing images, ${missingAudio} missing audio pairs; ${gaBytes} bytes of GA.`);
