@@ -10,7 +10,9 @@
     "check:ui": "node scripts/check-pilot-ui.mjs",
     "snapshot": "node scripts/snapshot.mjs write",
     "check:snapshot": "node scripts/snapshot.mjs verify",
-    "verify": "npm run check && npm run check:ui && npm run check:snapshot"
+    "verify": "npm run check && npm run check:ui && npm run check:snapshot",
+    "build:preview": "node scripts/build-preview.mjs",
+    "check:preview": "node scripts/build-preview.mjs --check"
   },
   "devDependencies": {
     "jsdom": "26.1.0"
