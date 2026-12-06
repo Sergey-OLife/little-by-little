@@ -1,0 +1,130 @@
+[
+  {
+    "rank": 1439,
+    "word": "trolley",
+    "partOfSpeech": "существительное",
+    "isFunctionWord": false,
+    "idea": "тележка на колёсах в магазине",
+    "level": "A1",
+    "collocations": [
+      { "chunk": "a trolley", "translation": "тележка", "rule": "тележка любая, не одна конкретная", "examples": ["a basket", "a bag"] },
+      { "chunk": "push a trolley", "translation": "катить тележку", "rule": "push — толкать перед собой", "examples": ["push the door", "push it away"] },
+      { "chunk": "down the aisle", "translation": "по ряду", "rule": "down показывает движение вдоль", "examples": ["down the street", "down the corridor"] }
+    ],
+    "exampleParse": "she — кто, pushed — что сделала, the trolley — что катила, down the aisle — куда",
+    "exampleNote": "the ставим, потому что тележка в этой сцене одна"
+  },
+  {
+    "rank": 1492,
+    "word": "notice",
+    "partOfSpeech": "глагол",
+    "isFunctionWord": false,
+    "idea": "увидеть то, что легко пропустить",
+    "level": "A1",
+    "collocations": [
+      { "chunk": "notice a sign", "translation": "заметить табличку", "rule": "notice — увидеть, не специально искав", "examples": ["notice a change", "notice a mistake"] },
+      { "chunk": "didn't notice", "translation": "не заметил", "rule": "прошедшее время уже в didn't", "examples": ["didn't see", "didn't hear"] },
+      { "chunk": "a small sign", "translation": "маленькая табличка", "rule": "прилагательное стоит перед существительным", "examples": ["a small shop", "a small room"] }
+    ],
+    "exampleParse": "I — кто, didn't notice — что не сделал, the small sign — что не заметил",
+    "exampleNote": "после didn't глагол без окончания -ed"
+  },
+  {
+    "rank": 683,
+    "word": "although",
+    "partOfSpeech": "союз",
+    "isFunctionWord": true,
+    "idea": "одно мешает другому, но оба верны",
+    "level": "A1",
+    "collocations": [
+      { "chunk": "although it rained", "translation": "хотя шёл дождь", "rule": "although открывает уступительную часть", "examples": ["although it was late", "although he was tired"] },
+      { "chunk": "we went out", "translation": "мы вышли", "rule": "главная часть идёт без but", "examples": ["we stayed in", "we walked home"] },
+      { "chunk": "although it was cold", "translation": "хотя было холодно", "rule": "после although не ставим but", "examples": ["although it was dark", "although she was busy"] }
+    ],
+    "exampleParse": "although it rained — что мешало, we went out — что всё равно сделали",
+    "exampleNote": "although и but вместе — ошибка: по-русски «хотя …, но» так не переводят"
+  },
+  {
+    "rank": 1013,
+    "word": "dangerous",
+    "partOfSpeech": "прилагательное",
+    "isFunctionWord": false,
+    "idea": "может навредить человеку",
+    "level": "A1",
+    "collocations": [
+      { "chunk": "it's dangerous", "translation": "это опасно", "rule": "оценка через it is и прилагательное", "examples": ["it's easy", "it's cold"] },
+      { "chunk": "dangerous to swim", "translation": "опасно плавать", "rule": "dangerous + to + действие", "examples": ["hard to say", "easy to see"] },
+      { "chunk": "very dangerous", "translation": "очень опасный", "rule": "very стоит перед прилагательным", "examples": ["very cold", "very easy"] }
+    ],
+    "exampleParse": "it — о чём речь, is — какое, dangerous — какое именно, to swim here — что опасно",
+    "exampleNote": "dangerous говорит об опасности, а не о смелости человека"
+  },
+  {
+    "rank": 1606,
+    "word": "teacher",
+    "partOfSpeech": "существительное",
+    "isFunctionWord": false,
+    "idea": "тот, кто учит в школе",
+    "level": "A2",
+    "collocations": [
+      { "chunk": "my teacher", "translation": "мой учитель", "rule": "притяжательное слово стоит перед", "examples": ["my doctor", "my friend"] },
+      { "chunk": "showed me", "translation": "показал мне", "rule": "показать что-то кому-то: сначала кому", "examples": ["showed me the way", "told me"] },
+      { "chunk": "another way", "translation": "другой способ", "rule": "another идёт с единственным числом", "examples": ["another road", "another day"] }
+    ],
+    "exampleParse": "my teacher — кто, showed — что сделал, me — кому, another way — что",
+    "exampleNote": "teacher от teach: -er называет того, кто делает действие"
+  },
+  {
+    "rank": 1818,
+    "word": "improve",
+    "partOfSpeech": "глагол",
+    "isFunctionWord": false,
+    "idea": "сделать лучше, чем было",
+    "level": "A2",
+    "collocations": [
+      { "chunk": "improve your English", "translation": "улучшить английский", "rule": "improve требует назвать, что улучшают", "examples": ["improve your writing", "improve your score"] },
+      { "chunk": "can improve", "translation": "может улучшить", "rule": "после can глагол без to", "examples": ["can help", "can change"] },
+      { "chunk": "improve quickly", "translation": "улучшаться быстро", "rule": "наречие стоит после глагола", "examples": ["improve slowly", "change quickly"] }
+    ],
+    "exampleParse": "reading aloud — что помогает, can improve — что может сделать, your English — что улучшает",
+    "exampleNote": "после can нет -s: подлежащее reading aloud, а не человек"
+  },
+  {
+    "rank": 3005,
+    "word": "freeze",
+    "partOfSpeech": "глагол",
+    "isFunctionWord": false,
+    "idea": "стать твёрдым от холода",
+    "level": "B1",
+    "collocationType": "глагол + существительное",
+    "nearSynonyms": ["freeze — стать твёрдым от холода", "be cold — просто ощущать холод"],
+    "commonMistake": "говорят freeze about the lake вместо the lake freezes",
+    "collocations": [
+      { "chunk": "may freeze", "translation": "может замёрзнуть", "rule": "после may глагол без to и без -s", "examples": ["may snow", "may break"] },
+      { "chunk": "freeze tonight", "translation": "замёрзнуть ночью", "rule": "обстоятельство времени идёт в конце", "examples": ["freeze soon", "freeze again"] },
+      { "chunk": "freeze the lake", "translation": "сковать озеро", "rule": "переходный freeze: мороз сковывает воду", "examples": ["freeze the water", "freeze the meat"] }
+    ],
+    "exampleParse": "the lake — что, may freeze — что может случиться, tonight — когда",
+    "exampleNote": "freeze бывает и переходным: озеро замерзает само, а мясо мы замораживаем"
+  },
+  {
+    "rank": 5002,
+    "word": "expense",
+    "partOfSpeech": "существительное",
+    "isFunctionWord": false,
+    "idea": "деньги, которые пришлось потратить",
+    "level": "B2",
+    "register": "нейтральный, деловая речь",
+    "collocationType": "существительное + прилагательное",
+    "nearSynonyms": ["expense — конкретная трата", "cost — цена", "spending — процесс трат"],
+    "commonMistake": "путают expense и expenses: одна трата и регулярные расходы",
+    "collocations": [
+      { "chunk": "an unexpected expense", "translation": "непредвиденный расход", "rule": "прилагательное уточняет вид траты", "examples": ["a small expense", "a big expense"] },
+      { "chunk": "at great expense", "translation": "с большими затратами", "rule": "устойчивое сочетание с at", "examples": ["at little expense", "at public expense"] },
+      { "chunk": "cover the expense", "translation": "покрыть расход", "rule": "cover — закрыть деньгами", "examples": ["cover the cost", "cover the loss"] },
+      { "chunk": "expense this month", "translation": "расход за этот месяц", "rule": "время уточняют после существительного", "examples": ["expense this year", "cost this week"] }
+    ],
+    "exampleParse": "the broken window — что случилось, was — чем оказалось, an unexpected expense — чем именно, this month — когда",
+    "exampleNote": "expense — одна трата, expenses — регулярные расходы"
+  }
+]
