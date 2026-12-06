@@ -1,10 +1,3 @@
 # Explicitly licensed forms that sit above the dialogue pack. Keep the list exact:
 # an unused row or a missing row fails scripts/check-dialogues.mjs.
 dialogue	pack	word	rank
-meet-01	1	sit	631
-meet-02	1	near	723
-meet-02	1	jack	814
-meet-02	1	yours	1026
-meet-02	1	rose	1696
-cafe-01	2	sugar	1155
-cafe-01	2	milk	1450

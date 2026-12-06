@@ -25,7 +25,18 @@ const problemFilters = { all: 'Все', repeated_again: 'Три ошибки з�
 const CONSOLIDATION_LIMIT = 25;
 const CONSOLIDATION_MINUTES = 6;
 const DEFAULT_DECK_LIMIT = 15;
-const DAILY_LIMITS = [0, 4, 8, 12, 16, 24, 32];
+const MIN_DAILY_LIMIT = 12;
+const MAX_DAILY_LIMIT = 30;
+const DAILY_LIMITS = Array.from({ length: MAX_DAILY_LIMIT - MIN_DAILY_LIMIT + 1 },
+  (_, index) => MIN_DAILY_LIMIT + index);
+
+// One 12–30 scale for every entry point. A saved value from an older scale is
+// moved to the nearest allowed integer instead of being dropped or crashing.
+function dailyLimitValue(value) {
+  const parsed = Math.round(Number(value));
+  if (!Number.isFinite(parsed)) return DEFAULT_SETTINGS.dailyLimit;
+  return Math.min(MAX_DAILY_LIMIT, Math.max(MIN_DAILY_LIMIT, parsed));
+}
 const dateFormatter = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', weekday: 'long' });
 const nextFormatter = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const shortDate = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' });
@@ -50,7 +61,7 @@ function getSaved() {
       settings: {
         dialogueRate: dialogueRates.includes(saved.settings?.dialogueRate) ? saved.settings.dialogueRate : 1,
         pilotMinutes: budgets.includes(saved.settings?.pilotMinutes) ? saved.settings.pilotMinutes : DEFAULT_SETTINGS.pilotMinutes,
-        dailyLimit: saved.settings?.dailyLimit ?? DEFAULT_SETTINGS.dailyLimit,
+        dailyLimit: dailyLimitValue(saved.settings?.dailyLimit ?? DEFAULT_SETTINGS.dailyLimit),
         explanationLanguage: saved.settings?.explanationLanguage === 'en' ? 'en' : DEFAULT_SETTINGS.explanationLanguage,
         accent: saved.settings?.accent === 'ga' ? 'ga' : 'rp',
       } };
@@ -755,8 +766,9 @@ function coveragePage(query = '') {
 }
 
 function dailyLimitSelect() {
-  return `<select id="dailyLimit" data-setting="dailyLimit">${DAILY_LIMITS.map(value =>
-    `<option value="${value}" ${value === state.settings.dailyLimit ? 'selected' : ''}>${value ? cardCount(value) : '0 · только повторение'}</option>`).join('')}</select>`;
+  return `<select id="dailyLimit" data-setting="dailyLimit" aria-describedby="daily-limit-hint">${DAILY_LIMITS.map(value =>
+    `<option value="${value}" ${value === state.settings.dailyLimit ? 'selected' : ''}>${cardCount(value)}</option>`).join('')}</select>
+    <p id="daily-limit-hint" class="muted">От ${MIN_DAILY_LIMIT} до ${MAX_DAILY_LIMIT} карточек в день, шаг 1.</p>`;
 }
 
 function decksPage(id, now, active, due) {
@@ -1697,7 +1709,8 @@ main.addEventListener('click', event => {
         const imported = pendingImport;
         pendingImport = null;
         state = { cards: {}, passed: {}, days: {}, dialogues: {}, tags: {}, decks: {}, ...imported,
-          settings: { ...DEFAULT_SETTINGS, ...imported.settings } };
+          settings: { ...DEFAULT_SETTINGS, ...imported.settings,
+            dailyLimit: dailyLimitValue(imported.settings?.dailyLimit ?? DEFAULT_SETTINGS.dailyLimit) } };
         persist();
         tell('Прогресс заменён. Карточек: ' + number(Object.keys(state.cards).length) + '.');
         render();

@@ -17,9 +17,9 @@ export const dialogues = [
         "audio": "assets/audio-beta/dialogue/meet-01-2.mp3"
       },
       {
-        "en": "Would you like to sit with us?",
-        "ru": "Хочешь сесть с нами?",
-        "analysis": "Вежливое приглашение начинается с вопроса о желании. После «сесть» уточняем, с кем.",
+        "en": "Would you like to come with us?",
+        "ru": "Хочешь пойти с нами?",
+        "analysis": "Вежливое приглашение начинается с вопроса о желании. После «пойти» уточняем, с кем.",
         "audio": "assets/audio-beta/dialogue/meet-01-3.mp3"
       },
       {
@@ -41,15 +41,15 @@ export const dialogues = [
         "audio": "assets/audio-beta/dialogue/meet-02-1.mp3"
       },
       {
-        "en": "My name is Rose. What is yours?",
-        "ru": "Меня зовут Роуз. А тебя?",
-        "analysis": "«Моё имя» стоит в начале ответа. Во втором вопросе «твоё» заменяет «твоё имя».",
+        "en": "My name is Mark. And you?",
+        "ru": "Меня зовут Марк. А тебя?",
+        "analysis": "«Моё имя» стоит в начале ответа. Марк — имя, поэтому пишем его с большой буквы. Короткий вопрос «а ты?» заменяет целый вопрос об имени.",
         "audio": "assets/audio-beta/dialogue/meet-02-2.mp3"
       },
       {
-        "en": "I am Jack. Do you live near here?",
-        "ru": "Я Джек. Ты живёшь поблизости?",
-        "analysis": "В первом предложении представляемся. Во втором вопрос начинается со слова, которое помогает спросить, затем идут «ты» и «живёшь».",
+        "en": "I am May. Do you live here?",
+        "ru": "Я Мэй. Ты здесь живёшь?",
+        "analysis": "В первом предложении представляемся. Во втором вопрос начинается со слова, которое помогает спросить, затем идут «ты» и «живёшь». «Здесь» в конце указывает место.",
         "audio": "assets/audio-beta/dialogue/meet-02-3.mp3"
       },
       {

@@ -1,10 +1,11 @@
 # Licence pack of each dialogue. A dialogue may use forms of its pack and all previous packs.
 # Pack 1-12 hold 500 forms each, pack 13 holds the last 200 forms of the 6,200-card course.
+# cafe-01 needs milk (rank 1,450) and sugar (rank 1,155), so cafe-01 and cafe-02 both start at pack 3.
 dialogue	pack
 meet-01	1
 meet-02	1
-cafe-01	2
-cafe-02	2
+cafe-01	3
+cafe-02	3
 road-01	3
 road-02	3
 shop-01	4
