@@ -33,7 +33,8 @@ for (const [id, review] of Object.entries(approved)) {
   assert(review.direction.length > 15 && /^[a-f\d]{64}$/.test(review.sheetSha256), id);
 }
 const newFrames = readdirSync(art).filter(name => /^n-\d+\.webp$/u.test(name));
-const classicFrames = readdirSync(art).filter(name => !/^n-\d+\.webp$/u.test(name));
+const classicFrames = readdirSync(art)
+  .filter(name => !/^n-\d+\.webp$/u.test(name) && !/^c-\d+\.webp$/u.test(name));
 assert.equal(classicFrames.length, expected.size, 'Classic frame count changed');
 
 function webpSize(bytes) {
@@ -73,6 +74,29 @@ const linked = newCourse.filter(card => card.image);
 assert.equal(linked.length, newFrames.length, 'Link count differs from frame count');
 for (const card of linked) assert.equal(card.image, `assets/animation/n-${card.rank}.webp`);
 console.log(`New frames: ${newFrames.length} of ${newCourse.length} new cards, ${newHashes.size} distinct images.`);
+
+const cinematicFrames = readdirSync(art).filter(name => /^c-\d+\.webp$/u.test(name));
+const cinematicHashes = new Map();
+const classicByRank = new Map(
+  (await import('../dist/data/course-words.mjs')).courseWords
+    .filter(card => card.origin === 'classic').map(card => [card.rank, card]));
+for (const name of cinematicFrames) {
+  const rank = Number(name.slice(2, -5));
+  assert(classicByRank.has(rank), 'Cinematic frame without a classic card: ' + name);
+  const bytes = readFileSync(new URL(name, art));
+  assert(bytes.length > 1800 && bytes.length <= 82 * 1024, 'Cinematic frame size out of budget: ' + name);
+  assert(bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP', 'Broken frame: ' + name);
+  const [width, height] = webpSize(bytes);
+  assert(width === 608 && height === 384, 'Wrong frame size: ' + name + ' ' + width + '×' + height);
+  const digest = createHash('sha256').update(bytes).digest('hex');
+  const twin = cinematicHashes.get(digest);
+  assert(!twin, `Two cards share one frame: ${name} and ${twin}`);
+  cinematicHashes.set(digest, name);
+}
+const linkedClassic = [...classicByRank.values()].filter(card => card.image.includes('/c-'));
+assert.equal(linkedClassic.length, cinematicFrames.length,
+  'Cinematic frames differ from linked classic cards');
+console.log(`Cinematic classic frames: ${cinematicFrames.length} of ${classicByRank.size} classic cards.`);
 
 const hashes = new Set();
 const locations = new Set();

@@ -75,6 +75,7 @@ def main():
     sheets_dir, queue_path, output_dir = args[0], args[1], args[2]
     rest = args[3:]
     columns, rows_count = 2, 2
+    prefix = 'n'
     map_path = ''
     index = 0
     while index < len(rest):
@@ -83,6 +84,8 @@ def main():
             columns = int(rest[index + 1]); index += 2; continue
         if item == '--rows':
             rows_count = int(rest[index + 1]); index += 2; continue
+        if item == '--prefix':
+            prefix = rest[index + 1]; index += 2; continue
         map_path = item
         index += 1
     sheet_map = read_map(map_path) if map_path else {}
@@ -119,9 +122,9 @@ def main():
                 offset = (height - new_height) // 2
                 image = image.crop((0, offset, width, offset + new_height))
             panel = image.resize(TARGET, Image.Resampling.LANCZOS)
-            target = os.path.join(output_dir, 'n-' + rank + '.webp')
+            target = os.path.join(output_dir, prefix + '-' + rank + '.webp')
             size, quality = encode(panel, target)
-            manifest.append((rank, '', 'n-' + rank + '.webp', size, quality, name, 1))
+            manifest.append((rank, '', prefix + '-' + rank + '.webp', size, quality, name, 1))
     for name in sheets:
         with Image.open(os.path.join(sheets_dir, name)) as sheet:
             sheet = sheet.convert('RGB')
@@ -139,9 +142,9 @@ def main():
                         rank, word = cards[index][0], cards[index][1]
                         index += 1
                     panel = crop_panel(sheet, column, row, columns, rows_count)
-                    target = os.path.join(output_dir, 'n-' + rank + '.webp')
+                    target = os.path.join(output_dir, prefix + '-' + rank + '.webp')
                     size, quality = encode(panel, target)
-                    manifest.append((rank, word, 'n-' + rank + '.webp', size, quality, name, cell))
+                    manifest.append((rank, word, prefix + '-' + rank + '.webp', size, quality, name, cell))
     with open(os.path.join(output_dir, 'manifest.tsv'), 'w', encoding='utf-8') as handle:
         handle.write('rank\tword\tfile\tbytes\tquality\tsheet\tcell\n')
         for row in manifest:

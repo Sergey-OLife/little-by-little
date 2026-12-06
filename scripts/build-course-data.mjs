@@ -136,7 +136,10 @@ for (const [oldId, spelling, newRank, , status] of readTsv('mapping.tsv', mappin
   const word = byClassicRank.get(oldRank);
   assert.equal(word?.en, spelling, 'Wrong classic word for ' + oldId);
   const scene = `w-${oldRank}`;
-  const image = scenes.get(scene) === word.example.sentence ? media(`assets/animation/${scene}.webp`) : '';
+  const cinematic = `c-${oldRank}`;
+  const image = existsSync(new URL(`assets/animation/${cinematic}.webp`, dist))
+    ? media(`assets/animation/${cinematic}.webp`)
+    : scenes.get(scene) === word.example.sentence ? media(`assets/animation/${scene}.webp`) : '';
   const audioWord = media(`assets/audio-gb/word/${oldRank}.mp3`);
   const audioExample = media(`assets/audio-gb/example/${oldRank}.mp3`);
   const absent = [!image && 'иллюстрация', !audioWord && 'слово', !audioExample && 'пример'].filter(Boolean);
