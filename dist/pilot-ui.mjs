@@ -109,6 +109,20 @@ export function createPilotUI(api) {
       '<p>Ваш ответ <strong lang="en-GB">' + esc(view.answer) + '</strong></p>';
   }
 
+  function hintPanel(phrase, label) {
+    if (view.hint) {
+      return '<div class="word-details pilot-hint">' + (view.hintOpen ?
+        '<p class="example-label">Подсказка</p>' + examplePanel(phrase.baseWord) +
+        '<div class="lesson-actions">' + action('Скрыть подсказку', 'hint', '', 'light') + '</div>' :
+        action(label, 'hint', '', 'light')) + '</div>';
+    }
+    if (view.hintAsked) {
+      return '<div class="word-details pilot-hint"><p class="rating-label" id="pilot-hint-question">Вспомнили сами?</p>' +
+        '<div class="lesson-actions">' + action('Да', 'hint', 'yes') + action('Нет', 'hint', 'no', 'light') + '</div></div>';
+    }
+    return '<div class="word-details pilot-hint">' + action(label, 'hint', '', 'light') + '</div>';
+  }
+
   function phraseCard(phrase, inline) {
     const saved = api.state().cards[phrase.id];
     if (view.finished) return header('Ответ сохранён') + '<p>Следующее повторение ' + intervalText(new Date(), new Date(view.finished)) + '.</p>' +
@@ -116,16 +130,19 @@ export function createPilotUI(api) {
         link('К ситуациям', 'pilot/' + phrase.sceneId + '/phrases', 'light')) + '</div>';
     const intro = header('Сказать фразу', esc(phrase.cue));
     if (view.answer === undefined) return intro + field('Скажите по-английски и запишите свой ответ') +
-      '<details class="word-details"><summary>Разобрать пример со знакомым словом</summary>' + examplePanel(phrase.baseWord) + '</details>' +
+      hintPanel(phrase, 'Разобрать пример со знакомым словом') +
       (inline ? '<div class="lesson-actions">' + action('Дальше по словам', 'dismiss', '', 'light') + '</div>' : '');
     const canGrade = !saved || timeOf(saved.due) <= Date.now();
-    const ratings = [[Rating.Again, 'Не вспомнил'], [Rating.Hard, 'Трудно'], [Rating.Good, 'Вспомнил'], [Rating.Easy, 'Легко']];
+    const labels = [[Rating.Again, 'Не вспомнил'], [Rating.Hard, 'Трудно'], [Rating.Good, 'Вспомнил'], [Rating.Easy, 'Легко']];
+    const allowed = view.hint === 'yes' ? [Rating.Again, Rating.Good] : view.hint === 'no' ? [Rating.Again] :
+      labels.map(([rating]) => rating);
+    const ratings = labels.filter(([rating]) => allowed.includes(rating));
     const now = new Date();
     const schedule = canGrade ? '<div class="ratings" role="group" aria-label="Как вспомнилась фраза">' + ratings.map(([rating, label]) =>
       action(label + '<small>' + intervalText(now, reviewChoices(saved, now)[rating].card.due) + '</small>', 'grade', String(rating), 'light')).join('') + '</div>' :
       '<p class="muted">Повторение по расписанию ' + intervalText(now, new Date(saved.due)) + '.</p>';
     return intro + response(phrase) + phraseExample(phrase, phrase.id) + analysisPanel([[phrase.answer, phrase.ru, phrase.en]]) +
-      '<details class="word-details"><summary>Ещё один пример со знакомым словом</summary>' + examplePanel(phrase.baseWord) + '</details>' + schedule +
+      hintPanel(phrase, 'Ещё один пример со знакомым словом') + schedule +
       (inline ? '<div class="lesson-actions">' + action('Дальше по словам', 'dismiss', '', 'light') + '</div>' : '');
   }
 
@@ -272,6 +289,14 @@ export function createPilotUI(api) {
     if (!view) return;
     const { scene, phrase, step, days } = view;
     if (name === 'dismiss') return api.dismiss();
+    if (name === 'hint') {
+      if (value === 'yes' || value === 'no') {
+        view.hint = value;
+        view.hintOpen = true;
+      } else if (view.hint) view.hintOpen = !view.hintOpen;
+      else view.hintAsked = true;
+      return focusStep();
+    }
     if (name === 'step') return switchStep(value);
     if (name === 'begin') {
       save((_state, pilot) => { setScene(pilot, scene.id).seen = true; });

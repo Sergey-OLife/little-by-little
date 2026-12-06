@@ -9,6 +9,14 @@
 - Без иллюстрации — 0.
 - Без одного или обоих файлов озвучки — 0.
 
+## Определение, разбор и транскрипция
+
+- Карточек, где definition совпадает с analysis, — 0. Definition — смысловая справка, analysis — разбор порядка слов из cardDetails.
+- Без МФА целого примера — 3821. У классических карточек поле ipaExample берётся из cardDetails[1], у новых карточек МФА примера в источнике нет.
+- GA-транскрипция из CMU Pronouncing Dictionary есть у 6161 из 6200. Без словарной статьи — 38, без гласного в словарной записи — 1.
+- Компактный модуль dist/data/ipa-ga.mjs — 144 КБ (147276 байт).
+- Слова без GA: flavour, flavours, organised, programmes, jewellery, maths, innit, chilli, oo, offence, scrum, dodgy, practising, colourful, veg, motorway, footballer, offences, cookery, beetroot, footballers, omelette, mwah, civilisation, meringue, whee, organising, organise, aeroplane, midfield, realising, carers, litre, offside, defences, yoghurt, boing, chuffed, hmm.
+
 ## Формы беты за пределами курса
 
 Эти 20 форм замыкают частотный список беты. Экспорт прогресса сохраняет их оценки в архиве.

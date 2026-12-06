@@ -71,7 +71,7 @@
 
 Владельцу нужна ссылка, которую можно открыть с любого устройства, а не только с этого компьютера.
 
-Бета публикуется на том же сайте, что и текущее приложение: `https://little-by-little-english.aasellplus.chatgpt.site/`. Адрес беты — `https://little-by-little-english.aasellplus.chatgpt.site/beta.html`. Публикация тем же способом, которым туда попало текущее приложение.
+Бета публикуется на GitHub Pages вместе с текущим приложением: `https://sergey-olife.github.io/little-by-little/`. Адрес беты — `https://sergey-olife.github.io/little-by-little/beta.html`. Деплой запускается после успешных проверок, порядок описан в `docs/site-publishing.md`.
 
 1. Страница работает по относительным путям: `./beta.mjs`, `./data/beta-words.mjs`, `./assets/fsrs.mjs`. Тогда она открывается и с GitHub Pages, и локально.
 2. Добавь `.github/workflows/pages.yml`: публикация каталога `dist/` через `actions/upload-pages-artifact` и `actions/deploy-pages`.

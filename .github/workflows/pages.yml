@@ -1,8 +1,11 @@
 name: GitHub Pages
 
+# Прямого триггера на push нет: сайт публикуется только после успешного verify.
+# Имя workflow ниже ("verify") должно совпадать с полем name в verify.yml.
 on:
-  push:
-    branches: [main]
+  workflow_run:
+    workflows: ["verify"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -14,6 +17,13 @@ concurrency:
 
 jobs:
   deploy:
+    # Зелёный verify на push в main. Красный verify деплой не запускает.
+    # Проверки на pull_request и чужих ветках сайт не трогают.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,7 +33,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      # Ровно тот коммит, который прошёл проверки. При ручном запуске — текущий main.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.ref }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

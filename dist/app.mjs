@@ -7,6 +7,7 @@ import { Rating, DEFAULT_SETTINGS, DAY, MINUTE, dayKey, shiftDay, streakFrom,
 import { budgets, phrases, phrasesForWord, pilotDue, listenMap, matchesPhrase } from './pilot.mjs';
 import { createPilotUI } from './pilot-ui.mjs';
 import { createSpeechPractice } from './speech-practice.mjs';
+import { ipaGa } from './data/ipa-ga.mjs';
 
 const KEY = 'little-by-little:v2';
 const dialogueRates = [0.75, 1, 1.25];
@@ -51,6 +52,7 @@ function getSaved() {
         pilotMinutes: budgets.includes(saved.settings?.pilotMinutes) ? saved.settings.pilotMinutes : DEFAULT_SETTINGS.pilotMinutes,
         dailyLimit: saved.settings?.dailyLimit ?? DEFAULT_SETTINGS.dailyLimit,
         explanationLanguage: saved.settings?.explanationLanguage === 'en' ? 'en' : DEFAULT_SETTINGS.explanationLanguage,
+        accent: saved.settings?.accent === 'ga' ? 'ga' : 'rp',
       } };
   } catch {
     storageUnavailable = true;
@@ -87,6 +89,24 @@ const icon = name => `<span class="icon" aria-hidden="true">${name}</span>`;
 const pill = (label, tone) => `<span class="pill tone-${tone}">${label}</span>`;
 const aud = (ref, label = 'Прослушать произношение') => `<button type="button" class="audio" data-audio="${ref}" aria-label="${label}" aria-pressed="false">${icon('volume_up')}</button>`;
 const ipa = (text, label) => `<span class="phonetics" aria-label="${label}">[${esc(text)}]</span>`;
+// GA is reference-only: the recordings stay British. The compact table lives in the shared course data.
+const gaWords = new Map();
+for (const [word, value] of Object.entries(ipaGa)) {
+  if (typeof value !== 'string' || !value.trim()) continue;
+  gaWords.set(word, value.trim());
+}
+const accent = () => state.settings.accent === 'ga' ? 'ga' : 'rp';
+const ipaValue = value => String(value).trim().replace(/^\[/, '').replace(/\]$/, '').trim();
+function wordIpa(word, card) {
+  const rp = word?.details?.[0];
+  const rpMarkup = rp ? ipa(rp, 'Транскрипция слова') : '';
+  if (accent() === 'rp') return rpMarkup;
+  const field = word?.ipaGa ?? card?.ipaGa;
+  const spelling = String(word?.en ?? '');
+  const ga = field === undefined ? gaWords.get(spelling) ?? gaWords.get(spelling.toLowerCase()) : field;
+  if (ga) return ipa(ipaValue(ga), 'GA-транскрипция слова');
+  return rpMarkup + '<span class="accent-note muted">GA-транскрипция недоступна</span>';
+}
 const button = (label, action, extra = '', kind = '') => `<button type="button" class="btn ${kind}" data-action="${action}" ${extra}>${label}</button>`;
 const link = (label, href, kind = '') => `<a class="btn ${kind}" href="#${href}">${label}</a>`;
 const back = (label, href) => `<a class="back" href="#${href}">${icon('chevron_left')} ${label}</a>`;
@@ -390,7 +410,7 @@ function wordPage(stage, section, now, active) {
       ${button('Свободная практика', 'start', `data-mode="practice-words" data-id="${stage.id}" data-section="${page}"`, 'light')}</div>
       <ol class="word-list indexed-words" start="${offset + 1}">${pool.map(word => `<li>
         <span class="word-rank" aria-hidden="true">${word.blockRank}</span>
-        <span><strong lang="${recognition ? 'en-GB' : 'ru'}">${esc(recognition ? word.en : word.ru)}</strong>${recognition ? ipa(word.details[0], 'Транскрипция слова') : ''}<small lang="${recognition ? 'ru' : 'en-GB'}">${esc(recognition ? word.ru : word.en)}</small>${recognition ? '' : ipa(word.details[0], 'Транскрипция слова')}</span>
+        <span><strong lang="${recognition ? 'en-GB' : 'ru'}">${esc(recognition ? word.en : word.ru)}</strong>${recognition ? wordIpa(word) : ''}<small lang="${recognition ? 'ru' : 'en-GB'}">${esc(recognition ? word.ru : word.en)}</small>${recognition ? '' : wordIpa(word)}</span>
         ${aud('word:' + word.rank, 'Прослушать английское слово')}${state.passed[stage.id + '-' + word.rank] ? `<span class="word-check" title="Ответ вспомнили">${icon('check')}</span>` : '<span></span>'}
         <details class="word-details"><summary>Пример и разбор</summary>${examplePanel(word)}</details>
         </li>`).join('')}</ol>
@@ -838,7 +858,13 @@ function settingsPage() {
         <select id="pilotMinutes" data-setting="pilotMinutes">${budgets.map(minutes =>
           `<option value="${minutes}" ${minutes === state.settings.pilotMinutes ? 'selected' : ''}>${minutes} мин</option>`).join('')}</select></div>
       <div class="settings-row"><h2 class="setting-title">Произношение</h2>
-        <p>Встроенная озвучка слов, предложений и диалогов на британском английском.</p></div>
+        <label for="accent">Акцент транскрипции</label>
+        <select id="accent" data-setting="accent">
+          <option value="rp" ${accent() === 'rp' ? 'selected' : ''}>RP (британский)</option>
+          <option value="ga" ${accent() === 'ga' ? 'selected' : ''}>GA (американский)</option>
+        </select>
+        <p>Встроенная озвучка слов, предложений и диалогов на британском английском. Выбор акцента меняет только транскрипцию.</p>
+        ${accent() === 'ga' ? '<p class="muted" id="accent-note">Озвучка в этом курсе британская; GA-транскрипция — справочная.</p>' : ''}</div>
       <div class="settings-row"><h2 class="setting-title">Сохранение прогресса</h2>
         <p>Прогресс хранится в этом браузере. Скачайте копию перед чисткой кеша или переустановкой.</p>
         <div class="lesson-actions">${button('Скачать прогресс', 'export-progress', '', 'light')}</div>
@@ -968,6 +994,8 @@ function prepareCurrent(now) {
     session.stage = kind;
     session.expectedReps = saved?.reps || 0;
     session.expectedDeckReset = deckSettings(card.stage).resets ?? 0;
+    session.hint = null;
+    session.hintAsked = false;
     return;
   }
   session.stage = 'done';
@@ -1107,9 +1135,9 @@ function model(card) {
     return replyExample(card) +
       `<details class="dialogue-script"><summary>Диалог целиком</summary>${transcript(card.dialogue)}</details>`;
   }
-  const { en, ru, rank, details } = card.word;
+  const { en, ru, rank } = card.word;
   return `<div class="answer-item"><div class="answer-title"><h3 lang="en-GB">${esc(en)}</h3>
-    ${ipa(details[0], 'Транскрипция слова')}
+    ${wordIpa(card.word, card)}
     ${aud('word:' + rank, 'Прослушать английское слово')}</div>
     <p class="muted">${esc(ru)}</p></div>
     ${examplePanel(card.word)}`;
@@ -1132,14 +1160,18 @@ function promptCard(card) {
   const label = dialogue ? 'На слух' : card.lang === 'ru' ? 'Что значит это слово?' : 'Как это по-английски?';
   const promptLang = dialogue || card.lang === 'en' ? 'ru' : 'en-GB';
   const cue = dialogue ? listen(dialogue.id, card.turn, 'Слушать фрагмент') :
-    card.lang === 'ru' ? ipa(card.word.details[0], 'Транскрипция слова') + aud('word:' + card.word.rank, 'Прослушать английское слово') : '';
+    card.lang === 'ru' ? wordIpa(card.word, card) + aud('word:' + card.word.rank, 'Прослушать английское слово') : '';
+  const asking = session?.hintAsked === true;
   return `<p class="eyebrow">${label}</p><div class="recall-cue"><h2 class="session-prompt" id="prompt" lang="${promptLang}">${esc(card.prompt)}</h2>
     ${dialogue ? '' : cue}</div>
     ${dialogue ? `<div class="listen-prompt">${cue}<p class="muted">Передайте по-русски смысл последней реплики.</p></div>` : ''}
-    <form class="response" id="response">
+    ${asking ? `<div class="hint-question"><p class="rating-label" id="hint-question" tabindex="-1">Вспомнили сами?</p>
+      <div class="lesson-actions centered" role="group" aria-labelledby="hint-question">
+        ${button('Да', 'hint-answer', 'data-value="yes"')}${button('Нет', 'hint-answer', 'data-value="no"', 'light')}</div></div>` :
+      `<form class="response" id="response">
     <input type="text" name="answer" aria-label="Ответ ${card.lang === 'ru' ? 'на русском' : 'на английском'}" aria-describedby="prompt" placeholder="${dialogue ? 'Смысл реплики' : 'Ваш ответ'}" lang="${card.lang === 'en' ? 'en-GB' : 'ru'}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="250">
     <button type="submit" class="btn">Проверить</button></form>
-    ${card.lang === 'en' ? activeExercise(card.word) : ''}
+    ${card.lang === 'en' ? activeExercise(card.word) : ''}`}
     <button type="button" class="text-link reveal-action" data-action="reveal">${dialogue ? 'Показать текст и перевод' : 'Показать ответ'}</button>`;
 }
 
@@ -1178,24 +1210,56 @@ function shownAnswer(card) {
 
 function ratings(c, now) {
   const choices = reviewChoices(state.cards[c.id], now);
-  const labels = c.dialogue ?
+  const labels = (c.dialogue ?
     [[Rating.Again, 'Не понял'], [Rating.Hard, 'С трудом'], [Rating.Good, 'Понял'], [Rating.Easy, 'Легко']] :
-    [[Rating.Again, 'Не вспомнил'], [Rating.Hard, 'Трудно'], [Rating.Good, 'Вспомнил'], [Rating.Easy, 'Легко']];
+    [[Rating.Again, 'Не вспомнил'], [Rating.Hard, 'Трудно'], [Rating.Good, 'Вспомнил'], [Rating.Easy, 'Легко']])
+    .filter(([rating]) => hintRatings().includes(rating));
   return `<p class="rating-label" id="ratings">${c.dialogue ? 'Как вы поняли реплику на слух?' : 'Как вы вспомнили ответ?'}</p><div class="ratings" role="group" aria-labelledby="ratings">
     ${labels.map(([rating, label]) => `<button type="button" data-action="grade" data-value="${rating}" ${rating === Rating.Again ? 'title="Ответ не вспомнился или был неверным"' : rating === Rating.Hard ? 'title="Вспомнил верно, но с усилием"' : ''}>${label}<small>${intervalText(now, choices[rating].card.due)}</small></button>`).join('')}
   </div>`;
 }
 
-function reveal(value) {
+// A hint opened with "Да" does not count as a failed recall; "Нет" leaves only Again.
+function hintRatings() {
+  if (session?.hint === 'yes') return [Rating.Again, Rating.Good];
+  if (session?.hint === 'no') return [Rating.Again];
+  return [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy];
+}
+
+function captureAttempt(value) {
+  if (session?.stage !== 'prompt') return false;
+  session.typed = String(value ?? '').trim();
+  const exercise = main.querySelector('#active-exercise');
+  const phrase = exercise?.querySelector('textarea')?.value.trim() ?? '';
+  session.exercise = exercise && (exercise.open || phrase) ? { phrase } : null;
+  return true;
+}
+
+function reveal() {
   if (session?.stage !== 'prompt') return;
   if (endConsolidation(new Date())) return;
-  session.typed = value.trim();
-  const exercise = main.querySelector('#active-exercise');
-  const phrase = exercise?.querySelector('textarea').value.trim();
-  session.exercise = exercise?.open || phrase ? { phrase } : null;
+  session.hintAsked = false;
   session.stage = 'answer';
   render();
   main.querySelector('.session-prompt')?.focus({ preventScroll: true });
+}
+
+function askHint() {
+  if (session?.stage !== 'prompt') return;
+  if (endConsolidation(new Date())) return;
+  const input = main.querySelector('#response input');
+  if (input) {
+    if (!captureAttempt(input.value)) return;
+  } else if (!session.hintAsked) return;
+  session.hintAsked = true;
+  render();
+  main.querySelector('#hint-question')?.focus({ preventScroll: true });
+}
+
+function answerHint(value) {
+  if (session?.stage !== 'prompt' || !session.hintAsked) return;
+  session.hint = value === 'yes' ? 'yes' : 'no';
+  reveal();
 }
 
 function endConsolidation(now) {
@@ -1541,6 +1605,18 @@ function setExplanationLanguage(language) {
   });
 }
 
+function setAccent(value) {
+  const next = value === 'ga' ? 'ga' : 'rp';
+  updateProgress(() => {
+    readLatest();
+    state.settings.accent = next;
+    persist();
+    render();
+    main.querySelector('#accent')?.focus({ preventScroll: true });
+    tell(next === 'ga' ? 'GA-транскрипция включена.' : 'RP-транскрипция включена.');
+  });
+}
+
 function updateDialogueLesson(id, mode, expectedStep) {
   if (!Object.hasOwn(dialogueLessons, mode)) return;
   updateProgress(() => {
@@ -1646,7 +1722,8 @@ main.addEventListener('click', event => {
       advance(now);
       renderSessionStep();
       break;
-    case 'reveal': reveal(main.querySelector('#response input')?.value || ''); break;
+    case 'reveal': askHint(); break;
+    case 'hint-answer': answerHint(action.dataset.value); break;
     case 'grade': {
       const current = session;
       const index = current?.index;
@@ -1710,7 +1787,7 @@ main.addEventListener('submit', event => {
     input.focus();
     return;
   }
-  reveal(input.value);
+  if (captureAttempt(input.value)) reveal();
 });
 
 main.addEventListener('change', event => {
@@ -1751,6 +1828,10 @@ main.addEventListener('change', event => {
     return;
   }
   const { setting } = event.target.dataset;
+  if (setting === 'accent') {
+    setAccent(event.target.value);
+    return;
+  }
   if (!Object.hasOwn(DEFAULT_SETTINGS, setting)) return;
   const value = event.target.value;
   if (setting === 'explanationLanguage') {

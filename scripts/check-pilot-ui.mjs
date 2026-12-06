@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { blocks, cardsByStage, dialogueById, dialogueCardIds } from '../dist/course.mjs';
 import { blocks as packedBlocks, cardsByStage as packedCardsByStage, packs } from '../dist/packs.mjs';
+import { courseWords } from '../dist/data/course-words.mjs';
 import { scenes } from '../dist/pilot.mjs';
 import { DAY, MINUTE, Rating, dayKey, reviewChoices, shiftDay } from '../dist/schedule.mjs';
 const { JSDOM, VirtualConsole } = createRequire(import.meta.url)('jsdom');
@@ -50,6 +51,10 @@ const click = async selector => {
   await locks;
 };
 const act = (name, value) => click('[data-action="pilot-' + name + '"]' + (value === undefined ? '' : '[data-value="' + value + '"]'));
+const reveal = async (answer = 'yes') => {
+  await click('[data-action="reveal"]');
+  await click('[data-action="hint-answer"][data-value="' + answer + '"]');
+};
 const change = async (selector, value) => {
   get(selector).value = value;
   get(selector).dispatchEvent(new window.Event('change', { bubbles: true }));
@@ -118,7 +123,7 @@ const phrase = scenes[0].phrases.find(item => item.word === 'pay');
 await go('pilot/' + phrase.id);
 await type('#pilot-answer', 'Could I pay by card?');
 assert(get('.feedback.correct'));
-assert(get('.card-analysis') && get('.card-study img'));
+assert(get('.card-analysis') && get('[data-action="pilot-hint"]'));
 assert.equal(get('.example > img.scene-illustration').getAttribute('src'), 'assets/animation/p-' + phrase.id + '.webp');
 await act('grade', '3');
 assert(saved().cards[phrase.id]);
@@ -177,7 +182,7 @@ await go('dialogue/1');
 await click('[data-mode="practice-dialogue"]');
 await wait();
 assert(!get('.scene-illustration'));
-await click('[data-action=reveal]');
+await reveal();
 assert.equal(get('.card-example img.scene-illustration').getAttribute('src'), 'assets/animation/d-1-1.webp');
 assert(get('.card-analysis'));
 const recallCards = cardsByStage[blocks[0].stages[0].id].slice(0, 3);
@@ -223,7 +228,7 @@ await go('review');
 await click('[data-mode=review]');
 await wait();
 assert.equal(get('.session-prompt').textContent, difficult.prompt, 'трудная карточка идёт первой');
-await click('[data-action=reveal]');
+await reveal();
 await click('[data-action=grade][data-value="1"]');
 const flagged = saved().cards[difficult.id];
 assert.equal(flagged.problem_category, 'repeated_again');
@@ -231,7 +236,7 @@ assert.equal(flagged.again_reviews.length, 3);
 assert.equal(flagged.due, reviewChoices(priorityState.cards[difficult.id], new Date(flagged.last_review))[Rating.Again]
   .card.due.toISOString(), 'пометка сохраняет рассчитанный FSRS срок');
 assert.equal(get('.session-prompt').textContent, older.prompt, 'при равной сложности более ранний срок идёт первым');
-await click('[data-action=reveal]');
+await reveal();
 await click('[data-action=grade][data-value="1"]');
 assert.equal(saved().cards[older.id].problem_category, undefined);
 assert.equal(saved().cards[older.id].again_reviews.length, 2, 'провал за пределами двух недель не учитывается');
@@ -257,10 +262,10 @@ assert.doesNotMatch(get(dialogueTile).textContent, reminder, 'непройден
 await go(detailRoute);
 await click('[data-mode=dialogue]');
 await wait();
-await click('[data-action=reveal]');
+await reveal();
 await click('[data-action=grade][data-value="3"]');
 assert.equal(saved().dialogues?.[dialogue.id], undefined, 'одной реплики недостаточно');
-await click('[data-action=reveal]');
+await reveal();
 await click('[data-action=grade][data-value="3"]');
 const dialogueProgress = () => saved().dialogues?.[dialogue.id];
 const nextDate = days => dayKey(shiftDay(new Date(), days));
@@ -457,7 +462,7 @@ assert.deepEqual(saved().cards, guidedSchedule, 'Лайт и фон оставл
 await go('course/read');
 await click('[data-mode="practice-words"]');
 await wait();
-await click('[data-action="reveal"]');
+await reveal();
 assert.deepEqual(getAll('#card-tag option').map(option => option.textContent), ['Без метки', 'Путаю', 'Не идёт', 'Хочу в речь']);
 await change('#card-tag', 'lilac');
 await go('review');
@@ -471,7 +476,7 @@ for (const [result, streak] of [['success', 1], ['again', 0], ['success', 1], ['
   await click('[data-mode="practice-tagged"]');
   await wait();
   assert.equal(get('.session-prompt').textContent, recallCards[0].prompt);
-  await click('[data-action="reveal"]');
+  await reveal();
   await click('[data-action="next-practice"][data-value="' + result + '"]');
   assert.equal(saved().tags[selectedRank].consecutive_successful_reviews, streak);
 }
@@ -501,7 +506,7 @@ assert.match(get('.word-list li').textContent, /Не идёт/);
 const consolidationStart = '[data-mode="practice-consolidate"]';
 await click(consolidationStart);
 await wait();
-await click('[data-action="reveal"]');
+await reveal();
 shiftClock(6 * MINUTE);
 window.dispatchEvent(new window.Event('focus'));
 assert.match(content(), /Закреп завершён/);
@@ -513,7 +518,7 @@ await wait();
 const consolidationPrompts = [];
 for (let index = 0; index < 27; index++) {
   consolidationPrompts.push(get('.session-prompt').textContent);
-  await click('[data-action="reveal"]');
+  await reveal();
   await click('[data-action="next-practice"][data-value="' + (index % 2 ? 'again' : 'success') + '"]');
 }
 assert.equal(new Set(consolidationPrompts.slice(0, 25)).size, 25);
@@ -561,11 +566,11 @@ assert.match(content(), /К повторению · 2. Новых сегодня
 await click('[data-mode="common"]');
 await wait();
 assert.equal(get('.session-prompt').textContent, resetCard.prompt);
-await click('[data-action="reveal"]');
+await reveal();
 await click('[data-action="exclude-card"]');
 assert.equal(get('.session-prompt').textContent, keepCard.prompt, 'общая очередь собрана из двух колод');
-await click('[data-action="reveal"]');
-await click('[data-action="grade"][data-value="4"]');
+await reveal();
+await click('[data-action="grade"][data-value="3"]');
 assert.match(content(), /Тренировка завершена/, 'в общей очереди не осталось дублей');
 assert.deepEqual(saved().cards[resetCard.id], JSON.parse(JSON.stringify(deckFixture.cards[resetCard.id])),
   'исключение оставляет историю карточки');
@@ -610,8 +615,8 @@ await click('[data-mode="common"]');
 await wait();
 for (let index = 0; index < 2; index++) await click('[data-action="next-intro"]');
 for (let index = 0; index < 2; index++) {
-  await click('[data-action="reveal"]');
-  await click('[data-action="grade"][data-value="4"]');
+  await reveal();
+  await click('[data-action="grade"][data-value="3"]');
 }
 assert.match(content(), /Тренировка завершена/);
 assert.equal(saved().days[dayKey()].introducedByDeck.read, 2);
@@ -740,7 +745,7 @@ localStorage.setItem(key, JSON.stringify(exerciseFixture));
 await go('review');
 await click('[data-mode="review"]');
 await wait();
-await click('[data-action="reveal"]');
+await reveal();
 const closedExercise = '[data-active-exercise-closed]';
 assert(get(closedExercise).disabled);
 await click(closedExercise);
@@ -883,6 +888,137 @@ await wait();
 assert.equal(tracks[2].stopped, true, 'запоздавшее разрешение после выхода не запускает запись');
 assert.deepEqual(saved(), speechProgress, 'речевые техники и запись не меняют сохранённый прогресс');
 
+// H4: выбор акцента меняет транскрипцию, если для слова есть ipaGa.
+const gaTable = new Map(courseWords
+  .filter(entry => typeof entry.ipaGa === 'string' && entry.ipaGa.trim())
+  .map(entry => [String(entry.word).toLowerCase(), entry.ipaGa.trim()]));
+const gaCard = cardsByStage.read.find(card => {
+  const value = gaTable.get(card.word.en.toLowerCase());
+  return value && value !== '[' + card.word.details[0] + ']';
+});
+const noGaCard = cardsByStage.read.find(card => !gaTable.has(card.word.en.toLowerCase()));
+assert(gaCard && noGaCard, 'в данных есть слова с GA-транскрипцией и без неё');
+await go('settings');
+assert.match(content(), /Акцент транскрипции/);
+assert.deepEqual(getAll('#accent option').map(option => option.value), ['rp', 'ga']);
+assert.equal(get('#accent').value, 'rp');
+await change('#accent', 'ga');
+assert.equal(saved().settings.accent, 'ga');
+assert.match(content(), /Озвучка в этом курсе британская; GA-транскрипция — справочная/);
+const accentFixture = saved();
+accentFixture.cards = {
+  [gaCard.id]: { ...settledCard, due: new Date(Date.now() - 2 * MINUTE) },
+  [noGaCard.id]: { ...settledCard, due: new Date(Date.now() - MINUTE) },
+};
+localStorage.setItem(key, JSON.stringify(accentFixture));
+await go('review');
+await click('[data-mode=review]');
+await wait();
+assert.equal(get('.session-prompt').textContent, gaCard.prompt);
+assert.equal(get('.recall-cue .phonetics').textContent, gaTable.get(gaCard.word.en.toLowerCase()),
+  'при GA показана GA-транскрипция из общих данных курса');
+assert.equal(get('.recall-cue .phonetics').getAttribute('aria-label'), 'GA-транскрипция слова');
+await click('.recall-cue [data-audio]');
+assert.deepEqual(clips.at(-1), ['assets/audio-gb/word/' + gaCard.word.rank + '.mp3', 1],
+  'озвучка остаётся британской');
+await go('settings');
+await change('#accent', 'rp');
+await go('review');
+await click('[data-mode=review]');
+await wait();
+assert.equal(get('.recall-cue .phonetics').textContent, '[' + gaCard.word.details[0] + ']',
+  'при RP снова показана британская транскрипция');
+assert(!content().includes('GA-транскрипция недоступна'));
+await go('settings');
+await change('#accent', 'ga');
+await go('review');
+await click('[data-mode=review]');
+await wait();
+assert.equal(get('.recall-cue .phonetics').textContent, gaTable.get(gaCard.word.en.toLowerCase()));
+await reveal();
+await click('[data-action="grade"][data-value="3"]');
+assert.equal(get('.session-prompt').textContent, noGaCard.prompt);
+assert.equal(get('.recall-cue .phonetics').textContent, '[' + noGaCard.word.details[0] + ']',
+  'без ipaGa карточка показывает прежнюю транскрипцию');
+assert.match(get('.recall-cue').textContent, /GA-транскрипция недоступна/);
+noGaCard.word.ipaGa = '[ˈtɛst]';
+await go('settings');
+await go('review');
+await click('[data-mode=review]');
+await wait();
+assert.equal(get('.recall-cue .phonetics').textContent, '[ˈtɛst]', 'поле карточки важнее общей таблицы');
+delete noGaCard.word.ipaGa;
+
+// D2: доп. подсказка спрашивает «Вспомнили сами?» до раскрытия ответа.
+const hintCards = cardsByStage.read.slice(1, 3);
+const hintFixture = saved();
+hintFixture.cards = {};
+for (const card of hintCards) hintFixture.cards[card.id] = { ...settledCard, due: new Date(Date.now() - 5 * MINUTE) };
+localStorage.setItem(key, JSON.stringify(hintFixture));
+const ratingValues = () => getAll('[data-action="grade"]').map(node => Number(node.dataset.value));
+const openHint = async card => {
+  await go('review');
+  await click('[data-mode=review]');
+  await wait();
+  assert.equal(get('.session-prompt').textContent, card.prompt);
+  await click('[data-action="reveal"]');
+  assert.match(content(), /Вспомнили сами\?/);
+  assert(get('[data-action="reveal"]'), 'кнопка «Показать ответ» остаётся доступной');
+  assert(get('[data-action="hint-answer"][data-value="yes"]') && get('[data-action="hint-answer"][data-value="no"]'));
+  assert(!get('.card-study'), 'ответ не раскрыт, пока не нажато «Да» или «Нет»');
+};
+
+const againBefore = saved().cards[hintCards[0].id].due;
+await openHint(hintCards[0]);
+await click('[data-action="hint-answer"][data-value="no"]');
+assert(get('.card-study'), 'ответ раскрыт после «Нет»');
+assert.deepEqual(ratingValues(), [Rating.Again], 'при «Нет» доступна только Again');
+assert(!get('[data-action="grade"][data-value="2"]') && !get('[data-action="grade"][data-value="3"]') &&
+  !get('[data-action="grade"][data-value="4"]'), 'кнопок Hard, Good и Easy нет');
+assert.equal(saved().cards[hintCards[0].id].due, againBefore, 'раскрытие ответа не меняет срок');
+await click('[data-action="grade"][data-value="1"]');
+assert.notEqual(saved().cards[hintCards[0].id].due, againBefore, 'срок меняется после оценки');
+
+const goodBefore = saved().cards[hintCards[1].id].due;
+await openHint(hintCards[1]);
+await click('[data-action="hint-answer"][data-value="yes"]');
+assert(get('.card-study'), 'ответ раскрыт после «Да»');
+assert.deepEqual(ratingValues(), [Rating.Again, Rating.Good], 'при «Да» доступны Again и Good');
+assert(!get('[data-action="grade"][data-value="2"]') && !get('[data-action="grade"][data-value="4"]'),
+  'кнопок Hard и Easy нет');
+assert.equal(saved().cards[hintCards[1].id].due, goodBefore, 'ответ по подсказке не меняет срок');
+await click('[data-action="grade"][data-value="3"]');
+assert.notEqual(saved().cards[hintCards[1].id].due, goodBefore, 'оценка Good меняет срок после подсказки');
+
+// D2 в пилоте: пример открывается только после ответа на тот же вопрос.
+const pilotNoPhrase = scenes[0].phrases.find(item => item.word === 'coffee');
+const pilotYesPhrase = scenes[0].phrases.find(item => item.word === 'please');
+const pilotHintFixture = saved();
+delete pilotHintFixture.cards[pilotNoPhrase.id];
+delete pilotHintFixture.cards[pilotYesPhrase.id];
+localStorage.setItem(key, JSON.stringify(pilotHintFixture));
+const pilotRatingValues = () => getAll('[data-action="pilot-grade"]').map(node => Number(node.dataset.value));
+await go('pilot/' + pilotNoPhrase.id);
+assert(!get('.pilot-hint .card-study'), 'пример в пилоте скрыт до вопроса');
+await act('hint');
+assert.match(content(), /Вспомнили сами\?/);
+assert(!get('.pilot-hint .card-study'), 'подсказка пилота не открывается без «Да» или «Нет»');
+await act('hint', 'no');
+assert(get('.pilot-hint .card-study img'), 'подсказка пилота открыта после «Нет»');
+await type('#pilot-answer', pilotNoPhrase.answer);
+assert.deepEqual(pilotRatingValues(), [Rating.Again], 'при «Нет» в пилоте доступна только Again');
+assert(!saved().cards[pilotNoPhrase.id], 'срок пилота не создан до оценки');
+await act('grade', '1');
+assert(saved().cards[pilotNoPhrase.id], 'срок пилота меняется после оценки');
+
+await go('pilot/' + pilotYesPhrase.id);
+await act('hint');
+await act('hint', 'yes');
+assert(get('.pilot-hint .card-study img'));
+await type('#pilot-answer', pilotYesPhrase.answer);
+assert.deepEqual(pilotRatingValues(), [Rating.Again, Rating.Good], 'при «Да» в пилоте доступны Again и Good');
+assert(!get('[data-action="pilot-grade"][data-value="4"]'), 'кнопки Easy в пилоте нет');
+
 const exportedBlobs = [];
 URL.createObjectURL = blob => { exportedBlobs.push(blob); return 'blob:export-test'; };
 URL.revokeObjectURL = () => {};
@@ -910,5 +1046,6 @@ process.stdout.write('Dialogue progress, seven guided steps, Lite gating and seq
 process.stdout.write('Card tags, consolidation limits, common queue, exclusions, and isolated deck reset verified.\n');
 process.stdout.write('Cumulative packs, reserved cards, milestone threshold, and sequential pack gates verified.\n');
 process.stdout.write('Active exercise gating, independent word ratings, speech timers, and local recording cleanup verified.\n');
+process.stdout.write('Hint question before revealing, Да/Нет rating limits, and accent transcription switch verified.\n');
 
 function getAll(selector) { return [...document.querySelectorAll(selector)]; }

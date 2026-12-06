@@ -1,0 +1,23 @@
+# Licence pack of each dialogue. A dialogue may use forms of its pack and all previous packs.
+# Pack 1-12 hold 500 forms each, pack 13 holds the last 200 forms of the 6,200-card course.
+dialogue	pack
+meet-01	1
+meet-02	1
+cafe-01	2
+cafe-02	2
+road-01	3
+road-02	3
+shop-01	4
+shop-02	4
+work-01	5
+work-02	5
+doctor-01	6
+doctor-02	6
+phone-01	7
+phone-02	7
+weather-01	8
+weather-02	9
+trip-01	10
+trip-02	11
+neighbour-01	12
+neighbour-02	13

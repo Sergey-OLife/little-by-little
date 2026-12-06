@@ -1,0 +1,6204 @@
+# GA (General American) word transcriptions from the CMU Pronouncing Dictionary,
+# npm package cmu-pronouncing-dictionary 3.0.0. First pronunciation of each word.
+# word<TAB>ARPAbet. Empty ARPAbet = no dictionary entry; converted by scripts/build-course-data.mjs.
+word	arpabet
+the	DH AH0
+to	T UW1
+a	AH0
+I	AY1
+it	IH1 T
+and	AH0 N D
+you	Y UW1
+of	AH1 V
+that	DH AE1 T
+is	IH1 Z
+in	IH0 N
+we	W IY1
+for	F AO1 R
+have	HH AE1 V
+on	AA1 N
+this	DH IH1 S
+was	W AA1 Z
+labour	L EY1 B ER0
+do	D UW1
+they	DH EY1
+he	HH IY1
+are	AA1 R
+be	B IY1
+what	W AH1 T
+but	B AH1 T
+with	W IH1 DH
+not	N AA1 T
+there	DH EH1 R
+so	S OW1
+at	AE1 T
+all	AO1 L
+as	AE1 Z
+one	W AH1 N
+can	K AE1 N
+just	JH AH1 S T
+will	W IH1 L
+me	M IY1
+up	AH1 P
+like	L AY1 K
+my	M AY1
+about	AH0 B AW1 T
+think	TH IH1 NG K
+has	HH AE1 Z
+if	IH1 F
+your	Y AO1 R
+no	N OW1
+from	F R AH1 M
+get	G EH1 T
+out	AW1 T
+got	G AA1 T
+going	G OW1 IH0 NG
+here	HH IY1 R
+would	W UH1 D
+now	N AW1
+well	W EH1 L
+go	G OW1
+know	N OW1
+been	B IH1 N
+she	SH IY1
+very	V EH1 R IY0
+an	AE1 N
+his	HH IH1 Z
+had	HH AE1 D
+right	R AY1 T
+did	D IH1 D
+good	G UH1 D
+time	T AY1 M
+people	P IY1 P AH0 L
+them	DH EH1 M
+were	W ER1
+when	W EH1 N
+see	S IY1
+how	HH AW1
+who	HH UW1
+more	M AO1 R
+really	R IH1 L IY0
+or	AO1 R
+oh	OW1
+their	DH EH1 R
+by	B AY1
+some	S AH1 M
+could	K UH1 D
+yeah	Y AE1
+which	W IH1 CH
+come	K AH1 M
+back	B AE1 K
+her	HH ER1
+yes	Y EH1 S
+look	L UH1 K
+want	W AA1 N T
+our	AW1 ER0
+because	B IH0 K AO1 Z
+then	DH EH1 N
+him	HH IH1 M
+two	T UW1
+first	F ER1 S T
+let	L EH1 T
+into	IH1 N T UW0
+us	AH1 S
+over	OW1 V ER0
+make	M EY1 K
+say	S EY1
+where	W EH1 R
+these	DH IY1 Z
+way	W EY1
+much	M AH1 CH
+bit	B IH1 T
+down	D AW1 N
+off	AO1 F
+take	T EY1 K
+need	N IY1 D
+does	D AH1 Z
+said	S EH1 D
+little	L IH1 T AH0 L
+why	W AY1
+only	OW1 N L IY0
+than	DH AE1 N
+something	S AH1 M TH IH0 NG
+any	EH1 N IY0
+years	Y IH1 R Z
+should	SH UH1 D
+great	G R EY1 T
+day	D EY1
+done	D AH1 N
+work	W ER1 K
+put	P UH1 T
+ok	OW1 K EY1
+lot	L AA1 T
+new	N UW1
+other	AH1 DH ER0
+last	L AE1 S T
+today	T AH0 D EY1
+through	TH R UW1
+big	B IH1 G
+still	S T IH1 L
+thing	TH IH1 NG
+after	AE1 F T ER0
+those	DH OW1 Z
+three	TH R IY1
+things	TH IH1 NG Z
+too	T UW1
+year	Y IH1 R
+quite	K W AY1 T
+made	M EY1 D
+being	B IY1 IH0 NG
+next	N EH1 K S T
+doing	D UW1 IH0 NG
+find	F AY1 N D
+never	N EH1 V ER0
+am	AE1 M
+before	B IH0 F AO1 R
+world	W ER1 L D
+love	L AH1 V
+thank	TH AE1 NG K
+many	M EH1 N IY0
+home	HH OW1 M
+most	M OW1 S T
+give	G IH1 V
+around	ER0 AW1 N D
+man	M AE1 N
+even	IY1 V IH0 N
+looking	L UH1 K IH0 NG
+thought	TH AO1 T
+away	AH0 W EY1
+money	M AH1 N IY0
+again	AH0 G EH1 N
+nice	N AY1 S
+house	HH AW1 S
+tell	T EH1 L
+life	L AY1 F
+also	AO1 L S OW0
+long	L AO1 NG
+might	M AY1 T
+sure	SH UH1 R
+old	OW1 L D
+another	AH0 N AH1 DH ER0
+actually	AE1 K CH UW2 AH0 L IY0
+best	B EH1 S T
+place	P L EY1 S
+show	SH OW1
+its	IH1 T S
+start	S T AA1 R T
+end	EH1 N D
+better	B EH1 T ER0
+always	AO1 L W EY2 Z
+government	G AH1 V ER0 M AH0 N T
+coming	K AH1 M IH0 NG
+help	HH EH1 L P
+every	EH1 V ER0 IY0
+getting	G EH1 T IH0 NG
+feel	F IY1 L
+keep	K IY1 P
+own	OW1 N
+round	R AW1 N D
+mean	M IY1 N
+anything	EH1 N IY0 TH IH2 NG
+play	P L EY1
+family	F AE1 M AH0 L IY0
+may	M EY1
+went	W EH1 N T
+please	P L IY1 Z
+ever	EH1 V ER0
+four	F AO1 R
+used	Y UW1 Z D
+few	F Y UW1
+part	P AA1 R T
+team	T IY1 M
+must	M AH1 S T
+course	K AO1 R S
+left	L EH1 F T
+week	W IY1 K
+everything	EH1 V R IY0 TH IH2 NG
+came	K EY1 M
+different	D IH1 F ER0 AH0 N T
+night	N AY1 T
+seen	S IY1 N
+enough	IH0 N AH1 F
+sorry	S AA1 R IY0
+try	T R AY1
+country	K AH1 N T R IY0
+lovely	L AH1 V L IY0
+same	S EY1 M
+five	F AY1 V
+top	T AA1 P
+nothing	N AH1 TH IH0 NG
+having	HH AE1 V IH0 NG
+name	N EY1 M
+far	F AA1 R
+sort	S AO1 R T
+maybe	M EY1 B IY0
+second	S EH1 K AH0 N D
+head	HH EH1 D
+job	JH AA1 B
+question	K W EH1 S CH AH0 N
+hello	HH AH0 L OW1
+together	T AH0 G EH1 DH ER0
+called	K AO1 L D
+point	P OY1 N T
+kind	K AY1 N D
+room	R UW1 M
+under	AH1 N D ER0
+probably	P R AA1 B AH0 B L IY2
+hard	HH AA1 R D
+wrong	R AO1 NG
+found	F AW1 N D
+looks	L UH1 K S
+gone	G AO1 N
+absolutely	AE2 B S AH0 L UW1 T L IY0
+moment	M OW1 M AH0 N T
+set	S EH1 T
+both	B OW1 TH
+trying	T R AY1 IH0 NG
+important	IH2 M P AO1 R T AH0 N T
+use	Y UW1 S
+idea	AY0 D IY1 AH0
+hope	HH OW1 P
+happy	HH AE1 P IY0
+bad	B AE1 D
+number	N AH1 M B ER0
+wanted	W AO1 N T IH0 D
+believe	B IH0 L IY1 V
+answer	AE1 N S ER0
+making	M EY1 K IH0 NG
+saying	S EY1 IH0 NG
+says	S EH1 Z
+between	B IH0 T W IY1 N
+half	HH AE1 F
+stop	S T AA1 P
+side	S AY1 D
+whole	HH OW1 L
+game	G EY1 M
+call	K AO1 L
+real	R IY1 L
+water	W AO1 T ER0
+each	IY1 CH
+children	CH IH1 L D R AH0 N
+high	HH AY1
+party	P AA1 R T IY0
+against	AH0 G EH1 N S T
+days	D EY1 Z
+ready	R EH1 D IY0
+talk	T AO1 K
+remember	R IH0 M EH1 M B ER0
+goes	G OW1 Z
+told	T OW1 L D
+once	W AH1 N S
+problem	P R AA1 B L AH0 M
+young	Y AH1 NG
+working	W ER1 K IH0 NG
+everyone	EH1 V R IY0 W AH2 N
+police	P AH0 L IY1 S
+someone	S AH1 M W AH2 N
+pretty	P R IH1 T IY0
+such	S AH1 CH
+live	L AY1 V
+later	L EY1 T ER0
+ago	AH0 G OW1
+else	EH1 L S
+morning	M AO1 R N IH0 NG
+comes	K AH1 M Z
+across	AH0 K R AO1 S
+win	W IH1 N
+leave	L IY1 V
+British	B R IH1 T IH0 SH
+run	R AH1 N
+change	CH EY1 N JH
+move	M UW1 V
+ha	HH AA1
+talking	T AO1 K IH0 NG
+business	B IH1 Z N AH0 S
+mind	M AY1 N D
+six	S IH1 K S
+able	EY1 B AH0 L
+final	F AY1 N AH0 L
+since	S IH1 N S
+without	W IH0 TH AW1 T
+taking	T EY1 K IH0 NG
+mum	M AH1 M
+chance	CH AE1 N S
+times	T AY1 M Z
+while	W AY1 L
+fact	F AE1 K T
+school	S K UW1 L
+fantastic	F AE0 N T AE1 S T IH0 K
+tonight	T AH0 N AY1 T
+took	T UH1 K
+line	L AY1 N
+happened	HH AE1 P AH0 N D
+already	AO0 L R EH1 D IY0
+food	F UW1 D
+turn	T ER1 N
+local	L OW1 K AH0 L
+public	P AH1 B L IH0 K
+minister	M IH1 N AH0 S T ER0
+fine	F AY1 N
+face	F EY1 S
+car	K AA1 R
+means	M IY1 N Z
+minutes	M IH1 N AH0 T S
+hear	HH IY1 R
+hand	HH AE1 N D
+case	K EY1 S
+started	S T AA1 R T IH0 D
+small	S M AO1 L
+thanks	TH AE1 NG K S
+though	DH OW1
+ah	AA1
+close	K L OW1 S
+hey	HH EY1
+beautiful	B Y UW1 T AH0 F AH0 L
+story	S T AO1 R IY0
+lost	L AO1 S T
+taken	T EY1 K AH0 N
+front	F R AH1 N T
+behind	B IH0 HH AY1 N D
+needs	N IY1 D Z
+given	G IH1 V AH0 N
+couple	K AH1 P AH0 L
+welcome	W EH1 L K AH0 M
+dad	D AE1 D
+open	OW1 P AH0 N
+yet	Y EH1 T
+news	N UW1 Z
+ask	AE1 S K
+red	R EH1 D
+meet	M IY1 T
+difficult	D IH1 F AH0 K AH0 L T
+area	EH1 R IY0 AH0
+bring	B R IH1 NG
+saw	S AO1
+pay	P EY1
+until	AH0 N T IH1 L
+full	F UH1 L
+city	S IH1 T IY0
+makes	M EY1 K S
+almost	AO1 L M OW2 S T
+stuff	S T AH1 F
+whether	W EH1 DH ER0
+stay	S T EY1
+rather	R AE1 DH ER0
+ten	T EH1 N
+million	M IH1 L Y AH0 N
+god	G AA1 D
+everybody	EH1 V R IY0 B AA2 D IY0
+exactly	IH0 G Z AE1 K T L IY0
+wait	W EY1 T
+mark	M AA1 R K
+property	P R AA1 P ER0 T IY0
+buy	B AY1
+clear	K L IH1 R
+correct	K ER0 EH1 K T
+men	M EH1 N
+guys	G AY1 Z
+playing	P L EY1 IH0 NG
+won	W AH1 N
+heard	HH ER1 D
+months	M AH1 N TH S
+knew	N UW1
+south	S AW1 TH
+thinking	TH IH1 NG K IH0 NG
+amazing	AH0 M EY1 Z IH0 NG
+inside	IH2 N S AY1 D
+labor	L EY1 B ER0
+lots	L AA1 T S
+cut	K AH1 T
+music	M Y UW1 Z IH0 K
+war	W AO1 R
+person	P ER1 S AH0 N
+care	K EH1 R
+points	P OY1 N T S
+gets	G EH1 T S
+deal	D IY1 L
+brilliant	B R IH1 L Y AH0 N T
+obviously	AA1 B V IY0 AH0 S L IY0
+wants	W AA1 N T S
+forward	F AO1 R W ER0 D
+certainly	S ER1 T AH0 N L IY0
+along	AH0 L AO1 NG
+true	T R UW1
+wonderful	W AH1 N D ER0 F AH0 L
+ball	B AO1 L
+friends	F R EH1 N D Z
+hold	HH OW1 L D
+special	S P EH1 SH AH0 L
+early	ER1 L IY0
+happen	HH AE1 P AH0 N
+huge	HH Y UW1 JH
+understand	AH2 N D ER0 S T AE1 N D
+outside	AW1 T S AY1 D
+north	N AO1 R TH
+easy	IY1 Z IY0
+less	L EH1 S
+living	L IH1 V IH0 NG
+yourself	Y ER0 S EH1 L F
+seems	S IY1 M Z
+fun	F AH1 N
+hit	HH IH1 T
+watch	W AA1 CH
+ooh	UW1
+sir	S ER1
+future	F Y UW1 CH ER0
+heart	HH AA1 R T
+soon	S UW1 N
+past	P AE1 S T
+known	N OW1 N
+girl	G ER1 L
+somebody	S AH1 M B AA2 D IY0
+word	W ER1 D
+baby	B EY1 B IY0
+power	P AW1 ER0
+mother	M AH1 DH ER0
+space	S P EY1 S
+asked	AE1 S K T
+west	W EH1 S T
+definitely	D EH1 F AH0 N AH0 T L IY0
+support	S AH0 P AO1 R T
+friend	F R EH1 N D
+feeling	F IY1 L IH0 NG
+wow	W AW1
+myself	M AY2 S EH1 L F
+hi	HH AY1
+brought	B R AO1 T
+anyone	EH1 N IY0 W AH2 N
+women	W IH1 M AH0 N
+road	R OW1 D
+weeks	W IY1 K S
+bank	B AE1 NG K
+least	L IY1 S T
+garden	G AA1 R D AH0 N
+worth	W ER1 TH
+perfect	P ER0 F EH1 K T
+price	P R AY1 S
+light	L AY1 T
+rest	R EH1 S T
+interesting	IH1 N T R AH0 S T IH0 NG
+become	B IH0 K AH1 M
+boy	B OY1
+hours	AW1 ER0 Z
+looked	L UH1 K T
+piece	P IY1 S
+film	F IH1 L M
+system	S IH1 S T AH0 M
+running	R AH1 N IH0 NG
+black	B L AE1 K
+door	D AO1 R
+played	P L EY1 D
+tomorrow	T AH0 M AA1 R OW2
+father	F AA1 DH ER0
+straight	S T R EY1 T
+questions	K W EH1 S CH AH0 N Z
+sometimes	S AH0 M T AY1 M Z
+white	W AY1 T
+listen	L IH1 S AH0 N
+hands	HH AE1 N D Z
+shall	SH AE1 L
+luck	L AH1 K
+strong	S T R AO1 NG
+history	HH IH1 S T ER0 IY0
+free	F R IY1
+stand	S T AE1 N D
+matter	M AE1 T ER0
+knows	N OW1 Z
+gonna	G AA1 N AH0
+building	B IH1 L D IH0 NG
+century	S EH1 N CH ER0 IY0
+town	T AW1 N
+sense	S EH1 N S
+middle	M IH1 D AH0 L
+minute	M IH1 N AH0 T
+break	B R EY1 K
+link	L IH1 NG K
+programme	P R OW1 G R AE2 M
+company	K AH1 M P AH0 N IY2
+girls	G ER1 L Z
+state	S T EY1 T
+perhaps	P ER0 HH AE1 P S
+gave	G EY1 V
+market	M AA1 R K AH0 T
+eight	EY1 T
+woman	W UH1 M AH0 N
+sell	S EH1 L
+air	EH1 R
+within	W IH0 DH IH1 N
+green	G R IY1 N
+seven	S EH1 V AH0 N
+miss	M IH1 S
+takes	T EY1 K S
+pressure	P R EH1 SH ER0
+book	B UH1 K
+late	L EY1 T
+eat	IY1 T
+sea	S IY1
+kitchen	K IH1 CH AH0 N
+national	N AE1 SH AH0 N AH0 L
+prime	P R AY1 M
+program	P R OW1 G R AE2 M
+possible	P AA1 S AH0 B AH0 L
+boys	B OY1 Z
+plan	P L AE1 N
+terms	T ER1 M Z
+shot	SH AA1 T
+street	S T R IY1 T
+service	S ER1 V AH0 S
+using	Y UW1 Z IH0 NG
+east	IY1 S T
+challenge	CH AE1 L AH0 N JH
+fish	F IH1 SH
+walk	W AO1 K
+budget	B AH1 JH IH0 T
+phone	F OW1 N
+himself	HH IH0 M S EH1 L F
+further	F ER1 DH ER0
+reason	R IY1 Z AH0 N
+ground	G R AW1 N D
+stage	S T EY1 JH
+group	G R UW1 P
+kids	K IH1 D Z
+center	S EH1 N T ER0
+lives	L IH1 V Z
+paid	P EY1 D
+often	AO1 F AH0 N
+fire	F AY1 ER0
+um	AH1 M
+issue	IH1 SH UW0
+age	EY1 JH
+lead	L EH1 D
+land	L AE1 N D
+problems	P R AA1 B L AH0 M Z
+either	IY1 DH ER0
+tax	T AE1 K S
+during	D UH1 R IH0 NG
+body	B AA1 D IY0
+worked	W ER1 K T
+decision	D IH0 S IH1 ZH AH0 N
+eyes	AY1 Z
+hour	AW1 ER0
+third	TH ER1 D
+players	P L EY1 ER0 Z
+cost	K AA1 S T
+auction	AA1 K SH AH0 N
+whatever	W AH2 T EH1 V ER0
+dog	D AO1 G
+son	S AH1 N
+sound	S AW1 N D
+view	V Y UW1
+anyway	EH1 N IY0 W EY2
+pick	P IH1 K
+position	P AH0 Z IH1 SH AH0 N
+vote	V OW1 T
+blue	B L UW1
+guess	G EH1 S
+themselves	DH EH0 M S EH1 L V Z
+serious	S IH1 R IY0 AH0 S
+met	M EH1 T
+economy	IH0 K AA1 N AH0 M IY0
+fair	F EH1 R
+jobs	JH AA1 B Z
+ones	W AH1 N Z
+tried	T R AY1 D
+experience	IH0 K S P IH1 R IY0 AH0 N S
+lady	L EY1 D IY0
+guy	G AY1
+order	AO1 R D ER0
+single	S IH1 NG G AH0 L
+turned	T ER1 N D
+dead	D EH1 D
+ahead	AH0 HH EH1 D
+political	P AH0 L IH1 T AH0 K AH0 L
+art	AA1 R T
+felt	F EH1 L T
+wife	W AY1 F
+child	CH AY1 L D
+completely	K AH0 M P L IY1 T L IY0
+hot	HH AA1 T
+needed	N IY1 D AH0 D
+changed	CH EY1 N JH D
+main	M EY1 N
+worry	W ER1 IY0
+bought	B AA1 T
+death	D EH1 TH
+biggest	B IH1 G AH0 S T
+bid	B IH1 D
+read	R EH1 D
+finally	F AY1 N AH0 L IY0
+health	HH EH1 L TH
+control	K AH0 N T R OW1 L
+died	D AY1 D
+towards	T AH0 W AO1 R D Z
+council	K AW1 N S AH0 L
+pass	P AE1 S
+sit	S IH1 T
+spent	S P EH1 N T
+spend	S P EH1 N D
+office	AO1 F IH0 S
+waiting	W EY1 T IH0 NG
+decided	D IH2 S AY1 D IH0 D
+seem	S IY1 M
+quick	K W IH1 K
+eye	AY1
+level	L EH1 V AH0 L
+moving	M UW1 V IH0 NG
+favorite	F EY1 V ER0 IH0 T
+others	AH1 DH ER0 Z
+picture	P IH1 K CH ER0
+short	SH AO1 R T
+seeing	S IY1 IH0 NG
+evening	IY1 V N IH0 NG
+match	M AE1 CH
+weather	W EH1 DH ER0
+dance	D AE1 N S
+box	B AA1 K S
+watching	W AA1 CH IH0 NG
+giving	G IH1 V IH0 NG
+football	F UH1 T B AO2 L
+happens	HH AE1 P AH0 N Z
+tough	T AH1 F
+games	G EY1 M Z
+Scottish	S K AA1 T IH0 SH
+bed	B EH1 D
+low	L OW1
+record	R AH0 K AO1 R D
+lose	L UW1 Z
+race	R EY1 S
+bye	B AY1
+miles	M AY1 L Z
+earlier	ER1 L IY0 ER0
+indeed	IH2 N D IY1 D
+putting	P AH1 T IH0 NG
+cold	K OW1 L D
+court	K AO1 R T
+large	L AA1 R JH
+mate	M EY1 T
+table	T EY1 B AH0 L
+gold	G OW1 L D
+agree	AH0 G R IY1
+works	W ER1 K S
+involved	IH2 N V AA1 L V D
+quickly	K W IH1 K L IY0
+touch	T AH1 CH
+safe	S EY1 F
+join	JH OY1 N
+English	IH1 NG G L IH0 SH
+although	AO2 L DH OW1
+sounds	S AW1 N D Z
+board	B AO1 R D
+club	K L AH1 B
+song	S AO1 NG
+community	K AH0 M Y UW1 N AH0 T IY0
+check	CH EH1 K
+built	B IH1 L T
+seconds	S EH1 K AH0 N D Z
+season	S IY1 Z AH0 N
+double	D AH1 B AH0 L
+king	K IH1 NG
+expect	IH0 K S P EH1 K T
+situation	S IH2 CH UW0 EY1 SH AH0 N
+northern	N AO1 R DH ER0 N
+cup	K AH1 P
+action	AE1 K SH AH0 N
+step	S T EH1 P
+somewhere	S AH1 M W EH2 R
+fast	F AE1 S T
+bill	B IH1 L
+speak	S P IY1 K
+words	W ER1 D Z
+hopefully	HH OW1 P F AH0 L IY0
+royal	R OY1 AH0 L
+report	R IY0 P AO1 R T
+nearly	N IH1 R L IY0
+difference	D IH1 F ER0 AH0 N S
+size	S AY1 Z
+nobody	N OW1 B AA2 D IY2
+queen	K W IY1 N
+rain	R EY1 N
+centre	S EH1 N T ER0
+trouble	T R AH1 B AH0 L
+hospital	HH AA1 S P IH2 T AH0 L
+park	P AA1 R K
+form	F AO1 R M
+month	M AH1 N TH
+dear	D IH1 R
+feet	F IY1 T
+near	N IH1 R
+became	B IH0 K EY1 M
+key	K IY1
+hoping	HH OW1 P IH0 NG
+election	IH0 L EH1 K SH AH0 N
+opportunity	AA2 P ER0 T UW1 N AH0 T IY0
+imagine	IH2 M AE1 JH AH0 N
+beat	B IY1 T
+simple	S IH1 M P AH0 L
+parents	P EH1 R AH0 N T S
+lord	L AO1 R D
+amount	AH0 M AW1 N T
+places	P L EY1 S AH0 Z
+nine	N AY1 N
+cool	K UW1 L
+build	B IH1 L D
+human	HH Y UW1 M AH0 N
+result	R IH0 Z AH1 L T
+evidence	EH1 V AH0 D AH0 N S
+drink	D R IH1 NG K
+colour	K AH1 L ER0
+afternoon	AE2 F T ER0 N UW1 N
+finish	F IH1 N IH0 SH
+wonder	W AH1 N D ER0
+longer	L AO1 NG G ER0
+test	T EH1 S T
+TV	T IY1 V IY1
+funny	F AH1 N IY0
+loved	L AH1 V D
+born	B AO1 R N
+shop	SH AA1 P
+color	K AH1 L ER0
+save	S EY1 V
+wish	W IH1 SH
+bottom	B AA1 T AH0 M
+law	L AO1
+interest	IH1 N T R AH0 S T
+general	JH EH1 N ER0 AH0 L
+anybody	EH1 N IY0 B AH0 D IY0
+finished	F IH1 N IH0 SH T
+enjoy	EH2 N JH OY1
+term	T ER1 M
+major	M EY1 JH ER0
+services	S ER1 V AH0 S AH0 Z
+poor	P UW1 R
+happening	HH AE1 P AH0 N IH0 NG
+wall	W AO1 L
+floor	F L AO1 R
+catch	K AE1 CH
+process	P R AA1 S EH2 S
+mine	M AY1 N
+starting	S T AA1 R T IH0 NG
+animals	AE1 N AH0 M AH0 L Z
+star	S T AA1 R
+fight	F AY1 T
+forget	F ER0 G EH1 T
+American	AH0 M EH1 R AH0 K AH0 N
+massive	M AE1 S IH0 V
+French	F R EH1 N CH
+members	M EH1 M B ER0 Z
+information	IH2 N F ER0 M EY1 SH AH0 N
+cuts	K AH1 T S
+cook	K UH1 K
+famous	F EY1 M AH0 S
+score	S K AO1 R
+alone	AH0 L OW1 N
+lucky	L AH1 K IY0
+ladies	L EY1 D IY0 Z
+kept	K EH1 P T
+yesterday	Y EH1 S T ER0 D EY2
+meeting	M IY1 T IH0 NG
+hair	HH EH1 R
+thousands	TH AW1 Z AH0 N D Z
+choice	CH OY1 S
+afraid	AH0 F R EY1 D
+bigger	B IH1 G ER0
+leader	L IY1 D ER0
+suppose	S AH0 P OW1 Z
+doctor	D AA1 K T ER0
+itself	IH2 T S EH1 L F
+tea	T IY1
+secretary	S EH1 K R AH0 T EH2 R IY0
+modern	M AA1 D ER0 N
+church	CH ER1 CH
+weakest	W IY1 K AH0 S T
+stick	S T IH1 K
+extra	EH1 K S T R AH0
+particular	P ER0 T IH1 K Y AH0 L ER0
+trust	T R AH1 S T
+president	P R EH1 Z AH0 D EH2 N T
+private	P R AY1 V AH0 T
+jack	JH AE1 K
+sent	S EH1 N T
+meant	M EH1 N T
+rock	R AA1 K
+class	K L AE1 S
+silver	S IH1 L V ER0
+worried	W ER1 IY0 D
+eh	EH1
+sun	S AH1 N
+especially	AH0 S P EH1 SH L IY0
+energy	EH1 N ER0 JH IY0
+clearly	K L IH1 R L IY0
+killed	K IH1 L D
+brown	B R AW1 N
+fall	F AO1 L
+brother	B R AH1 DH ER0
+learn	L ER1 N
+quality	K W AA1 L AH0 T IY0
+basically	B EY1 S IH0 K L IY0
+sitting	S IH1 T IH0 NG
+plenty	P L EH1 N T IY0
+selling	S EH1 L IH0 NG
+gives	G IH1 V Z
+value	V AE1 L Y UW0
+sold	S OW1 L D
+add	AE1 D
+realise	R IY1 AH0 L AY2 Z
+slightly	S L AY1 T L IY0
+summer	S AH1 M ER0
+married	M EH1 R IY0 D
+example	IH0 G Z AE1 M P AH0 L
+bedroom	B EH1 D R UW2 M
+spending	S P EH1 N D IH0 NG
+earth	ER1 TH
+spot	S P AA1 T
+former	F AO1 R M ER0
+busy	B IH1 Z IY0
+defence	D IH0 F EH1 N S
+plans	P L AE1 N Z
+wind	W AY1 N D
+worse	W ER1 S
+period	P IH1 R IY0 AH0 D
+dream	D R IY1 M
+drive	D R AY1 V
+certain	S ER1 T AH0 N
+teams	T IY1 M Z
+telling	T EH1 L IH0 NG
+flat	F L AE1 T
+proud	P R AW1 D
+horse	HH AO1 R S
+beginning	B IH0 G IH1 N IH0 NG
+parliament	P AA1 R L AH0 M AH0 N T
+act	AE1 K T
+training	T R EY1 N IH0 NG
+leaving	L IY1 V IH0 NG
+shows	SH OW1 Z
+asking	AE1 S K IH0 NG
+competition	K AA2 M P AH0 T IH1 SH AH0 N
+player	P L EY1 ER0
+hang	HH AE1 NG
+pleased	P L IY1 Z D
+favour	F EY1 V ER0
+risk	R IH1 S K
+allowed	AH0 L AW1 D
+moved	M UW1 V D
+policy	P AA1 L AH0 S IY0
+ice	AY1 S
+style	S T AY1 L
+including	IH2 N K L UW1 D IH0 NG
+sweet	S W IY1 T
+honest	AA1 N AH0 S T
+train	T R EY1 N
+society	S AH0 S AY1 AH0 T IY0
+oil	OY1 L
+blood	B L AH1 D
+profit	P R AA1 F AH0 T
+sign	S AY1 N
+deep	D IY1 P
+ways	W EY1 Z
+sport	S P AO1 R T
+winning	W IH1 N IH0 NG
+goal	G OW1 L
+weekend	W IY1 K EH2 N D
+total	T OW1 T AH0 L
+performance	P ER0 F AO1 R M AH0 N S
+series	S IH1 R IY0 Z
+daughter	D AO1 T ER0
+league	L IY1 G
+anywhere	EH1 N IY0 W EH2 R
+offer	AO1 F ER0
+social	S OW1 SH AH0 L
+fit	F IH1 T
+clean	K L IY1 N
+possibly	P AA1 S AH0 B L IY0
+international	IH2 N T ER0 N AE1 SH AH0 N AH0 L
+exciting	IH0 K S AY1 T IH0 NG
+follow	F AA1 L OW0
+island	AY1 L AH0 N D
+dry	D R AY1
+changes	CH EY1 N JH AH0 Z
+politics	P AA1 L AH0 T IH2 K S
+grand	G R AE1 N D
+force	F AO1 R S
+honour	AA1 N ER0
+caught	K AA1 T
+corner	K AO1 R N ER0
+wild	W AY1 L D
+list	L IH1 S T
+standing	S T AE1 N D IH0 NG
+countries	K AH1 N T R IY0 Z
+create	K R IY0 EY1 T
+tree	T R IY1
+continue	K AH0 N T IH1 N Y UW0
+surprise	S ER0 P R AY1 Z
+complete	K AH0 M P L IY1 T
+cash	K AE1 SH
+pop	P AA1 P
+staff	S T AE1 F
+send	S EH1 N D
+carry	K AE1 R IY0
+taste	T EY1 S T
+thinks	TH IH1 NG K S
+sector	S EH1 K T ER0
+wedding	W EH1 D IH0 NG
+industry	IH1 N D AH0 S T R IY0
+above	AH0 B AH1 V
+husband	HH AH1 Z B AH0 N D
+cooking	K UH1 K IH0 NG
+sleep	S L IY1 P
+role	R OW1 L
+project	P R AA1 JH EH0 K T
+excellent	EH1 K S AH0 L AH0 N T
+holiday	HH AA1 L AH0 D EY2
+economic	EH2 K AH0 N AA1 M IH0 K
+sing	S IH1 NG
+message	M EH1 S AH0 JH
+charge	CH AA1 R JH
+pull	P UH1 L
+organisation	AO2 R G AH0 N IH0 Z EY1 SH AH0 N
+incredible	IH2 N K R EH1 D AH0 B AH0 L
+onto	AA1 N T UW0
+date	D EY1 T
+dish	D IH1 SH
+cross	K R AO1 S
+battle	B AE1 T AH0 L
+parts	P AA1 R T S
+paper	P EY1 P ER0
+visit	V IH1 Z IH0 T
+figures	F IH1 G Y ER0 Z
+dark	D AA1 R K
+uh	AH1
+band	B AE1 N D
+excited	IH0 K S AY1 T AH0 D
+growing	G R OW1 IH0 NG
+decide	D IH2 S AY1 D
+character	K EH1 R IH0 K T ER0
+interested	IH1 N T R AH0 S T IH0 D
+secret	S IY1 K R AH0 T
+animal	AE1 N AH0 M AH0 L
+original	ER0 IH1 JH AH0 N AH0 L
+grow	G R OW1
+type	T AY1 P
+numbers	N AH1 M B ER0 Z
+concerned	K AH0 N S ER1 N D
+education	EH2 JH AH0 K EY1 SH AH0 N
+river	R IH1 V ER0
+supposed	S AH0 P OW1 Z D
+schools	S K UW1 L Z
+debate	D AH0 B EY1 T
+share	SH EH1 R
+warm	W AO1 R M
+apart	AH0 P AA1 R T
+village	V IH1 L AH0 JH
+ring	R IH1 NG
+foot	F UH1 T
+answers	AE1 N S ER0 Z
+based	B EY1 S T
+glass	G L AE1 S
+field	F IY1 L D
+push	P UH1 SH
+keeping	K IY1 P IH0 NG
+lived	L IH1 V D
+success	S AH0 K S EH1 S
+choose	CH UW1 Z
+worst	W ER1 S T
+walking	W AO1 K IH0 NG
+instead	IH2 N S T EH1 D
+missing	M IH1 S IH0 NG
+kill	K IH1 L
+pair	P EH1 R
+higher	HH AY1 ER0
+popular	P AA1 P Y AH0 L ER0
+speed	S P IY1 D
+journey	JH ER1 N IY0
+member	M EH1 M B ER0
+simply	S IH1 M P L IY0
+truth	T R UW1 TH
+return	R IH0 T ER1 N
+financial	F AH0 N AE1 N SH AH0 L
+dangerous	D EY1 N JH ER0 AH0 S
+kick	K IH1 K
+security	S IH0 K Y UH1 R AH0 T IY0
+normal	N AO1 R M AH0 L
+whoa	W OW1
+sister	S IH1 S T ER0
+growth	G R OW1 TH
+army	AA1 R M IY0
+despite	D IH0 S P AY1 T
+crime	K R AY1 M
+fly	F L AY1
+track	T R AE1 K
+manager	M AE1 N AH0 JH ER0
+yours	Y UH1 R Z
+campaign	K AE0 M P EY1 N
+heavy	HH EH1 V IY0
+present	P R EH1 Z AH0 N T
+managed	M AE1 N AH0 JH D
+shape	SH EY1 P
+die	D AY1
+dancing	D AE1 N S IH0 NG
+however	HH AW2 EH1 V ER0
+feels	F IY1 L Z
+attack	AH0 T AE1 K
+drop	D R AA1 P
+starts	S T AA1 R T S
+wear	W EH1 R
+write	R AY1 T
+fresh	F R EH1 SH
+press	P R EH1 S
+realize	R IY1 AH0 L AY2 Z
+doubt	D AW1 T
+clock	K L AA1 K
+card	K AA1 R D
+cream	K R IY1 M
+university	Y UW2 N AH0 V ER1 S AH0 T IY0
+companies	K AH1 M P AH0 N IY2 Z
+sale	S EY1 L
+winner	W IH1 N ER0
+unfortunately	AH0 N F AO1 R CH AH0 N AH0 T L IY0
+voice	V OY1 S
+natural	N AE1 CH ER0 AH0 L
+boat	B OW1 T
+personal	P ER1 S IH0 N AH0 L
+bag	B AE1 G
+defense	D IH0 F EH1 N S
+confidence	K AA1 N F AH0 D AH0 N S
+parties	P AA1 R T IY0 Z
+potential	P AH0 T EH1 N SH AH0 L
+proper	P R AA1 P ER0
+following	F AA1 L OW0 IH0 NG
+houses	HH AW1 S AH0 Z
+expected	IH0 K S P EH1 K T AH0 D
+none	N AH1 N
+held	HH EH1 L D
+throw	TH R OW1
+whose	HH UW1 Z
+extraordinary	EH2 K S T R AH0 AO1 R D AH0 N EH2 R IY0
+bear	B EH1 R
+driving	D R AY1 V IH0 NG
+union	Y UW1 N Y AH0 N
+finding	F AY1 N D IH0 NG
+stuck	S T AH1 K
+terrible	T EH1 R AH0 B AH0 L
+leg	L EH1 G
+coalition	K OW2 AH0 L IH1 SH AH0 N
+figure	F IH1 G Y ER0
+confident	K AA1 N F AH0 D AH0 N T
+post	P OW1 S T
+pieces	P IY1 S AH0 Z
+likely	L AY1 K L IY0
+stories	S T AO1 R IY0 Z
+nervous	N ER1 V AH0 S
+seemed	S IY1 M D
+fighting	F AY1 T IH0 NG
+tiny	T AY1 N IY0
+huh	HH AH1
+hmm	HH M
+draw	D R AO1
+planning	P L AE1 N IH0 NG
+television	T EH1 L AH0 V IH2 ZH AH0 N
+site	S AY1 T
+coast	K OW1 S T
+cover	K AH1 V ER0
+books	B UH1 K S
+items	AY1 T AH0 M Z
+dogs	D AA1 G Z
+totally	T OW1 T AH0 L IY0
+audience	AA1 D IY0 AH0 N S
+crisis	K R AY1 S AH0 S
+ideas	AY0 D IY1 AH0 Z
+rich	R IH1 CH
+excuse	IH0 K S K Y UW1 S
+event	IH0 V EH1 N T
+roll	R OW1 L
+broken	B R OW1 K AH0 N
+relationship	R IY0 L EY1 SH AH0 N SH IH2 P
+bits	B IH1 T S
+quiet	K W AY1 AH0 T
+missed	M IH1 S T
+attention	AH0 T EH1 N SH AH0 N
+began	B IH0 G AE1 N
+conservative	K AH0 N S ER1 V AH0 T IH0 V
+scene	S IY1 N
+seriously	S IH1 R IY0 AH0 S L IY0
+raise	R EY1 Z
+legs	L EH1 G Z
+impact	IH2 M P AE1 K T
+shut	SH AH1 T
+bird	B ER1 D
+birds	B ER1 D Z
+letter	L EH1 T ER0
+rules	R UW1 L Z
+normally	N AO1 R M AH0 L IY0
+written	R IH1 T AH0 N
+conditions	K AH0 N D IH1 SH AH0 N Z
+captain	K AE1 P T AH0 N
+advice	AE0 D V AY1 S
+career	K ER0 IH1 R
+helping	HH EH1 L P IH0 NG
+glad	G L AE1 D
+fans	F AE1 N Z
+dress	D R EH1 S
+per	P ER1
+pain	P EY1 N
+rate	R EY1 T
+safety	S EY1 F T IY0
+banks	B AE1 NG K S
+keen	K IY1 N
+arrived	ER0 AY1 V D
+careful	K EH1 R F AH0 L
+condition	K AH0 N D IH1 SH AH0 N
+jump	JH AH1 M P
+wine	W AY1 N
+yellow	Y EH1 L OW0
+hundreds	HH AH1 N D R AH0 D Z
+successful	S AH0 K S EH1 S F AH0 L
+honourable	AA1 N ER0 AH0 B AH0 L
+liked	L AY1 K T
+recently	R IY1 S AH0 N T L IY0
+smell	S M EH1 L
+fear	F IH1 R
+sugar	SH UH1 G ER0
+effect	IH0 F EH1 K T
+brain	B R EY1 N
+stone	S T OW1 N
+window	W IH1 N D OW0
+surprised	S ER0 P R AY1 Z D
+trade	T R EY1 D
+camera	K AE1 M ER0 AH0
+led	L EH1 D
+machine	M AH0 SH IY1 N
+bringing	B R IH1 NG IH0 NG
+till	T IH1 L
+fingers	F IH1 NG G ER0 Z
+created	K R IY0 EY1 T AH0 D
+liberal	L IH1 B ER2 AH0 L
+central	S EH1 N T R AH0 L
+cause	K AA1 Z
+magic	M AE1 JH IH0 K
+cat	K AE1 T
+fell	F EH1 L
+nature	N EY1 CH ER0
+usually	Y UW1 ZH AH0 W AH0 L IY0
+strange	S T R EY1 N JH
+homes	HH OW1 M Z
+joined	JH OY1 N D
+accept	AE0 K S EH1 P T
+benefit	B EH1 N AH0 F IH0 T
+cars	K AA1 R Z
+self	S EH1 L F
+explain	IH0 K S P L EY1 N
+winter	W IH1 N T ER0
+hall	HH AO1 L
+available	AH0 V EY1 L AH0 B AH0 L
+singing	S IH1 NG IH0 NG
+neighbour	N EY1 B ER0
+several	S EH1 V R AH0 L
+chicken	CH IH1 K AH0 N
+common	K AA1 M AH0 N
+alive	AH0 L AY1 V
+yep	Y EH1 P
+eating	IY1 T IH0 NG
+latest	L EY1 T AH0 S T
+radio	R EY1 D IY0 OW2
+hurt	HH ER1 T
+travel	T R AE1 V AH0 L
+investment	IH2 N V EH1 S T M AH0 N T
+prepared	P R IY0 P EH1 R D
+bright	B R AY1 T
+darling	D AA1 R L IH0 NG
+language	L AE1 NG G W AH0 JH
+flying	F L AY1 IH0 NG
+suddenly	S AH1 D AH0 N L IY0
+military	M IH1 L AH0 T EH2 R IY0
+paying	P EY1 IH0 NG
+picked	P IH1 K T
+weight	W EY1 T
+helped	HH EH1 L P T
+station	S T EY1 SH AH0 N
+hate	HH EY1 T
+current	K ER1 AH0 N T
+names	N EY1 M Z
+prison	P R IH1 Z AH0 N
+forces	F AO1 R S IH0 Z
+bathroom	B AE1 TH R UW2 M
+protect	P R AH0 T EH1 K T
+damage	D AE1 M AH0 JH
+reach	R IY1 CH
+farm	F AA1 R M
+scared	S K EH1 R D
+turning	T ER1 N IH0 NG
+target	T AA1 R G AH0 T
+throughout	TH R UW0 AW1 T
+streets	S T R IY1 T S
+wearing	W EH1 R IH0 NG
+aware	AH0 W EH1 R
+search	S ER1 CH
+unusual	AH0 N Y UW1 ZH UW2 AH0 L
+plant	P L AE1 N T
+prize	P R AY1 Z
+leaves	L IY1 V Z
+champion	CH AE1 M P IY0 AH0 N
+losing	L UW1 Z IH0 NG
+results	R IH0 Z AH1 L T S
+sad	S AE1 D
+cheese	CH IY1 Z
+slow	S L OW1
+similar	S IH1 M AH0 L ER0
+gentlemen	JH EH1 N T AH0 L M IH0 N
+cake	K EY1 K
+wrote	R OW1 T
+meat	M IY1 T
+pictures	P IH1 K CH ER0 Z
+science	S AY1 AH0 N S
+rid	R IH1 D
+bet	B EH1 T
+increase	IH2 N K R IY1 S
+officers	AO1 F AH0 S ER0 Z
+metres	M IY1 T ER0 Z
+closer	K L OW1 S ER0
+likes	L AY1 K S
+range	R EY1 N JH
+egg	EH1 G
+pink	P IH1 NG K
+loads	L OW1 D Z
+stopped	S T AA1 P T
+stars	S T AA1 R Z
+positive	P AA1 Z AH0 T IH0 V
+edge	EH1 JH
+sex	S EH1 K S
+operation	AA2 P ER0 EY1 SH AH0 N
+chief	CH IY1 F
+research	R IY0 S ER1 CH
+leading	L IY1 D IH0 NG
+mistake	M IH0 S T EY1 K
+debt	D EH1 T
+congratulations	K AH0 N G R AE2 CH AH0 L EY1 SH AH0 N Z
+due	D UW1
+trees	T R IY1 Z
+promise	P R AA1 M AH0 S
+snow	S N OW1
+greatest	G R EY1 T AH0 S T
+sky	S K AY1
+sauce	S AO1 S
+crazy	K R EY1 Z IY0
+opening	OW1 P AH0 N IH0 NG
+expensive	IH0 K S P EH1 N S IH0 V
+according	AH0 K AO1 R D IH0 NG
+region	R IY1 JH AH0 N
+politicians	P AA2 L AH0 T IH1 SH AH0 N Z
+skills	S K IH1 L Z
+super	S UW1 P ER0
+mess	M EH1 S
+seat	S IY1 T
+provide	P R AH0 V AY1 D
+charity	CH EH1 R IH0 T IY0
+stupid	S T UW1 P AH0 D
+commission	K AH0 M IH1 SH AH0 N
+studio	S T UW1 D IY0 OW2
+rise	R AY1 Z
+everywhere	EH1 V R IY0 W EH2 R
+plus	P L AH1 S
+focus	F OW1 K AH0 S
+mouth	M AW1 TH
+square	S K W EH1 R
+wood	W UH1 D
+reckon	R EH1 K AH0 N
+kid	K IH1 D
+heading	HH EH1 D IH0 NG
+speaking	S P IY1 K IH0 NG
+buying	B AY1 IH0 NG
+reading	R IY1 D IH0 NG
+enjoyed	EH2 N JH OY1 D
+unless	AH0 N L EH1 S
+awful	AA1 F AH0 L
+ride	R AY1 D
+noise	N OY1 Z
+prove	P R UW1 V
+changing	CH EY1 N JH IH0 NG
+begin	B IH0 G IH1 N
+twice	T W AY1 S
+birthday	B ER1 TH D EY2
+laugh	L AE1 F
+website	W EH1 B S AY2 T
+respect	R IH0 S P EH1 K T
+calling	K AO1 L IH0 NG
+showing	SH OW1 IH0 NG
+beyond	B IH0 AA1 N D
+capital	K AE1 P AH0 T AH0 L
+agreed	AH0 G R IY1 D
+gas	G AE1 S
+dinner	D IH1 N ER0
+title	T AY1 T AH0 L
+committee	K AH0 M IH1 T IY0
+fat	F AE1 T
+county	K AW1 N T IY0
+estate	IH0 S T EY1 T
+decisions	D IH0 S IH1 ZH AH0 N Z
+chocolate	CH AO1 K L AH0 T
+balls	B AO1 L Z
+reveal	R IH0 V IY1 L
+workers	W ER1 K ER0 Z
+goodbye	G UH2 D B AY1
+ship	SH IH1 P
+pounds	P AW1 N D Z
+painting	P EY1 N T IH0 NG
+passed	P AE1 S T
+cloud	K L AW1 D
+lie	L AY1
+scored	S K AO1 R D
+false	F AO1 L S
+heat	HH IY1 T
+effort	EH1 F ER0 T
+writing	R AY1 T IH0 NG
+surely	SH UH1 R L IY0
+rights	R AY1 T S
+events	IH0 V EH1 N T S
+crowd	K R AW1 D
+design	D IH0 Z AY1 N
+tour	T UH1 R
+nation	N EY1 SH AH0 N
+afford	AH0 F AO1 R D
+German	JH ER1 M AH0 N
+responsibility	R IY0 S P AA2 N S AH0 B IH1 L AH0 T IY0
+hole	HH OW1 L
+lines	L AY1 N Z
+pot	P AA1 T
+hotel	HH OW0 T EH1 L
+holding	HH OW1 L D IH0 NG
+lower	L OW1 ER0
+foreign	F AO1 R AH0 N
+hat	HH AE1 T
+sick	S IH1 K
+failed	F EY1 L D
+master	M AE1 S T ER0
+credit	K R EH1 D AH0 T
+opened	OW1 P AH0 N D
+allow	AH0 L AW1
+older	OW1 L D ER0
+extremely	EH0 K S T R IY1 M L IY0
+frame	F R EY1 M
+estimate	EH1 S T AH0 M AH0 T
+recent	R IY1 S AH0 N T
+wet	W EH1 T
+upstairs	AH0 P S T EH1 R Z
+arms	AA1 R M Z
+aye	AY1
+costs	K AA1 S T S
+independent	IH2 N D IH0 P EH1 N D AH0 N T
+row	R OW1
+skin	S K IH1 N
+fault	F AO1 L T
+danger	D EY1 N JH ER0
+trip	T R IH1 P
+humour	HH Y UW1 M ER0
+properly	P R AA1 P ER0 L IY0
+access	AE1 K S EH2 S
+legal	L IY1 G AH0 L
+lift	L IH1 F T
+raised	R EY1 Z D
+fairly	F EH1 R L IY0
+weird	W IH1 R D
+treat	T R IY1 T
+traditional	T R AH0 D IH1 SH AH0 N AH0 L
+sunshine	S AH1 N SH AY2 N
+justice	JH AH1 S T AH0 S
+details	D IH0 T EY1 L Z
+statement	S T EY1 T M AH0 N T
+students	S T UW1 D AH0 N T S
+turns	T ER1 N Z
+upon	AH0 P AA1 N
+bar	B AA1 R
+Victorian	V IH0 K T AO1 R IY0 AH0 N
+ended	EH1 N D AH0 D
+neighbourhood	N EY1 B ER0 HH UH2 D
+usual	Y UW1 ZH AH0 W AH0 L
+ourselves	AW0 ER0 S EH1 L V Z
+knowledge	N AA1 L AH0 JH
+organise	
+peace	P IY1 S
+subject	S AH0 B JH EH1 K T
+department	D IH0 P AA1 R T M AH0 N T
+bus	B AH1 S
+officer	AO1 F AH0 S ER0
+fabulous	F AE1 B Y AH0 L AH0 S
+literally	L IH1 T ER0 AH0 L IY0
+Irish	AY1 R IH0 SH
+fancy	F AE1 N S IY0
+clothes	K L OW1 DH Z
+loves	L AH1 V Z
+moon	M UW1 N
+collection	K AH0 L EH1 K SH AH0 N
+eggs	EH1 G Z
+theater	TH IY1 AH0 T ER0
+calls	K AO1 L Z
+prince	P R IH1 N S
+apparently	AH0 P EH1 R AH0 N T L IY0
+doors	D AO1 R Z
+cases	K EY1 S AH0 Z
+plants	P L AE1 N T S
+tight	T AY1 T
+benefits	B EH1 N AH0 F IH0 T S
+expert	EH1 K S P ER0 T
+flowers	F L AW1 ER0 Z
+environment	IH0 N V AY1 R AH0 N M AH0 N T
+trolley	T R AA1 L IY0
+balance	B AE1 L AH0 N S
+goodness	G UH1 D N AH0 S
+mad	M AE1 D
+reasons	R IY1 Z AH0 N Z
+strike	S T R AY1 K
+gentleman	JH EH1 N T AH0 L M AH0 N
+wide	W AY1 D
+plate	P L EY1 T
+ran	R AE1 N
+aeroplane	
+milk	M IH1 L K
+flavour	
+cooked	K UH1 K T
+heads	HH EH1 D Z
+fruit	F R UW1 T
+opposition	AA2 P AH0 Z IH1 SH AH0 N
+culture	K AH1 L CH ER0
+average	AE1 V ER0 IH0 JH
+grown	G R OW1 N
+reports	R IH0 P AO1 R T S
+calm	K AA1 M
+shame	SH EY1 M
+gorgeous	G AO1 R JH AH0 S
+wee	W IY1
+patient	P EY1 SH AH0 N T
+eventually	IH0 V EH1 N CH AH0 W AH0 L IY0
+rooms	R UW1 M Z
+forgetting	F ER0 G EH1 T IH0 NG
+victory	V IH1 K T ER0 IY0
+lunch	L AH1 N CH
+talked	T AO1 K T
+knock	N AA1 K
+discovered	D IH0 S K AH1 V ER0 D
+millions	M IH1 L Y AH0 N Z
+beach	B IY1 CH
+roof	R UW1 F
+speech	S P IY1 CH
+contact	K AA1 N T AE2 K T
+entire	IH0 N T AY1 ER0
+wanna	W AA1 N AH0
+standard	S T AE1 N D ER0 D
+nose	N OW1 Z
+internet	IH1 N T ER0 N EH2 T
+review	R IY2 V Y UW1
+waste	W EY1 S T
+crew	K R UW1
+showed	SH OW1 D
+base	B EY1 S
+properties	P R AA1 P ER0 T IY0 Z
+scale	S K EY1 L
+prices	P R AY1 S AH0 Z
+fan	F AE1 N
+notice	N OW1 T AH0 S
+majority	M AH0 JH AO1 R AH0 T IY0
+blow	B L OW1
+powerful	P AW1 ER0 F AH0 L
+smile	S M AY1 L
+angry	AE1 NG G R IY0
+movement	M UW1 V M AH0 N T
+individual	IH2 N D AH0 V IH1 JH AH0 W AH0 L
+hill	HH IH1 L
+previous	P R IY1 V IY0 AH0 S
+falling	F AA1 L IH0 NG
+count	K AW1 N T
+artist	AA1 R T AH0 S T
+cutting	K AH1 T IH0 NG
+development	D IH0 V EH1 L AH0 P M AH0 N T
+approach	AH0 P R OW1 CH
+driver	D R AY1 V ER0
+clever	K L EH1 V ER0
+quid	K W IH1 D
+views	V Y UW1 Z
+bridge	B R IH1 JH
+pub	P AH1 B
+media	M IY1 D IY0 AH0
+films	F IH1 L M Z
+housing	HH AW1 Z IH0 NG
+below	B IH0 L OW1
+paint	P EY1 N T
+patients	P EY1 SH AH0 N T S
+mix	M IH1 K S
+produce	P R AH0 D UW1 S
+arm	AA1 R M
+rubbish	R AH1 B IH0 SH
+perfectly	P ER1 F AH0 K T L IY0
+caused	K AA1 Z D
+sides	S AY1 D Z
+generation	JH EH2 N ER0 EY1 SH AH0 N
+teeth	T IY1 TH
+concern	K AH0 N S ER1 N
+chances	CH AE1 N S AH0 Z
+impressive	IH2 M P R EH1 S IH0 V
+item	AY1 T AH0 M
+sat	S AE1 T
+quarter	K W AO1 R T ER0
+odd	AA1 D
+bedrooms	B EH1 D R UW2 M Z
+otherwise	AH1 DH ER0 W AY2 Z
+reality	R IY2 AE1 L AH0 T IY2
+murder	M ER1 D ER0
+significant	S AH0 G N IH1 F IH0 K AH0 N T
+mystery	M IH1 S T ER0 IY0
+disappointed	D IH2 S AH0 P OY1 N T IH0 D
+chef	SH EH1 F
+covered	K AH1 V ER0 D
+herself	HH ER0 S EH1 L F
+opinion	AH0 P IH1 N Y AH0 N
+funding	F AH1 N D IH0 NG
+upset	AH0 P S EH1 T
+responsible	R IY0 S P AA1 N S AH0 B AH0 L
+salt	S AO1 L T
+easily	IY1 Z AH0 L IY0
+closed	K L OW1 Z D
+colours	K AH1 L ER0 Z
+recognize	R EH1 K AH0 G N AY2 Z
+expecting	IH0 K S P EH1 K T IH0 NG
+classic	K L AE1 S IH0 K
+marriage	M EH1 R IH0 JH
+designed	D IH0 Z AY1 N D
+bread	B R EH1 D
+Chinese	CH AY0 N IY1 Z
+fund	F AH1 N D
+bowl	B OW1 L
+carried	K AE1 R IY0 D
+professional	P R AH0 F EH1 SH AH0 N AH0 L
+scheme	S K IY1 M
+technology	T EH0 K N AA1 L AH0 JH IY0
+hunt	HH AH1 N T
+leaders	L IY1 D ER0 Z
+van	V AE1 N
+direction	D ER0 EH1 K SH AH0 N
+favor	F EY1 V ER0
+among	AH0 M AH1 NG
+deliver	D IH0 L IH1 V ER0
+address	AE1 D R EH2 S
+drugs	D R AH1 G Z
+response	R IH0 S P AA1 N S
+realised	R IY1 AH0 L AY2 Z D
+judge	JH AH1 JH
+spring	S P R IH1 NG
+mission	M IH1 SH AH0 N
+feed	F IY1 D
+sorts	S AO1 R T S
+rare	R EH1 R
+oyster	OY1 S T ER0
+boss	B AA1 S
+castle	K AE1 S AH0 L
+spoke	S P OW1 K
+squid	S K W IH1 D
+butter	B AH1 T ER0
+brand	B R AE1 N D
+referendum	R EH2 F ER0 EH1 N D AH0 M
+showers	SH AW1 ER0 Z
+consider	K AH0 N S IH1 D ER0
+soft	S AA1 F T
+highest	HH AY1 AH0 S T
+lights	L AY1 T S
+empty	EH1 M P T IY0
+seasoned	S IY1 Z AH0 N D
+harder	HH AA1 R D ER0
+tobacco	T AH0 B AE1 K OW2
+progress	P R AA1 G R EH2 S
+keeps	K IY1 P S
+claim	K L EY1 M
+rescue	R EH1 S K Y UW0
+accident	AE1 K S AH0 D AH0 N T
+teacher	T IY1 CH ER0
+brink	B R IH1 NG K
+walked	W AO1 K T
+judges	JH AH1 JH IH0 Z
+smaller	S M AO1 L ER0
+reds	R EH1 D Z
+followed	F AA1 L OW0 D
+facing	F EY1 S IH0 NG
+account	AH0 K AW1 N T
+female	F IY1 M EY2 L
+concerns	K AH0 N S ER1 N Z
+rule	R UW1 L
+advantage	AE0 D V AE1 N T IH0 JH
+loss	L AO1 S
+shopping	SH AA1 P IH0 NG
+becoming	B IH0 K AH1 M IH0 NG
+population	P AA2 P Y AH0 L EY1 SH AH0 N
+forest	F AO1 R AH0 S T
+customers	K AH1 S T AH0 M ER0 Z
+blues	B L UW1 Z
+sheep	SH IY1 P
+beauty	B Y UW1 T IY0
+faith	F EY1 TH
+bonus	B OW1 N AH0 S
+cheers	CH IH1 R Z
+model	M AA1 D AH0 L
+tells	T EH1 L Z
+investigation	IH2 N V EH2 S T AH0 G EY1 SH AH0 N
+listening	L IH1 S AH0 N IH0 NG
+task	T AE1 S K
+guide	G AY1 D
+coffin	K AO1 F IH0 N
+escape	IH0 S K EY1 P
+faces	F EY1 S AH0 Z
+largest	L AA1 R JH AH0 S T
+remain	R IH0 M EY1 N
+pleasure	P L EH1 ZH ER0
+lying	L AY1 IH0 NG
+signed	S AY1 N D
+powers	P AW1 ER0 Z
+remains	R IH0 M EY1 N Z
+march	M AA1 R CH
+doo	D UW1
+unique	Y UW0 N IY1 K
+blame	B L EY1 M
+hide	HH AY1 D
+assembly	AH0 S EH1 M B L IY0
+planet	P L AE1 N AH0 T
+shoes	SH UW1 Z
+hammer	HH AE1 M ER0
+learning	L ER1 N IH0 NG
+spirit	S P IH1 R AH0 T
+joining	JH OY1 N IH0 NG
+o'clock	AH0 K L AA1 K
+delicious	D IH0 L IH1 SH AH0 S
+achieve	AH0 CH IY1 V
+comfortable	K AH1 M F ER0 T AH0 B AH0 L
+runs	R AH1 N Z
+chair	CH EH1 R
+male	M EY1 L
+snack	S N AE1 K
+coffee	K AA1 F IY0
+stock	S T AA1 K
+breaking	B R EY1 K IH0 NG
+director	D ER0 EH1 K T ER0
+college	K AA1 L IH0 JH
+neck	N EH1 K
+saved	S EY1 V D
+threat	TH R EH1 T
+strength	S T R EH1 NG K TH
+owner	OW1 N ER0
+emergency	IH0 M ER1 JH AH0 N S IY0
+received	R AH0 S IY1 V D
+sports	S P AO1 R T S
+currently	K ER1 AH0 N T L IY0
+cheap	CH IY1 P
+songs	S AO1 NG Z
+staying	S T EY1 IH0 NG
+hearing	HH IY1 R IH0 NG
+setting	S EH1 T IH0 NG
+argument	AA1 R G Y AH0 M AH0 N T
+bath	B AE1 TH
+responding	R IH0 S P AA1 N D IH0 NG
+kiss	K IH1 S
+levels	L EH1 V AH0 L Z
+bottle	B AA1 T AH0 L
+brave	B R EY1 V
+mountain	M AW1 N T AH0 N
+orange	AO1 R AH0 N JH
+groups	G R UW1 P S
+rose	R OW1 Z
+freedom	F R IY1 D AH0 M
+relief	R IH0 L IY1 F
+tired	T AY1 ER0 D
+obvious	AA1 B V IY0 AH0 S
+shown	SH OW1 N
+shores	SH AO1 R Z
+wake	W EY1 K
+learned	L ER1 N D
+partner	P AA1 R T N ER0
+avoid	AH0 V OY1 D
+undoubtedly	AH0 N D AW1 T IH0 D L IY0
+sight	S AY1 T
+computer	K AH0 M P Y UW1 T ER0
+except	IH0 K S EH1 P T
+distance	D IH1 S T AH0 N S
+image	IH1 M AH0 JH
+breakfast	B R EH1 K F AH0 S T
+ability	AH0 B IH1 L AH0 T IY2
+fill	F IH1 L
+cabinet	K AE1 B AH0 N AH0 T
+broke	B R OW1 K
+determined	D IH0 T ER1 M AH0 N D
+survive	S ER0 V AY1 V
+giant	JH AY1 AH0 N T
+behavior	B IH0 HH EY1 V Y ER0
+location	L OW0 K EY1 SH AH0 N
+named	N EY1 M D
+forced	F AO1 R S T
+dropped	D R AA1 P T
+immediately	IH2 M IY1 D IY2 AH0 T L IY0
+stands	S T AE1 N D Z
+medal	M EH1 D AH0 L
+mentioned	M EH1 N SH AH0 N D
+drinking	D R IH1 NG K IH0 NG
+knowing	N OW1 IH0 NG
+veteran	V EH1 T ER0 AH0 N
+voted	V OW1 T IH0 D
+plays	P L EY1 Z
+windows	W IH1 N D OW0 Z
+pocket	P AA1 K AH0 T
+split	S P L IH1 T
+conference	K AA1 N F ER0 AH0 N S
+reform	R AH0 F AO1 R M
+dealing	D IY1 L IH0 NG
+healthy	HH EH1 L TH IY0
+walls	W AO1 L Z
+non	N AA1 N
+surface	S ER1 F AH0 S
+horrible	HH AO1 R AH0 B AH0 L
+detail	D IH0 T EY1 L
+suggest	S AH0 JH EH1 S T
+metal	M EH1 T AH0 L
+store	S T AO1 R
+fashion	F AE1 SH AH0 N
+greater	G R EY1 T ER0
+described	D IH0 S K R AY1 B D
+medical	M EH1 D AH0 K AH0 L
+ancient	EY1 N CH AH0 N T
+reserve	R IH0 Z ER1 V
+whilst	W AY1 L S T
+shock	SH AA1 K
+hardly	HH AA1 R D L IY0
+stood	S T UH1 D
+mail	M EY1 L
+daily	D EY1 L IY0
+scores	S K AO1 R Z
+deficit	D EH1 F AH0 S AH0 T
+travelling	T R AE1 V AH0 L IH0 NG
+rugby	R AH1 G B IY0
+fuel	F Y UW1 AH0 L
+badly	B AE1 D L IY0
+whisk	W IH1 S K
+overall	OW1 V ER0 AO2 L
+separate	S EH1 P ER0 EY2 T
+pack	P AE1 K
+trick	T R IH1 K
+enjoying	EH2 N JH OY1 IH0 NG
+manage	M AE1 N AH0 JH
+enormous	IH0 N AO1 R M AH0 S
+guests	G EH1 S T S
+note	N OW1 T
+hanging	HH AE1 NG IH0 NG
+western	W EH1 S T ER0 N
+spread	S P R EH1 D
+soldiers	S OW1 L JH ER0 Z
+brings	B R IH1 NG Z
+chosen	CH OW1 Z AH0 N
+cracker	K R AE1 K ER0
+antiques	AE0 N T IY1 K S
+transport	T R AE0 N S P AO1 R T
+movie	M UW1 V IY0
+golden	G OW1 L D AH0 N
+senior	S IY1 N Y ER0
+mile	M AY1 L
+bang	B AE1 NG
+released	R IY0 L IY1 S T
+clue	K L UW1
+civil	S IH1 V AH0 L
+lack	L AE1 K
+practice	P R AE1 K T AH0 S
+underneath	AH2 N D ER0 N IY1 TH
+absolute	AE1 B S AH0 L UW2 T
+pulled	P UH1 L D
+degrees	D IH0 G R IY1 Z
+brothers	B R AH1 DH ER0 Z
+communities	K AH0 M Y UW1 N AH0 T IY0 Z
+announced	AH0 N AW1 N S T
+delighted	D IH0 L AY1 T AH0 D
+treatment	T R IY1 T M AH0 N T
+duty	D UW1 T IY0
+screen	S K R IY1 N
+forever	F ER0 EH1 V ER0
+mid	M IH1 D
+storms	S T AO1 R M Z
+silly	S IH1 L IY0
+agreement	AH0 G R IY1 M AH0 N T
+fully	F UH1 L IY0
+helps	HH EH1 L P S
+lamb	L AE1 M
+serve	S ER1 V
+online	AO1 N L AY2 N
+improve	IH2 M P R UW1 V
+believed	B IH0 L IY1 V D
+birth	B ER1 TH
+violin	V AY0 AH0 L IH1 N
+border	B AO1 R D ER0
+study	S T AH1 D IY0
+decent	D IY1 S AH0 N T
+impressed	IH2 M P R EH1 S T
+moves	M UW1 V Z
+steps	S T EH1 P S
+disaster	D IH0 Z AE1 S T ER0
+impossible	IH2 M P AA1 S AH0 B AH0 L
+records	R AH0 K AO1 R D Z
+therefore	DH EH1 R F AO2 R
+ya	Y AA1
+appear	AH0 P IH1 R
+student	S T UW1 D AH0 N T
+wildlife	W AY1 L D L AY2 F
+offered	AO1 F ER0 D
+option	AA1 P SH AH0 N
+faster	F AE1 S T ER0
+nicely	N AY1 S L IY0
+reached	R IY1 CH T
+release	R IY0 L IY1 S
+shops	SH AA1 P S
+viable	V AY1 AH0 B AH0 L
+heaven	HH EH1 V AH0 N
+pitch	P IH1 CH
+route	R UW1 T
+attempt	AH0 T EH1 M P T
+trial	T R AY1 AH0 L
+pace	P EY1 S
+oi	OY1
+crucial	K R UW1 SH AH0 L
+gun	G AH1 N
+noticed	N OW1 T AH0 S T
+restaurant	R EH1 S T ER0 AA2 N T
+violence	V AY1 AH0 L AH0 N S
+cuddle	K AH1 D AH0 L
+inquiry	IH2 N K W AY1 R IY2
+honey	HH AH1 N IY0
+semi	S EH1 M IY0
+dreamed	D R IY1 M D
+gotta	G AA1 T AH0
+wins	W IH1 N Z
+pan	P AE1 N
+species	S P IY1 SH IY0 Z
+chat	CH AE1 T
+amongst	AH0 M AH1 NG S T
+desperate	D EH1 S P R IH0 T
+interview	IH1 N T ER0 V Y UW2
+joke	JH OW1 K
+becomes	B IH0 K AH1 M Z
+handle	HH AE1 N D AH0 L
+museum	M Y UW0 Z IY1 AH0 M
+authority	AH0 TH AO1 R AH0 T IY0
+patchy	P AE1 CH IY0
+appeal	AH0 P IY1 L
+refers	R AH0 F ER1 Z
+tackle	T AE1 K AH0 L
+vital	V AY1 T AH0 L
+crossed	K R AO1 S T
+dreams	D R IY1 M Z
+suit	S UW1 T
+buildings	B IH1 L D IH0 NG Z
+scary	S K EH1 R IY0
+factory	F AE1 K T ER0 IY0
+younger	Y AH1 NG G ER0
+daddy	D AE1 D IY0
+ill	IH1 L
+cards	K AA1 R D Z
+global	G L OW1 B AH0 L
+lay	L EY1
+insurance	IH2 N SH UH1 R AH0 N S
+grass	G R AE1 S
+flight	F L AY1 T
+standards	S T AE1 N D ER0 D Z
+apple	AE1 P AH0 L
+plane	P L EY1 N
+sales	S EY1 L Z
+truly	T R UW1 L IY0
+unit	Y UW1 N AH0 T
+carefully	K EH1 R F AH0 L IY0
+sue	S UW1
+tie	T AY1
+gap	G AE1 P
+matters	M AE1 T ER0 Z
+goals	G OW1 L Z
+memory	M EH1 M ER0 IY0
+promised	P R AA1 M AH0 S T
+doctors	D AA1 K T ER0 Z
+talent	T AE1 L AH0 N T
+cast	K AE1 S T
+elections	IH0 L EH1 K SH AH0 N Z
+hopes	HH OW1 P S
+rates	R EY1 T S
+executive	IH0 G Z EH1 K Y AH0 T IH0 V
+zone	Z OW1 N
+pushing	P UH1 SH IH0 NG
+highly	HH AY1 L IY0
+fourth	F AO1 R TH
+bike	B AY1 K
+shake	SH EY1 K
+official	AH0 F IH1 SH AH0 L
+euro	Y UW1 R OW0
+guest	G EH1 S T
+cancer	K AE1 N S ER0
+guilty	G IH1 L T IY0
+racing	R EY1 S IH0 NG
+warning	W AO1 R N IH0 NG
+solid	S AA1 L AH0 D
+quiz	K W IH1 Z
+fix	F IH1 K S
+camp	K AE1 M P
+mobile	M OW1 B AH0 L
+independence	IH2 N D IH0 P EH1 N D AH0 N S
+discuss	D IH0 S K AH1 S
+adapt	AH0 D AE1 P T
+dirty	D ER1 T IY0
+served	S ER1 V D
+rob	R AA1 B
+nuclear	N UW1 K L IY0 ER0
+continues	K AH0 N T IH1 N Y UW0 Z
+slowly	S L OW1 L IY0
+material	M AH0 T IH1 R IY0 AH0 L
+unemployment	AH2 N IH0 M P L OY1 M AH0 N T
+block	B L AA1 K
+ridiculous	R IH0 D IH1 K Y AH0 L AH0 S
+nowhere	N OW1 W EH2 R
+injury	IH1 N JH ER0 IY0
+puts	P UH1 T S
+moments	M OW1 M AH0 N T S
+troops	T R UW1 P S
+fallen	F AA1 L AH0 N
+hidden	HH IH1 D AH0 N
+teach	T IY1 CH
+mention	M EH1 N SH AH0 N
+markets	M AA1 R K AH0 T S
+basic	B EY1 S IH0 K
+cry	K R AY1
+demand	D IH0 M AE1 N D
+gosh	G AA1 SH
+suspect	S AH0 S P EH1 K T
+letters	L EH1 T ER0 Z
+loop	L UW1 P
+honestly	AA1 N AH0 S T L IY0
+hunting	HH AH1 N T IH0 NG
+lies	L AY1 Z
+atmosphere	AE1 T M AH0 S F IH2 R
+measures	M EH1 ZH ER0 Z
+vision	V IH1 ZH AH0 N
+signs	S AY1 N Z
+remind	R IY0 M AY1 N D
+uncle	AH1 NG K AH0 L
+passion	P AE1 SH AH0 N
+injured	IH1 N JH ER0 D
+video	V IH1 D IY0 OW0
+bitten	B IH1 T AH0 N
+tactic	T AE1 K T IH0 K
+painted	P EY1 N T IH0 D
+swimming	S W IH1 M IH0 NG
+sharp	SH AA1 R P
+struggle	S T R AH1 G AH0 L
+grab	G R AE1 B
+wave	W EY1 V
+committed	K AH0 M IH1 T IH0 D
+necessary	N EH1 S AH0 S EH2 R IY0
+entirely	IH0 N T AY1 ER0 L IY0
+wondering	W AH1 N D ER0 IH0 NG
+stunning	S T AH1 N IH0 NG
+tip	T IH1 P
+pie	P AY1
+sadly	S AE1 D L IY0
+default	D IH0 F AO1 L T
+criminal	K R IH1 M AH0 N AH0 L
+production	P R AH0 D AH1 K SH AH0 N
+hungry	HH AH1 NG G R IY0
+picking	P IH1 K IH0 NG
+thoughts	TH AO1 T S
+victims	V IH1 K T AH0 M Z
+recession	R IH0 S EH1 SH AH0 N
+affected	AH0 F EH1 K T IH0 D
+jackpot	JH AE1 K P AA2 T
+grew	G R UW1
+album	AE1 L B AH0 M
+acting	AE1 K T IH0 NG
+fishing	F IH1 SH IH0 NG
+ideal	AY0 D IY1 L
+neither	N IY1 DH ER0
+rural	R UH1 R AH0 L
+arrested	ER0 EH1 S T IH0 D
+airport	EH1 R P AO2 R T
+elected	IH0 L EH1 K T AH0 D
+tend	T EH1 N D
+reduce	R AH0 D UW1 S
+sudden	S AH1 D AH0 N
+firm	F ER1 M
+anti	AE1 N T IY2
+toilet	T OY1 L AH0 T
+comedy	K AA1 M AH0 D IY0
+honor	AA1 N ER0
+generally	JH EH1 N ER0 AH0 L IY0
+mixed	M IH1 K S T
+gay	G EY1
+ears	IH1 R Z
+pool	P UW1 L
+mates	M EY1 T S
+wash	W AA1 SH
+dressing	D R EH1 S IH0 NG
+crash	K R AE1 SH
+bell	B EH1 L
+opposite	AA1 P AH0 Z AH0 T
+traffic	T R AE1 F IH0 K
+featuring	F IY1 CH ER0 IH0 NG
+version	V ER1 ZH AH0 N
+claims	K L EY1 M Z
+rising	R AY1 Z IH0 NG
+actor	AE1 K T ER0
+oven	AH1 V AH0 N
+leadership	L IY1 D ER0 SH IH2 P
+unbelievable	AH2 N B AH0 L IY1 V AH0 B AH0 L
+vast	V AE1 S T
+creating	K R IY0 EY1 T IH0 NG
+appreciate	AH0 P R IY1 SH IY0 EY2 T
+downstairs	D AW1 N S T EH1 R Z
+celebrate	S EH1 L AH0 B R EY2 T
+crack	K R AE1 K
+railway	R EY1 L W EY2
+dressed	D R EH1 S T
+Greek	G R IY1 K
+ow	OW1
+organization	AO2 R G AH0 N AH0 Z EY1 SH AH0 N
+talks	T AO1 K S
+wise	W AY1 Z
+finger	F IH1 NG G ER0
+marks	M AA1 R K S
+crown	K R AW1 N
+circumstances	S ER1 K AH0 M S T AE2 N S AH0 Z
+duck	D AH1 K
+rent	R EH1 N T
+votes	V OW1 T S
+minus	M AY1 N AH0 S
+mass	M AE1 S
+colleagues	K AA1 L IY0 G Z
+shoot	SH UW1 T
+net	N EH1 T
+hurry	HH ER1 IY0
+smoke	S M OW1 K
+steady	S T EH1 D IY0
+hero	HH IH1 R OW0
+meal	M IY1 L
+equipment	IH0 K W IH1 P M AH0 N T
+aid	EY1 D
+hut	HH AH1 T
+soul	S OW1 L
+section	S EH1 K SH AH0 N
+farmers	F AA1 R M ER0 Z
+joy	JH OY1
+bodies	B AA1 D IY0 Z
+armed	AA1 R M D
+cities	S IH1 T IY0 Z
+policies	P AA1 L AH0 S IY0 Z
+killing	K IH1 L IH0 NG
+page	P EY1 JH
+regular	R EH1 G Y AH0 L ER0
+whoever	HH UW0 EH1 V ER0
+direct	D ER0 EH1 K T
+beaten	B IY1 T AH0 N
+correspondent	K AO2 R AH0 S P AA1 N D AH0 N T
+thick	TH IH1 K
+depends	D IH0 P EH1 N D Z
+golf	G AA1 L F
+Roman	R OW1 M AH0 N
+youth	Y UW1 TH
+recovery	R IH0 K AH1 V R IY0
+roads	R OW1 D Z
+drawn	D R AO1 N
+shower	SH AW1 ER0
+alcohol	AE1 L K AH0 HH AA2 L
+drama	D R AA1 M AH0
+emotional	IH0 M OW1 SH AH0 N AH0 L
+meaning	M IY1 N IH0 NG
+remarkable	R IH0 M AA1 R K AH0 B AH0 L
+affect	AH0 F EH1 K T
+laid	L EY1 D
+inspired	IH2 N S P AY1 ER0 D
+ends	EH1 N D Z
+vehicle	V IY1 HH IH0 K AH0 L
+furniture	F ER1 N IH0 CH ER0
+sorted	S AO1 R T IH0 D
+iron	AY1 ER0 N
+somehow	S AH1 M HH AW2
+willing	W IH1 L IH0 NG
+map	M AE1 P
+seats	S IY1 T S
+familiar	F AH0 M IH1 L Y ER0
+pound	P AW1 N D
+introduced	IH2 N T R AH0 D UW1 S T
+knocked	N AA1 K T
+pushed	P UH1 SH T
+forgotten	F ER0 G AA1 T AH0 N
+useful	Y UW1 S F AH0 L
+bone	B OW1 N
+tall	T AO1 L
+coach	K OW1 CH
+introduce	IH2 N T R AH0 D UW1 S
+referee	R EH2 F ER0 IY1
+channel	CH AE1 N AH0 L
+paramedic	P EH2 R AH0 M EH1 D IH0 K
+artists	AA1 R T IH0 S T S
+appeared	AH0 P IH1 R D
+published	P AH1 B L IH0 SH T
+connection	K AH0 N EH1 K SH AH0 N
+cope	K OW1 P
+pig	P IH1 G
+purpose	P ER1 P AH0 S
+teachers	T IY1 CH ER0 Z
+festival	F EH1 S T AH0 V AH0 L
+mistakes	M IH0 S T EY1 K S
+fake	F EY1 K
+management	M AE1 N AH0 JH M AH0 N T
+compared	K AH0 M P EH1 R D
+sand	S AE1 N D
+lads	L AE1 D Z
+fortune	F AO1 R CH AH0 N
+wig	W IH1 G
+developed	D IH0 V EH1 L AH0 P T
+stayed	S T EY1 D
+spoken	S P OW1 K AH0 N
+trained	T R EY1 N D
+wheel	W IY1 L
+heck	HH EH1 K
+ticket	T IH1 K AH0 T
+memories	M EH1 M ER0 IY0 Z
+grey	G R EY1
+celebrity	S AH0 L EH1 B R IH0 T IY0
+tricky	T R IH1 K IY0
+typical	T IH1 P AH0 K AH0 L
+printing	P R IH1 N T IH0 NG
+professor	P R AH0 F EH1 S ER0
+planned	P L AE1 N D
+characters	K AE1 R AH0 K T ER0 Z
+boom	B UW1 M
+treated	T R IY1 T IH0 D
+award	AH0 W AO1 R D
+mood	M UW1 D
+tower	T AW1 ER0
+satisfaction	S AE2 T AH0 S F AE1 K SH AH0 N
+boxes	B AA1 K S AH0 Z
+flower	F L AW1 ER0
+engine	EH1 N JH AH0 N
+loving	L AH1 V IH0 NG
+theme	TH IY1 M
+ages	EY1 JH AH0 Z
+dying	D AY1 IH0 NG
+southern	S AH1 DH ER0 N
+thrown	TH R OW1 N
+sets	S EH1 T S
+drug	D R AH1 G
+friendly	F R EH1 N D L IY0
+cottage	K AA1 T AH0 JH
+nurse	N ER1 S
+contract	K AA1 N T R AE2 K T
+Spanish	S P AE1 N IH0 SH
+wanting	W AA1 N T IH0 NG
+fellow	F EH1 L OW0
+factor	F AE1 K T ER0
+relax	R IH0 L AE1 K S
+marvellous	M AA1 R V AH0 L AH0 S
+rolling	R OW1 L IH0 NG
+invited	IH2 N V AY1 T AH0 D
+opportunities	AA2 P ER0 T UW1 N AH0 T IY0 Z
+shadow	SH AE1 D OW2
+filled	F IH1 L D
+legislation	L EH2 JH AH0 S L EY1 SH AH0 N
+convinced	K AH0 N V IH1 N S T
+ocean	OW1 SH AH0 N
+lake	L EY1 K
+saving	S EY1 V IH0 NG
+faced	F EY1 S T
+potentially	P AH0 T EH1 N SH AH0 L IY0
+features	F IY1 CH ER0 Z
+disease	D IH0 Z IY1 Z
+bomb	B AA1 M
+port	P AO1 R T
+welfare	W EH1 L F EH2 R
+load	L OW1 D
+scenes	S IY1 N Z
+tortoise	T AO1 R T AH0 S
+midfield	
+injuries	IH1 N JH ER0 IY0 Z
+breath	B R EH1 TH
+clubs	K L AH1 B Z
+personally	P ER1 S AH0 N AH0 L IY0
+considered	K AH0 N S IH1 D ER0 D
+degree	D IH0 G R IY1
+salsa	S AO1 L S AH0
+reputation	R EH2 P Y AH0 T EY1 SH AH0 N
+appears	AH0 P IH1 R Z
+penny	P EH1 N IY0
+bin	B IH1 N
+knife	N AY1 F
+chain	CH EY1 N
+describe	D IH0 S K R AY1 B
+agent	EY1 JH AH0 N T
+visitors	V IH1 Z IH0 T ER0 Z
+owners	OW1 N ER0 Z
+tickets	T IH1 K AH0 T S
+riding	R AY1 D IH0 NG
+smart	S M AA1 R T
+tune	T UW1 N
+babies	B EY1 B IY0 Z
+aim	EY1 M
+letting	L EH1 T IH0 NG
+sake	S EY1 K
+fail	F EY1 L
+maximum	M AE1 K S AH0 M AH0 M
+influence	IH1 N F L UW0 AH0 N S
+fees	F IY1 Z
+collect	K AH0 L EH1 K T
+deserve	D IH0 Z ER1 V
+avoided	AH0 V OY1 D IH0 D
+achieved	AH0 CH IY1 V D
+distracted	D IH0 S T R AE1 K T AH0 D
+loud	L AW1 D
+highs	HH AY1 Z
+councils	K AW1 N S AH0 L Z
+meanwhile	M IY1 N W AY2 L
+singer	S IH1 NG ER0
+watched	W AA1 CH T
+vulnerable	V AH1 L N ER0 AH0 B AH0 L
+papers	P EY1 P ER0 Z
+chest	CH EH1 S T
+path	P AE1 TH
+measure	M EH1 ZH ER0
+baa	B IY2 EY2 EY1
+neighbours	N EY1 B ER0 Z
+restrictions	R IY0 S T R IH1 K SH AH0 N Z
+deadly	D EH1 D L IY0
+options	AA1 P SH AH0 N Z
+admit	AH0 D M IH1 T
+Indian	IH1 N D IY0 AH0 N
+revolution	R EH2 V AH0 L UW1 SH AH0 N
+suppliers	S AH0 P L AY1 ER0 Z
+pride	P R AY1 D
+halfway	HH AE1 F W EY1
+newspaper	N UW1 Z P EY2 P ER0
+prepare	P R IY0 P EH1 R
+packed	P AE1 K T
+defeat	D IH0 F IY1 T
+hundred	HH AH1 N D R AH0 D
+prefer	P R AH0 F ER1
+temperature	T EH1 M P R AH0 CH ER0
+stronger	S T R AO1 NG ER0
+supply	S AH0 P L AY1
+thin	TH IH1 N
+object	AA1 B JH EH0 K T
+tradition	T R AH0 D IH1 SH AH0 N
+sees	S IY1 Z
+valley	V AE1 L IY0
+beer	B IH1 R
+carving	K AA1 R V IH0 NG
+cunning	K AH1 N IH0 NG
+understanding	AH2 N D ER0 S T AE1 N D IH0 NG
+structure	S T R AH1 K CH ER0
+fascinating	F AE1 S AH0 N EY2 T IH0 NG
+shirt	SH ER1 T
+detect	D IH0 T EH1 K T
+learnt	L ER1 N T
+occasion	AH0 K EY1 ZH AH0 N
+expansion	IH0 K S P AE1 N SH AH0 N
+fought	F AO1 T
+falls	F AO1 L Z
+charged	CH AA1 R JH D
+taught	T AO1 T
+charges	CH AA1 R JH AH0 Z
+sleeping	S L IY1 P IH0 NG
+princess	P R IH1 N S EH0 S
+fired	F AY1 ER0 D
+complicated	K AA1 M P L AH0 K EY2 T AH0 D
+drawing	D R AO1 IH0 NG
+agency	EY1 JH AH0 N S IY0
+experienced	IH0 K S P IH1 R IY0 AH0 N S T
+arrive	ER0 AY1 V
+crying	K R AY1 IH0 NG
+African	AE1 F R AH0 K AH0 N
+ambulance	AE1 M B Y AH0 L AH0 N S
+maker	M EY1 K ER0
+laughing	L AE1 F IH0 NG
+rings	R IH1 NG Z
+gotten	G AA1 T AH0 N
+climate	K L AY1 M AH0 T
+dramatic	D R AH0 M AE1 T IH0 K
+encourage	EH0 N K ER1 IH0 JH
+surgery	S ER1 JH ER0 IY0
+garage	G ER0 AA1 ZH
+storm	S T AO1 R M
+shoulder	SH OW1 L D ER0
+cameras	K AE1 M ER0 AH0 Z
+conversation	K AA2 N V ER0 S EY1 SH AH0 N
+gardens	G AA1 R D AH0 N Z
+protection	P R AH0 T EH1 K SH AH0 N
+proved	P R UW1 V D
+perform	P ER0 F AO1 R M
+locked	L AA1 K T
+height	HH AY1 T
+button	B AH1 T AH0 N
+lemon	L EH1 M AH0 N
+treasure	T R EH1 ZH ER0
+rough	R AH1 F
+decade	D EH0 K EY1 D
+lesson	L EH1 S AH0 N
+groom	G R UW1 M
+permission	P ER0 M IH1 SH AH0 N
+pet	P EH1 T
+suffering	S AH1 F ER0 IH0 NG
+display	D IH0 S P L EY1
+Japanese	JH AE2 P AH0 N IY1 Z
+shorts	SH AO1 R T S
+element	EH1 L AH0 M AH0 N T
+swing	S W IH1 NG
+bond	B AA1 N D
+drunk	D R AH1 NG K
+wing	W IH1 NG
+grandfather	G R AE1 N D F AA2 DH ER0
+distress	D IH0 S T R EH1 S
+develop	D IH0 V EH1 L AH0 P
+scientists	S AY1 AH0 N T IH0 S T S
+physical	F IH1 Z IH0 K AH0 L
+believes	B IH0 L IY1 V Z
+bags	B AE1 G Z
+beef	B IY1 F
+arts	AA1 R T S
+lion	L AY1 AH0 N
+feature	F IY1 CH ER0
+climb	K L AY1 M
+nasty	N AE1 S T IY0
+cricket	K R IH1 K AH0 T
+faithful	F EY1 TH F AH0 L
+remaining	R IH0 M EY1 N IH0 NG
+Russian	R AH1 SH AH0 N
+mainly	M EY1 N L IY0
+illegal	IH2 L IY1 G AH0 L
+garlic	G AA1 R L IH0 K
+begins	B IH0 G IH1 N Z
+monster	M AA1 N S T ER0
+mirror	M IH1 R ER0
+evil	IY1 V AH0 L
+exercise	EH1 K S ER0 S AY2 Z
+possibility	P AA2 S AH0 B IH1 L AH0 T IY2
+serving	S ER1 V IH0 NG
+finds	F AY1 N D Z
+angle	AE1 NG G AH0 L
+tail	T EY1 L
+raising	R EY1 Z IH0 NG
+bother	B AA1 DH ER0
+pulling	P UH1 L IH0 NG
+banking	B AE1 NG K IH0 NG
+bite	B AY1 T
+sending	S EH1 N D IH0 NG
+fixed	F IH1 K S T
+secure	S IH0 K Y UH1 R
+boring	B AO1 R IH0 NG
+tries	T R AY1 Z
+winners	W IH1 N ER0 Z
+theory	TH IH1 R IY0
+behaved	B IH0 HH EY1 V D
+kit	K IH1 T
+electricity	IH0 L EH2 K T R IH1 S AH0 T IY0
+laws	L AO1 Z
+dishes	D IH1 SH AH0 Z
+complex	K AA1 M P L EH0 K S
+attitude	AE1 T AH0 T UW2 D
+bloke	B L OW1 K
+fraction	F R AE1 K SH AH0 N
+commitment	K AH0 M IH1 T M AH0 N T
+girlfriend	G ER1 L F R EH2 N D
+origin	AO1 R AH0 JH AH0 N
+abuse	AH0 B Y UW1 S
+remove	R IY0 M UW1 V
+spare	S P EH1 R
+juice	JH UW1 S
+matches	M AE1 CH AH0 Z
+argue	AA1 R G Y UW0
+cow	K AW1
+rush	R AH1 SH
+overnight	OW1 V ER0 N AY1 T
+pudding	P UH1 D IH0 NG
+aircraft	EH1 R K R AE2 F T
+source	S AO1 R S
+apply	AH0 P L AY1
+critical	K R IH1 T IH0 K AH0 L
+delivered	D IH0 L IH1 V ER0 D
+network	N EH1 T W ER2 K
+potato	P AH0 T EY1 T OW2
+limit	L IH1 M AH0 T
+handed	HH AE1 N D AH0 D
+forgot	F ER0 G AA1 T
+hosts	HH OW1 S T S
+attractive	AH0 T R AE1 K T IH0 V
+gift	G IH1 F T
+shift	SH IH1 F T
+dig	D IH1 G
+commercial	K AH0 M ER1 SH AH0 L
+hiding	HH AY1 D IH0 NG
+tennis	T EH1 N AH0 S
+mounted	M AW1 N T AH0 D
+mental	M EH1 N T AH0 L
+plastic	P L AE1 S T IH0 K
+bunch	B AH1 N CH
+provided	P R AH0 V AY1 D IH0 D
+struck	S T R AH1 K
+chose	CH OW1 Z
+pregnant	P R EH1 G N AH0 N T
+directly	D ER0 EH1 K T L IY0
+awesome	AA1 S AH0 M
+failure	F EY1 L Y ER0
+lad	L AE1 D
+impression	IH2 M P R EH1 SH AH0 N
+spectacular	S P EH0 K T AE1 K Y AH0 L ER0
+stocks	S T AA1 K S
+religious	R IH0 L IH1 JH AH0 S
+marry	M EH1 R IY0
+fed	F EH1 D
+closely	K L OW1 S L IY0
+terrific	T ER0 IH1 F IH0 K
+decades	D EH0 K EY1 D Z
+bones	B OW1 N Z
+creamy	K R IY1 M IY0
+reasonable	R IY1 Z AH0 N AH0 B AH0 L
+tears	T EH1 R Z
+whenever	W EH0 N EH1 V ER0
+shout	SH AW1 T
+activity	AE0 K T IH1 V AH0 T IY0
+novel	N AA1 V AH0 L
+alongside	AH0 L AO1 NG S AY1 D
+images	IH1 M AH0 JH AH0 Z
+passing	P AE1 S IH0 NG
+entitled	EH0 N T AY1 T AH0 L D
+grant	G R AE1 N T
+include	IH2 N K L UW1 D
+shocked	SH AA1 K T
+adventure	AE0 D V EH1 N CH ER0
+islands	AY1 L AH0 N D Z
+winds	W IH1 N D Z
+athletes	AE1 TH L IY2 T S
+boot	B UW1 T
+established	IH0 S T AE1 B L IH0 SH T
+ex	EH1 K S
+bills	B IH1 L Z
+eastern	IY1 S T ER0 N
+potatoes	P AH0 T EY1 T OW0 Z
+hearts	HH AA1 R T S
+supporting	S AH0 P AO1 R T IH0 NG
+continued	K AH0 N T IH1 N Y UW0 D
+enter	EH1 N T ER0
+photo	F OW1 T OW2
+chips	CH IH1 P S
+lock	L AA1 K
+suffered	S AH1 F ER0 D
+discover	D IH0 S K AH1 V ER0
+teaching	T IY1 CH IH0 NG
+extreme	EH0 K S T R IY1 M
+facts	F AE1 K T S
+stairs	S T EH1 R Z
+hoped	HH OW1 P T
+cap	K AE1 P
+effective	IH0 F EH1 K T IH0 V
+blind	B L AY1 N D
+headlines	HH EH1 D L AY2 N Z
+essential	EH0 S EH1 N SH AH0 L
+hits	HH IH1 T S
+lessons	L EH1 S AH0 N Z
+victim	V IH1 K T AH0 M
+feeding	F IY1 D IH0 NG
+advance	AH0 D V AE1 N S
+minds	M AY1 N D Z
+democracy	D IH0 M AA1 K R AH0 S IY0
+rice	R AY1 S
+flag	F L AE1 G
+steel	S T IY1 L
+receive	R AH0 S IY1 V
+swim	S W IH1 M
+technique	T EH0 K N IY1 K
+cats	K AE1 T S
+loose	L UW1 S
+soup	S UW1 P
+leads	L IY1 D Z
+mouse	M AW1 S
+coat	K OW1 T
+autumn	AO1 T AH0 M
+pumping	P AH1 M P IH0 NG
+spin	S P IH1 N
+code	K OW1 D
+sisters	S IH1 S T ER0 Z
+opera	AA1 P R AH0
+nightmare	N AY1 T M EH2 R
+elements	EH1 L AH0 M AH0 N T S
+sunny	S AH1 N IY0
+hills	HH IH1 L Z
+writer	R AY1 T ER0
+category	K AE1 T AH0 G AO2 R IY0
+trading	T R EY1 D IH0 NG
+burning	B ER1 N IH0 NG
+increasing	IH2 N K R IY1 S IH0 NG
+wider	W AY1 D ER0
+washing	W AA1 SH IH0 NG
+priority	P R AY0 AO1 R AH0 T IY0
+data	D EY1 T AH0
+trumpet	T R AH1 M P AH0 T
+pension	P EH1 N SH AH0 N
+stolen	S T OW1 L AH0 N
+causing	K AA1 Z IH0 NG
+fields	F IY1 L D Z
+precious	P R EH1 SH AH0 S
+cargo	K AA1 R G OW2
+drawings	D R AO1 IH0 NG Z
+panic	P AE1 N IH0 K
+specialist	S P EH1 SH AH0 L AH0 S T
+exist	IH0 G Z IH1 S T
+saves	S EY1 V Z
+ear	IY1 R
+suspects	S AH0 S P EH1 K T S
+removed	R IY0 M UW1 V D
+aw	AO1
+combination	K AA2 M B AH0 N EY1 SH AH0 N
+sized	S AY1 Z D
+bronze	B R AA1 N Z
+centuries	S EH1 N CH ER0 IY0 Z
+builder	B IH1 L D ER0
+whom	HH UW1 M
+travelled	T R AE1 V AH0 L D
+owned	OW1 N D
+adult	AH0 D AH1 L T
+nest	N EH1 S T
+nor	N AO1 R
+twist	T W IH1 S T
+effectively	IH0 F EH1 K T IH0 V L IY0
+text	T EH1 K S T
+contains	K AH0 N T EY1 N Z
+employment	EH0 M P L OY1 M AH0 N T
+increased	IH2 N K R IY1 S T
+burn	B ER1 N
+yay	Y EY1
+offering	AO1 F ER0 IH0 NG
+types	T AY1 P S
+sterling	S T ER1 L IH0 NG
+primary	P R AY1 M EH2 R IY0
+genius	JH IY1 N Y AH0 S
+savings	S EY1 V IH0 NG Z
+claimed	K L EY1 M D
+projects	P R AA1 JH EH0 K T S
+throwing	TH R OW1 IH0 NG
+flavours	
+boats	B OW1 T S
+era	EH1 R AH0
+holes	HH OW1 L Z
+required	R IY0 K W AY1 ER0 D
+cute	K Y UW1 T
+smells	S M EH1 L Z
+skill	S K IH1 L
+avoiding	AH0 V OY1 D IH0 NG
+goods	G UH1 D Z
+suggested	S AH0 JH EH1 S T IH0 D
+developers	D IH0 V EH1 L AH0 P ER0 Z
+considering	K AH0 N S IH1 D ER0 IH0 NG
+comments	K AA1 M EH0 N T S
+lifts	L IH1 F T S
+wings	W IH1 NG Z
+extent	IH0 K S T EH1 N T
+reception	R IH0 S EH1 P SH AH0 N
+placed	P L EY1 S T
+dare	D EH1 R
+bins	B IH1 N Z
+host	HH OW1 S T
+limited	L IH1 M AH0 T AH0 D
+cleaning	K L IY1 N IH0 NG
+suite	S W IY1 T
+cue	K Y UW1
+toy	T OY1
+seek	S IY1 K
+uses	Y UW1 S AH0 Z
+flour	F L AW1 ER0
+represent	R EH2 P R IH0 Z EH1 N T
+steam	S T IY1 M
+poverty	P AA1 V ER0 T IY0
+mayor	M EY1 ER0
+supporters	S AH0 P AO1 R T ER0 Z
+beans	B IY1 N Z
+chamber	CH EY1 M B ER0
+squad	S K W AA1 D
+ought	AO1 T
+shooting	SH UW1 T IH0 NG
+routine	R UW0 T IY1 N
+settle	S EH1 T AH0 L
+disappointing	D IH2 S AH0 P OY1 N T IH0 NG
+diamond	D AY1 M AH0 N D
+viewers	V Y UW1 ER0 Z
+shell	SH EH1 L
+rabbit	R AE1 B AH0 T
+broadband	B R AO1 D B AE2 N D
+orders	AO1 R D ER0 Z
+minimum	M IH1 N AH0 M AH0 M
+pork	P AO1 R K
+drinks	D R IH1 NG K S
+fastest	F AE1 S T AH0 S T
+stones	S T OW1 N Z
+prank	P R AE1 NG K
+mere	M IH1 R
+gang	G AE1 NG
+notes	N OW1 T S
+incident	IH1 N S AH0 D AH0 N T
+wherever	W EH0 R EH1 V ER0
+afterwards	AE1 F T ER0 W ER0 D Z
+developing	D IH0 V EH1 L AH0 P IH0 NG
+carbon	K AA1 R B AH0 N
+religion	R IH0 L IH1 JH AH0 N
+scratch	S K R AE1 CH
+dust	D AH1 S T
+guitar	G IH0 T AA1 R
+editor	EH1 D AH0 T ER0
+plot	P L AA1 T
+stretch	S T R EH1 CH
+salad	S AE1 L AH0 D
+larger	L AA1 R JH ER0
+intelligence	IH2 N T EH1 L AH0 JH AH0 N S
+shed	SH EH1 D
+status	S T AE1 T AH0 S
+driven	D R IH1 V AH0 N
+superb	S UH0 P ER1 B
+whereas	W EH0 R AE1 Z
+parallel	P EH1 R AH0 L EH2 L
+guarantee	G EH2 R AH0 N T IY1
+trains	T R EY1 N Z
+ships	SH IH1 P S
+pepper	P EH1 P ER0
+monkey	M AH1 NG K IY0
+reported	R IY2 P AO1 R T IH0 D
+tremendous	T R AH0 M EH1 N D AH0 S
+testament	T EH1 S T AH0 M AH0 N T
+weapons	W EH1 P AH0 N Z
+attacks	AH0 T AE1 K S
+customer	K AH1 S T AH0 M ER0
+copy	K AA1 P IY0
+pretend	P R IY0 T EH1 N D
+accepted	AE0 K S EH1 P T IH0 D
+jungle	JH AH1 NG G AH0 L
+parked	P AA1 R K T
+grateful	G R EY1 T F AH0 L
+peer	P IH1 R
+retired	R IH0 T AY1 R D
+organised	
+stress	S T R EH1 S
+nights	N AY1 T S
+enemy	EH1 N AH0 M IY0
+bop	B AA1 P
+helicopter	HH EH1 L IH0 K AA2 P T ER0
+focused	F OW1 K AH0 S T
+unlike	AH0 N L AY1 K
+territory	T EH1 R IH0 T AO2 R IY0
+universe	Y UW1 N AH0 V ER2 S
+pen	P EH1 N
+discussion	D IH0 S K AH1 SH AH0 N
+relatively	R EH1 L AH0 T IH0 V L IY0
+trophy	T R OW1 F IY0
+scoring	S K AO1 R IH0 NG
+performing	P ER0 F AO1 R M IH0 NG
+holy	HH OW1 L IY0
+surprising	S ER0 P R AY1 Z IH0 NG
+circle	S ER1 K AH0 L
+stops	S T AA1 P S
+pilot	P AY1 L AH0 T
+pastry	P EY1 S T R IY0
+launched	L AO1 N CH T
+glasses	G L AE1 S AH0 Z
+glory	G L AO1 R IY0
+diesel	D IY1 S AH0 L
+electric	IH0 L EH1 K T R IH0 K
+switch	S W IH1 CH
+hip	HH IH1 P
+killer	K IH1 L ER0
+brains	B R EY1 N Z
+jumping	JH AH1 M P IH0 NG
+damaged	D AE1 M AH0 JH D
+romantic	R OW0 M AE1 N T IH0 K
+delivery	D IH0 L IH1 V ER0 IY0
+gear	G IH1 R
+finishing	F IH1 N IH0 SH IH0 NG
+buried	B EH1 R IY0 D
+settled	S EH1 T AH0 L D
+related	R IH0 L EY1 T IH0 D
+taxes	T AE1 K S AH0 Z
+tests	T EH1 S T S
+domestic	D AH0 M EH1 S T IH0 K
+rolls	R OW1 L Z
+mostly	M OW1 S T L IY0
+programmes	
+boyfriend	B OY1 F R EH2 N D
+mud	M AH1 D
+ultimate	AH1 L T AH0 M AH0 T
+wheels	W IY1 L Z
+soldier	S OW1 L JH ER0
+conflict	K AA1 N F L IH0 K T
+capable	K EY1 P AH0 B AH0 L
+lifetime	L AY1 F T AY2 M
+photograph	F OW1 T AH0 G R AE2 F
+creatures	K R IY1 CH ER0 Z
+menu	M EH1 N Y UW0
+preparing	P R IY0 P EH1 R IH0 NG
+messages	M EH1 S AH0 JH AH0 Z
+tongue	T AH1 NG
+comment	K AA1 M EH0 N T
+guns	G AH1 N Z
+jail	JH EY1 L
+launch	L AO1 N CH
+breaks	B R EY1 K S
+fool	F UW1 L
+waves	W EY1 V Z
+concentrate	K AA1 N S AH0 N T R EY2 T
+piano	P IY0 AE1 N OW0
+buyers	B AY1 ER0 Z
+passengers	P AE1 S AH0 N JH ER0 Z
+smooth	S M UW1 DH
+boots	B UW1 T S
+tiger	T AY1 G ER0
+flows	F L OW1 Z
+thousand	TH AW1 Z AH0 N D
+feelings	F IY1 L IH0 NG Z
+plain	P L EY1 N
+completed	K AH0 M P L IY1 T AH0 D
+apologize	AH0 P AA1 L AH0 JH AY2 Z
+hitting	HH IH1 T IH0 NG
+snake	S N EY1 K
+galaxy	G AE1 L AH0 K S IY0
+earn	ER1 N
+respectable	R IH0 S P EH1 K T AH0 B AH0 L
+squeeze	S K W IY1 Z
+jewellery	
+eaten	IY1 T AH0 N
+sunlight	S AH1 N L AY2 T
+farmer	F AA1 R M ER0
+closing	K L OW1 Z IH0 NG
+pure	P Y UH1 R
+arrest	ER0 EH1 S T
+mixture	M IH1 K S CH ER0
+officials	AH0 F IH1 SH AH0 L Z
+package	P AE1 K AH0 JH
+zero	Z IH1 R OW0
+harm	HH AA1 R M
+reduced	R AH0 D UW1 S T
+invest	IH2 N V EH1 S T
+lonely	L OW1 N L IY0
+practical	P R AE1 K T AH0 K AH0 L
+answered	AE1 N S ER0 D
+cracking	K R AE1 K IH0 NG
+checked	CH EH1 K T
+prevent	P R IH0 V EH1 N T
+defend	D IH0 F EH1 N D
+destroyed	D IH0 S T R OY1 D
+breathe	B R IY1 DH
+maths	
+turkey	T ER1 K IY0
+stopping	S T AA1 P IH0 NG
+blessing	B L EH1 S IH0 NG
+ham	HH AE1 M
+frankly	F R AE1 NG K L IY0
+identity	AY0 D EH1 N T IH0 T IY2
+supported	S AH0 P AO1 R T IH0 D
+intimate	IH1 N T AH0 M AH0 T
+heritage	HH EH1 R AH0 T AH0 JH
+historic	HH IH0 S T AO1 R IH0 K
+catching	K AE1 CH IH0 NG
+chairman	CH EH1 R M AH0 N
+confused	K AH0 N F Y UW1 Z D
+quack	K W AE1 K
+tin	T IH1 N
+contest	K AA1 N T EH0 S T
+soil	S OY1 L
+experiment	IH0 K S P EH1 R AH0 M AH0 N T
+kicking	K IH1 K IH0 NG
+kinds	K AY1 N D Z
+formed	F AO1 R M D
+newspapers	N UW1 Z P EY2 P ER0 Z
+survived	S ER0 V AY1 V D
+raspberry	R AE1 Z B EH2 R IY0
+abroad	AH0 B R AO1 D
+bacon	B EY1 K AH0 N
+shadows	SH AE1 D OW2 Z
+agenda	AH0 JH EH1 N D AH0
+joking	JH OW1 K IH0 NG
+medals	M EH1 D AH0 L Z
+headed	HH EH1 D AH0 D
+providing	P R AH0 V AY1 D IH0 NG
+dawn	D AO1 N
+legend	L EH1 JH AH0 N D
+pairs	P EH1 R Z
+cheer	CH IH1 R
+sexual	S EH1 K SH UW0 AH0 L
+tank	T AE1 NG K
+tape	T EY1 P
+yourselves	Y UH0 R S EH1 L V Z
+gate	G EY1 T
+steal	S T IY1 L
+paintings	P EY1 N T IH0 NG Z
+bound	B AW1 N D
+extension	IH0 K S T EH1 N SH AH0 N
+offers	AO1 F ER0 Z
+recorded	R AH0 K AO1 R D IH0 D
+efforts	EH1 F ER0 T S
+ending	EH1 N D IH0 NG
+generations	JH EH2 N ER0 EY1 SH AH0 N Z
+jam	JH AE1 M
+violent	V AY1 AH0 L AH0 N T
+consequences	K AA1 N S AH0 K W EH2 N S AH0 Z
+elephant	EH1 L AH0 F AH0 N T
+proof	P R UW1 F
+seeds	S IY1 D Z
+bonuses	B OW1 N AH0 S IH0 Z
+idiot	IH1 D IY2 AH0 T
+strikes	S T R AY1 K S
+aside	AH0 S AY1 D
+presence	P R EH1 Z AH0 N S
+breathing	B R IY1 DH IH0 NG
+clues	K L UW1 Z
+credits	K R EH1 D IH0 T S
+negative	N EH1 G AH0 T IH0 V
+damp	D AE1 M P
+checking	CH EH1 K IH0 NG
+gain	G EY1 N
+protest	P R OW1 T EH2 S T
+waters	W AO1 T ER0 Z
+towns	T AW1 N Z
+chefs	SH EH1 F S
+salmon	S AE1 M AH0 N
+protected	P R AH0 T EH1 K T IH0 D
+presented	P R IY0 Z EH1 N T IH0 D
+sticking	S T IH1 K IH0 NG
+tied	T AY1 D
+sentence	S EH1 N T AH0 N S
+shine	SH AY1 N
+knees	N IY1 Z
+desk	D EH1 S K
+toys	T OY1 Z
+library	L AY1 B R EH0 R IY2
+journalism	JH ER1 N AH0 L IH2 Z AH0 M
+unlikely	AH0 N L AY1 K L IY0
+attacked	AH0 T AE1 K T
+magazines	M AE1 G AH0 Z IY2 N Z
+visited	V IH1 Z IH0 T IH0 D
+landing	L AE1 N D IH0 NG
+drum	D R AH1 M
+excitement	IH0 K S AY1 T M AH0 N T
+session	S EH1 SH AH0 N
+weak	W IY1 K
+slip	S L IH1 P
+yard	Y AA1 R D
+dates	D EY1 T S
+motion	M OW1 SH AH0 N
+replace	R IY2 P L EY1 S
+essentially	EH0 S EH1 N SH AH0 L IY0
+active	AE1 K T IH0 V
+bail	B EY1 L
+technical	T EH1 K N IH0 K AH0 L
+presumably	P R AH0 Z UW1 M AH0 B L IY0
+quicker	K W IH1 K ER0
+lowest	L OW1 AH0 S T
+effects	IH0 F EH1 K T S
+calendar	K AE1 L AH0 N D ER0
+tap	T AE1 P
+wealth	W EH1 L TH
+identify	AY0 D EH1 N T AH0 F AY2
+keys	K IY1 Z
+forms	F AO1 R M Z
+asleep	AH0 S L IY1 P
+explore	IH0 K S P L AO1 R
+outlook	AW1 T L UH2 K
+telly	T EH1 L IY0
+entertainment	EH2 N T ER0 T EY1 N M AH0 N T
+worries	W ER1 IY0 Z
+landed	L AE1 N D AH0 D
+rocks	R AA1 K S
+footage	F UH1 T IH0 JH
+guard	G AA1 R D
+grandmother	G R AE1 N D M AH2 DH ER0
+silence	S AY1 L AH0 N S
+pensions	P EH1 N SH AH0 N Z
+targeting	T AA1 R G AH0 T IH0 NG
+blown	B L OW1 N
+confirmed	K AH0 N F ER1 M D
+rocket	R AA1 K AH0 T
+constantly	K AA1 N S T AH0 N T L IY0
+aunt	AE1 N T
+woods	W UH1 D Z
+controversial	K AA2 N T R AH0 V ER1 SH AH0 L
+digger	D IH1 G ER0
+hospitals	HH AA1 S P IH2 T AH0 L Z
+sharing	SH EH1 R IH0 NG
+coal	K OW1 L
+systems	S IH1 S T AH0 M Z
+belt	B EH1 L T
+handles	HH AE1 N D AH0 L Z
+importance	IH2 M P AO1 R T AH0 N S
+elderly	EH1 L D ER0 L IY0
+organisations	AO2 R G AH0 N IH0 Z EY1 SH AH0 N Z
+colonel	K ER1 N AH0 L
+compete	K AH0 M P IY1 T
+remote	R IH0 M OW1 T
+frozen	F R OW1 Z AH0 N
+telephone	T EH1 L AH0 F OW2 N
+appearance	AH0 P IH1 R AH0 N S
+district	D IH1 S T R IH0 K T
+barn	B AA1 R N
+keeper	K IY1 P ER0
+rely	R IH0 L AY1
+severe	S AH0 V IH1 R
+photographs	F OW1 T AH0 G R AE2 F S
+construction	K AH0 N S T R AH1 K SH AH0 N
+flow	F L OW1
+punch	P AH1 N CH
+boost	B UW1 S T
+loan	L OW1 N
+luckily	L AH1 K AH0 L IY0
+raw	R AA1
+safely	S EY1 F L IY0
+ceremony	S EH1 R AH0 M OW2 N IY0
+tastes	T EY1 S T S
+lettuce	L EH1 T AH0 S
+replaced	R IY2 P L EY1 S T
+legacy	L EH1 G AH0 S IY0
+values	V AE1 L Y UW0 Z
+nuts	N AH1 T S
+pole	P OW1 L
+instance	IH1 N S T AH0 N S
+spell	S P EH1 L
+fridge	F R IH1 JH
+invented	IH2 N V EH1 N T AH0 D
+understood	AH2 N D ER0 S T UH1 D
+skies	S K AY1 Z
+relaxed	R IH0 L AE1 K S T
+inflation	IH2 N F L EY1 SH AH0 N
+quarry	K W AO1 R IY0
+drivers	D R AY1 V ER0 Z
+pupils	P Y UW1 P AH0 L Z
+shocking	SH AA1 K IH0 NG
+disguise	D IH0 S G AY1 Z
+licence	L AY1 S AH0 N S
+comfort	K AH1 M F ER0 T
+lifestyle	L AY1 F S T AY2 L
+suffer	S AH1 F ER0
+barely	B EH1 R L IY0
+ours	AW1 ER0 Z
+core	K AO1 R
+beating	B IY1 T IH0 NG
+repeat	R IH0 P IY1 T
+buzz	B AH1 Z
+memorable	M EH1 M ER0 AH0 B AH0 L
+fifth	F IH1 F TH
+kicked	K IH1 K T
+equal	IY1 K W AH0 L
+climbing	K L AY1 M IH0 NG
+links	L IH1 NG K S
+creature	K R IY1 CH ER0
+medicine	M EH1 D AH0 S AH0 N
+childhood	CH AY1 L D HH UH2 D
+continuing	K AH0 N T IH1 N Y UW0 IH0 NG
+hop	HH AA1 P
+underground	AH1 N D ER0 G R AW2 N D
+cathedral	K AH0 TH IY1 D R AH0 L
+chase	CH EY1 S
+fence	F EH1 N S
+desert	D EH1 Z ER0 T
+warned	W AO1 R N D
+stable	S T EY1 B AH0 L
+disappeared	D IH2 S AH0 P IH1 R D
+respond	R IH0 S P AA1 N D
+cable	K EY1 B AH0 L
+forecast	F AO1 R K AE2 S T
+anger	AE1 NG G ER0
+sites	S AY1 T S
+solve	S AA1 L V
+taxi	T AE1 K S IY0
+incorrect	IH2 N K ER0 EH1 K T
+maintain	M EY0 N T EY1 N
+bidding	B IH1 D IH0 NG
+rope	R OW1 P
+shouting	SH AW1 T IH0 NG
+searching	S ER1 CH IH0 NG
+freeze	F R IY1 Z
+aged	EY1 JH D
+roots	R UW1 T S
+belong	B IH0 L AO1 NG
+connected	K AH0 N EH1 K T IH0 D
+majesty	M AE1 JH AH0 S T IY0
+terribly	T EH1 R AH0 B L IY0
+ban	B AE1 N
+wrestling	R EH1 S L IH0 NG
+shaped	SH EY1 P T
+frightened	F R AY1 T AH0 N D
+innocent	IH1 N AH0 S AH0 N T
+smoking	S M OW1 K IH0 NG
+naturally	N AE1 CH ER0 AH0 L IY0
+innit	
+opposed	AH0 P OW1 Z D
+joint	JH OY1 N T
+candidates	K AE1 N D AH0 D EY0 T S
+filling	F IH1 L IH0 NG
+ginger	JH IH1 N JH ER0
+reflect	R IH0 F L EH1 K T
+volunteers	V AA2 L AH0 N T IH1 R Z
+coloured	K AH1 L ER0 D
+improved	IH2 M P R UW1 V D
+painful	P EY1 N F AH0 L
+bounce	B AW1 N S
+royalty	R OY1 AH0 L T IY0
+adding	AE1 D IH0 NG
+allegations	AE2 L AH0 G EY1 SH AH0 N Z
+dealt	D EH1 L T
+farming	F AA1 R M IH0 NG
+affair	AH0 F EH1 R
+chop	CH AA1 P
+investigate	IH2 N V EH1 S T AH0 G EY2 T
+delays	D IH0 L EY1 Z
+boardroom	B AO1 R D R UW2 M
+household	HH AW1 S HH OW2 L D
+attached	AH0 T AE1 CH T
+visiting	V IH1 Z IH0 T IH0 NG
+confirm	K AH0 N F ER1 M
+charming	CH AA1 R M IH0 NG
+bat	B AE1 T
+wooden	W UH1 D AH0 N
+spoon	S P UW1 N
+embarrassing	IH0 M B EH1 R AH0 S IH0 NG
+ceiling	S IY1 L IH0 NG
+prisoners	P R IH1 Z AH0 N ER0 Z
+drift	D R IH1 F T
+ordered	AO1 R D ER0 D
+gather	G AE1 DH ER0
+disgusting	D IH0 S G AH1 S T IH0 NG
+slight	S L AY1 T
+posh	P AA1 SH
+weapon	W EH1 P AH0 N
+sticks	S T IH1 K S
+radical	R AE1 D AH0 K AH0 L
+express	IH0 K S P R EH1 S
+counter	K AW1 N T ER0
+print	P R IH1 N T
+initially	IH2 N IH1 SH AH0 L IY0
+phrase	F R EY1 Z
+guidelines	G AY1 D L AY2 N Z
+boxing	B AA1 K S IH0 NG
+fears	F IH1 R Z
+plates	P L EY1 T S
+policing	P AH0 L IY1 S IH0 NG
+units	Y UW1 N AH0 T S
+angel	EY1 N JH AH0 L
+tuck	T AH1 K
+junior	JH UW1 N Y ER0
+assistant	AH0 S IH1 S T AH0 N T
+pants	P AE1 N T S
+wire	W AY1 ER0
+jacket	JH AE1 K AH0 T
+tidy	T AY1 D IY0
+centres	S EH1 N T ER0 Z
+chap	CH AE1 P
+magazine	M AE1 G AH0 Z IY2 N
+ish	IH1 SH
+behalf	B IH0 HH AE1 F
+ward	W AO1 R D
+recognised	R EH1 K AH0 G N AY2 Z D
+brush	B R AH1 SH
+scientific	S AY2 AH0 N T IH1 F IH0 K
+candidate	K AE1 N D AH0 D EY0 T
+leaf	L IY1 F
+stays	S T EY1 Z
+olive	AA1 L AH0 V
+profits	P R AA1 F IH0 T S
+purple	P ER1 P AH0 L
+administration	AE0 D M IH2 N IH0 S T R EY1 SH AH0 N
+moral	M AO1 R AH0 L
+seal	S IY1 L
+nerves	N ER1 V Z
+choices	CH OY1 S AH0 Z
+producing	P R AH0 D UW1 S IH0 NG
+risks	R IH1 S K S
+reduction	R AH0 D AH1 K SH AH0 N
+targets	T AA1 R G AH0 T S
+witness	W IH1 T N AH0 S
+tribute	T R IH1 B Y UW0 T
+survey	S ER0 V EY1
+gently	JH EH1 N T L IY0
+difficulty	D IH1 F AH0 K AH0 L T IY0
+wilderness	W IH1 L D ER0 N AH0 S
+sweetheart	S W IY1 T HH AA2 R T
+reforms	R AH0 F AO1 R M Z
+pier	P IH1 R
+positions	P AH0 Z IH1 SH AH0 N Z
+immigrants	IH1 M AH0 G R AH0 N T S
+lung	L AH1 NG
+bidders	B IH1 D ER0 Z
+tube	T UW1 B
+worker	W ER1 K ER0
+funds	F AH1 N D Z
+rental	R EH1 N T AH0 L
+bull	B UH1 L
+resting	R EH1 S T IH0 NG
+bears	B EH1 R Z
+operations	AA2 P ER0 EY1 SH AH0 N Z
+lab	L AE1 B
+affairs	AH0 F EH1 R Z
+context	K AA1 N T EH0 K S T
+lions	L AY1 AH0 N Z
+outcome	AW1 T K AH2 M
+gallery	G AE1 L ER0 IY0
+strongly	S T R AO1 NG L IY0
+consultation	K AA2 N S AH0 L T EY1 SH AH0 N
+controlled	K AH0 N T R OW1 L D
+refused	R AH0 F Y UW1 Z D
+suggests	S AH0 JH EH1 S T S
+stomach	S T AH1 M AH0 K
+realising	
+holds	HH OW1 L D Z
+exhibition	EH2 K S AH0 B IH1 SH AH0 N
+coaching	K OW1 CH IH0 NG
+testing	T EH1 S T IH0 NG
+spots	S P AA1 T S
+timing	T AY1 M IH0 NG
+dragon	D R AE1 G AH0 N
+parking	P AA1 R K IH0 NG
+upper	AH1 P ER0
+relation	R IY0 L EY1 SH AH0 N
+navy	N EY1 V IY0
+fundamental	F AH2 N D AH0 M EH1 N T AH0 L
+forgive	F ER0 G IH1 V
+dah	D AH1
+hung	HH AH1 NG
+mosque	M AA1 S K
+purchase	P ER1 CH AH0 S
+rude	R UW1 D
+starter	S T AA1 R T ER0
+finest	F AY1 N AH0 S T
+politician	P AA2 L AH0 T IH1 SH AH0 N
+shy	SH AY1
+device	D IH0 V AY1 S
+acts	AE1 K T S
+vehicles	V IY1 HH IH0 K AH0 L Z
+touched	T AH1 CH T
+belief	B IH0 L IY1 F
+adults	AH0 D AH1 L T S
+immigration	IH2 M AH0 G R EY1 SH AH0 N
+defending	D IH0 F EH1 N D IH0 NG
+prey	P R EY1
+remembered	R IH0 M EH1 M B ER0 D
+owe	OW1
+sticky	S T IH1 K IY0
+trail	T R EY1 L
+stake	S T EY1 K
+chilli	
+applied	AH0 P L AY1 D
+consumer	K AH0 N S UW1 M ER0
+outstanding	AW2 T S T AE1 N D IH0 NG
+wiggle	W IH1 G AH0 L
+heating	HH IY1 T IH0 NG
+glove	G L AH1 V
+nonsense	N AA1 N S EH0 N S
+tale	T EY1 L
+threw	TH R UW1
+magical	M AE1 JH IH0 K AH0 L
+residence	R EH1 Z IH0 D AH0 N S
+ma	M AA1
+actress	AE1 K T R AH0 S
+mill	M IH1 L
+toast	T OW1 S T
+unfair	AH0 N F EH1 R
+borrow	B AA1 R OW2
+included	IH2 N K L UW1 D AH0 D
+lottery	L AA1 T ER0 IY0
+stations	S T EY1 SH AH0 N Z
+allows	AH0 L AW1 Z
+tomato	T AH0 M EY1 T OW2
+cupboard	K AH1 B ER0 D
+vase	V EY1 S
+jumped	JH AH1 M P T
+unlucky	AH0 N L AH1 K IY0
+complaints	K AH0 M P L EY1 N T S
+grounds	G R AW1 N D Z
+funeral	F Y UW1 N ER0 AH0 L
+tricks	T R IH1 K S
+alarm	AH0 L AA1 R M
+announcement	AH0 N AW1 N S M AH0 N T
+operate	AA1 P ER0 EY2 T
+yards	Y AA1 R D Z
+humans	HH Y UW1 M AH0 N Z
+celebrating	S EH1 L AH0 B R EY2 T IH0 NG
+attic	AE1 T IH0 K
+sporting	S P AO1 R T IH0 NG
+diet	D AY1 AH0 T
+regret	R AH0 G R EH1 T
+celebrities	S AH0 L EH1 B R IH0 T IY0 Z
+runner	R AH1 N ER0
+actors	AE1 K T ER0 Z
+constant	K AA1 N S T AH0 N T
+generous	JH EH1 N ER0 AH0 S
+transfer	T R AE0 N S F ER1
+sink	S IH1 NG K
+machines	M AH0 SH IY1 N Z
+smiling	S M AY1 L IH0 NG
+bands	B AE1 N D Z
+breed	B R IY1 D
+oo	
+pigs	P IH1 G Z
+annoying	AH0 N OY1 IH0 NG
+freezing	F R IY1 Z IH0 NG
+actions	AE1 K SH AH0 N Z
+deer	D IH1 R
+chip	CH IH1 P
+attitudes	AE1 T AH0 T UW2 D Z
+bulk	B AH1 L K
+cleared	K L IH1 R D
+democratic	D EH2 M AH0 K R AE1 T IH0 K
+complained	K AH0 M P L EY1 N D
+specifically	S P AH0 S IH1 F IH0 K L IY0
+filming	F IH1 L M IH0 NG
+photos	F OW1 T OW2 Z
+cousin	K AH1 Z AH0 N
+ohh	OW1
+peak	P IY1 K
+pipe	P AY1 P
+possession	P AH0 Z EH1 SH AH0 N
+brief	B R IY1 F
+identified	AY0 D EH1 N T AH0 F AY2 D
+passes	P AE1 S AH0 Z
+worn	W AO1 R N
+achievement	AH0 CH IY1 V M AH0 N T
+attract	AH0 T R AE1 K T
+knee	N IY1
+rhythm	R IH1 DH AH0 M
+beneath	B IH0 N IY1 TH
+pin	P IH1 N
+creepy	K R IY1 P IY0
+crimes	K R AY1 M Z
+lakes	L EY1 K S
+clip	K L IH1 P
+bothered	B AA1 DH ER0 D
+swear	S W EH1 R
+dive	D AY1 V
+hardest	HH AA1 R D AH0 S T
+bless	B L EH1 S
+detective	D IH0 T EH1 K T IH0 V
+passionate	P AE1 SH AH0 N AH0 T
+hugely	HH Y UW1 JH L IY0
+copper	K AA1 P ER0
+signal	S IH1 G N AH0 L
+metre	M IY1 T ER0
+poo	P UW1
+snooker	S N UH1 K ER0
+string	S T R IH1 NG
+contestants	K AH0 N T EH1 S T AH0 N T S
+meetings	M IY1 T IH0 NG Z
+practise	P R AE1 K T IH0 S
+command	K AH0 M AE1 N D
+zoo	Z UW1
+cows	K AW1 Z
+tested	T EH1 S T IH0 D
+tide	T AY1 D
+returning	R IH0 T ER1 N IH0 NG
+jelly	JH EH1 L IY0
+begun	B IH0 G AH1 N
+offence	
+liquid	L IH1 K W AH0 D
+pizza	P IY1 T S AH0
+tips	T IH1 P S
+proposed	P R AH0 P OW1 Z D
+fraud	F R AO1 D
+cafe	K AH0 F EY1
+deals	D IY1 L Z
+collected	K AH0 L EH1 K T AH0 D
+dropping	D R AA1 P IH0 NG
+immediate	IH2 M IY1 D IY2 AH0 T
+mini	M IH1 N IY0
+accounts	AH0 K AW1 N T S
+existing	IH0 G Z IH1 S T IH0 NG
+contribution	K AA2 N T R AH0 B Y UW1 SH AH0 N
+carpet	K AA1 R P AH0 T
+balloon	B AH0 L UW1 N
+chasing	CH EY1 S IH0 NG
+sergeant	S AA1 R JH AH0 N T
+acres	EY1 K ER0 Z
+admitted	AH0 D M IH1 T IH0 D
+pour	P AO1 R
+suggesting	S AH0 JH EH1 S T IH0 NG
+banned	B AE1 N D
+reminder	R IY0 M AY1 N D ER0
+cushion	K UH1 SH AH0 N
+disabled	D IH0 S EY1 B AH0 L D
+nerve	N ER1 V
+marked	M AA1 R K T
+cheeky	CH IY1 K IY0
+collecting	K AH0 L EH1 K T IH0 NG
+sandwich	S AE1 N D W IH0 CH
+silent	S AY1 L AH0 N T
+earned	ER1 N D
+motor	M OW1 T ER0
+literary	L IH1 T ER0 EH2 R IY0
+nearby	N IH1 R B AY1
+narrow	N EH1 R OW0
+occasions	AH0 K EY1 ZH AH0 N Z
+discussions	D IH0 S K AH1 SH AH0 N Z
+partly	P AA1 R T L IY0
+whistle	W IH1 S AH0 L
+cattle	K AE1 T AH0 L
+devil	D EH1 V AH0 L
+seed	S IY1 D
+mom	M AA1 M
+desire	D IH0 Z AY1 ER0
+supermarket	S UW1 P ER0 M AA2 R K IH0 T
+trousers	T R AW1 Z ER0 Z
+madam	M AE1 D AH0 M
+statistics	S T AH0 T IH1 S T IH0 K S
+polls	P OW1 L Z
+celebration	S EH2 L AH0 B R EY1 SH AH0 N
+aggressive	AH0 G R EH1 S IH0 V
+knocking	N AA1 K IH0 NG
+folk	F OW1 K
+kilos	K IY1 L OW2 Z
+cakes	K EY1 K S
+spider	S P AY1 D ER0
+intense	IH2 N T EH1 N S
+causes	K AA1 Z AH0 Z
+naked	N EY1 K AH0 D
+initial	IH2 N IH1 SH AH0 L
+includes	IH2 N K L UW1 D Z
+petrol	P EH1 T R OW0 L
+bottles	B AA1 T AH0 L Z
+choir	K W AY1 ER0
+heroes	HH IH1 R OW0 Z
+destroy	D IH0 S T R OY1
+assume	AH0 S UW1 M
+unable	AH0 N EY1 B AH0 L
+bells	B EH1 L Z
+despair	D IH0 S P EH1 R
+ignore	IH2 G N AO1 R
+naughty	N AO1 T IY0
+difficulties	D IH1 F AH0 K AH0 L T IY0 Z
+shares	SH EH1 R Z
+survival	S ER0 V AY1 V AH0 L
+rack	R AE1 K
+surrounded	S ER0 AW1 N D IH0 D
+tracks	T R AE1 K S
+relatives	R EH1 L AH0 T IH0 V Z
+dessert	D IH0 Z ER1 T
+fitted	F IH1 T AH0 D
+movies	M UW1 V IY0 Z
+concept	K AA1 N S EH0 P T
+citizens	S IH1 T AH0 Z AH0 N Z
+sexy	S EH1 K S IY0
+reporter	R IH0 P AO1 R T ER0
+yo	Y OW1
+neighbor	N EY1 B ER0
+sum	S AH1 M
+oxygen	AA1 K S AH0 JH AH0 N
+aspect	AE1 S P EH2 K T
+rear	R IH1 R
+luxury	L AH1 G ZH ER0 IY0
+marathon	M EH1 R AH0 TH AA2 N
+ghost	G OW1 S T
+crossing	K R AO1 S IH0 NG
+vegetarian	V EH2 JH AH0 T EH1 R IY2 AH0 N
+blowing	B L OW1 IH0 NG
+concert	K AA1 N S ER0 T
+caution	K AA1 SH AH0 N
+lawyer	L AO1 Y ER0
+gentle	JH EH1 N T AH0 L
+kidding	K IH1 D IH0 NG
+pots	P AA1 T S
+author	AO1 TH ER0
+bees	B IY1 Z
+ease	IY1 Z
+symbol	S IH1 M B AH0 L
+babe	B EY1 B
+fiscal	F IH1 S K AH0 L
+patch	P AE1 CH
+pile	P AY1 L
+agents	EY1 JH AH0 N T S
+exchange	IH0 K S CH EY1 N JH
+sooner	S UW1 N ER0
+fashioned	F AE1 SH AH0 N D
+equally	IY1 K W AH0 L IY0
+wondered	W AH1 N D ER0 D
+clouds	K L AW1 D Z
+progressive	P R AH0 G R EH1 S IH0 V
+whatsoever	W AH2 T S OW0 EH1 V ER0
+grammar	G R AE1 M ER0
+heir	EH1 R
+compare	K AH0 M P EH1 R
+challengers	CH AE1 L AH0 N JH ER0 Z
+insists	IH2 N S IH1 S T S
+entrance	EH1 N T R AH0 N S
+wars	W AO1 R Z
+sausage	S AO1 S AH0 JH
+screaming	S K R IY1 M IH0 NG
+convince	K AH0 N V IH1 N S
+drew	D R UW1
+otters	AA1 T ER0 Z
+awards	AH0 W AO1 R D Z
+granted	G R AE1 N T AH0 D
+joins	JH OY1 N Z
+abandoned	AH0 B AE1 N D AH0 N D
+rides	R AY1 D Z
+denied	D IH0 N AY1 D
+oak	OW1 K
+performed	P ER0 F AO1 R M D
+tear	T EH1 R
+fella	F EH1 L AH0
+ugly	AH1 G L IY0
+formula	F AO1 R M Y AH0 L AH0
+transparent	T R AE0 N S P EH1 R AH0 N T
+secrets	S IY1 K R AH0 T S
+journalist	JH ER1 N AH0 L AH0 S T
+capacity	K AH0 P AE1 S AH0 T IY0
+antique	AE0 N T IY1 K
+tomatoes	T AH0 M EY1 T OW0 Z
+solar	S OW1 L ER0
+episode	EH1 P AH0 S OW2 D
+rat	R AE1 T
+impress	IH2 M P R EH1 S
+instrument	IH1 N S T R AH0 M AH0 N T
+fate	F EY1 T
+sits	S IH1 T S
+covering	K AH1 V ER0 IH0 NG
+lap	L AE1 P
+discovery	D IH0 S K AH1 V ER0 IY0
+deeper	D IY1 P ER0
+Dutch	D AH1 CH
+champagne	SH AE0 M P EY1 N
+discussed	D IH0 S K AH1 S T
+mighty	M AY1 T IY0
+deserves	D IH0 Z ER1 V Z
+bizarre	B AH0 Z AA1 R
+dip	D IH1 P
+virtually	V ER1 CH UW0 AH0 L IY0
+executives	IH0 G Z EH1 K Y AH0 T IH0 V Z
+sensitive	S EH1 N S AH0 T IH0 V
+footsteps	F UH1 T S T EH2 P S
+permanent	P ER1 M AH0 N AH0 N T
+broad	B R AO1 D
+scandal	S K AE1 N D AH0 L
+athlete	AE1 TH L IY2 T
+brass	B R AE1 S
+content	K AA1 N T EH0 N T
+parade	P ER0 EY1 D
+bake	B EY1 K
+cell	S EH1 L
+cells	S EH1 L Z
+shoulders	SH OW1 L D ER0 Z
+sofa	S OW1 F AH0
+bars	B AA1 R Z
+shapes	SH EY1 P S
+bow	B AW1
+manufacturing	M AE2 N Y AH0 F AE1 K CH ER0 IH0 NG
+trap	T R AE1 P
+dancer	D AE1 N S ER0
+concrete	K AH0 N K R IY1 T
+belongs	B IH0 L AO1 NG Z
+differently	D IH1 F R AH0 N T L IY0
+ruined	R UW1 AH0 N D
+division	D IH0 V IH1 ZH AH0 N
+persuade	P ER0 S W EY1 D
+chaos	K EY1 AA0 S
+engaged	EH0 N G EY1 JH D
+engineering	EH1 N JH AH0 N IH1 R IH0 NG
+improvement	IH2 M P R UW1 V M AH0 N T
+promises	P R AA1 M AH0 S AH0 Z
+den	D EH1 N
+amounts	AH0 M AW1 N T S
+heavily	HH EH1 V AH0 L IY0
+transformed	T R AE0 N S F AO1 R M D
+truck	T R AH1 K
+infrastructure	IH2 N F R AH0 S T R AH1 K CH ER0
+patrol	P AH0 T R OW1 L
+rounds	R AW1 N D Z
+pages	P EY1 JH AH0 Z
+prospect	P R AA1 S P EH0 K T
+require	R IY2 K W AY1 ER0
+stages	S T EY1 JH AH0 Z
+banana	B AH0 N AE1 N AH0
+divided	D IH0 V AY1 D IH0 D
+fireplace	F AY1 ER0 P L EY2 S
+reaching	R IY1 CH IH0 NG
+venue	V EH1 N Y UW0
+arriving	ER0 AY1 V IH0 NG
+bucket	B AH1 K AH0 T
+tent	T EH1 N T
+mistress	M IH1 S T R AH0 S
+tension	T EH1 N SH AH0 N
+torch	T AO1 R CH
+tools	T UW1 L Z
+bride	B R AY1 D
+mortgage	M AO1 R G AH0 JH
+encouraging	EH0 N K ER1 IH0 JH IH0 NG
+apples	AE1 P AH0 L Z
+phones	F OW1 N Z
+tasty	T EY1 S T IY0
+expectations	EH2 K S P EH0 K T EY1 SH AH0 N Z
+platform	P L AE1 T F AO2 R M
+regularly	R EH1 G Y AH0 L ER0 L IY0
+cycle	S AY1 K AH0 L
+protecting	P R AH0 T EH1 K T IH0 NG
+advertising	AE1 D V ER0 T AY2 Z IH0 NG
+presentation	P R EH2 Z AH0 N T EY1 SH AH0 N
+pill	P IH1 L
+criticism	K R IH1 T IH0 S IH2 Z AH0 M
+flood	F L AH1 D
+scrum	
+profile	P R OW1 F AY2 L
+applause	AH0 P L AO1 Z
+delicate	D EH1 L AH0 K AH0 T
+seeking	S IY1 K IH0 NG
+disappear	D IH2 S AH0 P IH1 R
+activities	AE0 K T IH1 V AH0 T IY0 Z
+hook	HH UH1 K
+physically	F IH1 Z IH0 K AH0 L IY0
+ambition	AE0 M B IH1 SH AH0 N
+jet	JH EH1 T
+courage	K ER1 AH0 JH
+races	R EY1 S AH0 Z
+sanctuary	S AE1 NG K CH UW0 EH2 R IY0
+crab	K R AE1 B
+materials	M AH0 T IH1 R IY0 AH0 L Z
+shaking	SH EY1 K IH0 NG
+linked	L IH1 NG K T
+select	S AH0 L EH1 K T
+courts	K AO1 R T S
+ups	AH1 P S
+helpful	HH EH1 L P F AH0 L
+threatening	TH R EH1 T AH0 N IH0 NG
+blocks	B L AA1 K S
+parent	P EH1 R AH0 N T
+grandpa	G R AE1 N D P AA2
+altogether	AO2 L T AH0 G EH1 DH ER0
+tourists	T UH1 R AH0 S T S
+disagree	D IH0 S AH0 G R IY1
+largely	L AA1 R JH L IY0
+flats	F L AE1 T S
+accommodation	AH0 K AA2 M AH0 D EY1 SH AH0 N
+extended	IH0 K S T EH1 N D AH0 D
+walks	W AO1 K S
+stamp	S T AE1 M P
+classes	K L AE1 S AH0 Z
+partnership	P AA1 R T N ER0 SH IH2 P
+sailing	S EY1 L IH0 NG
+allowing	AH0 L AW1 IH0 NG
+gates	G EY1 T S
+statements	S T EY1 T M AH0 N T S
+flash	F L AE1 SH
+delivering	D IH0 L IH1 V ER0 IH0 NG
+classical	K L AE1 S IH0 K AH0 L
+skirt	S K ER1 T
+tens	T EH1 N Z
+voices	V OY1 S AH0 Z
+crowds	K R AW1 D Z
+pond	P AA1 N D
+drove	D R OW1 V
+thus	DH AH1 S
+presents	P R EH1 Z AH0 N T S
+waited	W EY1 T IH0 D
+boo	B UW1
+operating	AA1 P ER0 EY2 T IH0 NG
+relationships	R IY0 L EY1 SH AH0 N SH IH2 P S
+jokes	JH OW1 K S
+peaceful	P IY1 S F AH0 L
+hips	HH IH1 P S
+regulation	R EH2 G Y AH0 L EY1 SH AH0 N
+cosy	K OW1 Z IY0
+equivalent	IH0 K W IH1 V AH0 L AH0 N T
+ate	EY1 T
+collapse	K AH0 L AE1 P S
+pit	P IH1 T
+anniversary	AE2 N AH0 V ER1 S ER0 IY0
+judgment	JH AH1 JH M AH0 N T
+referred	R AH0 F ER1 D
+grave	G R EY1 V
+improving	IH2 M P R UW1 V IH0 NG
+versus	V ER1 S AH0 S
+substantial	S AH0 B S T AE1 N SH AH0 L
+swap	S W AA1 P
+teenager	T IY1 N EY2 JH ER0
+assessment	AH0 S EH1 S M AH0 N T
+beds	B EH1 D Z
+marine	M ER0 IY1 N
+bench	B EH1 N CH
+failing	F EY1 L IH0 NG
+storage	S T AO1 R AH0 JH
+suicide	S UW1 AH0 S AY2 D
+grade	G R EY1 D
+harsh	HH AA1 R SH
+native	N EY1 T IH0 V
+poll	P OW1 L
+midnight	M IH1 D N AY2 T
+kitchens	K IH1 CH AH0 N Z
+ash	AE1 SH
+competing	K AH0 M P IY1 T IH0 NG
+slice	S L AY1 S
+alien	EY1 L IY0 AH0 N
+builders	B IH1 L D ER0 Z
+cave	K EY1 V
+pasta	P AA1 S T AH0
+breeze	B R IY1 Z
+makers	M EY1 K ER0 Z
+deaths	D EH1 TH S
+frogs	F R AA1 G Z
+exact	IH0 G Z AE1 K T
+jazz	JH AE1 Z
+desperately	D EH1 S P ER0 AH0 T L IY0
+heel	HH IY1 L
+lounge	L AW1 N JH
+proposal	P R AH0 P OW1 Z AH0 L
+ambitious	AE0 M B IH1 SH AH0 S
+pro	P R OW1
+awkward	AA1 K W ER0 D
+charm	CH AA1 R M
+capture	K AE1 P CH ER0
+losses	L AO1 S AH0 Z
+woof	W UW1 F
+coverage	K AH1 V ER0 AH0 JH
+currency	K ER1 AH0 N S IY0
+humor	HH Y UW1 M ER0
+stepped	S T EH1 P T
+gym	JH IH1 M
+vet	V EH1 T
+attacking	AH0 T AE1 K IH0 NG
+threatened	TH R EH1 T AH0 N D
+react	R IY0 AE1 K T
+stroke	S T R OW1 K
+handsome	HH AE1 N S AH0 M
+striking	S T R AY1 K IH0 NG
+booked	B UH1 K T
+gathered	G AE1 DH ER0 D
+fee	F IY1
+breast	B R EH1 S T
+regard	R IH0 G AA1 R D
+arranged	ER0 EY1 N JH D
+lover	L AH1 V ER0
+murdered	M ER1 D ER0 D
+obscure	AH0 B S K Y UH1 R
+appointment	AH0 P OY1 N T M AH0 N T
+corporation	K AO2 R P ER0 EY1 SH AH0 N
+bitter	B IH1 T ER0
+fry	F R AY1
+hunters	HH AH1 N T ER0 Z
+locals	L OW1 K AH0 L Z
+pleasant	P L EH1 Z AH0 N T
+critics	K R IH1 T IH0 K S
+spells	S P EH1 L Z
+entered	EH1 N T ER0 D
+facilities	F AH0 S IH1 L AH0 T IY0 Z
+particles	P AA1 R T AH0 K AH0 L Z
+charities	CH EH1 R AH0 T IY0 Z
+collectors	K AH0 L EH1 K T ER0 Z
+sons	S AH1 N Z
+bee	B IY1
+regulator	R EH1 G Y AH0 L EY2 T ER0
+crashing	K R AE1 SH IH0 NG
+ruled	R UW1 L D
+roast	R OW1 S T
+managers	M AE1 N AH0 JH ER0 Z
+hazard	HH AE1 Z ER0 D
+biscuits	B IH1 S K AH0 T S
+detached	D IH0 T AE1 CH T
+layer	L EY1 ER0
+vegetable	V EH1 JH T AH0 B AH0 L
+burst	B ER1 S T
+handy	HH AE1 N D IY0
+portrait	P AO1 R T R AH0 T
+superstar	S UW2 P ER0 S T AA1 R
+compromise	K AA1 M P R AH0 M AY2 Z
+rip	R IH1 P
+tone	T OW1 N
+bored	B AO1 R D
+claiming	K L EY1 M IH0 NG
+fame	F EY1 M
+canal	K AH0 N AE1 L
+document	D AA1 K Y AH0 M EH0 N T
+talented	T AE1 L AH0 N T IH0 D
+stall	S T AO1 L
+clay	K L EY1
+jaws	JH AO1 Z
+hunter	HH AH1 N T ER0
+forth	F AO1 R TH
+lined	L AY1 N D
+inch	IH1 N CH
+rainbow	R EY1 N B OW2
+arguments	AA1 R G Y AH0 M AH0 N T S
+curious	K Y UH1 R IY0 AH0 S
+journalists	JH ER1 N AH0 L AH0 S T S
+inherited	IH2 N HH EH1 R AH0 T IH0 D
+historical	HH IH0 S T AO1 R IH0 K AH0 L
+nail	N EY1 L
+summit	S AH1 M AH0 T
+stir	S T ER1
+employed	EH0 M P L OY1 D
+counting	K AW1 N T IH0 NG
+comic	K AA1 M IH0 K
+carrots	K AE1 R AH0 T S
+behaving	B IH0 HH EY1 V IH0 NG
+texture	T EH1 K S CH ER0
+polish	P AA1 L IH0 SH
+bass	B AE1 S
+investors	IH2 N V EH1 S T ER0 Z
+brick	B R IH1 K
+peas	P IY1 Z
+examples	IH0 G Z AE1 M P AH0 L Z
+rivers	R IH1 V ER0 Z
+toes	T OW1 Z
+colleague	K AA1 L IY0 G
+inspector	IH2 N S P EH1 K T ER0
+compulsory	K AH0 M P AH1 L S ER0 IY0
+employer	EH0 M P L OY1 ER0
+socks	S AA1 K S
+sheet	SH IY1 T
+jury	JH UH1 R IY0
+fetch	F EH1 CH
+nurses	N ER1 S AH0 Z
+scare	S K EH1 R
+shark	SH AA1 R K
+manner	M AE1 N ER0
+rival	R AY1 V AH0 L
+wages	W EY1 JH AH0 Z
+ringing	R IH1 NG IH0 NG
+establish	IH0 S T AE1 B L IH0 SH
+straw	S T R AO1
+wage	W EY1 JH
+bungalow	B AH1 NG G AH0 L OW2
+pray	P R EY1
+costume	K AA0 S T UW1 M
+seaside	S IY1 S AY2 D
+web	W EH1 B
+couples	K AH1 P AH0 L Z
+orchestra	AO1 R K AH0 S T R AH0
+slide	S L AY1 D
+bend	B EH1 N D
+importantly	IH2 M P AO1 R T AH0 N T L IY0
+bearing	B EH1 R IH0 NG
+longest	L AO1 NG G AH0 S T
+interior	IH2 N T IH1 R IY0 ER0
+jolly	JH AA1 L IY0
+minor	M AY1 N ER0
+sail	S EY1 L
+promotion	P R AH0 M OW1 SH AH0 N
+powder	P AW1 D ER0
+dealer	D IY1 L ER0
+hurdle	HH ER1 D AH0 L
+pockets	P AA1 K AH0 T S
+flies	F L AY1 Z
+noisy	N OY1 Z IY0
+tag	T AE1 G
+officially	AH0 F IH1 SH AH0 L IY0
+quarters	K W AO1 R T ER0 Z
+behave	B IH0 HH EY1 V
+closest	K L OW1 S AH0 S T
+cloudy	K L AW1 D IY0
+custard	K AH1 S T ER0 D
+error	EH1 R ER0
+merry	M EH1 R IY0
+moustache	M AH1 S T AE2 SH
+remained	R IH0 M EY1 N D
+follows	F AA1 L OW0 Z
+wolf	W UH1 L F
+realistic	R IY2 AH0 L IH1 S T IH0 K
+explained	IH0 K S P L EY1 N D
+manifesto	M AE2 N AH0 F EH1 S T OW2
+sailors	S EY1 L ER0 Z
+lid	L IH1 D
+managing	M AE1 N AH0 JH IH0 NG
+allowance	AH0 L AW1 AH0 N S
+leather	L EH1 DH ER0
+throat	TH R OW1 T
+tasks	T AE1 S K S
+rolled	R OW1 L D
+uniform	Y UW1 N AH0 F AO2 R M
+ladder	L AE1 D ER0
+literature	L IH1 T ER0 AH0 CH ER0
+fried	F R AY1 D
+basket	B AE1 S K AH0 T
+extend	IH0 K S T EH1 N D
+crystal	K R IH1 S T AH0 L
+invite	IH2 N V AY1 T
+recording	R AH0 K AO1 R D IH0 NG
+discovering	D IH0 S K AH1 V ER0 IH0 NG
+youngsters	Y AH1 NG S T ER0 Z
+bubble	B AH1 B AH0 L
+qualified	K W AA1 L AH0 F AY2 D
+windy	W IH1 N D IY0
+communication	K AH0 M Y UW2 N AH0 K EY1 SH AH0 N
+efficient	IH0 F IH1 SH AH0 N T
+washed	W AA1 SH T
+promising	P R AA1 M AH0 S IH0 NG
+runners	R AH1 N ER0 Z
+hurricane	HH ER1 AH0 K EY2 N
+wicked	W IH1 K AH0 D
+architecture	AA1 R K AH0 T EH2 K CH ER0
+bum	B AH1 M
+nursery	N ER1 S ER0 IY0
+payments	P EY1 M AH0 N T S
+fairy	F EH1 R IY0
+application	AE2 P L AH0 K EY1 SH AH0 N
+represents	R EH2 P R IH0 Z EH1 N T S
+depth	D EH1 P TH
+tourist	T UH1 R AH0 S T
+servants	S ER1 V AH0 N T S
+chairs	CH EH1 R Z
+issued	IH1 SH UW0 D
+curse	K ER1 S
+horror	HH AO1 R ER0
+terrifying	T EH1 R AH0 F AY2 IH0 NG
+struggled	S T R AH1 G AH0 L D
+teenage	T IY1 N EY2 JH
+touching	T AH1 CH IH0 NG
+mama	M AA1 M AH0
+drag	D R AE1 G
+masters	M AE1 S T ER0 Z
+unemployed	AH2 N EH0 M P L OY1 D
+amazed	AH0 M EY1 Z D
+sounded	S AW1 N D IH0 D
+fillet	F AH0 L EY1
+presenter	P R EH1 Z AH0 N T ER0
+gloves	G L AH1 V Z
+accent	AH0 K S EH1 N T
+documents	D AA1 K Y AH0 M AH0 N T S
+darts	D AA1 R T S
+inches	IH1 N CH AH0 Z
+opens	OW1 P AH0 N Z
+disappointment	D IH2 S AH0 P OY1 N T M AH0 N T
+opponent	AH0 P OW1 N AH0 N T
+monkeys	M AH1 NG K IY0 Z
+listened	L IH1 S AH0 N D
+listed	L IH1 S T AH0 D
+succeed	S AH0 K S IY1 D
+addition	AH0 D IH1 SH AH0 N
+tick	T IH1 K
+forwards	F AO1 R W ER0 D Z
+mint	M IH1 N T
+backs	B AE1 K S
+roughly	R AH1 F L IY0
+collapsed	K AH0 L AE1 P S T
+gamble	G AE1 M B AH0 L
+explosion	IH0 K S P L OW1 ZH AH0 N
+meals	M IY1 L Z
+psychological	S AY2 K AH0 L AA1 JH IH0 K AH0 L
+shiny	SH AY1 N IY0
+surprises	S ER0 P R AY1 Z IH0 Z
+foundation	F AW0 N D EY1 SH AH0 N
+youngest	Y AH1 NG G AH0 S T
+tray	T R EY1
+flesh	F L EH1 SH
+spice	S P AY1 S
+trace	T R EY1 S
+receiving	R AH0 S IY1 V IH0 NG
+diversity	D IH0 V ER1 S IH0 T IY0
+tactics	T AE1 K T IH0 K S
+ruin	R UW1 AH0 N
+nowadays	N AW1 AH0 D EY2 Z
+reverse	R IH0 V ER1 S
+protests	P R OW1 T EH2 S T S
+provides	P R AH0 V AY1 D Z
+resist	R IH0 Z IH1 S T
+wrapped	R AE1 P T
+shoe	SH UW1
+measuring	M EH1 ZH ER0 IH0 NG
+sustainable	S AH0 S T EY1 N AH0 B AH0 L
+baked	B EY1 K T
+unexpected	AH2 N IH0 K S P EH1 K T IH0 D
+decides	D IH2 S AY1 D Z
+dried	D R AY1 D
+expenses	IH0 K S P EH1 N S AH0 Z
+gathering	G AE1 DH ER0 IH0 NG
+quote	K W OW1 T
+burnt	B ER1 N T
+payment	P EY1 M AH0 N T
+spy	S P AY1
+glue	G L UW1
+unhappy	AH0 N HH AE1 P IY0
+filmed	F IH1 L M D
+mussels	M AH1 S AH0 L Z
+schemes	S K IY1 M Z
+finances	F IH0 N AE1 N S IH0 Z
+oysters	OY1 S T ER0 Z
+governor	G AH1 V ER0 N ER0
+stole	S T OW1 L
+ballet	B AE0 L EY1
+praise	P R EY1 Z
+pardon	P AA1 R D AH0 N
+whale	W EY1 L
+farms	F AA1 R M Z
+grip	G R IH1 P
+bids	B IH1 D Z
+dollar	D AA1 L ER0
+mild	M AY1 L D
+pint	P AY1 N T
+straightforward	S T R EY1 T F AO1 R W ER0 D
+acceptable	AE0 K S EH1 P T AH0 B AH0 L
+arrival	ER0 AY1 V AH0 L
+buddy	B AH1 D IY0
+breeding	B R IY1 D IH0 NG
+darkness	D AA1 R K N AH0 S
+happiness	HH AE1 P IY0 N AH0 S
+pets	P EH1 T S
+nan	N AE1 N
+wore	W AO1 R
+phase	F EY1 Z
+pointed	P OY1 N T IH0 D
+solo	S OW1 L OW2
+deserved	D IH0 Z ER1 V D
+tables	T EY1 B AH0 L Z
+converted	K AH0 N V ER1 T IH0 D
+awarded	AH0 W AO1 R D IH0 D
+determination	D IH0 T ER2 M AH0 N EY1 SH AH0 N
+experiences	IH0 K S P IH1 R IY0 AH0 N S IH0 Z
+richest	R IH1 CH AH0 S T
+pottery	P AA1 T ER0 IY0
+relations	R IY0 L EY1 SH AH0 N Z
+courses	K AO1 R S AH0 Z
+carers	
+engineer	EH1 N JH AH0 N IH1 R
+scrap	S K R AE1 P
+cure	K Y UH1 R
+combined	K AH0 M B AY1 N D
+cleaned	K L IY1 N D
+fits	F IH1 T S
+borders	B AO1 R D ER0 Z
+flew	F L UW1
+anxious	AE1 NG K SH AH0 S
+kilometres	K IH2 L AO1 M AH2 T ER0 Z
+dollars	D AA1 L ER0 Z
+frustrating	F R AH1 S T R EY2 T IH0 NG
+contain	K AH0 N T EY1 N
+decline	D IH0 K L AY1 N
+folks	F OW1 K S
+optimistic	AA2 P T AH0 M IH1 S T IH0 K
+recover	R IH0 K AH1 V ER0
+clothing	K L OW1 DH IH0 NG
+chuck	CH AH1 K
+insects	IH1 N S EH2 K T S
+precisely	P R IH0 S AY1 S L IY0
+uncomfortable	AH0 N K AH1 M F ER0 T AH0 B AH0 L
+checks	CH EH1 K S
+dating	D EY1 T IH0 NG
+outfit	AW1 T F IH2 T
+lighter	L AY1 T ER0
+root	R UW1 T
+surprisingly	S ER0 P R AY1 Z IH0 NG L IY0
+ye	Y IY1
+goalkeeper	G OW1 L K IY2 P ER0
+stream	S T R IY1 M
+enterprise	EH1 N T ER0 P R AY2 Z
+rises	R AY1 Z AH0 Z
+shelter	SH EH1 L T ER0
+commissioners	K AH0 M IH1 SH AH0 N ER0 Z
+reducing	R AH0 D UW1 S IH0 NG
+decoration	D EH2 K ER0 EY1 SH AH0 N
+poem	P OW1 AH0 M
+roar	R AO1 R
+strip	S T R IH1 P
+wealthy	W EH1 L TH IY0
+hats	HH AE1 T S
+regulations	R EH2 G Y AH0 L EY1 SH AH0 N Z
+label	L EY1 B AH0 L
+indoor	IH1 N D AO2 R
+hug	HH AH1 G
+reward	R IH0 W AO1 R D
+rod	R AA1 D
+beside	B IH0 S AY1 D
+doorstep	D AO1 R S T EH2 P
+liver	L IH1 V ER0
+restored	R IH0 S T AO1 R D
+migration	M AY0 G R EY1 SH AH0 N
+traditionally	T R AH0 D IH1 SH AH0 N AH0 L IY0
+necklace	N EH1 K L AH0 S
+contrast	K AA1 N T R AE0 S T
+counts	K AW1 N T S
+technically	T EH1 K N IH0 K AH0 L IY0
+meets	M IY1 T S
+miserable	M IH1 Z ER0 AH0 B AH0 L
+splash	S P L AE1 SH
+collections	K AH0 L EH1 K SH AH0 N Z
+buyer	B AY1 ER0
+surrounding	S ER0 AW1 N D IH0 NG
+wasted	W EY1 S T IH0 D
+pays	P EY1 Z
+sought	S AO1 T
+repair	R IH0 P EH1 R
+odds	AA1 D Z
+tonnes	T AH1 N Z
+rarely	R EH1 R L IY0
+shining	SH AY1 N IH0 NG
+intact	IH2 N T AE1 K T
+astonishing	AH0 S T AA1 N IH0 SH IH0 NG
+dodgy	
+occasionally	AH0 K EY1 ZH AH0 N AH0 L IY0
+blast	B L AE1 S T
+intention	IH2 N T EH1 N CH AH0 N
+engage	EH0 N G EY1 JH
+impose	IH2 M P OW1 Z
+dum	D AH1 M
+lightly	L AY1 T L IY0
+villages	V IH1 L AH0 JH AH0 Z
+practising	
+depending	D IH0 P EH1 N D IH0 NG
+diary	D AY1 ER0 IY0
+emerged	IH0 M ER1 JH D
+lips	L IH1 P S
+temporary	T EH1 M P ER0 EH2 R IY0
+offshore	AO1 F SH AO1 R
+harbour	HH AA1 R B ER0
+guaranteed	G EH2 R AH0 N T IY1 D
+method	M EH1 TH AH0 D
+teddy	T EH1 D IY0
+bust	B AH1 S T
+miracle	M IH1 R AH0 K AH0 L
+tragic	T R AE1 JH IH0 K
+devolution	D EH2 V AH0 L UW1 SH AH0 N
+illness	IH1 L N AH0 S
+snap	S N AE1 P
+bold	B OW1 L D
+monks	M AH1 NG K S
+reviews	R IY0 V Y UW1 Z
+daughters	D AO1 T ER0 Z
+cha	CH AA1
+sponge	S P AH1 N JH
+mount	M AW1 N T
+secondly	S EH1 K AH0 N D L IY0
+colourful	
+inner	IH1 N ER0
+revenue	R EH1 V AH0 N UW2
+teenagers	T IY1 N EY2 JH ER0 Z
+cares	K EH1 R Z
+parks	P AA1 R K S
+urgent	ER1 JH AH0 N T
+commit	K AH0 M IH1 T
+lifted	L IH1 F T AH0 D
+renovation	R EH2 N AH0 V EY1 SH AH0 N
+hated	HH EY1 T AH0 D
+representing	R EH2 P R IH0 Z EH1 N T IH0 NG
+otter	AA1 T ER0
+icy	AY1 S IY0
+chickens	CH IH1 K AH0 N Z
+speaks	S P IY1 K S
+bankers	B AE1 NG K ER0 Z
+intended	IH2 N T EH1 N D IH0 D
+multiple	M AH1 L T AH0 P AH0 L
+via	V AY1 AH0
+shore	SH AO1 R
+clearing	K L IH1 R IH0 NG
+instruments	IH1 N S T R AH0 M AH0 N T S
+veg	
+represented	R EH2 P R IH0 Z EH1 N T IH0 D
+deny	D IH0 N AY1
+goat	G OW1 T
+kicks	K IH1 K S
+jealous	JH EH1 L AH0 S
+urban	ER1 B AH0 N
+frames	F R EY1 M Z
+brighter	B R AY1 T ER0
+manages	M AE1 N IH0 JH IH0 Z
+slipping	S L IH1 P IH0 NG
+dancers	D AE1 N S ER0 Z
+isolated	AY1 S AH0 L EY2 T AH0 D
+valued	V AE1 L Y UW0 D
+hooray	HH UH0 R EY1
+muscle	M AH1 S AH0 L
+railways	R EY1 L W EY2 Z
+beast	B IY1 S T
+cheque	CH EH1 K
+backed	B AE1 K T
+acquired	AH0 K W AY1 ER0 D
+chemical	K EH1 M AH0 K AH0 L
+hurts	HH ER1 T S
+seafood	S IY1 F UW2 D
+hacking	HH AE1 K IH0 NG
+stealing	S T IY1 L IH0 NG
+delay	D IH0 L EY1
+settling	S EH1 T AH0 L IH0 NG
+noble	N OW1 B AH0 L
+resort	R IH0 Z AO1 R T
+bombs	B AA1 M Z
+happily	HH AE1 P AH0 L IY0
+messy	M EH1 S IY0
+founded	F AW1 N D IH0 D
+techniques	T EH0 K N IY1 K S
+thrilled	TH R IH1 L D
+frost	F R AO1 S T
+meantime	M IY1 N T AY2 M
+icon	AY1 K AA0 N
+register	R EH1 JH IH0 S T ER0
+intervention	IH2 N T ER0 V EH1 N SH AH0 N
+earthquake	ER1 TH K W EY2 K
+feathers	F EH1 DH ER0 Z
+institutions	IH2 N S T IH0 T UW1 SH AH0 N Z
+upside	AH1 P S AY1 D
+eagle	IY1 G AH0 L
+spectrum	S P EH1 K T R AH0 M
+planes	P L EY1 N Z
+compensation	K AA2 M P AH0 N S EY1 SH AH0 N
+discipline	D IH1 S AH0 P L AH0 N
+attracted	AH0 T R AE1 K T IH0 D
+wool	W UH1 L
+draws	D R AO1 Z
+passenger	P AE1 S AH0 N JH ER0
+arrives	ER0 AY1 V Z
+aboard	AH0 B AO1 R D
+pump	P AH1 M P
+commander	K AH0 M AE1 N D ER0
+neighborhood	N EY1 B ER0 HH UH2 D
+locally	L OW1 K AH0 L IY0
+laughs	L AE1 F S
+devastating	D EH1 V AH0 S T EY2 T IH0 NG
+floating	F L OW1 T IH0 NG
+quit	K W IH1 T
+suspended	S AH0 S P EH1 N D IH0 D
+quest	K W EH1 S T
+settlement	S EH1 T AH0 L M AH0 N T
+assault	AH0 S AO1 L T
+motorway	
+microphone	M AY1 K R AH0 F OW2 N
+overseas	OW1 V ER0 S IY1 Z
+earning	ER1 N IH0 NG
+carved	K AA1 R V D
+reminds	R IY0 M AY1 N D Z
+cruel	K R UW1 AH0 L
+cigarette	S IH2 G ER0 EH1 T
+fiction	F IH1 K SH AH0 N
+mothers	M AH1 DH ER0 Z
+stepping	S T EH1 P IH0 NG
+motivation	M OW2 T AH0 V EY1 SH AH0 N
+kings	K IH1 NG Z
+lend	L EH1 N D
+operator	AA1 P ER0 EY2 T ER0
+deck	D EH1 K
+exam	IH0 G Z AE1 M
+feast	F IY1 S T
+suggestion	S AH0 JH EH1 S CH AH0 N
+iconic	AY2 K AA1 N IH0 K
+stability	S T AH0 B IH1 L IH0 T IY0
+wardrobe	W AO1 R D R OW2 B
+guards	G AA1 R D Z
+soap	S OW1 P
+conclusion	K AH0 N K L UW1 ZH AH0 N
+porcelain	P AO1 R S AH0 L AH0 N
+epic	EH1 P IH0 K
+beg	B EH1 G
+organs	AO1 R G AH0 N Z
+embarrassed	IH0 M B EH1 R AH0 S T
+wound	W AW1 N D
+marketing	M AA1 R K AH0 T IH0 NG
+celebrated	S EH1 L AH0 B R EY2 T IH0 D
+skip	S K IH1 P
+biscuit	B IH1 S K AH0 T
+conversion	K AH0 N V ER1 ZH AH0 N
+fitting	F IH1 T IH0 NG
+cotton	K AA1 T AH0 N
+supplies	S AH0 P L AY1 Z
+discussing	D IH0 S K AH1 S IH0 NG
+procedure	P R AH0 S IY1 JH ER0
+strict	S T R IH1 K T
+emotions	IH0 M OW1 SH AH0 N Z
+poetry	P OW1 AH0 T R IY0
+amateur	AE1 M AH0 T ER2
+demands	D IH0 M AE1 N D Z
+sixth	S IH1 K S TH
+terrified	T EH1 R AH0 F AY2 D
+branch	B R AE1 N CH
+deciding	D IH2 S AY1 D IH0 NG
+contacts	K AA1 N T AE2 K T S
+crop	K R AA1 P
+useless	Y UW1 S L AH0 S
+cubs	K AH1 B Z
+sheer	SH IH1 R
+exotic	IH0 G Z AA1 T IH0 K
+loo	L UW1
+wrap	R AE1 P
+apartment	AH0 P AA1 R T M AH0 N T
+dozen	D AH1 Z AH0 N
+destination	D EH2 S T AH0 N EY1 SH AH0 N
+envelope	EH1 N V AH0 L OW2 P
+protesters	P R OW1 T EH2 S T ER0 Z
+horn	HH AO1 R N
+slipped	S L IH1 P T
+opponents	AH0 P OW1 N AH0 N T S
+proving	P R UW1 V IH0 NG
+firing	F AY1 R IH0 NG
+reference	R EH1 F ER0 AH0 N S
+answering	AE1 N S ER0 IH0 NG
+doom	D UW1 M
+fools	F UW1 L Z
+attempts	AH0 T EH1 M P T S
+convicted	K AH0 N V IH1 K T AH0 D
+debut	D EY0 B Y UW1
+pity	P IH1 T IY0
+intelligent	IH2 N T EH1 L AH0 JH AH0 N T
+voluntary	V AA1 L AH0 N T EH0 R IY0
+models	M AA1 D AH0 L Z
+flights	F L AY1 T S
+returns	R IH0 T ER1 N Z
+announce	AH0 N AW1 N S
+whisky	W IH1 S K IY0
+relieved	R IH0 L IY1 V D
+robot	R OW1 B AA2 T
+decorative	D EH1 K R AH0 T IH0 V
+beep	B IY1 P
+existence	EH0 G Z IH1 S T AH0 N S
+sword	S AO1 R D
+log	L AO1 G
+restoration	R EH2 S T ER0 EY1 SH AH0 N
+risky	R IH1 S K IY0
+suspicious	S AH0 S P IH1 SH AH0 S
+cruise	K R UW1 Z
+agencies	EY1 JH AH0 N S IY0 Z
+tuition	T Y UW0 IH1 SH AH0 N
+article	AA1 R T AH0 K AH0 L
+interrupt	IH2 N T ER0 AH1 P T
+demonstrate	D EH1 M AH0 N S T R EY2 T
+escaped	IH0 S K EY1 P T
+pointing	P OY1 N T IH0 NG
+litre	
+prosecution	P R AA2 S AH0 K Y UW1 SH AH0 N
+producer	P R AH0 D UW1 S ER0
+scan	S K AE1 N
+affordable	AH0 F AO1 R D AH0 B AH0 L
+demanding	D IH0 M AE1 N D IH0 NG
+peers	P IH1 R Z
+tensions	T EH1 N CH AH0 N Z
+denies	D IH0 N AY1 Z
+approaching	AH0 P R OW1 CH IH0 NG
+memorial	M AH0 M AO1 R IY0 AH0 L
+aspects	AE1 S P EH2 K T S
+homework	HH OW1 M W ER2 K
+taxation	T AE0 K S EY1 SH AH0 N
+invention	IH2 N V EH1 N SH AH0 N
+poet	P OW1 AH0 T
+electoral	IH0 L EH1 K T ER0 AH0 L
+pirate	P AY1 R AH0 T
+studies	S T AH1 D IY0 Z
+woodland	W UH1 D L AE2 N D
+offices	AO1 F AH0 S AH0 Z
+conscience	K AA1 N SH AH0 N S
+tooth	T UW1 TH
+rejected	R IH0 JH EH1 K T IH0 D
+verdict	V ER1 D IH0 K T
+smashed	S M AE1 SH T
+random	R AE1 N D AH0 M
+covers	K AH1 V ER0 Z
+requires	R IY0 K W AY1 ER0 Z
+darker	D AA1 R K ER0
+scientist	S AY1 AH0 N T IH0 S T
+appointed	AH0 P OY1 N T IH0 D
+resolution	R EH2 Z AH0 L UW1 SH AH0 N
+lime	L AY1 M
+anymore	EH2 N IY0 M AO1 R
+cancelled	K AE1 N S AH0 L D
+lobster	L AA1 B S T ER0
+smoked	S M OW1 K T
+consistent	K AH0 N S IH1 S T AH0 N T
+dreadful	D R EH1 D F AH0 L
+edition	AH0 D IH1 SH AH0 N
+prisoner	P R IH1 Z AH0 N ER0
+miners	M AY1 N ER0 Z
+turf	T ER1 F
+broadcast	B R AO1 D K AE2 S T
+chopped	CH AA1 P T
+relevant	R EH1 L AH0 V AH0 N T
+twins	T W IH1 N Z
+fled	F L EH1 D
+continent	K AA1 N T AH0 N AH0 N T
+offside	
+muscles	M AH1 S AH0 L Z
+warming	W AO1 R M IH0 NG
+whip	W IH1 P
+belly	B EH1 L IY0
+coconut	K OW1 K AH0 N AH2 T
+crunch	K R AH1 N CH
+outskirts	AW1 T S K ER2 T S
+slept	S L EH1 P T
+spinning	S P IH1 N IH0 NG
+tiles	T AY1 L Z
+assets	AE1 S EH2 T S
+fog	F AA1 G
+chicks	CH IH1 K S
+boil	B OY1 L
+tense	T EH1 N S
+debts	D EH1 T S
+guessing	G EH1 S IH0 NG
+queue	K Y UW1
+negotiate	N AH0 G OW1 SH IY0 EY2 T
+informed	IH2 N F AO1 R M D
+professionals	P R AH0 F EH1 SH AH0 N AH0 L Z
+wolves	W UH1 L V Z
+apology	AH0 P AA1 L AH0 JH IY2
+entertaining	EH2 N T ER0 T EY1 N IH0 NG
+restore	R IH0 S T AO1 R
+sang	S AE1 NG
+supermarkets	S UW1 P ER0 M AA2 R K IH0 T S
+carrot	K AE1 R AH0 T
+awake	AH0 W EY1 K
+promote	P R AH0 M OW1 T
+signature	S IH1 G N AH0 CH ER0
+prayer	P R EH1 R
+toe	T OW1
+lets	L EH1 T S
+conduct	K AA1 N D AH0 K T
+priorities	P R AY0 AO1 R AH0 T IY0 Z
+sliding	S L AY1 D IH0 NG
+suspicion	S AH0 S P IH1 SH AH0 N
+cannon	K AE1 N AH0 N
+statistically	S T AH0 T IH1 S T IH0 K AH0 L IY0
+smash	S M AE1 SH
+minority	M AY0 N AO1 R AH0 T IY0
+arrangements	ER0 EY1 N JH M AH0 N T S
+predators	P R EH1 D AH0 T ER0 Z
+bullet	B UH1 L AH0 T
+detailed	D IH0 T EY1 L D
+frustrated	F R AH1 S T R EY2 T AH0 D
+helmet	HH EH1 L M AH0 T
+recall	R IY1 K AO2 L
+rub	R AH1 B
+successfully	S AH0 K S EH1 S F AH0 L IY0
+tourism	T UH1 R IH2 Z AH0 M
+circus	S ER1 K AH0 S
+conscious	K AA1 N SH AH0 S
+signing	S AY1 N IH0 NG
+recovered	R AH0 K AH1 V ER0 D
+sequence	S IY1 K W AH0 N S
+file	F AY1 L
+grief	G R IY1 F
+rang	R AE1 NG
+involves	IH2 N V AA1 L V Z
+lied	L AY1 D
+architect	AA1 R K AH0 T EH2 K T
+handling	HH AE1 N D L IH0 NG
+sells	S EH1 L Z
+grandma	G R AE1 N D M AA0
+loft	L AO1 F T
+maintenance	M EY1 N T AH0 N AH0 N S
+stranger	S T R EY1 N JH ER0
+grows	G R OW1 Z
+adopted	AH0 D AA1 P T IH0 D
+paradise	P EH1 R AH0 D AY2 S
+slim	S L IH1 M
+satisfied	S AE1 T AH0 S F AY2 D
+adopt	AH0 D AA1 P T
+marking	M AA1 R K IH0 NG
+bury	B EH1 R IY0
+doll	D AA1 L
+bug	B AH1 G
+drops	D R AA1 P S
+connections	K AH0 N EH1 K SH AH0 N Z
+script	S K R IH1 P T
+tool	T UW1 L
+funded	F AH1 N D AH0 D
+singles	S IH1 NG G AH0 L Z
+belonged	B IH0 L AO1 NG D
+globe	G L OW1 B
+certificate	S ER0 T IH1 F IH0 K AH0 T
+destruction	D IH0 S T R AH1 K SH AH0 N
+shield	SH IY1 L D
+sample	S AE1 M P AH0 L
+obsessed	AH0 B S EH1 S T
+collector	K AH0 L EH1 K T ER0
+straightaway	S T R EY1 T AH0 W EY2
+utterly	AH1 T ER0 L IY0
+owl	AW1 L
+writers	R AY1 T ER0 Z
+volume	V AA1 L Y UW0 M
+suitable	S UW1 T AH0 B AH0 L
+entry	EH1 N T R IY0
+planting	P L AE1 N T IH0 NG
+salary	S AE1 L ER0 IY0
+purely	P Y UH1 R L IY0
+creates	K R IY0 EY1 T S
+dug	D AH1 G
+relative	R EH1 L AH0 T IH0 V
+attend	AH0 T EH1 N D
+guided	G AY1 D AH0 D
+lorry	L AO1 R IY0
+involve	IH2 N V AA1 L V
+pies	P AY1 Z
+monitor	M AA1 N AH0 T ER0
+raining	R EY1 N IH0 NG
+tops	T AA1 P S
+preparation	P R EH2 P ER0 EY1 SH AH0 N
+engines	EH1 N JH AH0 N Z
+cabbage	K AE1 B AH0 JH
+mustard	M AH1 S T ER0 D
+diving	D AY1 V IH0 NG
+selected	S AH0 L EH1 K T IH0 D
+leopard	L EH1 P ER0 D
+sweat	S W EH1 T
+surf	S ER1 F
+treaty	T R IY1 T IY0
+elephants	EH1 L AH0 F AH0 N T S
+limits	L IH1 M AH0 T S
+warehouse	W EH1 R HH AW2 S
+camel	K AE1 M AH0 L
+request	R IH0 K W EH1 S T
+diamonds	D AY1 M AH0 N D Z
+rubber	R AH1 B ER0
+highlights	HH AY1 L AY2 T S
+blew	B L UW1
+freak	F R IY1 K
+refer	R AH0 F ER1
+caravan	K AE1 R AH0 V AE2 N
+click	K L IH1 K
+function	F AH1 NG K SH AH0 N
+spirits	S P IH1 R IH0 T S
+campaigning	K AE0 M P EY1 N IH0 NG
+cent	S EH1 N T
+complaint	K AH0 M P L EY1 N T
+fortunate	F AO1 R CH AH0 N AH0 T
+punishment	P AH1 N IH0 SH M AH0 N T
+policeman	P AH0 L IY1 S M AH0 N
+targeted	T AA1 R G AH0 T IH0 D
+terror	T EH1 R ER0
+terrorism	T EH1 R ER0 IH2 Z AH0 M
+ma'am	M AE1 M
+cowboy	K AW1 B OY2
+boards	B AO1 R D Z
+woke	W OW1 K
+snakes	S N EY1 K S
+dial	D AY1 AH0 L
+tan	T AE1 N
+craft	K R AE1 F T
+exhausted	IH0 G Z AO1 S T IH0 D
+replacement	R IH0 P L EY1 S M AH0 N T
+stuffed	S T AH1 F T
+spaces	S P EY1 S AH0 Z
+tonne	T AH1 N
+smallest	S M AO1 L AH0 S T
+treasures	T R EH1 ZH ER0 Z
+burden	B ER1 D AH0 N
+recommend	R EH2 K AH0 M EH1 N D
+chapel	CH AE1 P AH0 L
+barrel	B AE1 R AH0 L
+declared	D IH0 K L EH1 R D
+intend	IH2 N T EH1 N D
+ivory	AY1 V ER0 IY0
+lawyers	L AO1 Y ER0 Z
+judging	JH AH1 JH IH0 NG
+quirky	K W ER1 K IY0
+departure	D IH0 P AA1 R CH ER0
+jug	JH AH1 G
+contracts	K AA1 N T R AE2 K T S
+uncertainty	AH0 N S ER1 T AH0 N T IY0
+explanation	EH2 K S P L AH0 N EY1 SH AH0 N
+nearest	N IH1 R AH0 S T
+tender	T EH1 N D ER0
+complain	K AH0 M P L EY1 N
+precise	P R IH0 S AY1 S
+badge	B AE1 JH
+resistance	R IH0 Z IH1 S T AH0 N S
+wasting	W EY1 S T IH0 NG
+sore	S AO1 R
+integrity	IH2 N T EH1 G R AH0 T IY0
+frightening	F R AY1 T AH0 N IH0 NG
+hay	HH EY1
+patience	P EY1 SH AH0 N S
+witch	W IH1 CH
+principles	P R IH1 N S AH0 P AH0 L Z
+screw	S K R UW1
+dispute	D IH0 S P Y UW1 T
+relay	R IY1 L EY2
+designs	D IH0 Z AY1 N Z
+instant	IH1 N S T AH0 N T
+contacted	K AA1 N T AE2 K T IH0 D
+infection	IH2 N F EH1 K SH AH0 N
+sculpture	S K AH1 L P CH ER0
+corruption	K ER0 AH1 P SH AH0 N
+phoned	F OW1 N D
+clients	K L AY1 AH0 N T S
+overcome	OW1 V ER0 K AH2 M
+coin	K OY1 N
+mature	M AH0 CH UH1 R
+sympathy	S IH1 M P AH0 TH IY0
+tuned	T UW1 N D
+abandon	AH0 B AE1 N D AH0 N
+lean	L IY1 N
+steak	S T EY1 K
+divide	D IH0 V AY1 D
+fleet	F L IY1 T
+highlight	HH AY1 L AY2 T
+churches	CH ER1 CH IH0 Z
+friendship	F R EH1 N D SH IH0 P
+chill	CH IH1 L
+stores	S T AO1 R Z
+rescued	R EH1 S K Y UW0 D
+treble	T R EH1 B AH0 L
+asks	AE1 S K S
+enemies	EH1 N AH0 M IY0 Z
+pal	P AE1 L
+competitions	K AA2 M P AH0 T IH1 SH AH0 N Z
+owns	OW1 N Z
+schedule	S K EH1 JH UH0 L
+flooding	F L AH1 D IH0 NG
+modest	M AA1 D AH0 S T
+exit	EH1 G Z IH0 T
+fires	F AY1 ER0 Z
+rebels	R EH1 B AH0 L Z
+concentration	K AA2 N S AH0 N T R EY1 SH AH0 N
+emotion	IH0 M OW1 SH AH0 N
+depend	D IH0 P EH1 N D
+frog	F R AA1 G
+cleaner	K L IY1 N ER0
+institution	IH2 N S T IH0 T UW1 SH AH0 N
+choosing	CH UW1 Z IH0 NG
+lunchtime	L AH1 N CH T AY2 M
+invested	IH2 N V EH1 S T AH0 D
+assure	AH0 SH UH1 R
+roles	R OW1 L Z
+runway	R AH1 N W EY2
+consultant	K AH0 N S AH1 L T AH0 N T
+butcher	B UH1 CH ER0
+digital	D IH1 JH AH0 T AH0 L
+glamorous	G L AE1 M ER0 AH0 S
+splendid	S P L EH1 N D IH0 D
+corners	K AO1 R N ER0 Z
+scream	S K R IY1 M
+skating	S K EY1 T IH0 NG
+layout	L EY1 AW2 T
+mums	M AH1 M Z
+crisp	K R IH1 S P
+percentage	P ER0 S EH1 N T AH0 JH
+researchers	R IY1 S ER0 CH ER0 Z
+sharks	SH AA1 R K S
+welcomed	W EH1 L K AH0 M D
+flame	F L EY1 M
+timber	T IH1 M B ER0
+costly	K AA1 S T L IY0
+suspected	S AH0 S P EH1 K T IH0 D
+volunteer	V AA2 L AH0 N T IH1 R
+dough	D OW1
+wishes	W IH1 SH IH0 Z
+drain	D R EY1 N
+gig	G IH1 G
+hoot	HH UW1 T
+reasonably	R IY1 Z AH0 N AH0 B L IY0
+hairy	HH EH1 R IY0
+satellite	S AE1 T AH0 L AY2 T
+flap	F L AE1 P
+depression	D IH0 P R EH1 SH AH0 N
+chilly	CH IH1 L IY0
+planted	P L AE1 N T IH0 D
+taxpayers	T AE1 K S P EY2 ER0 Z
+tempted	T EH1 M P T IH0 D
+mining	M AY1 N IH0 NG
+bare	B EH1 R
+fulfil	F UH0 L F IH1 L
+drives	D R AY1 V Z
+treating	T R IY1 T IH0 NG
+update	AH0 P D EY1 T
+rape	R EY1 P
+sausages	S AO1 S IH0 JH IH0 Z
+considerable	K AH0 N S IH1 D ER0 AH0 B AH0 L
+economics	EH2 K AH0 N AA1 M IH0 K S
+floors	F L AO1 R Z
+pence	P EH1 N S
+headquarters	HH EH1 D K W AO2 R T ER0 Z
+bowls	B OW1 L Z
+handled	HH AE1 N D AH0 L D
+skull	S K AH1 L
+banked	B AE1 NG K T
+blocked	B L AA1 K T
+instructions	IH2 N S T R AH1 K SH AH0 N Z
+oops	UW1 P S
+dude	D UW1 D
+taxpayer	T AE1 K S P EY2 ER0
+arena	ER0 IY1 N AH0
+doubled	D AH1 B AH0 L D
+fold	F OW1 L D
+sums	S AH1 M Z
+barrier	B AE1 R IY0 ER0
+bubbles	B AH1 B AH0 L Z
+terrorist	T EH1 R ER0 IH0 S T
+mask	M AE1 S K
+mould	M OW1 L D
+worldwide	W ER1 L D W AY1 D
+habit	HH AE1 B AH0 T
+protein	P R OW1 T IY2 N
+buses	B AH1 S IH0 Z
+delight	D IH0 L AY1 T
+grapes	G R EY1 P S
+warn	W AO1 R N
+damaging	D AE1 M IH0 JH IH0 NG
+dull	D AH1 L
+privacy	P R AY1 V AH0 S IY0
+newly	N UW1 L IY0
+appalling	AH0 P AO1 L IH0 NG
+picnic	P IH1 K N IH2 K
+thoroughly	TH ER1 OW0 L IY0
+gross	G R OW1 S
+widely	W AY1 D L IY0
+sealed	S IY1 L D
+hire	HH AY1 ER0
+rotten	R AA1 T AH0 N
+employees	EH0 M P L OY1 IY0 Z
+laying	L EY1 IH0 NG
+introducing	IH2 N T R AH0 D UW1 S IH0 NG
+worthy	W ER1 DH IY0
+butterfly	B AH1 T ER0 F L AY2
+lending	L EH1 N D IH0 NG
+stressed	S T R EH1 S T
+trusted	T R AH1 S T IH0 D
+fur	F ER1
+sacrifice	S AE1 K R AH0 F AY2 S
+cage	K EY1 JH
+uncovered	AH0 N K AH1 V ER0 D
+decorated	D EH1 K ER0 EY2 T IH0 D
+recognition	R EH2 K AH0 G N IH1 SH AH0 N
+dresses	D R EH1 S AH0 Z
+flip	F L IH1 P
+priest	P R IY1 S T
+pubs	P AH1 B Z
+painter	P EY1 N T ER0
+predict	P R IH0 D IH1 K T
+pigeon	P IH1 JH AH0 N
+achieving	AH0 CH IY1 V IH0 NG
+bleeding	B L IY1 D IH0 NG
+terrace	T EH1 R AH0 S
+bureaucracy	B Y UH0 R AA1 K R AH0 S IY0
+predicted	P R IH0 D IH1 K T IH0 D
+balanced	B AE1 L AH0 N S T
+yum	Y AH1 M
+deliberately	D IH0 L IH1 B ER0 AH0 T L IY0
+tenner	T EH1 N ER0
+client	K L AY1 AH0 N T
+affects	AH0 F EH1 K T S
+ongoing	AA1 N G OW2 IH0 NG
+alert	AH0 L ER1 T
+gutted	G AH1 T IH0 D
+somewhat	S AH1 M W AH1 T
+grabs	G R AE1 B Z
+harvest	HH AA1 R V AH0 S T
+shirts	SH ER1 T S
+chatting	CH AE1 T IH0 NG
+carries	K AE1 R IY0 Z
+factories	F AE1 K T ER0 IY0 Z
+temple	T EH1 M P AH0 L
+confusion	K AH0 N F Y UW1 ZH AH0 N
+impressions	IH2 M P R EH1 SH AH0 N Z
+pretending	P R IY0 T EH1 N D IH0 NG
+invasion	IH2 N V EY1 ZH AH0 N
+ticking	T IH1 K IH0 NG
+exploring	IH0 K S P L AO1 R IH0 NG
+madness	M AE1 D N AH0 S
+thou	DH AW1
+wives	W AY1 V Z
+foul	F AW1 L
+documentary	D AA2 K Y AH0 M EH1 N T ER0 IY0
+computers	K AH0 M P Y UW1 T ER0 Z
+gravity	G R AE1 V AH0 T IY0
+rats	R AE1 T S
+ripped	R IH1 P T
+sorting	S AO1 R T IH0 NG
+alliance	AH0 L AY1 AH0 N S
+cab	K AE1 B
+departments	D IH0 P AA1 R T M AH0 N T S
+engineers	EH1 N JH AH0 N IH1 R Z
+goose	G UW1 S
+scent	S EH1 N T
+connect	K AH0 N EH1 K T
+riots	R AY1 AH0 T S
+herd	HH ER1 D
+peel	P IY1 L
+roses	R OW1 Z IH0 Z
+serves	S ER1 V Z
+proportion	P R AH0 P AO1 R SH AH0 N
+disability	D IH2 S AH0 B IH1 L IH0 T IY0
+nails	N EY1 L Z
+pirates	P AY1 R AH0 T S
+alleged	AH0 L EH1 JH D
+seas	S IY1 Z
+combat	K AA1 M B AE0 T
+tigers	T AY1 G ER0 Z
+communicate	K AH0 M Y UW1 N AH0 K EY2 T
+kitty	K IH1 T IY0
+registered	R EH1 JH IH0 S T ER0 D
+rivals	R AY1 V AH0 L Z
+scoop	S K UW1 P
+investing	IH2 N V EH1 S T IH0 NG
+resolve	R IY0 Z AA1 L V
+shelf	SH EH1 L F
+universal	Y UW2 N AH0 V ER1 S AH0 L
+bananas	B AH0 N AE1 N AH0 Z
+celebrations	S EH2 L AH0 B R EY1 SH AH0 N Z
+mercy	M ER1 S IY0
+chaps	CH AE1 P S
+picks	P IH1 K S
+dozens	D AH1 Z AH0 N Z
+blaming	B L EY1 M IH0 NG
+republican	R IH0 P AH1 B L IH0 K AH0 N
+contained	K AH0 N T EY1 N D
+refuse	R AH0 F Y UW1 Z
+witnesses	W IH1 T N AH0 S AH0 Z
+prizes	P R AY1 Z AH0 Z
+coastal	K OW1 S T AH0 L
+exists	IH0 G Z IH1 S T S
+underwater	AH1 N D ER0 W AO2 T ER0
+weigh	W EY1
+inevitable	IH2 N EH1 V AH0 T AH0 B AH0 L
+tart	T AA1 R T
+clarity	K L EH1 R AH0 T IY0
+sub	S AH1 B
+habitat	HH AE1 B AH0 T AE2 T
+vintage	V IH1 N T IH0 JH
+focusing	F OW1 K AH0 S IH0 NG
+heels	HH IY1 L Z
+besides	B IH0 S AY1 D Z
+subjects	S AH1 B JH IH0 K T S
+complaining	K AH0 M P L EY1 N IH0 NG
+mails	M EY1 L Z
+warmer	W AO1 R M ER0
+lit	L IH1 T
+kills	K IH1 L Z
+thee	DH IY1
+tsunami	T S UW0 N AA1 M IY0
+economies	IH0 K AA1 N AH0 M IY0 Z
+herbs	ER1 B Z
+males	M EY1 L Z
+bracelet	B R EY1 S L AH0 T
+beaches	B IY1 CH AH0 Z
+humble	HH AH1 M B AH0 L
+commissioned	K AH0 M IH1 SH AH0 N D
+kettle	K EH1 T AH0 L
+statue	S T AE1 CH UW2
+salon	S AH0 L AA1 N
+engagement	EH0 N G EY1 JH M AH0 N T
+rehearsal	R IH0 HH ER1 S AH0 L
+troubles	T R AH1 B AH0 L Z
+appetite	AE1 P AH0 T AY2 T
+prior	P R AY1 ER0
+ferry	F EH1 R IY0
+generate	JH EH1 N ER0 EY2 T
+imagined	IH2 M AE1 JH AH0 N D
+layers	L EY1 ER0 Z
+trend	T R EH1 N D
+angels	EY1 N JH AH0 L Z
+flowing	F L OW1 IH0 NG
+bidder	B IH1 D ER0
+distinctive	D IH0 S T IH1 NG K T IH0 V
+servant	S ER1 V AH0 N T
+crispy	K R IH1 S P IY0
+divorce	D IH0 V AO1 R S
+emerging	IH0 M ER1 JH IH0 NG
+touches	T AH1 CH AH0 Z
+commitments	K AH0 M IH1 T M AH0 N T S
+raid	R EY1 D
+assess	AH0 S EH1 S
+cried	K R AY1 D
+distant	D IH1 S T AH0 N T
+revenge	R IY0 V EH1 N JH
+spreading	S P R EH1 D IH0 NG
+weekly	W IY1 K L IY0
+bricks	B R IH1 K S
+caring	K EH1 R IH0 NG
+gained	G EY1 N D
+transform	T R AE0 N S F AO1 R M
+controls	K AH0 N T R OW1 L Z
+entering	EH1 N T ER0 IH0 NG
+surname	S ER1 N EY2 M
+surgeon	S ER1 JH AH0 N
+tech	T EH1 K
+affecting	AH0 F EH1 K T IH0 NG
+lump	L AH1 M P
+highway	HH AY1 W EY2
+zones	Z OW1 N Z
+moo	M UW1
+mega	M EH1 G AH0
+seals	S IY1 L Z
+acid	AE1 S AH0 D
+par	P AA1 R
+consensus	K AH0 N S EH1 N S AH0 S
+dealers	D IY1 L ER0 Z
+rightly	R AY1 T L IY0
+disco	D IH1 S K OW0
+ashamed	AH0 SH EY1 M D
+organize	AO1 R G AH0 N AY2 Z
+expand	IH0 K S P AE1 N D
+involving	IH2 N V AA1 L V IH0 NG
+pipes	P AY1 P S
+composer	K AH0 M P OW1 Z ER0
+explains	IH0 K S P L EY1 N Z
+spacious	S P EY1 SH AH0 S
+composed	K AH0 M P OW1 Z D
+passport	P AE1 S P AO2 R T
+annoyed	AH0 N OY1 D
+bikes	B AY1 K S
+invisible	IH2 N V IH1 Z AH0 B AH0 L
+wheelchair	W IY1 L CH EH2 R
+assistance	AH0 S IH1 S T AH0 N S
+featured	F IY1 CH ER0 D
+artistic	AA0 R T IH1 S T IH0 K
+rapidly	R AE1 P AH0 D L IY0
+twin	T W IH1 N
+fighter	F AY1 T ER0
+supper	S AH1 P ER0
+workshop	W ER1 K SH AA2 P
+definition	D EH2 F AH0 N IH1 SH AH0 N
+bats	B AE1 T S
+con	K AA1 N
+pinch	P IH1 N CH
+tanks	T AE1 NG K S
+ruling	R UW1 L IH0 NG
+firms	F ER1 M Z
+cloth	K L AO1 TH
+cop	K AA1 P
+instinct	IH1 N S T IH0 NG K T
+outer	AW1 T ER0
+steep	S T IY1 P
+visits	V IH1 Z IH0 T S
+secondary	S EH1 K AH0 N D EH2 R IY0
+advanced	AH0 D V AE1 N S T
+crashed	K R AE1 SH T
+messing	M EH1 S IH0 NG
+plaque	P L AE1 K
+popped	P AA1 P T
+muck	M AH1 K
+dangers	D EY1 N JH ER0 Z
+titles	T AY1 T AH0 L Z
+females	F IY1 M EY2 L Z
+travels	T R AE1 V AH0 L Z
+firmly	F ER1 M L IY0
+frustration	F R AH0 S T R EY1 SH AH0 N
+boiler	B OY1 L ER0
+dated	D EY1 T IH0 D
+sack	S AE1 K
+dump	D AH1 M P
+cooks	K UH1 K S
+dragged	D R AE1 G D
+hurting	HH ER1 T IH0 NG
+questioned	K W EH1 S CH AH0 N D
+footballer	
+excess	EH1 K S EH2 S
+academic	AE2 K AH0 D EH1 M IH0 K
+ghosts	G OW1 S T S
+beams	B IY1 M Z
+cracked	K R AE1 K T
+organic	AO0 R G AE1 N IH0 K
+banquet	B AE1 NG K W AH0 T
+melt	M EH1 L T
+costing	K AO1 S T IH0 NG
+neat	N IY1 T
+cocktail	K AA1 K T EY2 L
+lungs	L AH1 NG Z
+indication	IH2 N D AH0 K EY1 SH AH0 N
+apprentice	AH0 P R EH1 N T AH0 S
+lightning	L AY1 T N IH0 NG
+rhyme	R AY1 M
+throne	TH R OW1 N
+expressed	IH0 K S P R EH1 S T
+decorating	D EH1 K ER0 EY2 T IH0 NG
+arrangement	ER0 EY1 N JH M AH0 N T
+habits	HH AE1 B AH0 T S
+bolt	B OW1 L T
+torture	T AO1 R CH ER0
+dairy	D EH1 R IY0
+holder	HH OW1 L D ER0
+misery	M IH1 Z ER0 IY0
+challenged	CH AE1 L AH0 N JH D
+fighters	F AY1 T ER0 Z
+offensive	AH0 F EH1 N S IH0 V
+pearl	P ER1 L
+dreaming	D R IY1 M IH0 NG
+slap	S L AE1 P
+widespread	W AY1 D S P R EH1 D
+builds	B IH1 L D Z
+lifting	L IH1 F T IH0 NG
+dumped	D AH1 M P T
+dies	D AY1 Z
+strain	S T R EY1 N
+silk	S IH1 L K
+dirt	D ER1 T
+mash	M AE1 SH
+lighting	L AY1 T IH0 NG
+fantasy	F AE1 N T AH0 S IY0
+transition	T R AE0 N Z IH1 SH AH0 N
+attempted	AH0 T EH1 M P T IH0 D
+pathetic	P AH0 TH EH1 T IH0 K
+trials	T R AY1 AH0 L Z
+wipe	W AY1 P
+amazingly	AH0 M EY1 Z IH0 NG L IY0
+battles	B AE1 T AH0 L Z
+directed	D ER0 EH1 K T AH0 D
+bacteria	B AE0 K T IH1 R IY0 AH0
+consideration	K AH0 N S IH2 D ER0 EY1 SH AH0 N
+briefly	B R IY1 F L IY0
+brutal	B R UW1 T AH0 L
+movements	M UW1 V M AH0 N T S
+occur	AH0 K ER1
+fishermen	F IH1 SH ER0 M IH0 N
+sufficient	S AH0 F IH1 SH AH0 N T
+charging	CH AA1 R JH IH0 NG
+establishment	IH0 S T AE1 B L IH0 SH M AH0 N T
+fragile	F R AE1 JH AH0 L
+smashing	S M AE1 SH IH0 NG
+spotlight	S P AA1 T L AY2 T
+heirs	EH1 R Z
+drier	D R AY1 ER0
+fever	F IY1 V ER0
+insist	IH2 N S IH1 S T
+seasons	S IY1 Z AH0 N Z
+wounded	W UW1 N D IH0 D
+duo	D UW1 OW0
+staring	S T EH1 R IH0 NG
+catering	K EY1 T ER0 IH0 NG
+instantly	IH1 N S T AH0 N T L IY0
+addressed	AH0 D R EH1 S T
+attraction	AH0 T R AE1 K SH AH0 N
+nut	N AH1 T
+Protestant	P R AA1 T AH0 S T AH0 N T
+chart	CH AA1 R T
+donkey	D AA1 NG K IY0
+spa	S P AA1
+aiming	EY1 M IH0 NG
+expertise	EH2 K S P ER0 T IY1 Z
+buzzing	B AH1 Z IH0 NG
+mister	M IH1 S T ER0
+accidents	AE1 K S AH0 D AH0 N T S
+dash	D AE1 SH
+enthusiastic	IH0 N TH UW2 Z IY0 AE1 S T IH0 K
+pine	P AY1 N
+lacking	L AE1 K IH0 NG
+photographer	F AH0 T AA1 G R AH0 F ER0
+separated	S EH1 P ER0 EY2 T IH0 D
+vanilla	V AH0 N IH1 L AH0
+cellar	S EH1 L ER0
+convert	K AA1 N V ER0 T
+destiny	D EH1 S T AH0 N IY0
+description	D IH0 S K R IH1 P SH AH0 N
+crews	K R UW1 Z
+crops	K R AA1 P S
+organ	AO1 R G AH0 N
+producers	P R AH0 D UW1 S ER0 Z
+catalogue	K AE1 T AH0 L AO2 G
+industries	IH1 N D AH0 S T R IY0 Z
+singers	S IH1 NG ER0 Z
+controversy	K AA1 N T R AH0 V ER2 S IY0
+diverse	D AY0 V ER1 S
+plug	P L AH1 G
+spiritual	S P IH1 R IH0 CH UW2 AH0 L
+foods	F UW1 D Z
+pouring	P AO1 R IH0 NG
+reflected	R IH0 F L EH1 K T IH0 D
+cooler	K UW1 L ER0
+electrical	IH0 L EH1 K T R IH0 K AH0 L
+lovers	L AH1 V ER0 Z
+parsley	P AA1 R S L IY0
+swan	S W AA1 N
+practically	P R AE1 K T IH0 K L IY0
+minded	M AY1 N D AH0 D
+offences	
+confusing	K AH0 N F Y UW1 Z IH0 NG
+mechanism	M EH1 K AH0 N IH2 Z AH0 M
+spicy	S P AY1 S IY0
+loser	L UW1 Z ER0
+spray	S P R EY1
+shade	SH EY1 D
+slower	S L OW1 ER0
+corporate	K AO1 R P ER0 AH0 T
+flexible	F L EH1 K S AH0 B AH0 L
+ace	EY1 S
+strings	S T R IH1 NG Z
+fond	F AA1 N D
+gods	G AA1 D Z
+reflection	R IH0 F L EH1 K SH AH0 N
+vampire	V AE1 M P AY0 R
+dinosaur	D AY1 N AH0 S AO2 R
+examine	IH0 G Z AE1 M IH0 N
+batter	B AE1 T ER0
+substance	S AH1 B S T AH0 N S
+advise	AE0 D V AY1 Z
+shipping	SH IH1 P IH0 NG
+beard	B IH1 R D
+telescope	T EH1 L AH0 S K OW2 P
+worms	W ER1 M Z
+fare	F EH1 R
+thumbs	TH AH1 M Z
+puree	P Y UH0 R EY1
+drawer	D R AO1 R
+expense	IH0 K S P EH1 N S
+interviewed	IH1 N T ER0 V Y UW2 D
+collar	K AA1 L ER0
+carriage	K AE1 R IH0 JH
+stained	S T EY1 N D
+loyal	L OY1 AH0 L
+publish	P AH1 B L IH0 SH
+closure	K L OW1 ZH ER0
+novels	N AA1 V AH0 L Z
+appealing	AH0 P IY1 L IH0 NG
+guinea	G IH1 N IY0
+reply	R IH0 P L AY1
+spices	S P AY1 S AH0 Z
+sunset	S AH1 N S EH2 T
+overwhelming	OW2 V ER0 W EH1 L M IH0 NG
+swept	S W EH1 P T
+understands	AH2 N D ER0 S T AE1 N D Z
+finishes	F IH1 N IH0 SH IH0 Z
+greens	G R IY1 N Z
+custody	K AH1 S T AH0 D IY0
+determine	D AH0 T ER1 M AH0 N
+cracks	K R AE1 K S
+grain	G R EY1 N
+fabric	F AE1 B R IH0 K
+stylish	S T AY1 L IH0 SH
+approved	AH0 P R UW1 V D
+legitimate	L AH0 JH IH1 T AH0 M AH0 T
+risen	R IH1 Z AH0 N
+specially	S P EH1 SH AH0 L IY0
+bases	B EY1 S AH0 Z
+fork	F AO1 R K
+sovereign	S AA1 V R AH0 N
+thy	DH AY1
+enforcement	EH0 N F AO1 R S M AH0 N T
+badger	B AE1 JH ER0
+pricing	P R AY1 S IH0 NG
+circuit	S ER1 K AH0 T
+enable	EH0 N EY1 B AH0 L
+fierce	F IH1 R S
+edges	EH1 JH AH0 Z
+significance	S AH0 G N IH1 F IH0 K AH0 N S
+categories	K AE1 T AH0 G AO2 R IY0 Z
+earl	ER1 L
+sour	S AW1 ER0
+pushes	P UH1 SH AH0 Z
+debates	D AH0 B EY1 T S
+facility	F AH0 S IH1 L IH0 T IY0
+gray	G R EY1
+expenditure	IH0 K S P EH1 N D AH0 CH ER0
+traders	T R EY1 D ER0 Z
+liar	L AY1 ER0
+encounter	IH0 N K AW1 N T ER0
+boiling	B OY1 L IH0 NG
+cups	K AH1 P S
+profession	P R AH0 F EH1 SH AH0 N
+thumb	TH AH1 M
+introduction	IH2 N T R AH0 D AH1 K SH AH0 N
+circles	S ER1 K AH0 L Z
+implications	IH2 M P L AH0 K EY1 SH AH0 N Z
+regarding	R IH0 G AA1 R D IH0 NG
+visitor	V IH1 Z IH0 T ER0
+refusing	R AH0 F Y UW1 Z IH0 NG
+historian	HH IH0 S T AO1 R IY0 AH0 N
+switched	S W IH1 CH T
+export	EH1 K S P AO0 R T
+tucked	T AH1 K T
+chapter	CH AE1 P T ER0
+headline	HH EH1 D L AY2 N
+nursing	N ER1 S IH0 NG
+unacceptable	AH2 N AE0 K S EH1 P T AH0 B AH0 L
+striker	S T R AY1 K ER0
+methods	M EH1 TH AH0 D Z
+pressing	P R EH1 S IH0 NG
+scam	S K AE1 M
+loses	L UW1 Z AH0 Z
+surviving	S ER0 V AY1 V IH0 NG
+undercover	AH2 N D ER0 K AH1 V ER0
+plaster	P L AE1 S T ER0
+significantly	S IH0 G N IH1 F IH0 K AH0 N T L IY0
+searched	S ER1 CH T
+gesture	JH EH1 S CH ER0
+spaghetti	S P AH0 G EH1 T IY0
+lasted	L AE1 S T AH0 D
+admire	AE0 D M AY1 R
+beings	B IY1 IH0 NG Z
+junk	JH AH1 NG K
+vice	V AY1 S
+temper	T EH1 M P ER0
+fitness	F IH1 T N AH0 S
+adore	AH0 D AO1 R
+hopeful	HH OW1 P F AH0 L
+mixing	M IH1 K S IH0 NG
+pad	P AE1 D
+starred	S T AA1 R D
+tissue	T IH1 S Y UW2
+beam	B IY1 M
+initiative	IH2 N IH1 SH AH0 T IH0 V
+studied	S T AH1 D IY0 D
+pressed	P R EH1 S T
+retire	R IH0 T AY1 R
+insane	IH2 N S EY1 N
+waving	W EY1 V IH0 NG
+drums	D R AH1 M Z
+rider	R AY1 D ER0
+essence	EH1 S AH0 N S
+horizon	HH ER0 AY1 Z AH0 N
+stiff	S T IH1 F
+tons	T AH1 N Z
+trout	T R AW1 T
+tales	T EY1 L Z
+hired	HH AY1 ER0 D
+reign	R EY1 N
+respected	R IH0 S P EH1 K T IH0 D
+factors	F AE1 K T ER0 Z
+jar	JH AA1 R
+yummy	Y AH1 M IY0
+pursue	P ER0 S UW1
+precision	P R IY0 S IH1 ZH AH0 N
+defensive	D IH0 F EH1 N S IH0 V
+interviews	IH1 N T ER0 V Y UW2 Z
+incidents	IH1 N S AH0 D AH0 N T S
+clinical	K L IH1 N AH0 K AH0 L
+leak	L IY1 K
+matched	M AE1 CH T
+icing	AY1 S IH0 NG
+pilots	P AY1 L AH0 T S
+wreck	R EH1 K
+brooch	B R UW1 CH
+bump	B AH1 M P
+buttons	B AH1 T AH0 N Z
+corridor	K AO1 R AH0 D ER0
+Swiss	S W IH1 S
+buck	B AH1 K
+needing	N IY1 D IH0 NG
+solicitor	S AH0 L IH1 S AH0 T ER0
+secretly	S IY1 K R IH0 T L IY0
+float	F L OW1 T
+flown	F L OW1 N
+grabbed	G R AE1 B D
+tasted	T EY1 S T IH0 D
+tyres	T AY1 ER0 Z
+drill	D R IH1 L
+triple	T R IH1 P AH0 L
+watches	W AA1 CH AH0 Z
+blah	B L AA1
+butterflies	B AH1 T ER0 F L AY2 Z
+freezer	F R IY1 Z ER0
+sights	S AY1 T S
+chick	CH IH1 K
+theirs	DH EH1 R Z
+comparison	K AH0 M P EH1 R AH0 S AH0 N
+conservatory	K AH0 N S ER1 V AH0 T AO0 R IY0
+convincing	K AH0 N V IH1 N S IH0 NG
+plum	P L AH1 M
+reef	R IY1 F
+located	L OW1 K EY2 T AH0 D
+automatic	AO2 T AH0 M AE1 T IH0 K
+raises	R EY1 Z AH0 Z
+senses	S EH1 N S IH0 Z
+sustain	S AH0 S T EY1 N
+physics	F IH1 Z IH0 K S
+allies	AE1 L AY0 Z
+noises	N OY1 Z IH0 Z
+pony	P OW1 N IY2
+sin	S IH1 N
+skipper	S K IH1 P ER0
+hedge	HH EH1 JH
+hen	HH EH1 N
+venues	V EH1 N UW0 Z
+ambassador	AE0 M B AE1 S AH0 D ER0
+resident	R EH1 Z IH0 D AH0 N T
+rebuild	R IY0 B IH1 L D
+beats	B IY1 T S
+blows	B L OW1 Z
+torn	T AO1 R N
+doubts	D AW1 T S
+premises	P R EH1 M AH0 S AH0 Z
+acted	AE1 K T IH0 D
+cautious	K AO1 SH AH0 S
+chunk	CH AH1 NG K
+regions	R IY1 JH AH0 N Z
+campaigners	K AE0 M P EY1 N ER0 Z
+swinging	S W IH1 NG IH0 NG
+heights	HH AY1 T S
+printed	P R IH1 N T IH0 D
+daft	D AE1 F T
+fuss	F AH1 S
+theft	TH EH1 F T
+skilled	S K IH1 L D
+hence	HH EH1 N S
+comeback	K AH1 M B AE2 K
+banging	B AE1 NG IH0 NG
+demonstration	D EH2 M AH0 N S T R EY1 SH AH0 N
+rebel	R EH1 B AH0 L
+wheat	W IY1 T
+inspire	IH2 N S P AY1 R
+breakthrough	B R EY1 K TH R UW2
+cancel	K AE1 N S AH0 L
+awareness	AH0 W EH1 R N AH0 S
+chemistry	K EH1 M AH0 S T R IY0
+gut	G AH1 T
+improvements	IH2 M P R UW1 V M AH0 N T S
+treats	T R IY1 T S
+cops	K AA1 P S
+approached	AH0 P R OW1 CH T
+disappearing	D IH2 S AH0 P IH1 R IH0 NG
+bombing	B AA1 M IH0 NG
+hopeless	HH OW1 P L AH0 S
+cooker	K UH1 K ER0
+roller	R OW1 L ER0
+dock	D AA1 K
+daunting	D AO1 N T IH0 NG
+legally	L IY1 G AH0 L IY0
+approval	AH0 P R UW1 V AH0 L
+developments	D IH0 V EH1 L AH0 P M AH0 N T S
+gem	JH EH1 M
+insisted	IH2 N S IH1 S T AH0 D
+intriguing	IH2 N T R IY1 G IH0 NG
+offenders	AH0 F EH1 N D ER0 Z
+whales	W EY1 L Z
+transformation	T R AE2 N S F ER0 M EY1 SH AH0 N
+appearing	AH0 P IH1 R IH0 NG
+divorced	D IH0 V AO1 R S T
+hint	HH IH1 N T
+myth	M IH1 TH
+outdoor	AW1 T D AO2 R
+crocodile	K R AA1 K AH0 D AY2 L
+efficiency	IH0 F IH1 SH AH0 N S IY0
+errors	EH1 R ER0 Z
+ignored	IH2 G N AO1 R D
+enjoyable	EH2 N JH OY1 AH0 B AH0 L
+utility	Y UW0 T IH1 L AH0 T IY0
+knives	N AY1 V Z
+immense	IH2 M EH1 N S
+canvas	K AE1 N V AH0 S
+inspiring	IH2 N S P AY1 R IH0 NG
+bent	B EH1 N T
+fatal	F EY1 T AH0 L
+residential	R EH2 Z IH0 D EH1 N SH AH0 L
+rushed	R AH1 SH T
+tends	T EH1 N D Z
+ant	AE1 N T
+crunchy	K R AH1 N CH IY0
+defender	D IH0 F EH1 N D ER0
+moist	M OY1 S T
+mist	M IH1 S T
+camping	K AE1 M P IH0 NG
+recommendations	R EH2 K AH0 M AH0 N D EY1 SH AH0 N Z
+responsibilities	R IY0 S P AA2 N S AH0 B IH1 L AH0 T IY0 Z
+comprehensive	K AA2 M P R IY0 HH EH1 N S IH0 V
+smiles	S M AY1 L Z
+corn	K AO1 R N
+ballot	B AE1 L AH0 T
+riot	R AY1 AH0 T
+grams	G R AE1 M Z
+parish	P AE1 R IH0 SH
+staggering	S T AE1 G ER0 IH2 NG
+ankle	AE1 NG K AH0 L
+riders	R AY1 D ER0 Z
+apparent	AH0 P EH1 R AH0 N T
+constitution	K AA2 N S T AH0 T UW1 SH AH0 N
+wears	W EH1 R Z
+clinic	K L IH1 N IH0 K
+lawn	L AO1 N
+qualify	K W AA1 L AH0 F AY2
+sizes	S AY1 Z AH0 Z
+borrowed	B AA1 R OW2 D
+charts	CH AA1 R T S
+shells	SH EH1 L Z
+popping	P AA1 P IH0 NG
+responded	R IH0 S P AA1 N D IH0 D
+sentenced	S EH1 N T AH0 N S T
+intensive	IH2 N T EH1 N S IH0 V
+sacked	S AE1 K T
+credible	K R EH1 D AH0 B AH0 L
+scrutiny	S K R UW1 T AH0 N IY0
+wiped	W AY1 P T
+casualties	K AE1 ZH AH0 W AH0 L T IY0 Z
+lands	L AE1 N D Z
+rally	R AE1 L IY0
+regiment	R EH1 JH AH0 M AH0 N T
+rumours	R UW1 M ER0 Z
+questioning	K W EH1 S CH AH0 N IH0 NG
+seized	S IY1 Z D
+saddle	S AE1 D AH0 L
+exception	IH0 K S EH1 P SH AH0 N
+massively	M AE1 S IH0 V L IY0
+candle	K AE1 N D AH0 L
+expectation	EH2 K S P EH0 K T EY1 SH AH0 N
+sole	S OW1 L
+passage	P AE1 S AH0 JH
+booze	B UW1 Z
+curtains	K ER1 T AH0 N Z
+kidney	K IH1 D N IY0
+lining	L AY1 N IH0 NG
+packing	P AE1 K IH0 NG
+ties	T AY1 Z
+toll	T OW1 L
+calf	K AE1 F
+occurred	AH0 K ER1 D
+halt	HH AO1 L T
+sentences	S EH1 N T AH0 N S AH0 Z
+photography	F AH0 T AA1 G R AH0 F IY0
+pose	P OW1 Z
+approximately	AH0 P R AA1 K S AH0 M AH0 T L IY0
+concentrating	K AA1 N S AH0 N T R EY2 T IH0 NG
+existed	IH0 G Z IH1 S T AH0 D
+fort	F AO1 R T
+witnessed	W IH1 T N AH0 S T
+emerge	IH0 M ER1 JH
+purposes	P ER1 P AH0 S AH0 Z
+reminded	R IY0 M AY1 N D IH0 D
+cigarettes	S IH2 G ER0 EH1 T S
+nevertheless	N EH2 V ER0 DH AH0 L EH1 S
+detention	D IH0 T EH1 N SH AH0 N
+justified	JH AH1 S T AH0 F AY2 D
+pups	P AH1 P S
+judged	JH AH1 JH D
+perfume	P ER0 F Y UW1 M
+gran	G R AE1 N
+woolly	W UH1 L IY0
+sweets	S W IY1 T S
+duties	D UW1 T IY0 Z
+feared	F IH1 R D
+boarding	B AO1 R D IH0 NG
+insight	IH1 N S AY2 T
+mug	M AH1 G
+worlds	W ER1 L D Z
+directors	D ER0 EH1 K T ER0 Z
+thunder	TH AH1 N D ER0
+estates	IH0 S T EY1 T S
+reaches	R IY1 CH AH0 Z
+vessel	V EH1 S AH0 L
+notion	N OW1 SH AH0 N
+solved	S AA1 L V D
+cider	S AY1 D ER0
+claws	K L AO1 Z
+provision	P R AH0 V IH1 ZH AH0 N
+selfish	S EH1 L F IH0 SH
+tummy	T AH1 M IY0
+nickname	N IH1 K N EY2 M
+ownership	OW1 N ER0 SH IH2 P
+pupil	P Y UW1 P AH0 L
+overwhelmed	OW2 V ER0 W EH1 L M D
+defenders	D IH0 F EH1 N D ER0 Z
+rabbits	R AE1 B AH0 T S
+chin	CH IH1 N
+confer	K AH0 N F ER1
+alright	AO2 L R AY1 T
+bridges	B R IH1 JH AH0 Z
+crushed	K R AH1 SH T
+persuaded	P ER0 S W EY1 D IH0 D
+hallway	HH AO1 L W EY2
+installed	IH2 N S T AO1 L D
+liking	L AY1 K IH0 NG
+messed	M EH1 S T
+practices	P R AE1 K T AH0 S AH0 Z
+reveals	R IH0 V IY1 L Z
+copies	K AA1 P IY0 Z
+pressures	P R EH1 SH ER0 Z
+suck	S AH1 K
+counted	K AW1 N T IH0 D
+flames	F L EY1 M Z
+cheek	CH IY1 K
+principal	P R IH1 N S AH0 P AH0 L
+ancestors	AE1 N S EH2 S T ER0 Z
+trunk	T R AH1 NG K
+unpleasant	AH0 N P L EH1 Z AH0 N T
+costumes	K AA0 S T UW1 M Z
+sheets	SH IY1 T S
+cinnamon	S IH1 N AH0 M AH0 N
+containing	K AH0 N T EY1 N IH0 NG
+needle	N IY1 D AH0 L
+pulse	P AH1 L S
+wonders	W AH1 N D ER0 Z
+carat	K EH1 R AH0 T
+ballroom	B AO1 L R UW2 M
+branches	B R AE1 N CH AH0 Z
+ducks	D AH1 K S
+consequence	K AA1 N S AH0 K W AH0 N S
+puzzle	P AH1 Z AH0 L
+triangle	T R AY1 AE2 NG G AH0 L
+defences	
+typically	T IH1 P IH0 K L IY0
+venture	V EH1 N CH ER0
+bouncing	B AW1 N S IH0 NG
+robust	R OW0 B AH1 S T
+spends	S P EH1 N D Z
+employ	EH0 M P L OY1
+acre	EY1 K ER0
+exploded	IH0 K S P L OW1 D AH0 D
+plumbing	P L AH1 M IH0 NG
+diplomatic	D IH2 P L AH0 M AE1 T IH0 K
+tenants	T EH1 N AH0 N T S
+legendary	L EH1 JH AH0 N D EH2 R IY0
+lolly	L AA1 L IY0
+planets	P L AE1 N AH0 T S
+blanket	B L AE1 NG K AH0 T
+publicity	P AH0 B L IH1 S AH0 T IY0
+squash	S K W AA1 SH
+manor	M AE1 N ER0
+bicycle	B AY1 S IH0 K AH0 L
+occupied	AA1 K Y AH0 P AY2 D
+goats	G OW1 T S
+pledge	P L EH1 JH
+dynamic	D AY0 N AE1 M IH0 K
+census	S EH1 N S AH0 S
+laughed	L AE1 F T
+personnel	P ER2 S AH0 N EH1 L
+breakdown	B R EY1 K D AW2 N
+sacred	S EY1 K R AH0 D
+sweetie	S W IY1 T IY0
+revolutionary	R EH2 V AH0 L UW1 SH AH0 N EH2 R IY0
+aimed	EY1 M D
+prospects	P R AA1 S P EH0 K T S
+purse	P ER1 S
+wisdom	W IH1 Z D AH0 M
+lively	L AY1 V L IY0
+thirds	TH ER1 D Z
+troubled	T R AH1 B AH0 L D
+compact	K AA1 M P AE0 K T
+workforce	W ER1 K F AO2 R S
+barbecue	B AA1 R B IH0 K Y UW2
+burned	B ER1 N D
+discount	D IH0 S K AW1 N T
+marching	M AA1 R CH IH0 NG
+resigned	R IH0 Z AY1 N D
+cuckoo	K AH1 K UW2
+enjoys	EH2 N JH OY1 Z
+pills	P IH1 L Z
+motivated	M OW1 T AH0 V EY2 T AH0 D
+bark	B AA1 R K
+crush	K R AH1 SH
+grid	G R IH1 D
+routes	R UW1 T S
+eyed	AY1 D
+guessed	G EH1 S T
+assuming	AH0 S UW1 M IH0 NG
+clash	K L AE1 SH
+louder	L AW1 D ER0
+rot	R AA1 T
+blonde	B L AA1 N D
+ideally	AY0 D IY1 L IY0
+rowing	R OW1 IH0 NG
+surgeons	S ER1 JH AH0 N Z
+miniature	M IH1 N IY0 AH0 CH UH2 R
+presidential	P R EH2 Z AH0 D EH1 N SH AH0 L
+starring	S T AA1 R IH0 NG
+polar	P OW1 L ER0
+shorter	SH AO1 R T ER0
+upsetting	AH0 P S EH1 T IH0 NG
+dependent	D IH0 P EH1 N D AH0 N T
+filthy	F IH1 L TH IY0
+repeated	R IH0 P IY1 T IH0 D
+shortage	SH AO1 R T AH0 JH
+bowling	B OW1 L IH0 NG
+coins	K OY1 N Z
+fascinated	F AE1 S AH0 N EY2 T AH0 D
+horrendous	HH AO2 R EH1 N D AH0 S
+venison	V EH1 N AH0 S AH0 N
+bugs	B AH1 G Z
+endless	EH1 N D L AH0 S
+exams	IH0 G Z AE1 M Z
+hers	HH ER0 Z
+preferred	P R AH0 F ER1 D
+puff	P AH1 F
+divine	D IH0 V AY1 N
+guts	G AH1 T S
+flags	F L AE1 G Z
+poorly	P UW1 R L IY0
+arrow	AE1 R OW0
+relaxing	R IH0 L AE1 K S IH0 NG
+scales	S K EY1 L Z
+casualty	K AE1 ZH AH0 W AH0 L T IY0
+horns	HH AO1 R N Z
+hotels	HH OW0 T EH1 L Z
+contents	K AA1 N T EH0 N T S
+therapy	TH EH1 R AH0 P IY0
+vases	V EY1 S AH0 Z
+poison	P OY1 Z AH0 N
+eliminated	IH0 L IH1 M AH0 N EY2 T IH0 D
+coaches	K OW1 CH IH0 Z
+poker	P OW1 K ER0
+trainer	T R EY1 N ER0
+buys	B AY1 Z
+cameraman	K AE1 M ER0 AH0 M AH0 N
+hates	HH EY1 T S
+toot	T UW1 T
+ditch	D IH1 CH
+clap	K L AE1 P
+revealing	R IH0 V IY1 L IH0 NG
+scissors	S IH1 Z ER0 Z
+produces	P R AH0 D UW1 S AH0 Z
+proposing	P R AH0 P OW1 Z IH0 NG
+towers	T AW1 ER0 Z
+maintained	M EY0 N T EY1 N D
+slot	S L AA1 T
+dart	D AA1 R T
+dialogue	D AY1 AH0 L AO2 G
+formidable	F AO1 R M AH0 D AH0 B AH0 L
+blessed	B L EH1 S T
+sections	S EH1 K SH AH0 N Z
+cookery	
+transferred	T R AE0 N S F ER1 D
+investigations	IH2 N V EH2 S T AH0 G EY1 SH AH0 N Z
+cheating	CH IY1 T IH0 NG
+sneak	S N IY1 K
+rum	R AH1 M
+beetroot	
+powered	P AW1 ER0 D
+audition	AA0 D IH1 SH AH0 N
+blend	B L EH1 N D
+handing	HH AE1 N D IH0 NG
+topped	T AA1 P T
+advert	AE1 D V ER0 T
+mice	M AY1 S
+header	HH EH1 D ER0
+fluffy	F L AH1 F IY0
+tweet	T W IY1 T
+succeeded	S AH0 K S IY1 D IH0 D
+experiments	IH0 K S P EH1 R AH0 M AH0 N T S
+medication	M EH2 D AH0 K EY1 SH AH0 N
+keepers	K IY1 P ER0 Z
+enclosure	EH0 N K L OW1 ZH ER0
+posts	P OW1 S T S
+curve	K ER1 V
+naval	N EY1 V AH0 L
+renowned	R IH0 N AW1 N D
+sweep	S W IY1 P
+choo	CH UW1
+civilian	S AH0 V IH1 L Y AH0 N
+cliffs	K L IH1 F S
+sung	S AH1 NG
+applications	AE2 P L AH0 K EY1 SH AH0 N Z
+electorate	IH0 L EH1 K T ER0 AH0 T
+maiden	M EY1 D AH0 N
+dominant	D AA1 M AH0 N AH0 N T
+pea	P IY1
+spine	S P AY1 N
+thief	TH IY1 F
+mainland	M EY1 N L AE2 N D
+ware	W EH1 R
+volcano	V AA0 L K EY1 N OW0
+agrees	AH0 G R IY1 Z
+lip	L IH1 P
+recruits	R AH0 K R UW1 T S
+supports	S AH0 P AO1 R T S
+leisure	L EH1 ZH ER0
+ouch	AW1 CH
+anticipated	AE0 N T IH1 S AH0 P EY2 T IH0 D
+convention	K AH0 N V EH1 N SH AH0 N
+dignity	D IH1 G N AH0 T IY0
+exports	EH1 K S P AO0 R T S
+chess	CH EH1 S
+crisps	K R IH1 S P S
+gene	JH IY1 N
+merchant	M ER1 CH AH0 N T
+retain	R IH0 T EY1 N
+threats	TH R EH1 T S
+squeak	S K W IY1 K
+greedy	G R IY1 D IY0
+paramedics	P EH2 R AH0 M EH1 D IH0 K S
+stakes	S T EY1 K S
+fluid	F L UW1 AH0 D
+mainstream	M EY1 N S T R IY2 M
+ay	EY1
+chimney	CH IH1 M N IY0
+relate	R IH0 L EY1 T
+lasting	L AE1 S T IH0 NG
+sleepy	S L IY1 P IY0
+tattoo	T AE2 T UW1
+amen	EY0 M EH1 N
+mince	M IH1 N S
+inland	IH1 N L AE2 N D
+rank	R AE1 NG K
+retreat	R IY0 T R IY1 T
+catches	K AE1 CH AH0 Z
+equality	IH0 K W AA1 L AH0 T IY0
+arrange	ER0 EY1 N JH
+attended	AH0 T EH1 N D IH0 D
+perception	P ER0 S EH1 P SH AH0 N
+tails	T EY1 L Z
+profound	P R OW0 F AW1 N D
+conviction	K AH0 N V IH1 K SH AH0 N
+fireworks	F AY1 R W ER2 K S
+publicly	P AH1 B L IH0 K L IY0
+resign	R IH0 Z AY1 N
+burger	B ER1 G ER0
+anxiety	AE0 NG Z AY1 AH0 T IY0
+kissed	K IH1 S T
+subtle	S AH1 T AH0 L
+boundary	B AW1 N D ER0 IY0
+clown	K L AW1 N
+deposit	D AH0 P AA1 Z IH0 T
+assist	AH0 S IH1 S T
+cabin	K AE1 B AH0 N
+logic	L AA1 JH IH0 K
+sensation	S EH0 N S EY1 SH AH0 N
+chased	CH EY1 S T
+philosophy	F AH0 L AA1 S AH0 F IY0
+vodka	V AA1 D K AH0
+bred	B R EH1 D
+gains	G EY1 N Z
+blade	B L EY1 D
+combine	K AA1 M B AY0 N
+removing	R IY0 M UW1 V IH0 NG
+advised	AE0 D V AY1 Z D
+deaf	D EH1 F
+deceased	D IH0 S IY1 S T
+rhino	R AY1 N OW2
+cared	K EH1 R D
+frequently	F R IY1 K W AH0 N T L IY0
+lyrics	L IH1 R IH0 K S
+symptoms	S IH1 M P T AH0 M Z
+assumed	AH0 S UW1 M D
+sprint	S P R IH1 N T
+objective	AH0 B JH EH1 K T IH0 V
+extensive	IH0 K S T EH1 N S IH0 V
+haul	HH AO1 L
+pulls	P UH1 L Z
+packet	P AE1 K AH0 T
+vibrant	V AY1 B R AH0 N T
+declare	D IH0 K L EH1 R
+fares	F EH1 R Z
+yoghurt	
+mi	M IY1
+racist	R EY1 S IH0 S T
+cod	K AA1 D
+polite	P AH0 L AY1 T
+armour	AA1 R M ER0
+depressed	D IH0 P R EH1 S T
+representatives	R EH2 P R AH0 Z EH1 N T AH0 T IH0 V Z
+screens	S K R IY1 N Z
+fab	F AE1 B
+shepherd	SH EH1 P ER0 D
+slate	S L EY1 T
+abused	AH0 B Y UW1 Z D
+proven	P R UW1 V AH0 N
+upwards	AH1 P W ER0 D Z
+disastrous	D IH0 Z AE1 S T R AH0 S
+regards	R IH0 G AA1 R D Z
+spoil	S P OY1 L
+squeezed	S K W IY1 Z D
+berries	B EH1 R IY0 Z
+dolphins	D AA1 L F AH0 N Z
+ambitions	AE0 M B IH1 SH AH0 N Z
+fights	F AY1 T S
+collision	K AH0 L IH1 ZH AH0 N
+cottages	K AA1 T IH0 JH IH0 Z
+blamed	B L EY1 M D
+bunny	B AH1 N IY0
+supporter	S AH0 P AO1 R T ER0
+honoured	AA1 N ER0 D
+reluctant	R IH0 L AH1 K T AH0 N T
+scope	S K OW1 P
+camps	K AE1 M P S
+daylight	D EY1 L AY2 T
+priced	P R AY1 S T
+trauma	T R AO1 M AH0
+worship	W ER1 SH AH0 P
+surge	S ER1 JH
+horrific	HH AO0 R IH1 F IH0 K
+endangered	EH0 N D EY1 N JH ER0 D
+basketball	B AE1 S K AH0 T B AO2 L
+controlling	K AH0 N T R OW1 L IH0 NG
+punk	P AH1 NG K
+reflects	R IH0 F L EH1 K T S
+tickle	T IH1 K AH0 L
+airline	EH1 R L AY2 N
+crafts	K R AE1 F T S
+echo	EH1 K OW0
+ink	IH1 NG K
+nearer	N IH1 R ER0
+acknowledge	AE0 K N AA1 L IH0 JH
+disturbing	D IH0 S T ER1 B IH0 NG
+province	P R AA1 V AH0 N S
+repeatedly	R IH0 P IY1 T IH0 D L IY0
+melting	M EH1 L T IH0 NG
+explaining	IH0 K S P L EY1 N IH0 NG
+stretched	S T R EH1 CH T
+auctions	AA1 K SH AH0 N Z
+teapot	T IY1 P AA2 T
+predator	P R EH1 D AH0 T ER0
+fathers	F AA1 DH ER0 Z
+assured	AH0 SH UH1 R D
+radar	R EY1 D AA2 R
+boiled	B OY1 L D
+gin	JH IH1 N
+laptop	L AE1 P T AA2 P
+recommended	R EH2 K AH0 M EH1 N D IH0 D
+styles	S T AY1 L Z
+urge	ER1 JH
+counties	K AW1 N T IY0 Z
+consistency	K AH0 N S IH1 S T AH0 N S IY0
+embrace	EH0 M B R EY1 S
+widow	W IH1 D OW0
+macro	M AE1 K R OW0
+remembers	R IH0 M EH1 M B ER0 Z
+lambs	L AE1 M Z
+swallow	S W AA1 L OW0
+umbrella	AH0 M B R EH1 L AH0
+citizen	S IH1 T AH0 Z AH0 N
+dances	D AE1 N S AH0 Z
+define	D IH0 F AY1 N
+kite	K AY1 T
+danced	D AE1 N S T
+files	F AY1 L Z
+chains	CH EY1 N Z
+trigger	T R IH1 G ER0
+wizard	W IH1 Z ER0 D
+emotionally	IH0 M OW1 SH N AH0 L IY0
+welcoming	W EH1 L K AH0 M IH0 NG
+primarily	P R AY0 M EH1 R AH0 L IY0
+rushing	R AH1 SH IH0 NG
+colony	K AA1 L AH0 N IY0
+toxic	T AA1 K S IH0 K
+twisted	T W IH1 S T IH0 D
+warriors	W AO1 R IY0 ER0 Z
+heavens	HH EH1 V AH0 N Z
+lately	L EY1 T L IY0
+toss	T AO1 S
+ants	AE1 N T S
+wandering	W AA1 N D ER0 IH0 NG
+eager	IY1 G ER0
+grim	G R IH1 M
+balloons	B AH0 L UW1 N Z
+casting	K AE1 S T IH0 NG
+locations	L OW0 K EY1 SH AH0 N Z
+rocking	R AA1 K IH0 NG
+seated	S IY1 T IH0 D
+stack	S T AE1 K
+recruit	R AH0 K R UW1 T
+jaw	JH AO1
+stretching	S T R EH1 CH IH0 NG
+worthwhile	W ER1 TH W AY1 L
+asparagus	AH0 S P EH1 R AH0 G AH0 S
+drought	D R AW1 T
+signals	S IH1 G N AH0 L Z
+sleeve	S L IY1 V
+fancied	F AE1 N S IY0 D
+matching	M AE1 CH IH0 NG
+forcing	F AO1 R S IH0 NG
+survivors	S ER0 V AY1 V ER0 Z
+monsters	M AA1 N S T ER0 Z
+penguin	P EH1 NG G W AH0 N
+soak	S OW1 K
+tracking	T R AE1 K IH0 NG
+directions	D ER0 EH1 K SH AH0 N Z
+spill	S P IH1 L
+stunt	S T AH1 N T
+stabbed	S T AE1 B D
+fellas	F EH1 L AH0 S
+moisture	M OY1 S CH ER0
+steer	S T IH1 R
+emphasis	EH1 M F AH0 S AH0 S
+rapid	R AE1 P AH0 D
+gardener	G AA1 R D AH0 N ER0
+tablets	T AE1 B L AH0 T S
+spiders	S P AY1 D ER0 Z
+breach	B R IY1 CH
+numerous	N UW1 M ER0 AH0 S
+playground	P L EY1 G R AW2 N D
+rays	R EY1 Z
+indoors	IH1 N D AO2 R Z
+laps	L AE1 P S
+examination	IH0 G Z AE2 M AH0 N EY1 SH AH0 N
+slope	S L OW1 P
+trainers	T R EY1 N ER0 Z
+glamour	G L AE1 M ER0
+machinery	M AH0 SH IY1 N ER0 IY0
+proves	P R UW1 V Z
+trips	T R IH1 P S
+bosses	B AO1 S IH0 Z
+feather	F EH1 DH ER0
+beliefs	B IH0 L IY1 F S
+consistently	K AH0 N S IH1 S T AH0 N T L IY0
+valleys	V AE1 L IY0 Z
+harmony	HH AA1 R M AH0 N IY0
+losers	L UW1 Z ER0 Z
+pale	P EY1 L
+elaborate	IH0 L AE1 B R AH0 T
+rogue	R OW1 G
+indicated	IH1 N D AH0 K EY2 T AH0 D
+warmth	W AO1 R M TH
+drawers	D R AO1 R Z
+gaps	G AE1 P S
+basics	B EY1 S IH0 K S
+jumps	JH AH1 M P S
+footballers	
+outrageous	AW0 T R EY1 JH AH0 S
+nil	N IH1 L
+stag	S T AE1 G
+arch	AA1 R CH
+attempting	AH0 T EH1 M P T IH0 NG
+conducted	K AH0 N D AH1 K T AH0 D
+scenery	S IY1 N ER0 IY0
+ceilings	S IY1 L IH0 NG Z
+evolution	EH2 V AH0 L UW1 SH AH0 N
+novelty	N AA1 V AH0 L T IY0
+pursuit	P ER0 S UW1 T
+supportive	S AH0 P AO1 R T IH0 V
+forensic	F ER0 EH1 N S IH0 K
+maps	M AE1 P S
+stab	S T AE1 B
+forests	F AO1 R AH0 S T S
+rehearsals	R IH0 HH ER1 S AH0 L Z
+resolved	R IY0 Z AA1 L V D
+salty	S AO1 L T IY0
+sanctions	S AE1 NG K SH AH0 N Z
+sniff	S N IH1 F
+adapted	AH0 D AE1 P T IH0 D
+albums	AE1 L B AH0 M Z
+shove	SH AH1 V
+samples	S AE1 M P AH0 L Z
+households	HH AW1 S HH OW2 L D Z
+wax	W AE1 K S
+omelette	
+cheat	CH IY1 T
+neutral	N UW1 T R AH0 L
+spinach	S P IH1 N AH0 CH
+awe	AA1
+bakers	B EY1 K ER0 Z
+hobby	HH AA1 B IY0
+margin	M AA1 R JH AH0 N
+activists	AE1 K T AH0 V AH0 S T S
+chalk	CH AA1 K
+boing	
+battery	B AE1 T ER0 IY0
+commonly	K AA1 M AH0 N L IY0
+historically	HH IH0 S T AO1 R IH0 K AH0 L IY0
+withdraw	W IH0 DH D R AO1
+eats	IY1 T S
+languages	L AE1 NG G W AH0 JH AH0 Z
+begging	B EH1 G IH0 NG
+communications	K AH0 M Y UW2 N AH0 K EY1 SH AH0 N Z
+crust	K R AH1 S T
+ensuring	EH0 N SH UH1 R IH0 NG
+explosive	IH0 K S P L OW1 S IH0 V
+prawns	P R AO1 N Z
+shallow	SH AE1 L OW0
+gangs	G AE1 NG Z
+scallops	S K AE1 L AH0 P S
+stew	S T UW1
+innovation	IH2 N AH0 V EY1 SH AH0 N
+onwards	AA1 N W ER0 D Z
+pregnancy	P R EH1 G N AH0 N S IY0
+cartoon	K AA0 R T UW1 N
+dinosaurs	D AY1 N AH0 S AO2 R Z
+landlord	L AE1 N D L AO2 R D
+tropical	T R AA1 P IH0 K AH0 L
+viewing	V Y UW1 IH0 NG
+athletics	AE0 TH L EH1 T IH0 K S
+bouncy	B AW1 N S IY0
+climbed	K L AY1 M D
+gravy	G R EY1 V IY0
+slave	S L EY1 V
+starving	S T AA1 R V IH0 NG
+sweetness	S W IY1 T N AH0 S
+vicious	V IH1 SH AH0 S
+wander	W AA1 N D ER0
+referring	R IH0 F ER1 IH0 NG
+swift	S W IH1 F T
+draft	D R AE1 F T
+evolved	IH0 V AA1 L V D
+foundations	F AW0 N D EY1 SH AH0 N Z
+manufacturers	M AE2 N Y AH0 F AE1 K CH ER0 ER0 Z
+smelly	S M EH1 L IY0
+ribs	R IH1 B Z
+yellows	Y EH1 L OW0 Z
+cannabis	K AE1 N AH0 B AH0 S
+replacing	R IH0 P L EY1 S IH0 NG
+lists	L IH1 S T S
+capitalism	K AE1 P IH0 T AH0 L IH2 Z AH0 M
+towel	T AW1 AH0 L
+compost	K AA1 M P OW0 S T
+mwah	
+muddy	M AH1 D IY0
+giraffe	JH ER0 AE1 F
+palm	P AA1 M
+strangers	S T R EY1 N JH ER0 Z
+cheering	CH IH1 R IH0 NG
+column	K AA1 L AH0 M
+fails	F EY1 L Z
+weekends	W IY1 K EH2 N D Z
+airplane	EH1 R P L EY2 N
+badgers	B AE1 JH ER0 Z
+obsession	AH0 B S EH1 SH AH0 N
+plated	P L EY1 T IH0 D
+underway	AH2 N D ER0 W EY1
+deadline	D EH1 D L AY2 N
+lick	L IH1 K
+thieves	TH IY1 V Z
+justify	JH AH1 S T AH0 F AY2
+consent	K AH0 N S EH1 N T
+remembering	R IH0 M EH1 M B ER0 IH0 NG
+renewable	R IY0 N UW1 AH0 B AH0 L
+influenced	IH1 N F L UW0 AH0 N S T
+civilisation	
+collective	K AH0 L EH1 K T IH0 V
+disruption	D IH0 S R AH1 P SH AH0 N
+unprecedented	AH0 N P R EH1 S IH0 D EH2 N T IH0 D
+conspiracy	K AH0 N S P IH1 R AH0 S IY0
+coping	K OW1 P IH0 NG
+doubles	D AH1 B AH0 L Z
+tasting	T EY1 S T IH0 NG
+weddings	W EH1 D IH0 NG Z
+framework	F R EY1 M W ER2 K
+sweeping	S W IY1 P IH0 NG
+traditions	T R AH0 D IH1 SH AH0 N Z
+bonds	B AA1 N D Z
+floods	F L AH1 D Z
+proceed	P R AH0 S IY1 D
+reliable	R IH0 L AY1 AH0 B AH0 L
+beloved	B IH0 L AH1 V D
+foolish	F UW1 L IH0 SH
+entertain	EH2 N T ER0 T EY1 N
+gifts	G IH1 F T S
+prints	P R IH1 N T S
+stem	S T EH1 M
+octopus	AA1 K T AH0 P UH2 S
+warnings	W AO1 R N IH0 NG Z
+performer	P ER0 F AO1 R M ER0
+sprinkle	S P R IH1 NG K AH0 L
+invitation	IH2 N V IH0 T EY1 SH AH0 N
+marble	M AA1 R B AH0 L
+pause	P AO1 Z
+downs	D AW1 N Z
+ropes	R OW1 P S
+bomber	B AA1 M ER0
+jockey	JH AA1 K IY0
+phenomenon	F AH0 N AA1 M AH0 N AA2 N
+tactical	T AE1 K T IH0 K AH0 L
+forming	F AO1 R M IH0 NG
+scattered	S K AE1 T ER0 D
+stride	S T R AY1 D
+believing	B IH0 L IY1 V IH0 NG
+juicy	JH UW1 S IY0
+lethal	L IY1 TH AH0 L
+steering	S T IH1 R IH0 NG
+virus	V AY1 R AH0 S
+measured	M EH1 ZH ER0 D
+detectives	D IH0 T EH1 K T IH0 V Z
+identical	AY0 D EH1 N T IH0 K AH0 L
+thrill	TH R IH1 L
+weighs	W EY1 Z
+teens	T IY1 N Z
+clocks	K L AA1 K S
+occupation	AA2 K Y AH0 P EY1 SH AH0 N
+supposedly	S AH0 P OW1 Z AH0 D L IY0
+basement	B EY1 S M AH0 N T
+conversations	K AA2 N V ER0 S EY1 SH AH0 N Z
+relying	R IY0 L AY1 IH0 NG
+coral	K AO1 R AH0 L
+judgement	JH AH1 JH M AH0 N T
+crowded	K R AW1 D AH0 D
+congratulate	K AH0 N G R AE1 CH AH0 L EY2 T
+proceedings	P R OW0 S IY1 D IH0 NG Z
+spit	S P IH1 T
+throws	TH R OW1 Z
+chemicals	K EH1 M IH0 K AH0 L Z
+remarkably	R IH0 M AA1 R K AH0 B L IY0
+shouted	SH AW1 T IH0 D
+nope	N OW1 P
+buffalo	B AH1 F AH0 L OW2
+gossip	G AA1 S AH0 P
+kissing	K IH1 S IH0 NG
+rating	R EY1 T IH0 NG
+execution	EH2 K S AH0 K Y UW1 SH AH0 N
+findings	F AY1 N D IH0 NG Z
+rhubarb	R UW1 B AA2 R B
+recovering	R AH0 K AH1 V ER0 IH0 NG
+melted	M EH1 L T AH0 D
+fundamentally	F AH2 N D AH0 M EH1 N T AH0 L IY0
+memorabilia	M EH2 M ER0 AH0 B IY1 L Y AH0
+puppy	P AH1 P IY0
+coincidence	K OW0 IH1 N S IH0 D AH0 N S
+elbow	EH1 L B OW2
+executed	EH1 K S AH0 K Y UW2 T IH0 D
+influential	IH2 N F L UW0 EH1 N SH AH0 L
+sustained	S AH0 S T EY1 N D
+writes	R AY1 T S
+giants	JH AY1 AH0 N T S
+sketch	S K EH1 CH
+clearer	K L IH1 R ER0
+performers	P ER0 F AO1 R M ER0 Z
+turnout	T ER1 N AW2 T
+axe	AE1 K S
+brakes	B R EY1 K S
+intent	IH2 N T EH1 N T
+spark	S P AA1 R K
+chambers	CH EY1 M B ER0 Z
+investigators	IH2 N V EH1 S T AH0 G EY2 T ER0 Z
+chuffed	
+butt	B AH1 T
+curtain	K ER1 T AH0 N
+prop	P R AA1 P
+shattered	SH AE1 T ER0 D
+insect	IH1 N S EH2 K T
+uncertain	AH0 N S ER1 T AH0 N
+qualifications	K W AA2 L AH0 F AH0 K EY1 SH AH0 N Z
+careers	K ER0 IH1 R Z
+fruits	F R UW1 T S
+sinking	S IH1 NG K IH0 NG
+fade	F EY1 D
+surroundings	S ER0 AW1 N D IH0 NG Z
+flick	F L IH1 K
+fortnight	F AO1 R T N AY2 T
+hatch	HH AE1 CH
+helicopters	HH EH1 L IH0 K AA2 P T ER0 Z
+poured	P AO1 R D
+butler	B AH1 T L ER0
+artificial	AA2 R T AH0 F IH1 SH AH0 L
+dumb	D AH1 M
+loyalty	L OY1 AH0 L T IY0
+diseases	D IH0 Z IY1 Z AH0 Z
+meringue	
+prosperity	P R AA0 S P EH1 R AH0 T IY0
+flu	F L UW1
+tee	T IY1
+parcel	P AA1 R S AH0 L
+thriving	TH R AY1 V IH0 NG
+monarch	M AA1 N AA2 R K
+weed	W IY1 D
+outdoors	AW1 T D AO1 R Z
+approaches	AH0 P R OW1 CH AH0 Z
+spectacle	S P EH1 K T AH0 K AH0 L
+whee	
+stranded	S T R AE1 N D IH0 D
+brigade	B R AH0 G EY1 D
+continental	K AA2 N T AH0 N EH1 N T AH0 L
+depressing	D IH0 P R EH1 S IH0 NG
+presume	P R IH0 Z UW1 M
+blokes	B L OW1 K S
+organising	
+approve	AH0 P R UW1 V
+pineapple	P AY1 N AE2 P AH0 L
+ranks	R AE1 NG K S
+talents	T AE1 L AH0 N T S
+heavier	HH EH1 V IY0 ER0
+lieutenant	L UW0 T EH1 N AH0 N T
+disorder	D IH0 S AO1 R D ER0
+jumper	JH AH1 M P ER0
+preparations	P R EH2 P ER0 EY1 SH AH0 N Z
+jailed	JH EY1 L D
+glance	G L AE1 N S
+vocal	V OW1 K AH0 L
+intellectual	IH2 N T AH0 L EH1 K CH UW0 AH0 L
+tractor	T R AE1 K T ER0
+wrist	R IH1 S T
+inquiries	IH2 N K W AY1 ER0 IY0 Z
+laughter	L AE1 F T ER0
+shareholders	SH EH1 R HH OW2 L D ER0 Z
+waking	W EY1 K IH0 NG
+bathrooms	B AE1 TH R UW2 M Z
+borough	B ER1 OW2
+doc	D AA1 K
+punished	P AH1 N IH0 SH T
+watering	W AO1 T ER0 IH0 NG
+foam	F OW1 M
+mansion	M AE1 N SH AH0 N
+unity	Y UW1 N AH0 T IY0
+airports	EH1 R P AO2 R T S
+shoots	SH UW1 T S
+parrot	P EH1 R AH0 T
+farewell	F EH2 R W EH1 L
+cart	K AA1 R T
+gambling	G AE1 M B AH0 L IH0 NG
+reckons	R EH1 K AH0 N Z
+diner	D AY1 N ER0
+owed	OW1 D
+crumble	K R AH1 M B AH0 L
+electronic	IH2 L EH2 K T R AA1 N IH0 K
+pads	P AE1 D Z
+portion	P AO1 R SH AH0 N
+stripped	S T R IH1 P T
+bleak	B L IY1 K
+brake	B R EY1 K
+centimetres	S EH1 N T AH0 M IY2 T ER0 Z
+chorus	K AO1 R AH0 S
+renting	R EH1 N T IH0 NG
+lens	L EH1 N Z
+inspection	IH2 N S P EH1 K SH AH0 N
+mode	M OW1 D
+posted	P OW1 S T IH0 D
+prayers	P R EH1 R Z
+slippery	S L IH1 P ER0 IY0
+wounds	W UW1 N D Z
+monetary	M AA1 N AH0 T EH2 R IY0
+desirable	D IH0 Z AY1 R AH0 B AH0 L
+flooded	F L AH1 D AH0 D
+grumpy	G R AH1 M P IY0
+mandate	M AE1 N D EY2 T
+jeans	JH IY1 N Z
+reserves	R IH0 Z ER1 V Z
+rap	R AE1 P
+adventures	AE0 D V EH1 N CH ER0 Z
+colleges	K AA1 L IH0 JH IH0 Z
+heated	HH IY1 T AH0 D
+lease	L IY1 S
+demonstrations	D EH2 M AH0 N S T R EY1 SH AH0 N Z
+winding	W AY1 N D IH0 NG
+defended	D IH0 F EH1 N D AH0 D
+misses	M IH1 S AH0 Z
+sounding	S AW1 N D IH0 NG
+transparency	T R AE0 N S P EH1 R AH0 N S IY0
+worm	W ER1 M
+expanding	IH0 K S P AE1 N D IH0 NG
+indicate	IH1 N D AH0 K EY2 T
+mines	M AY1 N Z
+puppet	P AH1 P AH0 T
+biting	B AY1 T IH0 NG
+drizzle	D R IH1 Z AH0 L
+prominent	P R AA1 M AH0 N AH0 N T
+headache	HH EH1 D EY2 K
+inevitably	IH2 N EH1 V AH0 T AH0 B L IY0
+levy	L EH1 V IY0
+mentally	M EH1 N T AH0 L IY0
+intensity	IH0 N T EH1 N S AH0 T IY0
+disgrace	D IH0 S G R EY1 S
+bravery	B R EY1 V ER0 IY0
+praying	P R EY1 IH0 NG
+rage	R EY1 JH
+achievements	AH0 CH IY1 V M AH0 N T S
+balcony	B AE1 L K AH0 N IY0
+vessels	V EH1 S AH0 L Z
+bedtime	B EH1 D T AY2 M
+guilt	G IH1 L T
+weakness	W IY1 K N AH0 S
+dilemma	D IH0 L EH1 M AH0
+decisive	D IH0 S AY1 S IH0 V
+sings	S IH1 NG Z
+feedback	F IY1 D B AE2 K
+honesty	AA1 N AH0 S T IY0
+dominate	D AA1 M AH0 N EY2 T
+dummy	D AH1 M IY0
+spoons	S P UW1 N Z
+dolls	D AA1 L Z
+masses	M AE1 S AH0 Z
+topic	T AA1 P IH0 K
+airlines	EH1 R L AY2 N Z
+ashes	AE1 SH AH0 Z
+beak	B IY1 K
+respects	R IH0 S P EH1 K T S
+excuses	IH0 K S K Y UW1 S IH0 Z
+imposed	IH2 M P OW1 Z D
+percent	P ER0 S EH1 N T
+applying	AH0 P L AY1 IH0 NG
+campaigns	K AE0 M P EY1 N Z
+porridge	P AO1 R AH0 JH
+protective	P R AH0 T EH1 K T IH0 V
+ruins	R UW1 AH0 N Z
+brandy	B R AE1 N D IY0
+cardboard	K AA1 R D B AO2 R D
+crowned	K R AW1 N D
+inheritance	IH2 N HH EH1 R AH0 T AH0 N S
+boxer	B AA1 K S ER0
+candy	K AE1 N D IY0
+thyme	TH AY1 M
+estuary	EH1 S CH UW0 EH2 R IY0
+inviting	IH2 N V AY1 T IH0 NG
+storey	S T AO1 R IY0
+optimism	AA1 P T AH0 M IH2 Z AH0 M
+suited	S UW1 T IH0 D
+nicked	N IH1 K T
+revelation	R EH2 V AH0 L EY1 SH AH0 N
+merely	M IH1 R L IY0
+weaker	W IY1 K ER0
+murders	M ER1 D ER0 Z
+robbery	R AA1 B ER0 IY0
+savage	S AE1 V AH0 JH
+devolved	D IH0 V AA1 L V D
+obstacle	AA1 B S T AH0 K AH0 L
+tyre	T AY1 R
+chew	CH UW1
+developer	D IH0 V EH1 L AH0 P ER0
+promoting	P R AH0 M OW1 T IH0 NG
+safari	S AH0 F AA1 R IY0
+cub	K AH1 B
+seaweed	S IY1 W IY2 D
+grasp	G R AE1 S P
+easing	IY1 Z IH0 NG
+resignation	R EH2 Z AH0 G N EY1 SH AH0 N
+pear	P EH1 R
+procedures	P R AH0 S IY1 JH ER0 Z
+wished	W IH1 SH T
+wires	W AY1 ER0 Z
+processes	P R AA1 S EH0 S AH0 Z
+renovated	R EH1 N AH0 V EY2 T IH0 D
+shelves	SH EH1 L V Z
+flock	F L AA1 K
+mahogany	M AH0 HH AA1 G AH0 N IY0
+melody	M EH1 L AH0 D IY0
+seventh	S EH1 V AH0 N TH
+communist	K AA1 M Y AH0 N AH0 S T
+fixing	F IH1 K S IH0 NG
+intrigued	IH1 N T R IY0 G D
+wallpaper	W AO1 L P EY2 P ER0
+founder	F AW1 N D ER0
+papa	P AA1 P AH2
