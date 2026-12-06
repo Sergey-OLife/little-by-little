@@ -7,6 +7,7 @@ import { JSDOM } from 'jsdom';
 import { dialogues } from '../dist/data/dialogues.mjs';
 import { betaWords } from '../dist/data/beta-words.mjs';
 import { courseWords, previousBetaWords } from '../dist/data/course-words.mjs';
+import { ipaGa } from '../dist/data/ipa-ga.mjs';
 import { dayKey } from '../dist/schedule.mjs';
 import { words as classicWords } from '../dist/course.mjs';
 
@@ -165,6 +166,8 @@ function assertMigrated() {
   assert.deepEqual(progress.migration, { moved: 1 });
   assert.deepEqual(progress.session, { queue: [british.id], size: 1, reviews: 0 });
   assert.deepEqual(progress.daily.ids, [british.id, 'beta-3841']);
+  assert.equal(progress.settings.newLimit, 20);
+  assert.equal(progress.settings.accent, 'rp', 'Old progress without an accent defaults to RP');
 }
 
 try {
@@ -197,9 +200,17 @@ try {
   assert.equal(saved().settings.newLimit, 20, 'A value above the scale is rejected');
   assert.match(el('limit-hint').textContent, /Введите целое число от 12 до 30/u);
   assert.equal(el('new-limit').getAttribute('aria-invalid'), 'true');
+  el('new-limit').value = '11';
+  el('new-limit').dispatchEvent(new dom.window.Event('input'));
+  assert.equal(saved().settings.newLimit, 20, 'A value below the scale is rejected');
+  assert.equal(el('new-limit').getAttribute('aria-invalid'), 'true');
+  el('new-limit').value = '30';
+  el('new-limit').dispatchEvent(new dom.window.Event('input'));
+  assert.equal(saved().settings.newLimit, 30, 'The top of the scale is accepted');
+  assert.equal(el('new-limit').getAttribute('aria-invalid'), null);
   el('new-limit').value = '12';
   el('new-limit').dispatchEvent(new dom.window.Event('input'));
-  assert.equal(saved().settings.newLimit, 12);
+  assert.equal(saved().settings.newLimit, 12, 'The bottom of the scale is accepted');
   click('close-settings');
   click('continue');
   assert.equal(el('word').textContent, courseWords[0].word);
@@ -701,6 +712,104 @@ try {
     Object.assign(globalThis, previous);
     reloaded.window.close();
   }
+
+  // H4 in B: RP/GA choice, compact GA table, example IPA, and British audio.
+  const gaFor = word => {
+    const value = ipaGa[word] ?? ipaGa[String(word).toLowerCase()];
+    return typeof value === 'string' ? value.trim() : '';
+  };
+  const britishPack = courseWords.slice(0, 500);
+  const gaCard = britishPack.find(card => card.origin === 'classic' && card.ipaExample.trim() &&
+    gaFor(card.word) && gaFor(card.word) !== card.ipa);
+  const noGaCard = courseWords.find(card => card.origin === 'classic' && card.ipaExample.trim() &&
+    !gaFor(card.word));
+  const newCard = britishPack.find(card => card.origin === 'new' && !card.ipaExample.trim());
+  assert(gaCard && noGaCard && newCard, 'Accent fixtures need GA, no-GA and new cards');
+  assert.equal(el('accent').value, 'rp');
+  assert.equal(el('accent-audio-note').hidden, true, 'RP does not show the GA audio note');
+  el('accent').value = 'ga';
+  el('accent').dispatchEvent(new dom.window.Event('change'));
+  assert.equal(saved().settings.accent, 'ga', 'The accent choice is saved');
+  assert.equal(el('accent-audio-note').hidden, false);
+  assert.equal(el('accent-audio-note').textContent,
+    'Озвучка в этом курсе британская; GA-транскрипция — справочная.');
+
+  const showOnly = (card, pack, stage = 'remember') => {
+    const progress = saved();
+    progress.settings.pack = pack;
+    progress.settings.stage = stage;
+    progress.cards = {};
+    progress.session = { queue: [card.id], size: 1, reviews: 0 };
+    progress.daily = { date: dayKey(new Date()), ids: [card.id] };
+    localStorage.setItem(key, JSON.stringify(progress));
+    window.dispatchEvent(new window.StorageEvent('storage', { key }));
+  };
+
+  showOnly(gaCard, 1);
+  click('close-settings');
+  click('continue');
+  assert.equal(el('word').textContent, gaCard.word);
+  assert.equal(el('ipa').textContent, gaFor(gaCard.word), 'GA comes from the compact module');
+  assert.equal(el('accent-note').hidden, true, 'A present GA entry needs no warning');
+  assert.equal(el('example-ipa').hidden, false, 'A classic card shows the example IPA');
+  assert.equal(el('example-ipa').textContent, gaCard.ipaExample);
+  assert.equal(el('speak-word').hidden, false);
+  click('speak-word');
+  assert.equal(played.at(-1).src, './' + gaCard.audioWord, 'GA changes only the transcription, not the recording');
+
+  click('go-home');
+  showOnly(noGaCard, Math.ceil(noGaCard.rank / 500));
+  click('continue');
+  assert.equal(el('word').textContent, noGaCard.word);
+  assert.equal(el('ipa').textContent, noGaCard.ipa, 'A missing GA entry falls back to RP');
+  assert.equal(el('accent-note').hidden, false);
+  assert.equal(el('accent-note').textContent, 'GA-транскрипция недоступна');
+  assert.equal(el('example-ipa').textContent, noGaCard.ipaExample);
+  click('speak-word');
+  assert.equal(played.at(-1).src, './' + noGaCard.audioWord, 'The recording stays British without GA');
+
+  click('go-home');
+  showOnly(newCard, 1);
+  click('continue');
+  assert.equal(el('word').textContent, newCard.word);
+  assert.equal(el('ipa').textContent, gaFor(newCard.word), 'A new card also uses the GA table when it has an entry');
+  assert.equal(el('accent-note').hidden, true);
+  assert.equal(el('example-ipa').hidden, true, 'An empty example IPA leaves no blank line');
+  assert.equal(el('example-ipa').textContent, '');
+
+  click('go-home');
+  showOnly(gaCard, 1, 'active');
+  click('continue');
+  assert.equal(el('word').hidden, true, 'The active mode hides the word before the answer');
+  assert.equal(el('ipa').hidden, true);
+  el('translate-input').value = gaCard.word;
+  submit();
+  assert.equal(el('word').hidden, false);
+  assert.equal(el('ipa').textContent, gaFor(gaCard.word),
+    'The active mode shows the same GA transcription after the answer');
+
+  click('go-home');
+  click('open-settings');
+  el('accent').value = 'rp';
+  el('accent').dispatchEvent(new dom.window.Event('change'));
+  assert.equal(saved().settings.accent, 'rp');
+  assert.equal(el('accent-audio-note').hidden, true);
+  showOnly(gaCard, 1);
+  click('close-settings');
+  click('continue');
+  assert.equal(el('ipa').textContent, gaCard.ipa, 'Switching back to RP restores the British transcription');
+  assert.equal(el('accent-note').hidden, true);
+
+  // An old daily limit outside 12–30 is moved to the nearest allowed value.
+  click('go-home');
+  const oldLimit = saved();
+  oldLimit.settings.newLimit = 4;
+  localStorage.setItem(key, JSON.stringify(oldLimit));
+  window.dispatchEvent(new window.StorageEvent('storage', { key }));
+  click('open-settings');
+  assert.equal(el('new-limit').value, '12', 'An old limit below the scale opens at 12');
+  assert.equal(el('new-limit').getAttribute('aria-invalid'), null);
+  assert.equal(el('limit-hint').textContent, 'От 12 до 30 карточек в день.');
 } finally {
   globalThis.Date = DateOriginal;
   dom.window.close();

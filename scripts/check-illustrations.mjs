@@ -52,6 +52,7 @@ function webpSize(bytes) {
 }
 
 const newRanks = new Set();
+const newHashes = new Map();
 for (const name of newFrames) {
   const rank = Number(name.slice(2, -5));
   assert(rank >= 1 && rank <= 6200, 'Frame rank out of range: ' + name);
@@ -62,12 +63,16 @@ for (const name of newFrames) {
   assert(bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP', 'Broken frame: ' + name);
   const [width, height] = webpSize(bytes);
   assert(width === 608 && height === 384, 'Wrong frame size: ' + name + ' ' + width + '×' + height);
+  const digest = createHash('sha256').update(bytes).digest('hex');
+  const twin = newHashes.get(digest);
+  assert(!twin, `Two cards share one frame: ${name} and ${twin}`);
+  newHashes.set(digest, name);
 }
 const newCourse = (await import('../dist/data/course-words.mjs')).courseWords.filter(card => card.origin === 'new');
 const linked = newCourse.filter(card => card.image);
 assert.equal(linked.length, newFrames.length, 'Link count differs from frame count');
 for (const card of linked) assert.equal(card.image, `assets/animation/n-${card.rank}.webp`);
-console.log(`New frames: ${newFrames.length} of ${newCourse.length} new cards.`);
+console.log(`New frames: ${newFrames.length} of ${newCourse.length} new cards, ${newHashes.size} distinct images.`);
 
 const hashes = new Set();
 const locations = new Set();

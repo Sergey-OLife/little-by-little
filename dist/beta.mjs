@@ -1,4 +1,5 @@
 import { courseWords, previousBetaWords } from './data/course-words.mjs';
+import { ipaGa } from './data/ipa-ga.mjs';
 import { classicWords } from './data/classic-words.mjs';
 import { createDialogueScreen, dialoguesById } from './dialogue-screen.mjs';
 import { Rating, State } from './assets/fsrs.mjs';
@@ -20,7 +21,7 @@ export const packs = Array.from({ length: Math.ceil(courseWords.length / packSiz
   const words = courseWords.slice(offset, offset + packSize);
   return { number: index + 1, start: offset + 1, end: offset + words.length, words };
 });
-const defaultSettings = { newLimit: 20, sound: true, pack: 1, stage: 'remember' };
+const defaultSettings = { newLimit: 20, sound: true, pack: 1, stage: 'remember', accent: 'rp' };
 const el = id => document.getElementById(id);
 const numbers = new Intl.NumberFormat('ru-RU');
 const monthFormat = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' });
@@ -34,12 +35,19 @@ let timer;
 let playingClip;
 let speaking;
 let preload;
+let accentMissing = false;
 
 function emptyProgress() {
   return {
     version: 1, catalog, updatedAt: null, cards: {}, archived: {}, migration: null,
     session: null, daily: null, settings: { ...defaultSettings }, dialogues: {},
   };
+}
+
+function limitValue(value) {
+  const parsed = Math.round(Number(value));
+  if (!Number.isFinite(parsed)) return defaultSettings.newLimit;
+  return Math.min(MAX_NEW, Math.max(MIN_NEW, parsed));
 }
 
 function validLimit(value) {
@@ -108,12 +116,13 @@ function parseProgress(saved, strict = true) {
     } else if (strict) throw new Error('Invalid dialogue progress');
   }
   const settings = saved.settings;
-  if (validLimit(settings?.newLimit)) clean.settings.newLimit = settings.newLimit;
+  if (settings?.newLimit != null) clean.settings.newLimit = limitValue(settings.newLimit);
   if (typeof settings?.sound === 'boolean') clean.settings.sound = settings.sound;
   if (Number.isInteger(settings?.pack) && settings.pack >= 1 && settings.pack <= packs.length) {
     clean.settings.pack = settings.pack;
   }
   if (STAGES.includes(settings?.stage)) clean.settings.stage = settings.stage;
+  if (settings?.accent === 'ga' || settings?.accent === 'rp') clean.settings.accent = settings.accent;
   return clean;
 }
 
@@ -219,6 +228,8 @@ function settings() {
   limit.removeAttribute('aria-invalid');
   el('limit-hint').textContent = `От ${MIN_NEW} до ${MAX_NEW} карточек в день.`;
   el('sound').checked = data.settings.sound;
+  el('accent').value = data.settings.accent;
+  el('accent-audio-note').hidden = data.settings.accent !== 'ga';
   const report = el('migration-report');
   report.hidden = !data.migration;
   report.textContent = data.migration
@@ -446,6 +457,22 @@ function advance(now = new Date(), focus = false) {
   if (focus) el('message-title').focus();
 }
 
+function gaTranscript(word) {
+  const values = [ipaGa[word], ipaGa[String(word).toLowerCase()]];
+  for (const value of values) {
+    if (typeof value === 'string' && value.trim()) return value.trim();
+  }
+  return '';
+}
+
+// The GA table is reference only: it changes the printed transcription, never
+// the British recording. A missing entry keeps RP and says why.
+function transcript(card) {
+  if (data.settings.accent !== 'ga') return { text: card.ipa, missing: false };
+  const ga = gaTranscript(card.word);
+  return ga ? { text: ga, missing: false } : { text: card.ipa, missing: true };
+}
+
 function showCard(id, focus) {
   if (current !== id) {
     stopAudio();
@@ -463,6 +490,13 @@ function showCard(id, focus) {
     ['word', 'word'], ['ipa', 'ipa'], ['translation', 'translation'], ['definition', 'definition'],
     ['example', 'example'], ['exampleRu', 'example-ru'], ['analysis', 'analysis'],
   ]) el(target).textContent = card[field];
+  const shown = transcript(card);
+  el('ipa').textContent = shown.text;
+  accentMissing = shown.missing;
+  el('accent-note').textContent = shown.missing ? 'GA-транскрипция недоступна' : '';
+  const exampleIpa = card.ipaExample?.trim() ?? '';
+  el('example-ipa').textContent = exampleIpa;
+  el('example-ipa').hidden = !exampleIpa;
   el('active-translation').textContent = card.translation;
   el('active-example-ru').textContent = card.exampleRu;
   el('translate-input').value = '';
@@ -493,6 +527,7 @@ function renderAnswer() {
   el('active-prompt').hidden = !reverse;
   el('word').hidden = hiddenWord;
   el('ipa').hidden = hiddenWord;
+  el('accent-note').hidden = hiddenWord || !accentMissing;
   el('speak-word').hidden = !data.settings.sound || hiddenWord;
   el('translate').hidden = !reverse || revealed;
   el('translation').hidden = reverse;
@@ -689,6 +724,11 @@ el('sound').addEventListener('change', event => {
   data.settings.sound = event.target.checked;
   save();
   updateAudio();
+});
+el('accent').addEventListener('change', event => {
+  data.settings.accent = event.target.value === 'ga' ? 'ga' : 'rp';
+  save();
+  el('accent-audio-note').hidden = data.settings.accent !== 'ga';
 });
 el('import-file').addEventListener('change', importProgress);
 el('reset-progress').addEventListener('click', () => {

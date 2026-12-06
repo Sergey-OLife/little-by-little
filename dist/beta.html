@@ -118,6 +118,14 @@
           <label><input id="sound" type="checkbox" checked> Озвучивать слова, примеры и диалоги</label>
         </div>
         <div class="setting-row">
+          <label for="accent">Акцент транскрипции</label>
+          <select id="accent">
+            <option value="rp">RP (британский)</option>
+            <option value="ga">GA (американский)</option>
+          </select>
+          <p id="accent-audio-note" class="setting-hint" hidden>Озвучка в этом курсе британская; GA-транскрипция — справочная.</p>
+        </div>
+        <div class="setting-row">
           <h2>Перенос прогресса из классического курса</h2>
           <p id="classic-preview">Проверяем прогресс классического курса…</p>
           <p id="classic-status" role="status" tabindex="-1" hidden></p>
@@ -148,6 +156,7 @@
           <div class="headword">
             <h1 id="word" lang="en-GB" tabindex="-1"></h1>
             <p class="ipa" id="ipa"></p>
+            <p class="accent-note" id="accent-note" hidden></p>
           </div>
           <button type="button" class="audio-button" id="speak-word" hidden>Прослушать слово</button>
         </div>
@@ -176,6 +185,7 @@
               <button type="button" class="audio-button" id="speak-example" hidden>Прослушать пример</button>
             </div>
             <p class="example-en" id="example" lang="en-GB"></p>
+            <p class="ipa example-ipa" id="example-ipa" lang="en-GB" aria-label="Транскрипция примера" hidden></p>
             <p id="example-ru"></p>
           </div>
           <div class="analysis">
