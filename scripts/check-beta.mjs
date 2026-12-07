@@ -52,7 +52,7 @@ courseWords.forEach((card, index) => {
   assert.match(card.ipa, /^\[[^\[\]]+\]$/u);
   const fields = [card.image, card.audioWord, card.audioExample];
   if (card.origin === 'classic') {
-    assert.match(card.image, /^assets\/animation\/w-\d+\.webp$/u);
+    assert.match(card.image, /^assets\/animation\/[cw]-\d+\.webp$/u);
     assert.match(card.audioWord, /^assets\/audio-gb\/word\/\d+\.mp3$/u);
     assert.match(card.audioExample, /^assets\/audio-gb\/example\/\d+\.mp3$/u);
     for (const link of fields) assert(statSync(path(link)).size > 1000, link);
@@ -67,7 +67,7 @@ courseWords.forEach((card, index) => {
 });
 assert.equal(courseWords[0].word, 'the');
 const not = courseWords.find(card => card.word === 'not');
-assert.equal(not.image, 'assets/animation/w-27.webp');
+assert.match(not.image, /^assets\/animation\/c-27\.webp$/u);
 assert.equal(not.audioWord, 'assets/audio-gb/word/27.mp3');
 
 const html = read('beta.html');
@@ -216,7 +216,7 @@ try {
   assert.equal(el('word').textContent, courseWords[0].word);
   assert.equal(el('answer').hidden, true);
   assert.equal(el('scene-image').hidden, false);
-  assert.equal(el('scene-image').getAttribute('src'), './assets/animation/w-3.webp');
+  assert.equal(el('scene-image').getAttribute('src'), './assets/animation/c-3.webp');
   assert.equal(el('speak-word').hidden, false, 'A browser voice is not required for MP3 playback');
   assert.equal(el('voice-status').hidden, true);
   assert.equal(played.length, 0, 'Showing a card must not start audio');
@@ -571,7 +571,7 @@ try {
 
   assert.equal(el('word').hidden, true);
   assert.equal(el('scene-image').hidden, false, 'The picture stays visible in the reverse stage');
-  assert.equal(el('scene-image').getAttribute('src'), './assets/animation/w-3.webp');
+  assert.equal(el('scene-image').getAttribute('src'), './assets/animation/c-3.webp');
   assert.equal(el('active-translation').textContent, courseWords[0].translation);
   el('translate-input').value = '  THE  ';
   submit();
