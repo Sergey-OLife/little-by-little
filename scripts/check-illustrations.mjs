@@ -77,12 +77,12 @@ console.log(`New frames: ${newFrames.length} of ${newCourse.length} new cards, $
 
 const cinematicFrames = readdirSync(art).filter(name => /^c-\d+\.webp$/u.test(name));
 const cinematicHashes = new Map();
-const classicByRank = new Map(
+const classicByOldRank = new Map(
   (await import('../dist/data/course-words.mjs')).courseWords
-    .filter(card => card.origin === 'classic').map(card => [card.rank, card]));
+    .filter(card => card.origin === 'classic').map(card => [card.oldRank, card]));
 for (const name of cinematicFrames) {
   const rank = Number(name.slice(2, -5));
-  assert(classicByRank.has(rank), 'Cinematic frame without a classic card: ' + name);
+  assert(classicByOldRank.has(rank), 'Cinematic frame without a classic card: ' + name);
   const bytes = readFileSync(new URL(name, art));
   assert(bytes.length > 1800 && bytes.length <= 82 * 1024, 'Cinematic frame size out of budget: ' + name);
   assert(bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP', 'Broken frame: ' + name);
@@ -93,10 +93,10 @@ for (const name of cinematicFrames) {
   assert(!twin, `Two cards share one frame: ${name} and ${twin}`);
   cinematicHashes.set(digest, name);
 }
-const linkedClassic = [...classicByRank.values()].filter(card => card.image.includes('/c-'));
+const linkedClassic = [...classicByOldRank.values()].filter(card => card.image.includes('/c-'));
 assert.equal(linkedClassic.length, cinematicFrames.length,
   'Cinematic frames differ from linked classic cards');
-console.log(`Cinematic classic frames: ${cinematicFrames.length} of ${classicByRank.size} classic cards.`);
+console.log(`Cinematic classic frames: ${cinematicFrames.length} of ${classicByOldRank.size} classic cards.`);
 
 const hashes = new Set();
 const locations = new Set();

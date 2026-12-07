@@ -147,6 +147,7 @@ for (const [oldId, spelling, newRank, , status] of readTsv('mapping.tsv', mappin
   addCard(Number(newRank), {
     word: spelling, ipa: `[${word.details[0]}]`, ipaExample: `[${word.details[1]}]`,
     ipaGa: gaFor(spelling), source: 'classic',
+    oldRank: Number(oldRank),
     translation: word.ru, definition: word.example.usageRu,
     example: word.example.sentence, exampleRu: word.example.translation,
     analysis: word.details[2].map(([, ru]) => ru).join(' '),
