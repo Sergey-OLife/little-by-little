@@ -33,6 +33,7 @@ function render() {
       ${isRemember ? '' : `<div class="hint">${item.translation} ${item.hint || ''}</div>`}
       <p class="example">${item.example}${audioButton(item.audioExample, 'Пример')}</p>
       <p class="exru">${item.exampleRu}</p>
+      ${item.explanation ? `<p class="explain"><strong>Пояснение.</strong> ${item.explanation}</p>` : ''}
       ${item.ipaExample ? `<div class="ipa">${item.ipaExample}</div>` : ''}
       <div class="actions">
         <button type="button" class="btn secondary" id="again">Не помню</button>
