@@ -57,6 +57,7 @@ function render() {
   const hintHtml = revealed ? `<div class="hint">${item.hint || ''}</div>` : '';
   const answer = revealed ? `
     <div class="answer">
+      ${item.image ? `<img class="illus" src="${item.image}" alt="">` : ''}
       ${isRemember
         ? `<div class="prompt">${item.translation}${audioButton(item.audioWord, 'Слово')}</div>`
         : `<div class="prompt">${item.word} <span class="ipa">${item.ipa || ''}</span>${audioButton(item.audioWord, 'Слово')}</div>`}
