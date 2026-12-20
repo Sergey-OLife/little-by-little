@@ -1,12 +1,15 @@
 import { foundationSlice } from './data/foundation-spoken-1k.mjs';
 import { foundationDialogues } from './data/foundation-dialogues.mjs';
+import { reviewChoices, Rating, intervalText } from './schedule.mjs';
 
 const KEY = 'little-by-little:foundation:v1';
-let saved = { mode: 'remember', idx: 0, answers: {}, dopen: null };
+let saved = { mode: 'remember', idx: 0, answers: {}, dopen: null, cards: {} };
 try { Object.assign(saved, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+if (!saved.cards) saved.cards = {};
 
 const $ = s => document.querySelector(s);
 let revealed = false;
+let lastInterval = null;
 
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} }
 const fmtMs = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -76,12 +79,14 @@ function render() {
     </div>`;
 
   card.innerHTML = `
+    ${lastInterval ? `<p class="ivl"><strong>${lastInterval.word}</strong> — «${lastInterval.label}»: следующее повторение ${lastInterval.text}.</p>` : ''}
     <div class="prompt">${prompt}</div>
     ${isRemember ? `<div class="ipa">${item.ipa || ''}${audioButton(item.audioWord, 'Слово')}</div>` : ''}
     ${!isRemember ? `<div class="hint">${item.hint || ''}</div>` : ''}
     ${hintHtml}
     ${answer}`;
 
+  lastInterval = null;
   card.querySelectorAll('button[data-audio]').forEach(b => b.addEventListener('click', () => {
     const a = new Audio(b.dataset.audio); a.play().catch(() => {});
   }));
@@ -89,13 +94,18 @@ function render() {
   if (show) show.onclick = () => { revealed = true; render(); };
   const grade = (value) => {
     saved.answers[item.id] = value;
+    const now = new Date();
+    const rating = value === 'known' ? Rating.Good : Rating.Again;
+    const next = reviewChoices(saved.cards[item.id], now)[rating].card;
+    saved.cards[item.id] = next;
+    lastInterval = { word: item.word, label: value === 'known' ? 'Помню' : 'Не помню', text: intervalText(now, next.due) };
     saved.idx += 1;
     revealed = false;
     persist(); render();
   };
   const again = $('#again'); if (again) again.onclick = () => grade('again');
   const known = $('#known'); if (known) known.onclick = () => grade('known');
-  const restart = $('#restart'); if (restart) restart.onclick = () => { saved.idx = 0; saved.answers = {}; revealed = false; persist(); render(); };
+  const restart = $('#restart'); if (restart) restart.onclick = () => { saved.idx = 0; saved.answers = {}; saved.cards = {}; lastInterval = null; revealed = false; persist(); render(); };
 }
 
 document.querySelectorAll('.tab[data-mode]').forEach(b => b.addEventListener('click', () => {
