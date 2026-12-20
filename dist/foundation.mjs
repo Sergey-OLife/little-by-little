@@ -17,6 +17,9 @@ if (!saved.cards.remember && !saved.cards.active) {
 if (!saved.cards.remember) saved.cards.remember = {};
 if (!saved.cards.active) saved.cards.active = {};
 if (!saved.days || typeof saved.days !== 'object') saved.days = {};
+if (!saved.excluded || typeof saved.excluded !== 'object') saved.excluded = { remember: {}, active: {} };
+if (!saved.excluded.remember) saved.excluded.remember = {};
+if (!saved.excluded.active) saved.excluded.active = {};
 if (!saved.settings || typeof saved.settings !== 'object') saved.settings = {};
 if (!Number.isFinite(saved.settings.newPerDay)) saved.settings.newPerDay = NEW_PER_DAY;
 saved.settings.newPerDay = Math.min(30, Math.max(10, Math.round(saved.settings.newPerDay)));
@@ -46,7 +49,8 @@ function buildSchedule(mode, now) {
   const introduced = (saved.days[dayKey(now)] || {})[mode] || 0;
   const limit = saved.settings.newPerDay;
   const allowance = Math.max(0, limit - introduced);
-  const fresh = foundationSlice.filter(x => !store[x.id]).slice(0, allowance);
+  const ex = saved.excluded[mode] || {};
+  const fresh = foundationSlice.filter(x => !store[x.id] && !ex[x.id]).slice(0, allowance);
   return { due, fresh, queue: [...due, ...fresh], introduced, allowance, limit };
 }
 
@@ -76,7 +80,7 @@ function dialogueView() {
 
 function restartButton() {
   const btn = $('#restart');
-  if (btn) btn.onclick = () => { saved.cards = { remember: {}, active: {} }; saved.days = {}; saved.answers = {}; saved.idx = 0; lastInterval = null; revealed = false; persist(); render(); };
+  if (btn) btn.onclick = () => { saved.cards = { remember: {}, active: {} }; saved.excluded = { remember: {}, active: {} }; saved.days = {}; saved.answers = {}; saved.idx = 0; lastInterval = null; revealed = false; persist(); render(); };
 }
 
 function render() {
@@ -97,7 +101,7 @@ function render() {
   const sch = buildSchedule(mode, now);
   const item = sch.queue[0];
   const graded = Object.keys(store).length;
-  $('#progress').textContent = `К повторению: ${sch.due.length} · Новых сегодня: ${sch.introduced}/${sch.limit} · Оценено: ${graded} из ${foundationSlice.length}`;
+  $('#progress').textContent = `К повторению: ${sch.due.length} · Новых сегодня: ${sch.introduced}/${sch.limit} · Оценено: ${graded} из ${foundationSlice.length} · Исключено: ${Object.keys(saved.excluded[mode] || {}).length}`;
 
   if (!item) {
     if (graded >= foundationSlice.length) {
@@ -112,6 +116,7 @@ function render() {
   }
 
   const isRemember = mode === 'remember';
+  const isNew = !store[item.id];
   const prompt = isRemember ? item.word : item.translation;
   const hintHtml = revealed ? `<div class="hint">${item.hint || ''}</div>` : '';
   const answer = revealed ? `
@@ -126,8 +131,12 @@ function render() {
       ${item.explanation ? `<p class="explain"><strong>Пояснение.</strong> ${item.explanation}</p>` : ''}
       ${item.ipaExample ? `<div class="ipa">${item.ipaExample}</div>` : ''}
       <div class="actions">
-        <button type="button" class="btn secondary" id="again">Не помню</button>
-        <button type="button" class="btn primary" id="known">Помню</button>
+        ${isNew
+          ? `<button type="button" class="btn primary" id="remembered">Запомнил</button>
+             <button type="button" class="btn secondary" id="know">Знаю</button>
+             <button type="button" class="btn secondary" id="exclude">Исключить</button>`
+          : `<button type="button" class="btn secondary" id="again">Не помню</button>
+             <button type="button" class="btn primary" id="known">Помню</button>`}
       </div>
     </div>` : `
     <div class="actions">
@@ -151,22 +160,37 @@ function render() {
   const grade = (value) => {
     const m = saved.mode;
     const st = saved.cards[m];
-    const wasNew = !st[item.id];
     const t = new Date();
-    const rating = value === 'known' ? Rating.Good : Rating.Again;
-    const next = reviewChoices(st[item.id], t)[rating].card;
+    if (value === 'exclude') {
+      saved.excluded[m][item.id] = true;
+      lastInterval = { word: item.word, label: 'Исключено', text: 'не планируется' };
+      revealed = false;
+      persist(); render();
+      return;
+    }
+    const wasNew = !st[item.id];
+    const rating = value === 'again' ? Rating.Again
+      : value === 'know' ? Rating.Easy
+      : value === 'remembered' ? Rating.Good
+      : Rating.Good;
+    let next = reviewChoices(st[item.id], t)[rating].card;
+    if (value === 'know') { next.due = new Date(+t + 24 * 60 * 60 * 1000); next.scheduled_days = 1; }
     st[item.id] = next;
-    if (wasNew) {
+    if (wasNew && (value === 'remembered' || value === 'know')) {
       const d = dayEntry(t);
       d[m] = (d[m] || 0) + 1;
     }
     saved.answers[item.id] = value;
-    lastInterval = { word: item.word, label: value === 'known' ? 'Помню' : 'Не помню', text: intervalText(t, next.due) };
+    const labels = { again: 'Не помню', known: 'Помню', remembered: 'Запомнил', know: 'Знаю' };
+    lastInterval = { word: item.word, label: labels[value] || value, text: intervalText(t, next.due) };
     revealed = false;
     persist(); render();
   };
   const again = $('#again'); if (again) again.onclick = () => grade('again');
   const known = $('#known'); if (known) known.onclick = () => grade('known');
+  const remembered = $('#remembered'); if (remembered) remembered.onclick = () => grade('remembered');
+  const know = $('#know'); if (know) know.onclick = () => grade('know');
+  const exclude = $('#exclude'); if (exclude) exclude.onclick = () => grade('exclude');
   restartButton();
 }
 
