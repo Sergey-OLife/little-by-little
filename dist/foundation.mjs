@@ -27,8 +27,10 @@ saved.settings.newPerDay = Math.min(30, Math.max(10, Math.round(saved.settings.n
 const $ = s => document.querySelector(s);
 let revealed = false;
 let lastInterval = null;
+let fsDir = null;
+let fsTimer = null;
 
-function persist() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} }
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} if (fsDir) { clearTimeout(fsTimer); fsTimer = setTimeout(() => { fsWrite(); }, 250); } }
 const fmtMs = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
 function audioButton(ref, label) {
@@ -204,3 +206,84 @@ if (limitSel) limitSel.addEventListener('change', () => {
   persist(); render();
 });
 render();
+
+
+// ---- Папка прогресса: File System Access API (Chrome/Edge на компьютере) ----
+const FS_FILENAME = 'little-by-little-progress.json';
+
+function fsStatus(msg) { const el = document.getElementById('folder-status'); if (el) el.textContent = msg; }
+
+function idbOpen() {
+  return new Promise((res, rej) => {
+    if (typeof indexedDB === 'undefined') return rej(new Error('no indexedDB'));
+    const rq = indexedDB.open('little-by-little-fs', 1);
+    rq.onupgradeneeded = () => { if (!rq.result.objectStoreNames.contains('h')) rq.result.createObjectStore('h'); };
+    rq.onsuccess = () => res(rq.result);
+    rq.onerror = () => rej(rq.error);
+  });
+}
+async function idbPut(key, value) { const db = await idbOpen(); await new Promise((res, rej) => { const tx = db.transaction('h', 'readwrite'); tx.objectStore('h').put(value, key); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
+async function idbGet(key) { const db = await idbOpen(); return new Promise((res, rej) => { const rq = db.transaction('h').objectStore('h').get(key); rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error); }); }
+
+async function folderRead() {
+  if (!fsDir) return false;
+  try {
+    const fh = await fsDir.getFileHandle(FS_FILENAME);
+    const f = await fh.getFile();
+    const text = await f.text();
+    if (!text.trim()) return false;
+    const data = JSON.parse(text);
+    if (data && typeof data === 'object' && data.cards) {
+      Object.assign(saved, data);
+      revealed = false;
+      render();
+      return true;
+    }
+  } catch (e) { /* файла ещё нет — не ошибка */ }
+  return false;
+}
+
+async function fsWrite() {
+  if (!fsDir) return;
+  try {
+    const fh = await fsDir.getFileHandle(FS_FILENAME, { create: true });
+    const w = await fh.createWritable();
+    await w.write(JSON.stringify(saved));
+    await w.close();
+  } catch (e) {}
+}
+
+async function enableFolder(dir) {
+  fsDir = dir;
+  try { await idbPut('dir', dir); } catch {}
+  const loaded = await folderRead();
+  if (!loaded) await fsWrite();
+  try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {}
+  fsStatus('Папка прогресса: ' + dir.name + ' / ' + FS_FILENAME + (loaded ? ' (загружен)' : ' (создан)'));
+}
+
+const fsPickBtn = document.getElementById('pick-folder');
+if (fsPickBtn) fsPickBtn.addEventListener('click', async () => {
+  try {
+    let dir = fsDir;
+    if (!dir) { try { dir = await idbGet('dir'); } catch {} }
+    if (dir) {
+      const perm = await dir.requestPermission({ mode: 'readwrite' });
+      if (perm === 'granted') { await enableFolder(dir); return; }
+    }
+    if (!('showDirectoryPicker' in window)) { fsStatus('Выбор папки не поддерживается этим браузером — прогресс в localStorage'); return; }
+    dir = await window.showDirectoryPicker({ mode: 'readwrite' });
+    await enableFolder(dir);
+  } catch (e) { /* отмена диалога */ }
+});
+
+(async () => {
+  if (!('showDirectoryPicker' in window)) { fsStatus('Прогресс: в браузере (localStorage). Выбор папки — в Chrome/Edge на компьютере.'); return; }
+  try {
+    const h2 = await idbGet('dir');
+    if (!h2) { fsStatus('Прогресс: в браузере (localStorage) · можно выбрать папку'); return; }
+    const perm = await h2.queryPermission({ mode: 'readwrite' });
+    if (perm === 'granted') await enableFolder(h2);
+    else fsStatus('Папка прогресса сохранена — нажмите «Папка для прогресса…», чтобы разрешить');
+  } catch (e) {}
+})();
