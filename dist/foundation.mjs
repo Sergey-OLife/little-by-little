@@ -182,7 +182,7 @@ function render() {
     }
     saved.answers[item.id] = value;
     const labels = { again: 'Не помню', known: 'Помню', remembered: 'Запомнил', know: 'Знаю' };
-    lastInterval = { word: item.word, label: labels[value] || value, text: intervalText(t, next.due) };
+    lastInterval = { word: item.word, label: labels[value] || value, text: intervalText(t, next.due).replace(/\.$/, '') };
     revealed = false;
     persist(); render();
   };
