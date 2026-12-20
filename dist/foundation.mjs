@@ -1,11 +1,22 @@
 import { foundationSlice } from './data/foundation-spoken-1k.mjs';
 import { foundationDialogues } from './data/foundation-dialogues.mjs';
-import { reviewChoices, Rating, intervalText } from './schedule.mjs';
+import { reviewChoices, Rating, intervalText, dayKey } from './schedule.mjs';
 
 const KEY = 'little-by-little:foundation:v1';
-let saved = { mode: 'remember', idx: 0, answers: {}, dopen: null, cards: {} };
+const NEW_PER_DAY = 12;
+let saved = { mode: 'remember', idx: 0, answers: {}, dopen: null, cards: { remember: {}, active: {} }, days: {} };
 try { Object.assign(saved, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
-if (!saved.cards) saved.cards = {};
+
+// Миграция: раньше FSRS-состояние было одним плоским объектом и общим для обеих колод.
+if (!saved.cards || typeof saved.cards !== 'object' || Array.isArray(saved.cards)) saved.cards = {};
+if (!saved.cards.remember && !saved.cards.active) {
+  const legacy = saved.cards;
+  saved.cards = { remember: {}, active: {} };
+  for (const [k, v] of Object.entries(legacy)) if (k.startsWith('foundation-') && v && typeof v === 'object') saved.cards.remember[k] = v;
+}
+if (!saved.cards.remember) saved.cards.remember = {};
+if (!saved.cards.active) saved.cards.active = {};
+if (!saved.days || typeof saved.days !== 'object') saved.days = {};
 
 const $ = s => document.querySelector(s);
 let revealed = false;
@@ -16,6 +27,23 @@ const fmtMs = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60)
 
 function audioButton(ref, label) {
   return `<button type="button" class="audio" data-audio="${ref}" aria-label="${label}">🔊</button>`;
+}
+
+function dayEntry(now) {
+  const k = dayKey(now);
+  if (!saved.days[k]) saved.days[k] = { remember: 0, active: 0 };
+  return saved.days[k];
+}
+
+function buildSchedule(mode, now) {
+  const store = saved.cards[mode] || {};
+  const due = foundationSlice
+    .filter(x => store[x.id] && new Date(store[x.id].due).getTime() <= +now)
+    .sort((a, b) => new Date(store[a.id].due) - new Date(store[b.id].due));
+  const introduced = (saved.days[dayKey(now)] || {})[mode] || 0;
+  const allowance = Math.max(0, NEW_PER_DAY - introduced);
+  const fresh = foundationSlice.filter(x => !store[x.id]).slice(0, allowance);
+  return { due, fresh, queue: [...due, ...fresh], introduced, allowance };
 }
 
 function dialogueList() {
@@ -42,6 +70,11 @@ function dialogueView() {
   card.querySelectorAll('li[data-s]').forEach(li => li.onclick = () => { audio.currentTime = +li.dataset.s / 1000; audio.play().catch(() => {}); });
 }
 
+function restartButton() {
+  const btn = $('#restart');
+  if (btn) btn.onclick = () => { saved.cards = { remember: {}, active: {} }; saved.days = {}; saved.answers = {}; saved.idx = 0; lastInterval = null; revealed = false; persist(); render(); };
+}
+
 function render() {
   const card = $('#card');
   document.querySelectorAll('.tab[data-mode]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === saved.mode)));
@@ -49,13 +82,28 @@ function render() {
     if (saved.dopen) dialogueView(); else dialogueList();
     return;
   }
-  const item = foundationSlice[saved.idx];
-  $('#progress').textContent = `Слово ${Math.min(saved.idx + 1, foundationSlice.length)} из ${foundationSlice.length} · оценено: ${Object.keys(saved.answers).length}`;
+
+  const now = new Date();
+  const mode = saved.mode;
+  const store = saved.cards[mode];
+  const sch = buildSchedule(mode, now);
+  const item = sch.queue[0];
+  const graded = Object.keys(store).length;
+  $('#progress').textContent = `К повторению: ${sch.due.length} · Новых сегодня: ${sch.introduced}/${NEW_PER_DAY} · Оценено: ${graded} из ${foundationSlice.length}`;
+
   if (!item) {
-    card.innerHTML = `<h2>Срез пройден</h2><p class="muted">Оценено ${Object.keys(saved.answers).length} из ${foundationSlice.length}. Начните заново, чтобы повторить.</p><div class="actions"><button type="button" class="btn primary" id="restart">Начать заново</button></div>`;
+    if (graded >= foundationSlice.length) {
+      card.innerHTML = `<h2>Срез пройден</h2><p class="muted">Оценено ${graded} из ${foundationSlice.length}. Начните заново, чтобы повторить.</p><div class="actions"><button type="button" class="btn primary" id="restart">Начать заново</button></div>`;
+    } else {
+      const times = foundationSlice.filter(x => store[x.id]).map(x => new Date(store[x.id].due).getTime()).filter(t => t > +now).sort((a, b) => a - b);
+      const when = times.length ? intervalText(now, new Date(times[0])) : '…';
+      card.innerHTML = `<h2>На сегодня всё</h2><p class="muted">Новых карточек — ${NEW_PER_DAY} в день. Следующее повторение: ${when}.</p><div class="actions"><button type="button" class="btn primary" id="restart">Начать заново</button></div>`;
+    }
+    restartButton();
     return;
   }
-  const isRemember = saved.mode === 'remember';
+
+  const isRemember = mode === 'remember';
   const prompt = isRemember ? item.word : item.translation;
   const hintHtml = revealed ? `<div class="hint">${item.hint || ''}</div>` : '';
   const answer = revealed ? `
@@ -93,19 +141,25 @@ function render() {
   const show = $('#show');
   if (show) show.onclick = () => { revealed = true; render(); };
   const grade = (value) => {
-    saved.answers[item.id] = value;
-    const now = new Date();
+    const m = saved.mode;
+    const st = saved.cards[m];
+    const wasNew = !st[item.id];
+    const t = new Date();
     const rating = value === 'known' ? Rating.Good : Rating.Again;
-    const next = reviewChoices(saved.cards[item.id], now)[rating].card;
-    saved.cards[item.id] = next;
-    lastInterval = { word: item.word, label: value === 'known' ? 'Помню' : 'Не помню', text: intervalText(now, next.due) };
-    saved.idx += 1;
+    const next = reviewChoices(st[item.id], t)[rating].card;
+    st[item.id] = next;
+    if (wasNew) {
+      const d = dayEntry(t);
+      d[m] = (d[m] || 0) + 1;
+    }
+    saved.answers[item.id] = value;
+    lastInterval = { word: item.word, label: value === 'known' ? 'Помню' : 'Не помню', text: intervalText(t, next.due) };
     revealed = false;
     persist(); render();
   };
   const again = $('#again'); if (again) again.onclick = () => grade('again');
   const known = $('#known'); if (known) known.onclick = () => grade('known');
-  const restart = $('#restart'); if (restart) restart.onclick = () => { saved.idx = 0; saved.answers = {}; saved.cards = {}; lastInterval = null; revealed = false; persist(); render(); };
+  restartButton();
 }
 
 document.querySelectorAll('.tab[data-mode]').forEach(b => b.addEventListener('click', () => {

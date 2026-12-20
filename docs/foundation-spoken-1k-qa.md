@@ -27,3 +27,11 @@
 2. ~~FSRS-интервал~~ — сделано 20.12.2026: `foundation.mjs` использует `reviewChoices` из `schedule.mjs` (FSRS 6, retention 0.9, max 3650); после оценки показывает «следующее повторение через …», состояние — `saved.cards` (localStorage `little-by-little:foundation:v1`).
 3. Отдельного `check:ui`-сценария для среза в `scripts/` нет.
 4. Волна 5 — пилот 4 недели, замер на учениках.
+
+## Полное расписание FSRS (20.12.2026)
+
+- oundation.mjs: очередь по due из FSRS + новые карточки до 12 в день (saved.days[дата][mode]), как dailyLimit курса.
+- Две колоды со своим состоянием: saved.cards.remember и saved.cards.active (раньше был один общий).
+- После оценки — eviewChoices → новый due; «Не помню» → due через 1 мин.
+- Пустая очередь: «На сегодня всё» + когда следующее повторение.
+- Миграция старого плоского saved.cards → emember.
