@@ -35,6 +35,8 @@
   .progress { margin-top: 12px; color: #5b6b61; font-size: 14px; }
   .muted { color: #5b6b61; }
   .ivl { margin:8px 0; padding:8px 10px; background:#eef7ee; border-radius:8px; font-size:14px; }
+  .new-limit { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; font-size:14px; }
+  .new-limit select { font:inherit; padding:4px 8px; border-radius:8px; border:1px solid #cfd8cf; background:#fff; }
 </style>
 </head>
 <body>
@@ -50,6 +52,7 @@
     <button type="button" class="tab" role="tab" id="tab-active" aria-selected="false" data-mode="active">Слова в Актив</button>
     <button type="button" class="tab" id="tab-listen" role="tab" aria-selected="false" data-mode="listen">Развитие слуха</button>
   </div>
+  <div class="new-limit" id="new-limit-row">Новых слов в день: <select id="new-limit" aria-label="Новых слов в день"><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option></select><span class="muted">· повторения — по FSRS, без лимита</span></div>
   <section class="card" id="card" aria-live="polite"></section>
   <p class="progress" id="progress"></p>
 </div>

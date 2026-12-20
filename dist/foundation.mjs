@@ -17,6 +17,9 @@ if (!saved.cards.remember && !saved.cards.active) {
 if (!saved.cards.remember) saved.cards.remember = {};
 if (!saved.cards.active) saved.cards.active = {};
 if (!saved.days || typeof saved.days !== 'object') saved.days = {};
+if (!saved.settings || typeof saved.settings !== 'object') saved.settings = {};
+if (!Number.isFinite(saved.settings.newPerDay)) saved.settings.newPerDay = NEW_PER_DAY;
+saved.settings.newPerDay = Math.min(30, Math.max(10, Math.round(saved.settings.newPerDay)));
 
 const $ = s => document.querySelector(s);
 let revealed = false;
@@ -41,9 +44,10 @@ function buildSchedule(mode, now) {
     .filter(x => store[x.id] && new Date(store[x.id].due).getTime() <= +now)
     .sort((a, b) => new Date(store[a.id].due) - new Date(store[b.id].due));
   const introduced = (saved.days[dayKey(now)] || {})[mode] || 0;
-  const allowance = Math.max(0, NEW_PER_DAY - introduced);
+  const limit = saved.settings.newPerDay;
+  const allowance = Math.max(0, limit - introduced);
   const fresh = foundationSlice.filter(x => !store[x.id]).slice(0, allowance);
-  return { due, fresh, queue: [...due, ...fresh], introduced, allowance };
+  return { due, fresh, queue: [...due, ...fresh], introduced, allowance, limit };
 }
 
 function dialogueList() {
@@ -78,6 +82,10 @@ function restartButton() {
 function render() {
   const card = $('#card');
   document.querySelectorAll('.tab[data-mode]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === saved.mode)));
+  const limitRow = document.getElementById('new-limit-row');
+  if (limitRow) limitRow.hidden = saved.mode === 'listen';
+  const limitSel = document.getElementById('new-limit');
+  if (limitSel) limitSel.value = String(saved.settings.newPerDay);
   if (saved.mode === 'listen') {
     if (saved.dopen) dialogueView(); else dialogueList();
     return;
@@ -89,7 +97,7 @@ function render() {
   const sch = buildSchedule(mode, now);
   const item = sch.queue[0];
   const graded = Object.keys(store).length;
-  $('#progress').textContent = `К повторению: ${sch.due.length} · Новых сегодня: ${sch.introduced}/${NEW_PER_DAY} · Оценено: ${graded} из ${foundationSlice.length}`;
+  $('#progress').textContent = `К повторению: ${sch.due.length} · Новых сегодня: ${sch.introduced}/${sch.limit} · Оценено: ${graded} из ${foundationSlice.length}`;
 
   if (!item) {
     if (graded >= foundationSlice.length) {
@@ -97,7 +105,7 @@ function render() {
     } else {
       const times = foundationSlice.filter(x => store[x.id]).map(x => new Date(store[x.id].due).getTime()).filter(t => t > +now).sort((a, b) => a - b);
       const when = times.length ? intervalText(now, new Date(times[0])) : '…';
-      card.innerHTML = `<h2>На сегодня всё</h2><p class="muted">Новых карточек — ${NEW_PER_DAY} в день. Следующее повторение: ${when}.</p><div class="actions"><button type="button" class="btn primary" id="restart">Начать заново</button></div>`;
+      card.innerHTML = `<h2>На сегодня всё</h2><p class="muted">Новых слов в день — ${sch.limit}. Следующее повторение: ${when}.</p><div class="actions"><button type="button" class="btn primary" id="restart">Начать заново</button></div>`;
     }
     restartButton();
     return;
@@ -165,4 +173,10 @@ function render() {
 document.querySelectorAll('.tab[data-mode]').forEach(b => b.addEventListener('click', () => {
   saved.mode = b.dataset.mode; revealed = false; saved.dopen = null; persist(); render();
 }));
+const limitSel = document.getElementById('new-limit');
+if (limitSel) limitSel.addEventListener('change', () => {
+  const v = Math.round(Number(limitSel.value));
+  if (Number.isFinite(v)) saved.settings.newPerDay = Math.min(30, Math.max(10, v));
+  persist(); render();
+});
 render();
