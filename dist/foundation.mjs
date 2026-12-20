@@ -29,6 +29,7 @@ let revealed = false;
 let lastInterval = null;
 let fsDir = null;
 let fsTimer = null;
+let wakeTimer = null;
 
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} if (fsDir) { clearTimeout(fsTimer); fsTimer = setTimeout(() => { fsWrite(); }, 250); } }
 const fmtMs = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -92,6 +93,7 @@ function render() {
   if (limitRow) limitRow.hidden = saved.mode === 'listen';
   const limitSel = document.getElementById('new-limit');
   if (limitSel) limitSel.value = String(saved.settings.newPerDay);
+  if (wakeTimer) { clearTimeout(wakeTimer); wakeTimer = null; }
   if (saved.mode === 'listen') {
     if (saved.dopen) dialogueView(); else dialogueList();
     return;
@@ -103,6 +105,13 @@ function render() {
   const sch = buildSchedule(mode, now);
   const item = sch.queue[0];
   const graded = Object.keys(store).length;
+  {
+    const fut = Math.min(...Object.values(store).map(c => +new Date(c.due)).filter(v => v > +now));
+    if (Number.isFinite(fut)) {
+      const tick = () => { if (revealed) { wakeTimer = setTimeout(tick, 5000); } else render(); };
+      wakeTimer = setTimeout(tick, Math.min(Math.max(500, fut - Date.now() + 150), 6 * 60 * 60 * 1000));
+    }
+  }
   $('#progress').textContent = `К повторению: ${sch.due.length} · Новых сегодня: ${sch.introduced}/${sch.limit} · Оценено: ${graded} из ${foundationSlice.length} · Исключено: ${Object.keys(saved.excluded[mode] || {}).length}`;
 
   if (!item) {
@@ -171,12 +180,18 @@ function render() {
       return;
     }
     const wasNew = !st[item.id];
+    const touch = st[item.id]?.touch || 0;
     const rating = value === 'again' ? Rating.Again
       : value === 'know' ? Rating.Easy
       : value === 'remembered' ? Rating.Good
       : Rating.Good;
     let next = reviewChoices(st[item.id], t)[rating].card;
-    if (value === 'know') { next.due = new Date(+t + 24 * 60 * 60 * 1000); next.scheduled_days = 1; }
+    if (value === 'know') { next.due = new Date(+t + 24 * 60 * 60 * 1000); next.scheduled_days = 1; delete next.touch; }
+    else if (value === 'remembered') { next.touch = 1; next.due = new Date(+t + 60 * 1000); }
+    else if (value === 'known' && touch === 1) { next.touch = 2; next.due = new Date(+t + 8 * 60 * 1000); }
+    else if (value === 'known' && touch === 2) { next.touch = 3; next.due = new Date(+t + 19 * 60 * 1000); }
+    else if (value === 'known' && touch === 3) { delete next.touch; next.due = new Date(+t + 24 * 60 * 60 * 1000); next.scheduled_days = 1; }
+    else if (touch > 0) { next.touch = touch; }
     st[item.id] = next;
     if (wasNew && (value === 'remembered' || value === 'know')) {
       const d = dayEntry(t);
