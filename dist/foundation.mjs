@@ -76,7 +76,7 @@ function explanationHtml(text) {
     }
   }
   flush();
-  return '<div class="explain"><h3>Пояснение</h3>' + out.join('') + '</div>';
+  return '<div class="explain">' + out.join('') + '</div>';
 }
 
 function dialogueList() {
@@ -179,9 +179,9 @@ function render() {
       ${isRemember ? '' : `<div class="hint">${item.translation} ${item.hint || ''}</div>`}
       <div class="exblock">
         <div class="ex-en">${item.example}${audioButton(item.audioExample, 'Пример')}</div>
-        <div class="ex-ru">${item.exampleRu}</div>
       </div>
-      ${item.explanation ? explanationHtml(item.explanation) : ''}
+      <details class="spoiler"><summary>Перевод</summary><div class="spoiler-body ex-ru">${item.exampleRu}</div></details>
+      ${item.explanation ? `<details class="spoiler"><summary>Пояснение</summary><div class="spoiler-body">${explanationHtml(item.explanation)}</div></details>` : ''}
       ${item.ipaExample ? `<div class="ipa">${item.ipaExample}</div>` : ''}
       <div class="actions">
         ${isNew
