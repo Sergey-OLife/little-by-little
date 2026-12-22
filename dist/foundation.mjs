@@ -198,9 +198,9 @@ function render() {
 
   card.innerHTML = `
     ${lastInterval ? `<p class="ivl"><strong>${lastInterval.word}</strong> — «${lastInterval.label}»: следующее повторение ${lastInterval.text}.</p>` : ''}
-    <div class="prompt">${prompt}</div>
-    ${isRemember ? `<div class="ipa">${item.ipa || ''}${audioButton(item.audioWord, 'Слово')}</div>` : ''}
-    ${!isRemember ? `<div class="hint">${item.hint || ''}</div>` : ''}
+    ${isRemember
+      ? `<div class="wordline"><span class="prompt">${item.word}</span><span class="ipa">${item.ipa || ''}</span>${audioButton(item.audioWord, 'Слово')}</div>`
+      : `<div class="prompt">${prompt}</div><div class="hint">${item.hint || ''}</div>`}
     ${hintHtml}
     ${answer}`;
 
