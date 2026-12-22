@@ -106,6 +106,18 @@
   .stat-top { font-size:14px; }
   .stat-note { font-size:12px; color:#5b6b61; text-align:left; }
   @media (max-width: 520px) { .stat-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  .method-list { text-align:left; margin-top:12px; }
+  details.mspoiler { border:1px solid #dbe3dc; border-radius:10px; margin:8px 0; background:#fff; }
+  details.mspoiler > summary { cursor:pointer; padding:11px 14px; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:12px; align-items:center; text-align:left; }
+  details.mspoiler > summary::-webkit-details-marker { display:none; }
+  details.mspoiler > summary::after { content:'▾'; color:#5b6b61; font-weight:400; }
+  details.mspoiler[open] > summary::after { content:'▴'; }
+  details.mspoiler .mbody { padding:0 14px 14px; font-size:15px; line-height:1.55; text-align:left; }
+  details.mspoiler .mbody p { margin:8px 0; }
+  details.mspoiler .mbody ul, details.mspoiler .mbody ol { margin:8px 0; padding-left:22px; }
+  .mtable { width:100%; border-collapse:collapse; margin:8px 0; font-size:13px; }
+  .mtable th, .mtable td { border:1px solid #dbe3dc; padding:5px 6px; text-align:left; vertical-align:top; }
+  .mtable th { background:#f3f7f3; }
 </style>
 </head>
 <body>
@@ -127,6 +139,7 @@
       <button type="button" class="tab" id="pick-folder">Папка для прогресса…</button>
       <span class="muted" id="folder-status">Прогресс: в браузере (localStorage)</span>
     <button type="button" class="tab" id="open-stats">Статистика</button>
+    <button type="button" class="tab" id="open-method">Методика</button>
     </div>
     <p class="progress" id="home-stats"></p>
     <div class="actions"><button type="button" class="btn primary" id="start-study">Начать занятие</button></div>
@@ -141,6 +154,6 @@
     <section class="card" id="card" aria-live="polite"></section>
   </section>
 </div>
-<script type="module" src="./foundation.mjs?v=20261222r"></script>
+<script type="module" src="./foundation.mjs?v=20261222s"></script>
 </body>
 </html>

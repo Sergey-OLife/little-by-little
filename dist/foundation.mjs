@@ -1,6 +1,7 @@
 import { foundationSlice } from './data/foundation-spoken-1k.mjs';
 import { foundationDialogues } from './data/foundation-dialogues.mjs';
 import { reviewChoices, Rating, intervalText, dayKey, retrievability } from './schedule.mjs';
+import { foundationMethod } from './data/foundation-method.mjs';
 
 const KEY = 'little-by-little:foundation:v1';
 const NEW_PER_DAY = 12;
@@ -158,6 +159,21 @@ function statsView() {
     <p class="stat-note">S — устойчивость памяти: чем больше, тем дольше помнишь. D — сложность (1–10). R — вероятность вспомнить сейчас по модели FSRS. Данные на ${stamp}.</p>`;
 }
 
+function methodView() {
+  const card = $('#card');
+  $('#today-progress').textContent = 'Методика';
+  card.innerHTML = `<h2>Методика</h2>
+    <p class="muted">Как осваивать систему — кратко, по шагам. По справочнику SolloEnglish «Как осваивать систему».</p>
+    <div class="method-list">
+      ${foundationMethod.map(s => `<details class="mspoiler"><summary>${s.title}</summary><div class="mbody">${s.html}</div></details>`).join('')}
+    </div>`;
+  const ms = [...card.querySelectorAll('details.mspoiler')];
+  for (const d of ms) d.addEventListener('toggle', () => {
+    if (!d.open) return;
+    for (const o of ms) if (o !== d && o.open) o.open = false;
+  });
+}
+
 function render() {
   const card = $('#card');
   const homeView = document.getElementById('home-view');
@@ -186,6 +202,7 @@ function render() {
     return;
   }
   if (screen === 'stats') { statsView(); return; }
+  if (screen === 'method') { methodView(); return; }
   if (saved.mode === 'listen') {
     if (saved.dopen) dialogueView(); else dialogueList();
     return;
@@ -375,6 +392,8 @@ document.querySelectorAll('.tab[data-mode]').forEach(b => b.addEventListener('cl
 {
   const toHome = document.getElementById('to-home');
   if (toHome) toHome.addEventListener('click', () => { screen = 'home'; revealed = false; saved.dopen = null; persist(); render(); });
+  const methodBtn = document.getElementById('open-method');
+  if (methodBtn) methodBtn.addEventListener('click', () => { screen = 'method'; revealed = false; render(); });
   const statsBtn = document.getElementById('open-stats');
   if (statsBtn) statsBtn.addEventListener('click', () => { screen = 'stats'; revealed = false; render(); });
   const startBtn = document.getElementById('start-study');
