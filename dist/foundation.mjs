@@ -191,11 +191,7 @@ function render() {
   const spPanels = spItems.map(([k, , body]) => `<div class="spoiler-panel" data-sp="${k}" hidden>${body}</div>`).join('');
   const answer = revealed ? `
     <div class="answer">
-      ${item.image ? `<img class="illus" src="${item.image}" alt="">` : ''}
-      ${isRemember
-        ? `<div class="prompt">${item.translation}</div>`
-        : `<div class="prompt">${item.word} <span class="ipa">${item.ipa || ''}</span>${audioButton(item.audioWord, 'Слово')}</div>`}
-      ${isRemember ? '' : `<div class="hint">${item.translation} ${item.hint || ''}</div>`}
+      ${isRemember ? `<div class="prompt">${item.translation}</div>` : ''}
       <div class="exblock">
         <div class="ex-en">${item.example}${audioButton(item.audioExample, 'Пример')}</div>
       </div>
@@ -217,12 +213,14 @@ function render() {
 
   card.innerHTML = `
     ${lastInterval ? `<p class="ivl"><strong>${lastInterval.word}</strong> — «${lastInterval.label}»: следующее повторение ${lastInterval.text}.</p>` : ''}
-    ${isRemember
-      ? (revealed
-        ? `<div class="wordline"><span class="prompt">${item.word}</span><span class="ipa">${item.ipa || ''}</span>${audioButton(item.audioWord, 'Слово')}</div>`
-        : `<div class="prompt">${item.word}</div>`)
-      : `<div class="prompt">${prompt}</div><div class="hint">${item.hint || ''}</div>`}
-    ${hintHtml}
+    ${revealed && item.image ? `<img class="illus" src="${item.image}" alt="">` : ''}
+    ${revealed
+      ? (isRemember
+        ? `<div class="wordline"><span class="prompt">${item.word}</span><span class="ipa">${item.ipa || ''}</span>${audioButton(item.audioWord, 'Слово')}</div>${hintHtml}`
+        : `<div class="prompt">${item.word} <span class="ipa">${item.ipa || ''}</span>${audioButton(item.audioWord, 'Слово')}</div><div class="hint">${item.translation} ${item.hint || ''}</div>`)
+      : (isRemember
+        ? `<div class="prompt">${item.word}</div>`
+        : `<div class="prompt">${prompt}</div><div class="hint">${item.hint || ''}</div>`)}
     ${!revealed ? `<details class="spoiler"><summary>Пример</summary><div class="spoiler-body"><div class="ex-en">${item.example}${audioButton(item.audioExample, 'Пример')}</div></div></details>` : ''}
     ${answer}`;
 
