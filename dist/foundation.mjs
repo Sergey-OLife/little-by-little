@@ -31,6 +31,7 @@ let fsDir = null;
 let fsTimer = null;
 let wakeTimer = null;
 let screen = 'home';
+let currentId = null;
 
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} if (fsDir) { clearTimeout(fsTimer); fsTimer = setTimeout(() => { fsWrite(); }, 250); } }
 const fmtMs = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -105,7 +106,7 @@ function dialogueView() {
 
 function restartButton() {
   const btn = $('#restart');
-  if (btn) btn.onclick = () => { saved.cards = { remember: {}, active: {} }; saved.excluded = { remember: {}, active: {} }; saved.days = {}; saved.answers = {}; saved.idx = 0; lastInterval = null; revealed = false; persist(); render(); };
+  if (btn) btn.onclick = () => { saved.cards = { remember: {}, active: {} }; saved.excluded = { remember: {}, active: {} }; saved.days = {}; saved.answers = {}; saved.idx = 0; lastInterval = null; revealed = false; currentId = null; persist(); render(); };
 }
 
 function render() {
@@ -143,18 +144,22 @@ function render() {
   const mode = saved.mode;
   const store = saved.cards[mode];
   const sch = buildSchedule(mode, now);
-  const item = sch.queue[0];
-  const graded = Object.keys(store).length;
-  {
-    const fut = Math.min(...Object.values(store).map(c => +new Date(c.due)).filter(v => v > +now));
-    if (Number.isFinite(fut)) {
-      const tick = () => { if (revealed) { wakeTimer = setTimeout(tick, 5000); } else render(); };
-      wakeTimer = setTimeout(tick, Math.min(Math.max(500, fut - Date.now() + 150), 6 * 60 * 60 * 1000));
-    }
+  let item = sch.queue[0];
+  if (currentId) {
+    const cur = foundationSlice.find(x => x.id === currentId);
+    if (cur) item = cur; else currentId = null;
   }
+  if (item && !currentId) currentId = item.id;
+  const graded = Object.keys(store).length;
   $('#today-progress').textContent = `Сегодня: новых ${sch.introduced} из ${sch.limit} · к повторению ${sch.due.length}`;
 
   if (!item) {
+    {
+      const fut = Math.min(...Object.values(store).map(c => +new Date(c.due)).filter(v => v > +now));
+      if (Number.isFinite(fut)) {
+        wakeTimer = setTimeout(() => render(), Math.min(Math.max(500, fut - Date.now() + 150), 6 * 60 * 60 * 1000));
+      }
+    }
     if (graded >= foundationSlice.length) {
       card.innerHTML = `<h2>Срез пройден</h2><p class="muted">Оценено ${graded} из ${foundationSlice.length}. Начните заново, чтобы повторить.</p><div class="actions"><button type="button" class="btn primary" id="restart">Начать заново</button></div>`;
     } else {
@@ -218,6 +223,7 @@ function render() {
     if (value === 'exclude') {
       saved.excluded[m][item.id] = true;
       lastInterval = { word: item.word, label: 'Исключено', text: 'не планируется' };
+      currentId = null;
       revealed = false;
       persist(); render();
       return;
@@ -243,6 +249,7 @@ function render() {
     saved.answers[item.id] = value;
     const labels = { again: 'Не помню', known: 'Помню', remembered: 'Запомнил', know: 'Знаю' };
     lastInterval = { word: item.word, label: labels[value] || value, text: intervalText(t, next.due).replace(/\.$/, '') };
+    currentId = null;
     revealed = false;
     persist(); render();
   };
@@ -255,7 +262,7 @@ function render() {
 }
 
 document.querySelectorAll('.tab[data-mode]').forEach(b => b.addEventListener('click', () => {
-  saved.mode = b.dataset.mode; revealed = false; saved.dopen = null; persist(); render();
+  saved.mode = b.dataset.mode; revealed = false; saved.dopen = null; currentId = null; persist(); render();
 }));
 {
   const toHome = document.getElementById('to-home');
