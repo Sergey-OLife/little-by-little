@@ -221,6 +221,13 @@ function render() {
     ${answer}`;
 
   lastInterval = null;
+  {
+    const sp = [...card.querySelectorAll('details.spoiler')];
+    for (const d of sp) d.addEventListener('toggle', () => {
+      if (!d.open) return;
+      for (const o of sp) if (o !== d && o.open) o.open = false;
+    });
+  }
   card.querySelectorAll('button[data-audio]').forEach(b => b.addEventListener('click', () => {
     const a = new Audio(b.dataset.audio); a.play().catch(() => {});
   }));
