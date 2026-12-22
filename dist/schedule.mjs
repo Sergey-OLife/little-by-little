@@ -24,8 +24,20 @@ function asCard(saved, now) {
   };
 }
 
+function localDayNum(d) {
+  return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+}
+
+// ts-fsrs считает elapsed_days по UTC-датам. Нам нужна локальная граница 00:00,
+// поэтому подменяем только входной last_review на дату с нужной разницей дат.
 export function reviewChoices(saved, now) {
-  return engine.repeat(asCard(saved, now), now);
+  const card = asCard(saved, now);
+  const nowDate = new Date(now);
+  if (card.last_review) {
+    const days = Math.max(0, localDayNum(nowDate) - localDayNum(new Date(card.last_review)));
+    card.last_review = new Date(Date.UTC(nowDate.getUTCFullYear(), nowDate.getUTCMonth(), nowDate.getUTCDate() - days));
+  }
+  return engine.repeat(card, now);
 }
 
 export function retrievability(card, now) {

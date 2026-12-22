@@ -362,6 +362,12 @@ function render() {
     else if (value === 'known' && touch === 3) { delete next.touch; next.due = new Date(+t + 24 * 60 * 60 * 1000); next.scheduled_days = 1; }
     else if (value === 'again' && touch > 0) { next.touch = 1; next.due = new Date(+t + 60 * 1000); }
     else if (touch > 0) { next.touch = touch; }
+    // дневная граница: сроки от суток и дальше начинаются с 00:00 нужного дня (due date, как в Anki)
+    if (+new Date(next.due) - +t > 12 * 60 * 60 * 1000) {
+      const dd = new Date(next.due);
+      dd.setHours(0, 0, 0, 0);
+      next.due = dd;
+    }
     st[item.id] = next;
     if (wasNew && (value === 'remembered' || value === 'know')) {
       const d = dayEntry(t);
