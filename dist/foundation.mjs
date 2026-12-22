@@ -62,24 +62,29 @@ function buildSchedule(mode, now) {
 
 function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-function explanationHtml(text) {
-  const re = /([^.!?]+[.!?]+)\s*(\([^()]*\))?/g;
-  const out = []; let m; let run = '';
-  const flush = () => { if (run.trim()) { out.push('<p>' + escHtml(run.trim()) + '</p>'); run = ''; } };
-  while ((m = re.exec(text))) {
-    const sent = m[1].trim();
-    const par = m[2];
-    if (par) {
-      flush();
-      out.push('<div class="xp"><span class="xp-en">' + escHtml(sent) + '</span><span class="xp-ru">' + escHtml(par.slice(1, -1).trim()) + '</span></div>');
+function richLines(text) {
+  const out = [];
+  for (const raw of String(text).split(/\n+/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith('•')) {
+      const body = line.replace(/^•\s*/, '');
+      const i = body.indexOf(' — ');
+      if (i >= 0) out.push('<div class="xp"><span class="xp-en">' + escHtml(body.slice(0, i)) + '</span><span class="xp-ru">' + escHtml(body.slice(i + 3)) + '</span></div>');
+      else out.push('<div class="xp"><span class="xp-en">' + escHtml(body) + '</span></div>');
+    } else if (/^Конструкция\s*:/i.test(line)) {
+      out.push('<p class="xcon">' + escHtml(line) + '</p>');
+    } else if (/^Ловушка\s*:/i.test(line)) {
+      out.push('<p class="utrap">' + escHtml(line) + '</p>');
     } else {
-      run += (run ? ' ' : '') + sent;
+      out.push('<p>' + escHtml(line) + '</p>');
     }
   }
-  flush();
-  return '<div class="explain">' + out.join('') + '</div>';
+  return out.join('');
 }
 
+function explanationHtml(text) { return '<div class="explain">' + richLines(text) + '</div>'; }
+function usageHtml(text) { return '<div class="explain">' + richLines(text) + '</div>'; }
 function dialogueList() {
   const card = $('#card');
   $('#today-progress').textContent = `Диалогов: ${foundationDialogues.length} · ${foundationDialogues.reduce((s, d) => s + d.cues.length, 0)} реплик`;
@@ -189,6 +194,7 @@ function render() {
       </div>
       <details class="spoiler"><summary>Перевод</summary><div class="spoiler-body ex-ru">${item.exampleRu}</div></details>
       ${item.explanation ? `<details class="spoiler"><summary>Пояснение</summary><div class="spoiler-body">${explanationHtml(item.explanation)}</div></details>` : ''}
+      ${item.usage ? `<details class="spoiler"><summary>Использование</summary><div class="spoiler-body">${usageHtml(item.usage)}</div></details>` : ''}
       ${item.ipaExample ? `<div class="ipa">${item.ipaExample}</div>` : ''}
       <div class="actions">
         ${isNew
