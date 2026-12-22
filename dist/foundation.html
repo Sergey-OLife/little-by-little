@@ -95,6 +95,8 @@
   .btn:active { transform: scale(.97); }
   @media (prefers-reduced-motion: reduce) { .btn, .spoiler-btn { transition:none; } .spoiler-panel:not([hidden]) { animation:none; } }
   .ex-ipa { font-size:16px; color:#5b6b61; margin-top:4px; }
+  .countdown { color:#5b6b61; font-size:14px; white-space:nowrap; }
+  .countdown:empty { display:none; }
 </style>
 </head>
 <body>
@@ -124,10 +126,11 @@
     <div class="study-top">
       <button type="button" class="tab" id="to-home" aria-label="На главную">←</button>
       <span class="progress" id="today-progress"></span>
+      <span class="countdown" id="countdown"></span>
     </div>
     <section class="card" id="card" aria-live="polite"></section>
   </section>
 </div>
-<script type="module" src="./foundation.mjs?v=20261222o"></script>
+<script type="module" src="./foundation.mjs?v=20261222p"></script>
 </body>
 </html>

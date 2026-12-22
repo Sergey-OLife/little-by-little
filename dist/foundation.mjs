@@ -30,6 +30,7 @@ let lastInterval = null;
 let fsDir = null;
 let fsTimer = null;
 let wakeTimer = null;
+let countdownTimer = null;
 let screen = 'home';
 let currentId = null;
 
@@ -124,6 +125,7 @@ function render() {
   const limitSel = document.getElementById('new-limit');
   if (limitSel) limitSel.value = String(saved.settings.newPerDay);
   if (wakeTimer) { clearTimeout(wakeTimer); wakeTimer = null; }
+  if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
   if (homeView) homeView.hidden = screen !== 'home';
   if (studyView) studyView.hidden = screen !== 'study';
   if (screen === 'home') {
@@ -156,7 +158,29 @@ function render() {
   }
   if (item && !currentId) currentId = item.id;
   const graded = Object.keys(store).length;
-  $('#today-progress').textContent = `Сегодня: новых ${sch.introduced} из ${sch.limit} · к повторению ${sch.due.length}`;
+  {
+    const dayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+    const remainingIds = Object.keys(store).filter(id => new Date(store[id].due).getTime() < dayEnd);
+    const repsToday = (saved.days[dayKey(now)] || {}).reps || [];
+    const totalToday = new Set([...repsToday, ...remainingIds]).size;
+    $('#today-progress').textContent = `Сегодня: новых ${sch.introduced} из ${sch.limit} · к повторению ${remainingIds.length} из ${totalToday}`;
+    const cd = document.getElementById('countdown');
+    if (cd) {
+      const tickCd = () => {
+        const el = document.getElementById('countdown');
+        if (!el) return;
+        const t = Date.now();
+        const fut = Object.values(saved.cards[saved.mode] || {}).map(c => +new Date(c.due)).filter(v => v > t);
+        if (!fut.length) { el.textContent = ''; return; }
+        const s = Math.ceil((Math.min(...fut) - t) / 1000);
+        const h = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
+        const pad = n => String(n).padStart(2, '0');
+        el.textContent = '· следующее через ' + (h ? h + ':' + pad(mm) + ':' + pad(ss) : pad(mm) + ':' + pad(ss));
+      };
+      tickCd();
+      countdownTimer = setInterval(tickCd, 1000);
+    }
+  }
 
   if (!item) {
     {
@@ -280,6 +304,10 @@ function render() {
     if (wasNew && (value === 'remembered' || value === 'know')) {
       const d = dayEntry(t);
       d[m] = (d[m] || 0) + 1;
+    } else if (!wasNew) {
+      const d = dayEntry(t);
+      if (!Array.isArray(d.reps)) d.reps = [];
+      if (!d.reps.includes(item.id)) d.reps.push(item.id);
     }
     saved.answers[item.id] = value;
     const labels = { again: 'Не помню', known: 'Помню', remembered: 'Запомнил', know: 'Знаю' };
