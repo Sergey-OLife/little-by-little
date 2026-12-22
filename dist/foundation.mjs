@@ -183,7 +183,7 @@ function render() {
   const prompt = isRemember ? item.word : item.translation;
   const hintHtml = revealed ? `<div class="hint">${item.hint || ''}</div>` : '';
   const spItems = [
-    ['tr', 'Перевод', `<div class="spoiler-body ex-ru">${item.exampleRu}</div>`],
+    ['tr', 'Перевод примера', `<div class="spoiler-body ex-ru">${item.exampleRu}</div>`],
     item.explanation ? ['ex', 'Пояснение', `<div class="spoiler-body">${explanationHtml(item.explanation)}</div>`] : null,
     item.usage ? ['us', 'Использование', `<div class="spoiler-body">${usageHtml(item.usage)}</div>`] : null,
   ].filter(Boolean);

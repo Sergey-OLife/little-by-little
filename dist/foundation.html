@@ -87,6 +87,7 @@
   .spoiler-btn[aria-expanded="true"]::after { content: ' ▴'; }
   .spoiler-btn:active { transform: scale(.97); }
   .spoiler-panel { margin-top:10px; text-align:left; }
+  .spoiler-panel[data-sp="tr"] .spoiler-body { text-align:center; }
   .spoiler-panel > .spoiler-body { margin-top:0; }
   .spoiler-panel:not([hidden]) { animation: sp-in .16s ease-out; }
   @keyframes sp-in { from { opacity:0; transform: translateY(-4px); } to { opacity:1; transform:none; } }
@@ -126,6 +127,6 @@
     <section class="card" id="card" aria-live="polite"></section>
   </section>
 </div>
-<script type="module" src="./foundation.mjs?v=20261222m"></script>
+<script type="module" src="./foundation.mjs?v=20261222n"></script>
 </body>
 </html>
