@@ -194,10 +194,10 @@ function render() {
       ${isRemember ? `<div class="prompt">${item.translation}</div>` : ''}
       <div class="exblock">
         <div class="ex-en">${item.example}${audioButton(item.audioExample, 'Пример')}</div>
+        ${item.ipaExample ? `<div class="ex-ipa">${item.ipaExample}</div>` : ''}
       </div>
       <div class="spoiler-row" role="group" aria-label="Разбор примера">${spButtons}</div>
       ${spPanels}
-      ${item.ipaExample ? `<div class="ipa">${item.ipaExample}</div>` : ''}
       <div class="actions">
         ${isNew
           ? `<button type="button" class="btn primary" id="remembered">Запомнил</button>
