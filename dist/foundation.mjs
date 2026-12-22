@@ -38,6 +38,23 @@ let currentId = null;
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} if (fsDir) { clearTimeout(fsTimer); fsTimer = setTimeout(() => { fsWrite(); }, 250); } }
 const fmtMs = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
+// Миграция 22.12.2026: старые сроки Review переводим на дневную границу 00:00.
+{
+  let changed = false;
+  for (const m of ['remember', 'active']) {
+    for (const c of Object.values(saved.cards[m] || {})) {
+      if (!c || c.state !== 2 || c.touch || !c.due) continue;
+      const d = new Date(c.due);
+      if (d.getHours() || d.getMinutes() || d.getSeconds() || d.getMilliseconds()) {
+        d.setHours(0, 0, 0, 0);
+        c.due = d.toISOString();
+        changed = true;
+      }
+    }
+  }
+  if (changed) persist();
+}
+
 function audioButton(ref, label) {
   return `<button type="button" class="audio" data-audio="${ref}" aria-label="${label}">🔊</button>`;
 }
