@@ -97,6 +97,15 @@
   .ex-ipa { font-size:16px; color:#5b6b61; margin-top:4px; }
   .countdown { color:#5b6b61; font-size:14px; white-space:nowrap; }
   .countdown:empty { display:none; }
+  .stat-block { border:1px solid #dbe3dc; border-radius:14px; padding:14px 16px; margin:12px 0; background:#fff; text-align:left; }
+  .stat-block h3 { margin:0 0 10px; font-size:18px; }
+  .stat-grid { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:8px; }
+  .stat-cell { background:#f3f7f3; border-radius:10px; padding:10px; text-align:center; }
+  .stat-cell strong { display:block; font-size:22px; }
+  .stat-cell span { display:block; font-size:12px; color:#5b6b61; }
+  .stat-top { font-size:14px; }
+  .stat-note { font-size:12px; color:#5b6b61; text-align:left; }
+  @media (max-width: 520px) { .stat-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 </style>
 </head>
 <body>
@@ -117,6 +126,7 @@
     <div class="save-row" id="save-row">
       <button type="button" class="tab" id="pick-folder">Папка для прогресса…</button>
       <span class="muted" id="folder-status">Прогресс: в браузере (localStorage)</span>
+    <button type="button" class="tab" id="open-stats">Статистика</button>
     </div>
     <p class="progress" id="home-stats"></p>
     <div class="actions"><button type="button" class="btn primary" id="start-study">Начать занятие</button></div>
@@ -131,6 +141,6 @@
     <section class="card" id="card" aria-live="polite"></section>
   </section>
 </div>
-<script type="module" src="./foundation.mjs?v=20261222q"></script>
+<script type="module" src="./foundation.mjs?v=20261222r"></script>
 </body>
 </html>

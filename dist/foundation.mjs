@@ -1,6 +1,6 @@
 import { foundationSlice } from './data/foundation-spoken-1k.mjs';
 import { foundationDialogues } from './data/foundation-dialogues.mjs';
-import { reviewChoices, Rating, intervalText, dayKey } from './schedule.mjs';
+import { reviewChoices, Rating, intervalText, dayKey, retrievability } from './schedule.mjs';
 
 const KEY = 'little-by-little:foundation:v1';
 const NEW_PER_DAY = 12;
@@ -115,6 +115,49 @@ function restartButton() {
   if (btn) btn.onclick = () => { saved.cards = { remember: {}, active: {} }; saved.excluded = { remember: {}, active: {} }; saved.days = {}; saved.answers = {}; saved.idx = 0; lastInterval = null; revealed = false; currentId = null; persist(); render(); };
 }
 
+function statsHtml(mode) {
+  const store = saved.cards[mode] || {};
+  const ids = Object.keys(store);
+  const title = mode === 'remember' ? 'Слова Запомнить' : 'Слова в Актив';
+  if (!ids.length) return `<section class="stat-block"><h3>${title}</h3><p class="muted">Пока нет оценённых слов.</p></section>`;
+  const now = new Date();
+  const states = { 1: 0, 2: 0, 3: 0 };
+  let sSum = 0, dSum = 0, rSum = 0, reps = 0, lapses = 0;
+  for (const id of ids) {
+    const c = store[id];
+    states[c.state] = (states[c.state] || 0) + 1;
+    sSum += c.stability || 0;
+    dSum += c.difficulty || 0;
+    rSum += retrievability(c, now);
+    reps += c.reps || 0;
+    lapses += c.lapses || 0;
+  }
+  const n = ids.length;
+  const top = ids.slice().sort((a, b) => (store[b].difficulty || 0) - (store[a].difficulty || 0)).slice(0, 5)
+    .map(id => { const w = (foundationSlice.find(x => x.id === id) || {}).word || id; return `${w} — D ${(store[id].difficulty || 0).toFixed(1)}`; }).join(' · ');
+  return `<section class="stat-block">
+    <h3>${title}</h3>
+    <div class="stat-grid">
+      <div class="stat-cell"><strong>${n}</strong><span>оценено из ${foundationSlice.length}</span></div>
+      <div class="stat-cell"><strong>${(sSum / n).toFixed(1)}</strong><span>средняя S, дней</span></div>
+      <div class="stat-cell"><strong>${(dSum / n).toFixed(1)}</strong><span>средняя D</span></div>
+      <div class="stat-cell"><strong>${Math.round(rSum / n * 100)}%</strong><span>средняя R сейчас</span></div>
+    </div>
+    <p class="muted">Учу: ${states[1] || 0} · На повторении: ${states[2] || 0} · Переучиваю: ${states[3] || 0} · Повторов: ${reps} · Срывов: ${lapses}</p>
+    ${top ? `<p class="stat-top"><strong>Самые трудные:</strong> ${top}</p>` : ''}
+  </section>`;
+}
+
+function statsView() {
+  const card = $('#card');
+  $('#today-progress').textContent = 'Статистика';
+  const stamp = new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  card.innerHTML = `<h2>Статистика</h2>
+    ${statsHtml('remember')}
+    ${statsHtml('active')}
+    <p class="stat-note">S — устойчивость памяти: чем больше, тем дольше помнишь. D — сложность (1–10). R — вероятность вспомнить сейчас по модели FSRS. Данные на ${stamp}.</p>`;
+}
+
 function render() {
   const card = $('#card');
   const homeView = document.getElementById('home-view');
@@ -127,7 +170,7 @@ function render() {
   if (wakeTimer) { clearTimeout(wakeTimer); wakeTimer = null; }
   if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
   if (homeView) homeView.hidden = screen !== 'home';
-  if (studyView) studyView.hidden = screen !== 'study';
+  if (studyView) studyView.hidden = screen === 'home';
   if (screen === 'home') {
     const mode = saved.mode;
     if (mode === 'listen') {
@@ -142,6 +185,7 @@ function render() {
     }
     return;
   }
+  if (screen === 'stats') { statsView(); return; }
   if (saved.mode === 'listen') {
     if (saved.dopen) dialogueView(); else dialogueList();
     return;
@@ -331,6 +375,8 @@ document.querySelectorAll('.tab[data-mode]').forEach(b => b.addEventListener('cl
 {
   const toHome = document.getElementById('to-home');
   if (toHome) toHome.addEventListener('click', () => { screen = 'home'; revealed = false; saved.dopen = null; persist(); render(); });
+  const statsBtn = document.getElementById('open-stats');
+  if (statsBtn) statsBtn.addEventListener('click', () => { screen = 'stats'; revealed = false; render(); });
   const startBtn = document.getElementById('start-study');
   if (startBtn) startBtn.addEventListener('click', () => { screen = 'study'; revealed = false; render(); });
 }

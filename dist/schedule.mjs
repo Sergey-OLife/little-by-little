@@ -28,6 +28,11 @@ export function reviewChoices(saved, now) {
   return engine.repeat(asCard(saved, now), now);
 }
 
+export function retrievability(card, now) {
+  if (!card) return 0;
+  return engine.get_retrievability(asCard(card, now), now, false);
+}
+
 export function dayKey(date = new Date()) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
