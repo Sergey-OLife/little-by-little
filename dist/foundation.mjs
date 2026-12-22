@@ -182,6 +182,13 @@ function render() {
   const knownLabel = touchNow ? `Помню · ${touchNow} из 3` : 'Помню';
   const prompt = isRemember ? item.word : item.translation;
   const hintHtml = revealed ? `<div class="hint">${item.hint || ''}</div>` : '';
+  const spItems = [
+    ['tr', 'Перевод', `<div class="spoiler-body ex-ru">${item.exampleRu}</div>`],
+    item.explanation ? ['ex', 'Пояснение', `<div class="spoiler-body">${explanationHtml(item.explanation)}</div>`] : null,
+    item.usage ? ['us', 'Использование', `<div class="spoiler-body">${usageHtml(item.usage)}</div>`] : null,
+  ].filter(Boolean);
+  const spButtons = spItems.map(([k, label]) => `<button type="button" class="spoiler-btn" data-sp="${k}" aria-expanded="false">${label}</button>`).join('');
+  const spPanels = spItems.map(([k, , body]) => `<div class="spoiler-panel" data-sp="${k}" hidden>${body}</div>`).join('');
   const answer = revealed ? `
     <div class="answer">
       ${item.image ? `<img class="illus" src="${item.image}" alt="">` : ''}
@@ -192,9 +199,8 @@ function render() {
       <div class="exblock">
         <div class="ex-en">${item.example}${audioButton(item.audioExample, 'Пример')}</div>
       </div>
-      <details class="spoiler"><summary>Перевод</summary><div class="spoiler-body ex-ru">${item.exampleRu}</div></details>
-      ${item.explanation ? `<details class="spoiler"><summary>Пояснение</summary><div class="spoiler-body">${explanationHtml(item.explanation)}</div></details>` : ''}
-      ${item.usage ? `<details class="spoiler"><summary>Использование</summary><div class="spoiler-body">${usageHtml(item.usage)}</div></details>` : ''}
+      <div class="spoiler-row" role="group" aria-label="Разбор примера">${spButtons}</div>
+      ${spPanels}
       ${item.ipaExample ? `<div class="ipa">${item.ipaExample}</div>` : ''}
       <div class="actions">
         ${isNew
@@ -222,10 +228,24 @@ function render() {
 
   lastInterval = null;
   {
-    const sp = [...card.querySelectorAll('details.spoiler')];
-    for (const d of sp) d.addEventListener('toggle', () => {
+    const spb = [...card.querySelectorAll('.spoiler-btn')];
+    for (const b of spb) b.addEventListener('click', () => {
+      const wasOpen = b.getAttribute('aria-expanded') === 'true';
+      for (const x of spb) {
+        x.setAttribute('aria-expanded', 'false');
+        const p = card.querySelector('.spoiler-panel[data-sp="' + x.dataset.sp + '"]');
+        if (p) p.hidden = true;
+      }
+      if (!wasOpen) {
+        b.setAttribute('aria-expanded', 'true');
+        const p = card.querySelector('.spoiler-panel[data-sp="' + b.dataset.sp + '"]');
+        if (p) p.hidden = false;
+      }
+    });
+    const dsp = [...card.querySelectorAll('details.spoiler')];
+    for (const d of dsp) d.addEventListener('toggle', () => {
       if (!d.open) return;
-      for (const o of sp) if (o !== d && o.open) o.open = false;
+      for (const o of dsp) if (o !== d && o.open) o.open = false;
     });
   }
   card.querySelectorAll('button[data-audio]').forEach(b => b.addEventListener('click', () => {

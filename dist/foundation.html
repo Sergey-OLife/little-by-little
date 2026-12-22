@@ -79,6 +79,20 @@
   .explain p.xcon { margin-top: 12px; padding-top: 10px; border-top: 1px solid #d5e0d5; }
   .explain p.utrap { background: #fff6e5; border-left: 3px solid #d9a441; padding: 6px 10px; border-radius: 6px; margin-top: 10px; }
   .explain p:first-child { font-weight: 600; }
+
+  .spoiler-row { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:14px 0 0; }
+  .spoiler-btn { cursor:pointer; border:1px solid #cfd8cf; border-radius:999px; padding:6px 14px; background:#fff; font:inherit; font-size:14px; color:#1d2a22; transition: transform .12s ease, background .12s ease, border-color .12s ease; }
+  .spoiler-btn::after { content: ' ▾'; color:#5b6b61; }
+  .spoiler-btn[aria-expanded="true"] { background:#f3f7f3; border-color:#2c5e3f; }
+  .spoiler-btn[aria-expanded="true"]::after { content: ' ▴'; }
+  .spoiler-btn:active { transform: scale(.97); }
+  .spoiler-panel { margin-top:10px; text-align:left; }
+  .spoiler-panel > .spoiler-body { margin-top:0; }
+  .spoiler-panel:not([hidden]) { animation: sp-in .16s ease-out; }
+  @keyframes sp-in { from { opacity:0; transform: translateY(-4px); } to { opacity:1; transform:none; } }
+  .btn { transition: transform .12s ease; }
+  .btn:active { transform: scale(.97); }
+  @media (prefers-reduced-motion: reduce) { .btn, .spoiler-btn { transition:none; } .spoiler-panel:not([hidden]) { animation:none; } }
 </style>
 </head>
 <body>
@@ -112,6 +126,6 @@
     <section class="card" id="card" aria-live="polite"></section>
   </section>
 </div>
-<script type="module" src="./foundation.mjs?v=20261222k"></script>
+<script type="module" src="./foundation.mjs?v=20261222l"></script>
 </body>
 </html>
