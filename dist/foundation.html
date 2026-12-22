@@ -38,28 +38,41 @@
   .new-limit { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; font-size:14px; }
   .new-limit select { font:inherit; padding:4px 8px; border-radius:8px; border:1px solid #cfd8cf; background:#fff; }
   .save-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; font-size:14px; }
+  .study-top { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .study-top .progress { margin-top:0; }
+  .study-top .tab { padding:4px 12px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <a href="./index.html">← Британский курс</a>
-    <a href="./classic.html">Классический курс</a>
-  </div>
-  <h1>Фундамент · Spoken 1k</h1>
-  <p class="sub">Ступень 1 · 967 слов · 65 диалогов · SolloEnglish</p>
-  <div class="tabs" role="tablist" aria-label="Шаги">
-    <button type="button" class="tab" role="tab" id="tab-remember" aria-selected="true" data-mode="remember">Слова Запомнить</button>
-    <button type="button" class="tab" role="tab" id="tab-active" aria-selected="false" data-mode="active">Слова в Актив</button>
-    <button type="button" class="tab" id="tab-listen" role="tab" aria-selected="false" data-mode="listen">Развитие слуха</button>
-  </div>
-  <div class="new-limit" id="new-limit-row">Новых слов в день: <select id="new-limit" aria-label="Новых слов в день"><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option></select><span class="muted">· повторения — по FSRS, без лимита</span></div>
-  <div class="save-row" id="save-row">
-    <button type="button" class="tab" id="pick-folder">Папка для прогресса…</button>
-    <span class="muted" id="folder-status">Прогресс: в браузере (localStorage)</span>
-  </div>
-  <section class="card" id="card" aria-live="polite"></section>
-  <p class="progress" id="progress"></p>
+  <section id="home-view">
+    <div class="top">
+      <a href="./index.html">← Британский курс</a>
+      <a href="./classic.html">Классический курс</a>
+    </div>
+    <h1>Фундамент · Spoken 1k</h1>
+    <p class="sub">Ступень 1 · 967 слов · 65 диалогов · SolloEnglish</p>
+    <div class="tabs" role="tablist" aria-label="Шаги">
+      <button type="button" class="tab" role="tab" id="tab-remember" aria-selected="true" data-mode="remember">Слова Запомнить</button>
+      <button type="button" class="tab" role="tab" id="tab-active" aria-selected="false" data-mode="active">Слова в Актив</button>
+      <button type="button" class="tab" role="tab" id="tab-listen" aria-selected="false" data-mode="listen">Развитие слуха</button>
+    </div>
+    <div class="new-limit" id="new-limit-row">Новых слов в день: <select id="new-limit" aria-label="Новых слов в день"><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option></select><span class="muted">· повторения — по FSRS, без лимита</span></div>
+    <div class="save-row" id="save-row">
+      <button type="button" class="tab" id="pick-folder">Папка для прогресса…</button>
+      <span class="muted" id="folder-status">Прогресс: в браузере (localStorage)</span>
+    </div>
+    <p class="progress" id="home-stats"></p>
+    <div class="actions"><button type="button" class="btn primary" id="start-study">Начать занятие</button></div>
+  </section>
+
+  <section id="study-view" hidden>
+    <div class="study-top">
+      <button type="button" class="tab" id="to-home" aria-label="На главную">←</button>
+      <span class="progress" id="today-progress"></span>
+    </div>
+    <section class="card" id="card" aria-live="polite"></section>
+  </section>
 </div>
 <script type="module" src="./foundation.mjs"></script>
 </body>

@@ -30,6 +30,7 @@ let lastInterval = null;
 let fsDir = null;
 let fsTimer = null;
 let wakeTimer = null;
+let screen = 'home';
 
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} if (fsDir) { clearTimeout(fsTimer); fsTimer = setTimeout(() => { fsWrite(); }, 250); } }
 const fmtMs = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -59,7 +60,7 @@ function buildSchedule(mode, now) {
 
 function dialogueList() {
   const card = $('#card');
-  $('#progress').textContent = `Диалогов: ${foundationDialogues.length} · ${foundationDialogues.reduce((s, d) => s + d.cues.length, 0)} реплик`;
+  $('#today-progress').textContent = `Диалогов: ${foundationDialogues.length} · ${foundationDialogues.reduce((s, d) => s + d.cues.length, 0)} реплик`;
   card.innerHTML = `<h2>Развитие слуха</h2><p class="muted">Слушайте диалог и следите за текстом. Нажмите на реплику — плеер перейдёт к ней.</p>` +
     foundationDialogues.map(d => `<button type="button" class="dlg-item tab" data-dlg="${d.n}" style="display:block;width:100%;text-align:left;margin-bottom:6px">${d.n}. ${d.title} <span class="muted">· ${d.cues.length} реплик · ${fmtMs(d.durationMs)}</span></button>`).join('');
   card.querySelectorAll('button[data-dlg]').forEach(b => b.onclick = () => { saved.dopen = +b.dataset.dlg; render(); });
@@ -69,7 +70,7 @@ function dialogueView() {
   const d = foundationDialogues.find(x => x.n === saved.dopen);
   if (!d) { saved.dopen = null; return dialogueList(); }
   const card = $('#card');
-  $('#progress').textContent = `Диалог ${d.n} из ${foundationDialogues.length} · ${d.cues.length} реплик`;
+  $('#today-progress').textContent = `Диалог ${d.n} из ${foundationDialogues.length} · ${d.cues.length} реплик`;
   card.innerHTML = `<button type="button" class="tab" id="dlg-back">← Все диалоги</button>
     <h2 style="margin-top:12px">${d.n}. ${d.title}</h2>
     <audio id="dlg-audio" controls preload="metadata" src="${d.audio}" style="width:100%"></audio>
@@ -88,12 +89,30 @@ function restartButton() {
 
 function render() {
   const card = $('#card');
+  const homeView = document.getElementById('home-view');
+  const studyView = document.getElementById('study-view');
   document.querySelectorAll('.tab[data-mode]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === saved.mode)));
   const limitRow = document.getElementById('new-limit-row');
   if (limitRow) limitRow.hidden = saved.mode === 'listen';
   const limitSel = document.getElementById('new-limit');
   if (limitSel) limitSel.value = String(saved.settings.newPerDay);
   if (wakeTimer) { clearTimeout(wakeTimer); wakeTimer = null; }
+  if (homeView) homeView.hidden = screen !== 'home';
+  if (studyView) studyView.hidden = screen !== 'study';
+  if (screen === 'home') {
+    const mode = saved.mode;
+    if (mode === 'listen') {
+      $('#home-stats').textContent = `Диалогов: ${foundationDialogues.length} · ${foundationDialogues.reduce((s, d) => s + d.cues.length, 0)} реплик`;
+      $('#start-study').textContent = 'К диалогам';
+    } else {
+      const nw = new Date();
+      const sh = buildSchedule(mode, nw);
+      const gr = Object.keys(saved.cards[mode]).length;
+      $('#home-stats').textContent = `К повторению: ${sh.due.length} · Новых сегодня: ${sh.introduced}/${sh.limit} · Оценено: ${gr} из ${foundationSlice.length} · Исключено: ${Object.keys(saved.excluded[mode] || {}).length}`;
+      $('#start-study').textContent = 'Начать занятие';
+    }
+    return;
+  }
   if (saved.mode === 'listen') {
     if (saved.dopen) dialogueView(); else dialogueList();
     return;
@@ -112,7 +131,7 @@ function render() {
       wakeTimer = setTimeout(tick, Math.min(Math.max(500, fut - Date.now() + 150), 6 * 60 * 60 * 1000));
     }
   }
-  $('#progress').textContent = `К повторению: ${sch.due.length} · Новых сегодня: ${sch.introduced}/${sch.limit} · Оценено: ${graded} из ${foundationSlice.length} · Исключено: ${Object.keys(saved.excluded[mode] || {}).length}`;
+  $('#today-progress').textContent = `Сегодня: новых ${sch.introduced} из ${sch.limit} · к повторению ${sch.due.length}`;
 
   if (!item) {
     if (graded >= foundationSlice.length) {
@@ -214,6 +233,12 @@ function render() {
 document.querySelectorAll('.tab[data-mode]').forEach(b => b.addEventListener('click', () => {
   saved.mode = b.dataset.mode; revealed = false; saved.dopen = null; persist(); render();
 }));
+{
+  const toHome = document.getElementById('to-home');
+  if (toHome) toHome.addEventListener('click', () => { screen = 'home'; revealed = false; saved.dopen = null; persist(); render(); });
+  const startBtn = document.getElementById('start-study');
+  if (startBtn) startBtn.addEventListener('click', () => { screen = 'study'; revealed = false; render(); });
+}
 const limitSel = document.getElementById('new-limit');
 if (limitSel) limitSel.addEventListener('change', () => {
   const v = Math.round(Number(limitSel.value));
