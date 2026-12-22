@@ -173,13 +173,15 @@ function render() {
 
   const isRemember = mode === 'remember';
   const isNew = !store[item.id];
+  const touchNow = store[item.id]?.touch || 0;
+  const knownLabel = touchNow ? `Помню · ${touchNow} из 3` : 'Помню';
   const prompt = isRemember ? item.word : item.translation;
   const hintHtml = revealed ? `<div class="hint">${item.hint || ''}</div>` : '';
   const answer = revealed ? `
     <div class="answer">
       ${item.image ? `<img class="illus" src="${item.image}" alt="">` : ''}
       ${isRemember
-        ? `<div class="prompt">${item.translation}${audioButton(item.audioWord, 'Слово')}</div>`
+        ? `<div class="prompt">${item.translation}</div>`
         : `<div class="prompt">${item.word} <span class="ipa">${item.ipa || ''}</span>${audioButton(item.audioWord, 'Слово')}</div>`}
       ${isRemember ? '' : `<div class="hint">${item.translation} ${item.hint || ''}</div>`}
       <div class="exblock">
@@ -194,7 +196,7 @@ function render() {
              <button type="button" class="btn secondary" id="know">Знаю</button>
              <button type="button" class="btn secondary" id="exclude">Исключить</button>`
           : `<button type="button" class="btn secondary" id="again">Не помню</button>
-             <button type="button" class="btn primary" id="known">Помню</button>`}
+             <button type="button" class="btn primary" id="known">${knownLabel}</button>`}
       </div>
     </div>` : `
     <div class="actions">
