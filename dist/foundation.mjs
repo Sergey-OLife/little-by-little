@@ -202,6 +202,7 @@ function render() {
       ? `<div class="wordline"><span class="prompt">${item.word}</span><span class="ipa">${item.ipa || ''}</span>${audioButton(item.audioWord, 'Слово')}</div>`
       : `<div class="prompt">${prompt}</div><div class="hint">${item.hint || ''}</div>`}
     ${hintHtml}
+    ${!revealed ? `<details class="spoiler"><summary>Пример</summary><div class="spoiler-body"><div class="ex-en">${item.example}${audioButton(item.audioExample, 'Пример')}</div><div class="ex-ru">${item.exampleRu}</div></div></details>` : ''}
     ${answer}`;
 
   lastInterval = null;

@@ -61,6 +61,20 @@
   .wordline { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
   .wordline .prompt { margin:0; }
   .wordline .ipa { font-size:20px; }
+
+  .wordline { justify-content: center; }
+  .prompt { text-align: center; }
+  .hint { text-align: center; }
+  .actions { justify-content: center; }
+  .exblock { text-align: center; }
+  .explain { text-align: left; margin-left: auto; margin-right: auto; }
+  .spoiler { margin: 14px auto 0; text-align: center; }
+  .spoiler summary { display: inline-block; cursor: pointer; border: 1px solid #cfd8cf; border-radius: 999px; padding: 6px 14px; background: #fff; font-size: 14px; list-style: none; }
+  .spoiler summary::-webkit-details-marker { display: none; }
+  .spoiler summary::after { content: ' ▾'; color: #5b6b61; }
+  .spoiler[open] summary::after { content: ' ▴'; }
+  .spoiler-body { margin-top: 10px; padding: 12px 14px; background: #f3f7f3; border-radius: 10px; }
+  .spoiler .ex-en { font-size: 20px; }
 </style>
 </head>
 <body>
@@ -94,6 +108,6 @@
     <section class="card" id="card" aria-live="polite"></section>
   </section>
 </div>
-<script type="module" src="./foundation.mjs?v=75546d98"></script>
+<script type="module" src="./foundation.mjs?v=20261222b"></script>
 </body>
 </html>
