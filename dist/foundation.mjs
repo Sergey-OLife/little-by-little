@@ -299,6 +299,7 @@ function render() {
     else if (value === 'known' && touch === 1) { next.touch = 2; next.due = new Date(+t + 8 * 60 * 1000); }
     else if (value === 'known' && touch === 2) { next.touch = 3; next.due = new Date(+t + 19 * 60 * 1000); }
     else if (value === 'known' && touch === 3) { delete next.touch; next.due = new Date(+t + 24 * 60 * 60 * 1000); next.scheduled_days = 1; }
+    else if (value === 'again' && touch > 0) { next.touch = 1; next.due = new Date(+t + 60 * 1000); }
     else if (touch > 0) { next.touch = touch; }
     st[item.id] = next;
     if (wasNew && (value === 'remembered' || value === 'know')) {
