@@ -58,6 +58,27 @@ function buildSchedule(mode, now) {
   return { due, fresh, queue: [...due, ...fresh], introduced, allowance, limit };
 }
 
+
+function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+function explanationHtml(text) {
+  const re = /([^.!?]+[.!?]+)\s*(\([^()]*\))?/g;
+  const out = []; let m; let run = '';
+  const flush = () => { if (run.trim()) { out.push('<p>' + escHtml(run.trim()) + '</p>'); run = ''; } };
+  while ((m = re.exec(text))) {
+    const sent = m[1].trim();
+    const par = m[2];
+    if (par) {
+      flush();
+      out.push('<div class="xp"><span class="xp-en">' + escHtml(sent) + '</span><span class="xp-ru">' + escHtml(par.slice(1, -1).trim()) + '</span></div>');
+    } else {
+      run += (run ? ' ' : '') + sent;
+    }
+  }
+  flush();
+  return '<div class="explain"><h3>Пояснение</h3>' + out.join('') + '</div>';
+}
+
 function dialogueList() {
   const card = $('#card');
   $('#today-progress').textContent = `Диалогов: ${foundationDialogues.length} · ${foundationDialogues.reduce((s, d) => s + d.cues.length, 0)} реплик`;
@@ -156,9 +177,11 @@ function render() {
         ? `<div class="prompt">${item.translation}${audioButton(item.audioWord, 'Слово')}</div>`
         : `<div class="prompt">${item.word} <span class="ipa">${item.ipa || ''}</span>${audioButton(item.audioWord, 'Слово')}</div>`}
       ${isRemember ? '' : `<div class="hint">${item.translation} ${item.hint || ''}</div>`}
-      <p class="example">${item.example}${audioButton(item.audioExample, 'Пример')}</p>
-      <p class="exru">${item.exampleRu}</p>
-      ${item.explanation ? `<p class="explain"><strong>Пояснение.</strong> ${item.explanation}</p>` : ''}
+      <div class="exblock">
+        <div class="ex-en">${item.example}${audioButton(item.audioExample, 'Пример')}</div>
+        <div class="ex-ru">${item.exampleRu}</div>
+      </div>
+      ${item.explanation ? explanationHtml(item.explanation) : ''}
       ${item.ipaExample ? `<div class="ipa">${item.ipaExample}</div>` : ''}
       <div class="actions">
         ${isNew
