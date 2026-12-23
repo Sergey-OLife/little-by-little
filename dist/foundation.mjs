@@ -1,4 +1,4 @@
-﻿import { foundationSlice } from './data/foundation-spoken-1k.mjs?v=20261223h';
+﻿import { foundationSlice } from './data/foundation-spoken-1k.mjs?v=20261223i';
 import { foundationDialogues } from './data/foundation-dialogues.mjs';
 import { reviewChoices, Rating, intervalText, dayKey, retrievability } from './schedule.mjs';
 import { foundationMethod } from './data/foundation-method.mjs';
@@ -406,6 +406,19 @@ function render() {
       const open = wi.hidden;
       wi.hidden = !open;
       wb.setAttribute('aria-expanded', String(open));
+      if (open) {
+        for (const x of card.querySelectorAll('.spoiler-btn')) {
+          x.setAttribute('aria-expanded', 'false');
+          const p = card.querySelector('.spoiler-panel[data-sp="' + x.dataset.sp + '"]');
+          if (p) p.hidden = true;
+        }
+      }
+      const im = card.querySelector('.illus');
+      if (im) {
+        im.classList.remove('img-sliver');
+        const ih = im.getBoundingClientRect().height;
+        if (ih > 0 && ih < 40) im.classList.add('img-sliver');
+      }
     });
   }
   {
@@ -422,6 +435,10 @@ function render() {
         const p = card.querySelector('.spoiler-panel[data-sp="' + b.dataset.sp + '"]');
         if (p) p.hidden = false;
       }
+      const wi2 = document.getElementById('wordinfo');
+      if (wi2) wi2.hidden = true;
+      const wb2 = document.getElementById('wordbtn');
+      if (wb2) wb2.setAttribute('aria-expanded', 'false');
       const im = card.querySelector('.illus');
       if (im) {
         im.classList.remove('img-sliver');

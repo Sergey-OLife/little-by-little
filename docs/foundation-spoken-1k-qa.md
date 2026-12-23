@@ -131,3 +131,7 @@ top: «к повторению X из Y» — X = карточки с due до �
 ## wordinfo = полное описание (23.12.2026)
 
 В оригинале Sollo (04_word) по нажатию на слово открывается русское описание с примерами в скобках + English. Теперь wordinfo (remember) = определение без повтора слова + explanationHtml(explRest, true) → e-exs (примеры) + e-en (English) + u-con, если есть. Добавлен параметр explanationHtml(text, skipDef=false): skipDef=true, чтобы первая строка остатка не стала e-def, а английская была e-en. Для remember из spItems убрана кнопка/панель ex — её содержимое теперь в wordinfo; остались Перевод примера и Использование. Active без изменений: ex полный, wordbtn нет. Проверено: here wordinfo = «Здесь, в этом месте…» + right here/come here/stay here + Shows the place…; 820×897 scroll 897=897; take 710×875 scroll 875=875. Версия 20261223h.
+
+## wordinfo в аккордеоне (23.12.2026)
+
+Клик wordbtn при открытии закрывает все spoiler-panel (aria-expanded=false, hidden). Клик spoiler-btn закрывает wordinfo (hidden, aria-expanded=false на wordbtn). После обоих пересчёт img-sliver. Проверено Chrome: initial → word (wi true, pan []) → usage (wi false, pan [us]) → word again (wi true, pan []) → tr (wi false, pan [tr]) → tr closed → word open2 → closed; все scrollHeight 875=875. Версия 20261223i.
