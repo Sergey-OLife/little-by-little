@@ -1,4 +1,4 @@
-﻿import { foundationSlice } from './data/foundation-spoken-1k.mjs?v=20261223j';
+﻿import { foundationSlice } from './data/foundation-spoken-1k.mjs?v=20261223k';
 import { foundationDialogues } from './data/foundation-dialogues.mjs';
 import { reviewChoices, Rating, intervalText, dayKey, retrievability } from './schedule.mjs';
 import { foundationMethod } from './data/foundation-method.mjs';
@@ -401,7 +401,7 @@ const limitSel = document.getElementById('new-limit');
         ? `<div class="wordline"><button type="button" class="wordbtn" id="wordbtn" aria-expanded="false" aria-controls="wordinfo"><span class="prompt">${item.word}</span><span class="ipa">${item.ipa || ''}</span></button>${audioButton(item.audioWord, 'Слово')}</div><div class="wordinfo" id="wordinfo" hidden><p class="worddef">${defHtml}</p>${explanationHtml(explRest, true)}</div>`
         : `<div class="prompt">${item.word} <span class="ipa">${item.ipa || ''}</span>${audioButton(item.audioWord, 'Слово')}</div><div class="hint">${item.translation} ${item.hint || ''}</div>`)
       : (isRemember
-        ? `<div class="prompt">${item.word}</div>`
+        ? `<div class="wordline"><span class="prompt">${item.word}</span>${audioButton(item.audioWord, 'Слово')}</div>`
         : `<div class="prompt">${prompt}</div><div class="hint">${item.hint || ''}</div>`)}
     ${!revealed ? `<details class="spoiler"><summary>Пример</summary><div class="spoiler-body"><div class="ex-en">${item.example}${audioButton(item.audioExample, 'Пример')}</div></div></details>` : ''}
     ${answer}`;

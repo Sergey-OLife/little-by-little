@@ -139,3 +139,7 @@ top: «к повторению X из Y» — X = карточки с due до �
 ## Автовоспроизведение слова и примера (23.12.2026)
 
 В new-limit-row настроек добавлен <label class=autoplay-toggle><input type=checkbox id=autoplay-toggle> Автовоспроизведение слова и примера</label> (скрыт вместе с new-limit-row в режиме listen). saved.settings.autoPlay: boolean, default true (если не boolean). В render apT.checked = autoPlay!==false. По show.onclick после revealed=true отдаём [audioWord,audioExample] последовательно (ended→next), при autoPlay===false — ничего. Change слушателя сохраняет в settings.autoPlay. Проверено jsdom (FakeAudio: 2 вызова, off → 0, персист) и Chrome (обычный: new word → ended → new example → ended; off → []). Версия 20261223j.
+
+## Компактные отступы и озвучка на лице (23.12.2026)
+
+@max-height:900px: halved vertical gaps (wrap 6, card 11/11, illus 4/6, answer 9/9, exblock 8, ex-ipa 2, spoiler-row 7, spoiler-panel 5, spoiler-body 5 top +8/8 padding, actions 8, study-top 5, study-bottom 3, wordinfo 4 top + 8/8 padding, hint 3, prompt 2/2; u-row 4, e-def 3, e-exs 2, e-en 4, u-trap/u-con 5). После: 1366×650 img 131 (было 0), 1366×768 249, 1280×600 81, 771×705 186, 715×834 315; scrollHeight==innerHeight everywhere. Front remember: <div class=wordline><span class=prompt>word</span> audioButton(audioWord)</div> — 🔊 до раскрытия; active front без звука. Версия 20261223k.
