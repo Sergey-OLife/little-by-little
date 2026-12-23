@@ -1,4 +1,4 @@
-import { foundationSlice } from './data/foundation-spoken-1k.mjs';
+import { foundationSlice } from './data/foundation-spoken-1k.mjs?v=20261223d';
 import { foundationDialogues } from './data/foundation-dialogues.mjs';
 import { reviewChoices, Rating, intervalText, dayKey, retrievability } from './schedule.mjs';
 import { foundationMethod } from './data/foundation-method.mjs';
