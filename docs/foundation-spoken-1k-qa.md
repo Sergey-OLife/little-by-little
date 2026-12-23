@@ -90,3 +90,7 @@ top: «к повторению X из Y» — X = карточки с due до �
 ## Перевод примера под IPA (23.12.2026)
 
 Панель tr (перевод примера) перенесена сразу после exblock (под строку ipaExample), до ряда кнопок spoiler-row. Панели ex/us остаются под рядом кнопок. Логика аккордеона прежняя (по data-sp). Проверено: порядок prompt → exblock → panel:tr → spoiler-row → panel:ex → panel:us → actions; 771×705 scrollHeight 705 при открытом tr и ex.
+
+## Все панели над кнопками (23.12.2026)
+
+Все три панели (tr, ex, us) выводятся сразу после exblock (под ipaExample), до spoiler-row. Порядок: prompt → exblock → panel:tr → panel:ex → panel:us → spoiler-row → actions. Аккордеон по-прежнему открывает только одну. 771×705 scrollHeight=705 при любой открытой панели.

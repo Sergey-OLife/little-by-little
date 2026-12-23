@@ -342,8 +342,6 @@ function render() {
   ].filter(Boolean);
   const spButtons = spItems.map(([k, label]) => `<button type="button" class="spoiler-btn" data-sp="${k}" aria-expanded="false">${label}</button>`).join('');
   const spPanels = spItems.map(([k, , body]) => `<div class="spoiler-panel" data-sp="${k}" hidden>${body}</div>`).join('');
-  const trPanel = spItems.filter(([k]) => k === 'tr').map(([k, , body]) => `<div class="spoiler-panel" data-sp="${k}" hidden>${body}</div>`).join('');
-  const restPanels = spItems.filter(([k]) => k !== 'tr').map(([k, , body]) => `<div class="spoiler-panel" data-sp="${k}" hidden>${body}</div>`).join('');
   const answer = revealed ? `
     <div class="answer">
       ${isRemember ? `<div class="prompt">${item.translation}</div>` : ''}
@@ -351,9 +349,8 @@ function render() {
         <div class="ex-en">${item.example}${audioButton(item.audioExample, 'Пример')}</div>
         ${item.ipaExample ? `<div class="ex-ipa">${item.ipaExample}</div>` : ''}
       </div>
-      ${trPanel}
+      ${spPanels}
       <div class="spoiler-row" role="group" aria-label="Разбор примера">${spButtons}</div>
-      ${restPanels}
       <div class="actions">
         ${isNew
           ? `<button type="button" class="btn primary" id="remembered">Запомнил</button>
