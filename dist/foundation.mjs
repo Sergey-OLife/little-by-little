@@ -1,4 +1,4 @@
-﻿import { foundationSlice } from './data/foundation-spoken-1k.mjs?v=20261223g';
+﻿import { foundationSlice } from './data/foundation-spoken-1k.mjs?v=20261223h';
 import { foundationDialogues } from './data/foundation-dialogues.mjs';
 import { reviewChoices, Rating, intervalText, dayKey, retrievability } from './schedule.mjs';
 import { foundationMethod } from './data/foundation-method.mjs';
@@ -108,11 +108,11 @@ function richLines(text) {
   return out.join('');
 }
 
-function explanationHtml(text) {
+function explanationHtml(text, skipDef = false) {
   const lines = String(text).split(/\n+/).map(s => s.trim()).filter(Boolean);
   const out = [];
   const exs = [];
-  let defDone = false;
+  let defDone = !!skipDef;
   const flush = () => { if (exs.length) { out.push('<div class="e-exs">' + exs.join('') + '</div>'); exs.length = 0; } };
   for (const line of lines) {
     if (line.startsWith('•')) {
@@ -359,7 +359,7 @@ function render() {
   const defHtml = escHtml(defRaw ? defRaw[0].toUpperCase() + defRaw.slice(1) : defRaw);
   const spItems = [
     ['tr', 'Перевод примера', `<div class="spoiler-body ex-ru">${item.exampleRu}</div>`],
-    item.explanation && (!isRemember || explRest) ? ['ex', 'Пояснение', `<div class="spoiler-body">${explanationHtml(isRemember ? explRest : item.explanation)}</div>`] : null,
+    item.explanation && !isRemember ? ['ex', 'Пояснение', `<div class="spoiler-body">${explanationHtml(item.explanation)}</div>`] : null,
     item.usage ? ['us', 'Использование', `<div class="spoiler-body">${usageHtml(item.usage)}</div>`] : null,
   ].filter(Boolean);
   const spButtons = spItems.map(([k, label]) => `<button type="button" class="spoiler-btn" data-sp="${k}" aria-expanded="false">${label}</button>`).join('');
@@ -390,7 +390,7 @@ function render() {
     ${revealed && item.image ? `<img class="illus" src="${item.image}" alt="">` : ''}
     ${revealed
       ? (isRemember
-        ? `<div class="wordline"><button type="button" class="wordbtn" id="wordbtn" aria-expanded="false" aria-controls="wordinfo"><span class="prompt">${item.word}</span><span class="ipa">${item.ipa || ''}</span></button>${audioButton(item.audioWord, 'Слово')}</div><div class="wordinfo" id="wordinfo" hidden><p class="worddef">${defHtml}</p></div>`
+        ? `<div class="wordline"><button type="button" class="wordbtn" id="wordbtn" aria-expanded="false" aria-controls="wordinfo"><span class="prompt">${item.word}</span><span class="ipa">${item.ipa || ''}</span></button>${audioButton(item.audioWord, 'Слово')}</div><div class="wordinfo" id="wordinfo" hidden><p class="worddef">${defHtml}</p>${explanationHtml(explRest, true)}</div>`
         : `<div class="prompt">${item.word} <span class="ipa">${item.ipa || ''}</span>${audioButton(item.audioWord, 'Слово')}</div><div class="hint">${item.translation} ${item.hint || ''}</div>`)
       : (isRemember
         ? `<div class="prompt">${item.word}</div>`
