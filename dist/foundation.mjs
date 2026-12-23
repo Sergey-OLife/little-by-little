@@ -102,7 +102,35 @@ function richLines(text) {
   return out.join('');
 }
 
-function explanationHtml(text) { return '<div class="explain">' + richLines(text) + '</div>'; }
+function explanationHtml(text) {
+  const lines = String(text).split(/\n+/).map(s => s.trim()).filter(Boolean);
+  const out = [];
+  const exs = [];
+  let defDone = false;
+  const flush = () => { if (exs.length) { out.push('<div class="e-exs">' + exs.join('') + '</div>'); exs.length = 0; } };
+  for (const line of lines) {
+    if (line.startsWith('•')) {
+      const body = line.replace(/^•\s*/, '');
+      const i = body.indexOf(' — ');
+      exs.push('<span class="e-ex">' + '<strong class="e-ex-en">' + escHtml(i >= 0 ? body.slice(0, i) : body) + '</strong>' + (i >= 0 ? ' <span class="e-ex-sep">—</span> <span class="e-ex-ru">' + escHtml(body.slice(i + 3)) + '</span>' : '') + '</span>');
+      continue;
+    }
+    flush();
+    if (/^Конструкция\s*:/.test(line)) {
+      out.push('<div class="u-con"><span class="u-label">Конструкция:</span> ' + escHtml(line.replace(/^Конструкция\s*:\s*/, '')) + '</div>');
+    } else if (!defDone) {
+      defDone = true;
+      const i = line.indexOf(' — ');
+      out.push(i >= 0 ? '<p class="e-def"><strong>' + escHtml(line.slice(0, i)) + '</strong> — ' + escHtml(line.slice(i + 3)) + '</p>' : '<p class="e-def"><strong>' + escHtml(line) + '</strong></p>');
+    } else if (/[\u0400-\u04FF]/.test(line)) {
+      out.push('<p class="e-note">' + escHtml(line) + '</p>');
+    } else {
+      out.push('<p class="e-en">' + escHtml(line) + '</p>');
+    }
+  }
+  flush();
+  return '<div class="expl">' + out.join('') + '</div>';
+}
 function usageHtml(text) {
   const out = [];
   for (const raw of String(text).split(/\n+/)) {
@@ -226,6 +254,7 @@ function render() {
   if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
   if (homeView) homeView.hidden = screen !== 'home';
   if (studyView) studyView.hidden = screen === 'home';
+  { const wc = document.getElementById('card'); if (wc) wc.classList.toggle('wordcard', screen === 'study' && saved.mode !== 'listen'); }
   if (screen === 'home') {
     const mode = saved.mode;
     if (mode === 'listen') {
@@ -362,6 +391,12 @@ function render() {
         b.setAttribute('aria-expanded', 'true');
         const p = card.querySelector('.spoiler-panel[data-sp="' + b.dataset.sp + '"]');
         if (p) p.hidden = false;
+      }
+      const im = card.querySelector('.illus');
+      if (im) {
+        im.classList.remove('img-sliver');
+        const ih = im.getBoundingClientRect().height;
+        if (ih > 0 && ih < 40) im.classList.add('img-sliver');
       }
     });
     const dsp = [...card.querySelectorAll('details.spoiler')];

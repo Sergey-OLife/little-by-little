@@ -128,6 +128,24 @@
   .u-label { font-weight:700; }
   .u-lead { margin:0; }
   @media (max-width: 480px) { .u-row { grid-template-columns:1fr; gap:2px; } }
+  .expl { text-align:left; font-size:15px; line-height:1.45; }
+  .e-def { margin:0 0 6px; }
+  .e-def strong { font-weight:700; }
+  .e-exs { display:flex; flex-wrap:wrap; gap:3px 18px; margin:4px 0 0; }
+  .e-ex { font-size:14px; line-height:1.45; }
+  .e-ex::before { content:'•'; color:#2c5e3f; margin-right:5px; }
+  .e-ex-en { font-weight:600; }
+  .e-ex-ru { color:#405247; }
+  .e-en { margin:8px 0 0; font-size:13px; color:#5b6b61; line-height:1.4; }
+  .e-note { margin:6px 0 0; font-size:14px; }
+  #card.wordcard { display:flex; flex-direction:column; min-height:0; max-height:calc(100dvh - 129px); }
+  #card.wordcard > .illus { flex:0 1 auto; min-height:0; object-fit:cover; }
+  #card.wordcard > :not(.illus) { flex:0 0 auto; }
+  @media (max-height: 900px) {
+    .wrap { padding-top:12px; padding-bottom:12px; }
+    #card.wordcard { max-height:calc(100dvh - 65px); }
+  }
+  #card.wordcard > .illus.img-sliver { display:none; }
 </style>
 </head>
 <body>
@@ -164,6 +182,6 @@
     <section class="card" id="card" aria-live="polite"></section>
   </section>
 </div>
-<script type="module" src="./foundation.mjs?v=20261222v"></script>
+<script type="module" src="./foundation.mjs?v=20261222x"></script>
 </body>
 </html>
