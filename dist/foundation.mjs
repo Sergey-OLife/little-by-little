@@ -37,6 +37,12 @@ let currentId = null;
 
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} if (fsDir) { clearTimeout(fsTimer); fsTimer = setTimeout(() => { fsWrite(); }, 250); } }
 const fmtMs = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function daysWord(n) {
+  n = Math.max(1, Math.round(n) || 1);
+  const a = n % 10, b = n % 100;
+  const w = a === 1 && b !== 11 ? 'день' : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 'дня' : 'дней';
+  return n + ' ' + w;
+}
 
 // Миграция 22.12.2026: старые сроки Review переводим на дневную границу 00:00.
 {
@@ -255,6 +261,7 @@ function render() {
   if (homeView) homeView.hidden = screen !== 'home';
   if (studyView) studyView.hidden = screen === 'home';
   { const wc = document.getElementById('card'); if (wc) wc.classList.toggle('wordcard', screen === 'study' && saved.mode !== 'listen'); }
+  { const sk = document.getElementById('study-kind'); if (sk) { sk.textContent = ''; delete sk.dataset.kind; } }
   if (screen === 'home') {
     const mode = saved.mode;
     if (mode === 'listen') {
@@ -332,6 +339,16 @@ function render() {
   const isRemember = mode === 'remember';
   const isNew = !store[item.id];
   const touchNow = store[item.id]?.touch || 0;
+  {
+    const ke = document.getElementById('study-kind');
+    if (ke) {
+      const st = store[item.id];
+      if (isNew) { ke.textContent = 'Новое слово'; ke.dataset.kind = 'new'; }
+      else if (touchNow) { ke.textContent = `Повтор · ${touchNow} из 3`; ke.dataset.kind = 'step'; }
+      else if (st.state === 3) { ke.textContent = 'Повтор после «Не помню»'; ke.dataset.kind = 'review'; }
+      else { ke.textContent = `Повтор · ${daysWord(st.scheduled_days || 1)}`; ke.dataset.kind = 'review'; }
+    }
+  }
   const knownLabel = touchNow ? `Помню · ${touchNow} из 3` : 'Помню';
   const prompt = isRemember ? item.word : item.translation;
   const hintHtml = revealed ? `<div class="hint">${item.hint || ''}</div>` : '';

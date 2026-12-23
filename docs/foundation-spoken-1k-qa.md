@@ -101,3 +101,7 @@ top: «к повторению X из Y» — X = карточки с due до �
 - #today-progress и #countdown перенесены из .study-top в .study-bottom под #card; назад — только стрелка.
 - Вписывание: #study-view:has(.wordcard):not([hidden]) — flex-колонка с max-height calc(100dvh − 88px) (база) / calc(100dvh − 25px) при max-height:900px; #card.wordcard flex:1 1 auto; сжимается только .illus.
 - Проверено: 771×705, 1280×720, 900×1000 — scrollHeight=innerHeight; 390×844 с длинным countdown (перенос в 2 строки, bottom 44) и открытым Пояснением — 844=844 после .study-top margin-bottom 8px на ≤520px.
+
+## Бейдж вида карточки (23.12.2026)
+
+#study-kind в study-top (центр строки). Логика: !store[id] → «Новое слово»; touch 1..3 → «Повтор · N из 3»; state===3 → «Повтор после «Не помню»»; иначе «Повтор · daysWord(scheduled_days||1)» (1 день, 2 дня, 5 дней, 7 дней, 11 дней, 21 день, 32 дня). На home/stats/method бейдж очищается. Проверено jsdom + Chrome; высота 771×705 осталась 705.
