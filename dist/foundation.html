@@ -159,6 +159,7 @@
   .wordinfo { margin:8px auto 0; max-width:64ch; padding:10px 14px; background:#f3f7f3; border-radius:10px; text-align:left; font-size:15px; line-height:1.45; }
   .worddef { margin:0; }
   .wordhint { margin:6px 0 0; color:#5b6b61; font-size:14px; }
+  .autoplay-toggle { display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-size:14px; }
 </style>
 </head>
 <body>
@@ -175,7 +176,7 @@
       <button type="button" class="tab" role="tab" id="tab-active" aria-selected="false" data-mode="active">Слова в Актив</button>
       <button type="button" class="tab" role="tab" id="tab-listen" aria-selected="false" data-mode="listen">Развитие слуха</button>
     </div>
-    <div class="new-limit" id="new-limit-row">Новых слов в день: <select id="new-limit" aria-label="Новых слов в день"><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option></select><span class="muted">· повторения — по FSRS, без лимита</span></div>
+    <div class="new-limit" id="new-limit-row">Новых слов в день: <select id="new-limit" aria-label="Новых слов в день"><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option></select><span class="muted">· повторения — по FSRS, без лимита</span> <label class="autoplay-toggle"><input type="checkbox" id="autoplay-toggle"> Автовоспроизведение слова и примера</label></div>
     <div class="save-row" id="save-row">
       <button type="button" class="tab" id="pick-folder">Папка для прогресса…</button>
       <span class="muted" id="folder-status">Прогресс: в браузере (localStorage)</span>
@@ -198,6 +199,6 @@
     </div>
   </section>
 </div>
-<script type="module" src="./foundation.mjs?v=20261223i"></script>
+<script type="module" src="./foundation.mjs?v=20261223j"></script>
 </body>
 </html>

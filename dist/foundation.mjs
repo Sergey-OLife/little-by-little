@@ -1,4 +1,4 @@
-﻿import { foundationSlice } from './data/foundation-spoken-1k.mjs?v=20261223i';
+﻿import { foundationSlice } from './data/foundation-spoken-1k.mjs?v=20261223j';
 import { foundationDialogues } from './data/foundation-dialogues.mjs';
 import { reviewChoices, Rating, intervalText, dayKey, retrievability } from './schedule.mjs';
 import { foundationMethod } from './data/foundation-method.mjs';
@@ -22,6 +22,7 @@ if (!saved.excluded || typeof saved.excluded !== 'object') saved.excluded = { re
 if (!saved.excluded.remember) saved.excluded.remember = {};
 if (!saved.excluded.active) saved.excluded.active = {};
 if (!saved.settings || typeof saved.settings !== 'object') saved.settings = {};
+if (typeof saved.settings.autoPlay !== 'boolean') saved.settings.autoPlay = true;
 if (!Number.isFinite(saved.settings.newPerDay)) saved.settings.newPerDay = NEW_PER_DAY;
 saved.settings.newPerDay = Math.min(30, Math.max(10, Math.round(saved.settings.newPerDay)));
 
@@ -254,8 +255,15 @@ function render() {
   document.querySelectorAll('.tab[data-mode]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === saved.mode)));
   const limitRow = document.getElementById('new-limit-row');
   if (limitRow) limitRow.hidden = saved.mode === 'listen';
-  const limitSel = document.getElementById('new-limit');
+  const autoplayToggle = document.getElementById('autoplay-toggle');
+if (autoplayToggle) autoplayToggle.addEventListener('change', () => {
+  saved.settings.autoPlay = autoplayToggle.checked;
+  persist();
+});
+const limitSel = document.getElementById('new-limit');
   if (limitSel) limitSel.value = String(saved.settings.newPerDay);
+  const apT = document.getElementById('autoplay-toggle');
+  if (apT) apT.checked = saved.settings.autoPlay !== false;
   if (wakeTimer) { clearTimeout(wakeTimer); wakeTimer = null; }
   if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
   if (homeView) homeView.hidden = screen !== 'home';
@@ -456,7 +464,21 @@ function render() {
     const a = new Audio(b.dataset.audio); a.play().catch(() => {});
   }));
   const show = $('#show');
-  if (show) show.onclick = () => { revealed = true; render(); };
+  if (show) show.onclick = () => {
+    revealed = true;
+    render();
+    if (saved.settings.autoPlay !== false) {
+      const seq = [item.audioWord, item.audioExample].filter(Boolean);
+      let k = 0;
+      const next = () => {
+        if (k >= seq.length) return;
+        const a = new Audio(seq[k++]);
+        a.addEventListener('ended', next, { once: true });
+        a.play().catch(() => { next(); });
+      };
+      next();
+    }
+  };
   const grade = (value) => {
     const m = saved.mode;
     const st = saved.cards[m];

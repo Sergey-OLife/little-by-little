@@ -135,3 +135,7 @@ top: «к повторению X из Y» — X = карточки с due до �
 ## wordinfo в аккордеоне (23.12.2026)
 
 Клик wordbtn при открытии закрывает все spoiler-panel (aria-expanded=false, hidden). Клик spoiler-btn закрывает wordinfo (hidden, aria-expanded=false на wordbtn). После обоих пересчёт img-sliver. Проверено Chrome: initial → word (wi true, pan []) → usage (wi false, pan [us]) → word again (wi true, pan []) → tr (wi false, pan [tr]) → tr closed → word open2 → closed; все scrollHeight 875=875. Версия 20261223i.
+
+## Автовоспроизведение слова и примера (23.12.2026)
+
+В new-limit-row настроек добавлен <label class=autoplay-toggle><input type=checkbox id=autoplay-toggle> Автовоспроизведение слова и примера</label> (скрыт вместе с new-limit-row в режиме listen). saved.settings.autoPlay: boolean, default true (если не boolean). В render apT.checked = autoPlay!==false. По show.onclick после revealed=true отдаём [audioWord,audioExample] последовательно (ended→next), при autoPlay===false — ничего. Change слушателя сохраняет в settings.autoPlay. Проверено jsdom (FakeAudio: 2 вызова, off → 0, персист) и Chrome (обычный: new word → ended → new example → ended; off → []). Версия 20261223j.
