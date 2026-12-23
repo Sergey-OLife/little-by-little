@@ -1,4 +1,4 @@
-import { foundationSlice } from './data/foundation-spoken-1k.mjs?v=20261223e';
+﻿import { foundationSlice } from './data/foundation-spoken-1k.mjs?v=20261223f';
 import { foundationDialogues } from './data/foundation-dialogues.mjs';
 import { reviewChoices, Rating, intervalText, dayKey, retrievability } from './schedule.mjs';
 import { foundationMethod } from './data/foundation-method.mjs';
@@ -351,10 +351,14 @@ function render() {
   }
   const knownLabel = touchNow ? `Помню · ${touchNow} из 3` : 'Помню';
   const prompt = isRemember ? item.word : item.translation;
-  const hintHtml = revealed ? `<div class="hint">${item.hint || ''}</div>` : '';
+  const explLines = item.explanation ? String(item.explanation).split(/\n+/).map(s => s.trim()).filter(Boolean) : [];
+  const explDef = explLines[0] || '';
+  const explRest = explLines.slice(1).join('\n');
+  const defI = explDef.indexOf(' — ');
+  const defHtml = defI >= 0 ? `<strong>${escHtml(explDef.slice(0, defI))}</strong> — ${escHtml(explDef.slice(defI + 3))}` : escHtml(explDef);
   const spItems = [
     ['tr', 'Перевод примера', `<div class="spoiler-body ex-ru">${item.exampleRu}</div>`],
-    item.explanation ? ['ex', 'Пояснение', `<div class="spoiler-body">${explanationHtml(item.explanation)}</div>`] : null,
+    item.explanation && (!isRemember || explRest) ? ['ex', 'Пояснение', `<div class="spoiler-body">${explanationHtml(isRemember ? explRest : item.explanation)}</div>`] : null,
     item.usage ? ['us', 'Использование', `<div class="spoiler-body">${usageHtml(item.usage)}</div>`] : null,
   ].filter(Boolean);
   const spButtons = spItems.map(([k, label]) => `<button type="button" class="spoiler-btn" data-sp="${k}" aria-expanded="false">${label}</button>`).join('');
@@ -385,7 +389,7 @@ function render() {
     ${revealed && item.image ? `<img class="illus" src="${item.image}" alt="">` : ''}
     ${revealed
       ? (isRemember
-        ? `<div class="wordline"><span class="prompt">${item.word}</span><span class="ipa">${item.ipa || ''}</span>${audioButton(item.audioWord, 'Слово')}</div>${hintHtml}`
+        ? `<div class="wordline"><button type="button" class="wordbtn" id="wordbtn" aria-expanded="false" aria-controls="wordinfo"><span class="prompt">${item.word}</span><span class="ipa">${item.ipa || ''}</span></button>${audioButton(item.audioWord, 'Слово')}</div><div class="wordinfo" id="wordinfo" hidden><p class="worddef">${defHtml}</p>${item.hint ? `<p class="wordhint">${escHtml(item.hint)}</p>` : ''}</div>`
         : `<div class="prompt">${item.word} <span class="ipa">${item.ipa || ''}</span>${audioButton(item.audioWord, 'Слово')}</div><div class="hint">${item.translation} ${item.hint || ''}</div>`)
       : (isRemember
         ? `<div class="prompt">${item.word}</div>`
@@ -394,6 +398,15 @@ function render() {
     ${answer}`;
 
   lastInterval = null;
+  {
+    const wb = document.getElementById('wordbtn');
+    const wi = document.getElementById('wordinfo');
+    if (wb && wi) wb.addEventListener('click', () => {
+      const open = wi.hidden;
+      wi.hidden = !open;
+      wb.setAttribute('aria-expanded', String(open));
+    });
+  }
   {
     const spb = [...card.querySelectorAll('.spoiler-btn')];
     for (const b of spb) b.addEventListener('click', () => {

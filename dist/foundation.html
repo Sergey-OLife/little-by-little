@@ -152,6 +152,13 @@
   @media (max-width: 520px) { .study-top { margin-bottom:8px; } }
   .study-kind { justify-self:center; text-align:center; font-size:14px; color:#5b6b61; }
   .study-kind[data-kind="new"] { color:#2c5e3f; font-weight:600; }
+  .wordbtn { border:0; background:none; padding:0; margin:0; font:inherit; color:inherit; cursor:pointer; display:inline-flex; align-items:baseline; gap:10px; }
+  .wordbtn:hover .prompt { text-decoration:underline dotted; text-underline-offset:4px; }
+  .wordbtn::after { content:'▾'; font-size:14px; color:#5b6b61; margin-left:2px; }
+  .wordbtn[aria-expanded="true"]::after { content:'▴'; }
+  .wordinfo { margin:8px auto 0; max-width:64ch; padding:10px 14px; background:#f3f7f3; border-radius:10px; text-align:left; font-size:15px; line-height:1.45; }
+  .worddef { margin:0; }
+  .wordhint { margin:6px 0 0; color:#5b6b61; font-size:14px; }
 </style>
 </head>
 <body>
@@ -191,6 +198,6 @@
     </div>
   </section>
 </div>
-<script type="module" src="./foundation.mjs?v=20261223e"></script>
+<script type="module" src="./foundation.mjs?v=20261223f"></script>
 </body>
 </html>
