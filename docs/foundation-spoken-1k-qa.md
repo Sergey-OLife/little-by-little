@@ -109,3 +109,9 @@ top: «к повторению X из Y» — X = карточки с due до �
 ## study-kind по центру (23.12.2026)
 
 .study-top переведён на grid: grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); стрелка justify-self:start, бейдж justify-self:center. Замер центров: diff 0.0 px на 734, 771, 390 для «Новое слово», «Повтор · 1 из 3», «Повтор · 7 дней», «Повтор после «Не помню»»; пересечения со стрелкой нет; 705/705 и 844/844.
+
+## Остаточные дубли и регистр (23.12.2026)
+
+- Повторный проход: вводная строка usage сравнивалась с ЛЮБЫМ пунктом (раньше — только с первым). Удалено ещё 50 вводных (36 same-case, 14 разный регистр — в т.ч. «Right here» ↔ «right here» у here). Теперь дублей lead-vs-bullet = 0.
+- Регистр: 68 оборотов-фрагментов приведены к строчной (Old boots → old boots, Through the window → through the window, Right here удалён); 16 вопросов/предложений со строчной подняты (are we there yet? → Are we there yet?). Настоящие предложения/реплики оставлены с заглавной (The hat suits her, An accident happened, Somebody left, Don't worry, Yeah, sure, Excuse me…); I/имена/дни/месяцы/языки не тронуты.
+- Классификация: эвристика (subject/aux/verb) + ручной keepCap-список; 18 оставшихся кандидатов — намеренно.
