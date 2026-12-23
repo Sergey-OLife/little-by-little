@@ -103,7 +103,29 @@ function richLines(text) {
 }
 
 function explanationHtml(text) { return '<div class="explain">' + richLines(text) + '</div>'; }
-function usageHtml(text) { return '<div class="explain">' + richLines(text) + '</div>'; }
+function usageHtml(text) {
+  const out = [];
+  for (const raw of String(text).split(/\n+/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith('•')) {
+      const body = line.replace(/^•\s*/, '');
+      const i = body.indexOf(' — ');
+      const en = i >= 0 ? body.slice(0, i) : body;
+      const note = i >= 0 ? body.slice(i + 3) : '';
+      out.push('<div class="u-row"><div class="u-en">' + escHtml(en) + '</div><div class="u-note">' + escHtml(note) + '</div></div>');
+    } else if (/^Ловушка\s*:/.test(line)) {
+      out.push('<div class="u-trap"><span class="u-label">Ловушка:</span> ' + escHtml(line.replace(/^Ловушка\s*:\s*/, '')) + '</div>');
+    } else if (/^Конструкция\s*:/.test(line)) {
+      out.push('<div class="u-con"><span class="u-label">Конструкция:</span> ' + escHtml(line.replace(/^Конструкция\s*:\s*/, '')) + '</div>');
+    } else {
+      const i = line.indexOf(' — ');
+      if (i >= 0) out.push('<div class="u-row u-lead"><div class="u-en">' + escHtml(line.slice(0, i)) + '</div><div class="u-note">' + escHtml(line.slice(i + 3)) + '</div></div>');
+      else out.push('<p class="u-lead">' + escHtml(line) + '</p>');
+    }
+  }
+  return '<div class="usage">' + out.join('') + '</div>';
+}
 function dialogueList() {
   const card = $('#card');
   $('#today-progress').textContent = `Диалогов: ${foundationDialogues.length} · ${foundationDialogues.reduce((s, d) => s + d.cues.length, 0)} реплик`;
