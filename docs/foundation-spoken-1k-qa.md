@@ -85,4 +85,8 @@ top: «к повторению X из Y» — X = карточки с due до �
 - explanationHtml: определение абзацем с жирным словом, примеры — flex-wrap список «фраза — перевод», английский пересказ мелким серым (.e-en), «Конструкция» — блок u-con.
 - #card.wordcard (только слова, не диалоги/статистика): display:flex column; max-height calc(100dvh − 129px); при высоте ≤900px .wrap padding 12px и max-height calc(100dvh − 65px). Сжимается только .illus (flex:0 1 auto; min-height:0; object-fit:cover), остальные дети flex:0 0 auto.
 - Если после раскрытия панели иллюстрация стала ниже 40px — класс .img-sliver (display:none).
-- Проверено (локальный сервер, Chrome): 771×705, 1280×720, 390×844, 900×1000 — scrollHeight == innerHeight при collapsed и при открытой любой из панелей (ex/us/tr). 
+- Проверено (локальный сервер, Chrome): 771×705, 1280×720, 390×844, 900×1000 — scrollHeight == innerHeight при collapsed и при открытой любой из панелей (ex/us/tr).
+
+## Перевод примера под IPA (23.12.2026)
+
+Панель tr (перевод примера) перенесена сразу после exblock (под строку ipaExample), до ряда кнопок spoiler-row. Панели ex/us остаются под рядом кнопок. Логика аккордеона прежняя (по data-sp). Проверено: порядок prompt → exblock → panel:tr → spoiler-row → panel:ex → panel:us → actions; 771×705 scrollHeight 705 при открытом tr и ex.
