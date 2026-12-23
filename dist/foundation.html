@@ -40,9 +40,9 @@
   .new-limit { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; font-size:14px; }
   .new-limit select { font:inherit; padding:4px 8px; border-radius:8px; border:1px solid #cfd8cf; background:#fff; }
   .save-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; font-size:14px; }
-  .study-top { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .study-top { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:10px; margin-bottom:10px; }
   .study-top .progress { margin-top:0; }
-  .study-top .tab { padding:4px 12px; }
+  .study-top .tab { padding:4px 12px; justify-self:start; }
 
   .prompt { font-size: 40px; font-weight: 800; letter-spacing: -.01em; line-height: 1.12; margin: 4px 0 4px; }
   .ipa { color: #5b6b61; font-size: 19px; }
@@ -150,7 +150,7 @@
   .study-bottom { display:flex; justify-content:center; align-items:baseline; gap:6px; flex-wrap:wrap; text-align:center; margin-top:6px; }
   .study-bottom .progress { margin-top:0; }
   @media (max-width: 520px) { .study-top { margin-bottom:8px; } }
-  .study-kind { flex:1; text-align:center; font-size:14px; color:#5b6b61; }
+  .study-kind { justify-self:center; text-align:center; font-size:14px; color:#5b6b61; }
   .study-kind[data-kind="new"] { color:#2c5e3f; font-weight:600; }
 </style>
 </head>
@@ -191,6 +191,6 @@
     </div>
   </section>
 </div>
-<script type="module" src="./foundation.mjs?v=20261223b"></script>
+<script type="module" src="./foundation.mjs?v=20261223c"></script>
 </body>
 </html>
