@@ -123,3 +123,7 @@ top: «к повторению X из Y» — X = карточки с due до �
 ## Слово-кнопка и wordinfo (23.12.2026)
 
 В режиме remember (revealed) wordline: <button class=wordbtn id=wordbtn aria-expanded=false aria-controls=wordinfo> вокруг prompt+ipa; отдельная кнопка 🔊 осталась. Под ним скрытый <div id=wordinfo hidden>: <p class=worddef><strong>Take</strong> — говорят, …</p> (первая строка explanation, до « — » bold) + <p class=wordhint> = item.hint. Клик тогглит hidden и aria-expanded (▾/▴). В «Пояснении» у remember definition-строка удалена (остаются примеры и английский summary); в active «Пояснение» полное (wordbtn нет). Standalone .hint в revealed remember больше нет — hint в wordinfo. Проверено: take → wordinfo «Take — говорят…» + «[берёт и уносит с собой]», ex начинается с take the suitcase, 710×875 scroll 875=875 при wordinfo и ex.
+
+## wordinfo без повтора слова и hint (23.12.2026)
+
+В wordinfo (remember) показываем только определение — часть explDef после « — », первая буква заглавная: «Говорят, когда человек берёт вещь, чтобы взять её с собой.». Повтор слова «Take —» и строка hint в квадратных скобках убраны из wordinfo. hint остаётся в данных и в active-режиме (там hint-строка с переводом). Причина: hint — краткий пересказ определения (сверено по 967: way, off, must, here…). Версия 20261223g.

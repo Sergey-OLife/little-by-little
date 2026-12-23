@@ -1,4 +1,4 @@
-﻿import { foundationSlice } from './data/foundation-spoken-1k.mjs?v=20261223f';
+﻿import { foundationSlice } from './data/foundation-spoken-1k.mjs?v=20261223g';
 import { foundationDialogues } from './data/foundation-dialogues.mjs';
 import { reviewChoices, Rating, intervalText, dayKey, retrievability } from './schedule.mjs';
 import { foundationMethod } from './data/foundation-method.mjs';
@@ -355,7 +355,8 @@ function render() {
   const explDef = explLines[0] || '';
   const explRest = explLines.slice(1).join('\n');
   const defI = explDef.indexOf(' — ');
-  const defHtml = defI >= 0 ? `<strong>${escHtml(explDef.slice(0, defI))}</strong> — ${escHtml(explDef.slice(defI + 3))}` : escHtml(explDef);
+  const defRaw = defI >= 0 ? explDef.slice(defI + 3) : explDef;
+  const defHtml = escHtml(defRaw ? defRaw[0].toUpperCase() + defRaw.slice(1) : defRaw);
   const spItems = [
     ['tr', 'Перевод примера', `<div class="spoiler-body ex-ru">${item.exampleRu}</div>`],
     item.explanation && (!isRemember || explRest) ? ['ex', 'Пояснение', `<div class="spoiler-body">${explanationHtml(isRemember ? explRest : item.explanation)}</div>`] : null,
@@ -389,7 +390,7 @@ function render() {
     ${revealed && item.image ? `<img class="illus" src="${item.image}" alt="">` : ''}
     ${revealed
       ? (isRemember
-        ? `<div class="wordline"><button type="button" class="wordbtn" id="wordbtn" aria-expanded="false" aria-controls="wordinfo"><span class="prompt">${item.word}</span><span class="ipa">${item.ipa || ''}</span></button>${audioButton(item.audioWord, 'Слово')}</div><div class="wordinfo" id="wordinfo" hidden><p class="worddef">${defHtml}</p>${item.hint ? `<p class="wordhint">${escHtml(item.hint)}</p>` : ''}</div>`
+        ? `<div class="wordline"><button type="button" class="wordbtn" id="wordbtn" aria-expanded="false" aria-controls="wordinfo"><span class="prompt">${item.word}</span><span class="ipa">${item.ipa || ''}</span></button>${audioButton(item.audioWord, 'Слово')}</div><div class="wordinfo" id="wordinfo" hidden><p class="worddef">${defHtml}</p></div>`
         : `<div class="prompt">${item.word} <span class="ipa">${item.ipa || ''}</span>${audioButton(item.audioWord, 'Слово')}</div><div class="hint">${item.translation} ${item.hint || ''}</div>`)
       : (isRemember
         ? `<div class="prompt">${item.word}</div>`
