@@ -365,7 +365,6 @@ function render() {
     </div>`;
 
   card.innerHTML = `
-    ${lastInterval ? `<p class="ivl"><strong>${lastInterval.word}</strong> — «${lastInterval.label}»: следующее повторение ${lastInterval.text}.</p>` : ''}
     ${revealed && item.image ? `<img class="illus" src="${item.image}" alt="">` : ''}
     ${revealed
       ? (isRemember

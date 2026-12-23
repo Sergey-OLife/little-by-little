@@ -138,14 +138,18 @@
   .e-ex-ru { color:#405247; }
   .e-en { margin:8px 0 0; font-size:13px; color:#5b6b61; line-height:1.4; }
   .e-note { margin:6px 0 0; font-size:14px; }
-  #card.wordcard { display:flex; flex-direction:column; min-height:0; max-height:calc(100dvh - 129px); }
+  #card.wordcard { display:flex; flex-direction:column; min-height:0; flex:1 1 auto; }
+  #study-view:has(.wordcard):not([hidden]) { display:flex; flex-direction:column; max-height:calc(100dvh - 88px); }
   #card.wordcard > .illus { flex:0 1 auto; min-height:0; object-fit:cover; }
   #card.wordcard > :not(.illus) { flex:0 0 auto; }
   @media (max-height: 900px) {
     .wrap { padding-top:12px; padding-bottom:12px; }
-    #card.wordcard { max-height:calc(100dvh - 65px); }
+    #study-view:has(.wordcard):not([hidden]) { max-height:calc(100dvh - 25px); }
   }
   #card.wordcard > .illus.img-sliver { display:none; }
+  .study-bottom { display:flex; justify-content:center; align-items:baseline; gap:6px; flex-wrap:wrap; text-align:center; margin-top:6px; }
+  .study-bottom .progress { margin-top:0; }
+  @media (max-width: 520px) { .study-top { margin-bottom:8px; } }
 </style>
 </head>
 <body>
@@ -176,12 +180,14 @@
   <section id="study-view" hidden>
     <div class="study-top">
       <button type="button" class="tab" id="to-home" aria-label="На главную">←</button>
+    </div>
+    <section class="card" id="card" aria-live="polite"></section>
+    <div class="study-bottom">
       <span class="progress" id="today-progress"></span>
       <span class="countdown" id="countdown"></span>
     </div>
-    <section class="card" id="card" aria-live="polite"></section>
   </section>
 </div>
-<script type="module" src="./foundation.mjs?v=20261222z"></script>
+<script type="module" src="./foundation.mjs?v=20261223a"></script>
 </body>
 </html>

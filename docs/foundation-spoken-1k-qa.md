@@ -94,3 +94,10 @@ top: «к повторению X из Y» — X = карточки с due до �
 ## Все панели над кнопками (23.12.2026)
 
 Все три панели (tr, ex, us) выводятся сразу после exblock (под ipaExample), до spoiler-row. Порядок: prompt → exblock → panel:tr → panel:ex → panel:us → spoiler-row → actions. Аккордеон по-прежнему открывает только одну. 771×705 scrollHeight=705 при любой открытой панели.
+
+## Прогресс внизу; баннер о прошлом слове убран (23.12.2026)
+
+- Удалён <p class="ivl">…</p> (off — «Запомнил»: следующее повторение…) из рендера карточки — после оценки прошлое слово больше не показывается.
+- #today-progress и #countdown перенесены из .study-top в .study-bottom под #card; назад — только стрелка.
+- Вписывание: #study-view:has(.wordcard):not([hidden]) — flex-колонка с max-height calc(100dvh − 88px) (база) / calc(100dvh − 25px) при max-height:900px; #card.wordcard flex:1 1 auto; сжимается только .illus.
+- Проверено: 771×705, 1280×720, 900×1000 — scrollHeight=innerHeight; 390×844 с длинным countdown (перенос в 2 строки, bottom 44) и открытым Пояснением — 844=844 после .study-top margin-bottom 8px на ≤520px.
