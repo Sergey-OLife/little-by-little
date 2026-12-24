@@ -1,4 +1,4 @@
-﻿import { foundationSlice } from './data/foundation-spoken-1k.mjs?v=20261224a';
+﻿import { foundationSlice } from './data/foundation-spoken-1k.mjs?v=20261224b';
 import { foundationDialogues } from './data/foundation-dialogues.mjs';
 import { reviewChoices, Rating, intervalText, dayKey, retrievability } from './schedule.mjs';
 import { foundationMethod } from './data/foundation-method.mjs';
@@ -79,8 +79,8 @@ function rollTouchForNewDay(now) {
     const cc = saved.cards[m] || {};
     for (const c of Object.values(cc)) {
       if (c && c.touch && c.last_review && dayKey(new Date(c.last_review)) !== today) {
-        c.touch = 1;
-        changed = true;
+        if (c.touch !== 1) { c.touch = 1; changed = true; }
+        if (c.carryDay !== today) { c.carryDay = today; changed = true; }
       }
     }
   }
@@ -89,15 +89,21 @@ function rollTouchForNewDay(now) {
 
 function buildSchedule(mode, now) {
   const store = saved.cards[mode] || {};
-  const due = foundationSlice
+  const today = dayKey(now);
+  const dueAll = foundationSlice
     .filter(x => store[x.id] && new Date(store[x.id].due).getTime() <= +now)
     .sort((a, b) => new Date(store[a.id].due) - new Date(store[b.id].due));
-  const introduced = (saved.days[dayKey(now)] || {})[mode] || 0;
+  // Незавершённое вчера «новое» сегодня заменяет новое слово, а не идёт в повторения.
+  const carried = dueAll.filter(x => store[x.id].carryDay === today);
+  const due = dueAll.filter(x => store[x.id].carryDay !== today);
+  const carriedCount = Object.values(store).filter(c => c && c.carryDay === today).length;
+  const introducedRaw = ((saved.days[today] || {})[mode] || 0) + carriedCount;
   const limit = saved.settings.newPerDay;
-  const allowance = Math.max(0, limit - introduced);
+  const allowance = Math.max(0, limit - introducedRaw);
+  const introduced = Math.min(limit, introducedRaw);
   const ex = saved.excluded[mode] || {};
   const fresh = foundationSlice.filter(x => !store[x.id] && !ex[x.id]).slice(0, allowance);
-  return { due, fresh, queue: [...due, ...fresh], introduced, allowance, limit };
+  return { due, carried, fresh, queue: [...due, ...carried, ...fresh], introduced, allowance, limit };
 }
 
 
@@ -285,6 +291,7 @@ const limitSel = document.getElementById('new-limit');
   if (studyView) studyView.hidden = screen === 'home';
   { const wc = document.getElementById('card'); if (wc) wc.classList.toggle('wordcard', screen === 'study' && saved.mode !== 'listen'); }
   { const sk = document.getElementById('study-kind'); if (sk) { sk.textContent = ''; delete sk.dataset.kind; } }
+  rollTouchForNewDay(new Date());
   if (screen === 'home') {
     const mode = saved.mode;
     if (mode === 'listen') {
@@ -307,7 +314,6 @@ const limitSel = document.getElementById('new-limit');
   }
 
   const now = new Date();
-  rollTouchForNewDay(now);
   const mode = saved.mode;
   const store = saved.cards[mode];
   const sch = buildSchedule(mode, now);
@@ -320,8 +326,9 @@ const limitSel = document.getElementById('new-limit');
   const graded = Object.keys(store).length;
   {
     const dayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
-    const remainingIds = Object.keys(store).filter(id => new Date(store[id].due).getTime() < dayEnd);
-    const repsToday = (saved.days[dayKey(now)] || {}).reps || [];
+    const todayKey = dayKey(now);
+    const remainingIds = Object.keys(store).filter(id => new Date(store[id].due).getTime() < dayEnd && store[id].carryDay !== todayKey);
+    const repsToday = ((saved.days[todayKey] || {}).reps || []).filter(id => !store[id] || store[id].carryDay !== todayKey);
     const totalToday = new Set([...repsToday, ...remainingIds]).size;
     $('#today-progress').textContent = `Сегодня: новых ${sch.introduced} из ${sch.limit} · к повторению ${remainingIds.length} из ${totalToday}`;
     const cd = document.getElementById('countdown');
@@ -509,6 +516,7 @@ const limitSel = document.getElementById('new-limit');
       return;
     }
     const wasNew = !st[item.id];
+    const carryToday = st[item.id]?.carryDay === dayKey(t);
     const touch = st[item.id]?.touch || 0;
     const rating = value === 'again' ? Rating.Again
       : value === 'know' ? Rating.Easy
@@ -532,7 +540,7 @@ const limitSel = document.getElementById('new-limit');
     if (wasNew && (value === 'remembered' || value === 'know')) {
       const d = dayEntry(t);
       d[m] = (d[m] || 0) + 1;
-    } else if (!wasNew) {
+    } else if (!wasNew && !carryToday) {
       const d = dayEntry(t);
       if (!Array.isArray(d.reps)) d.reps = [];
       if (!d.reps.includes(item.id)) d.reps.push(item.id);
