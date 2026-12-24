@@ -1,4 +1,4 @@
-﻿import { foundationSlice } from './data/foundation-spoken-1k.mjs?v=20261223k';
+﻿import { foundationSlice } from './data/foundation-spoken-1k.mjs?v=20261224a';
 import { foundationDialogues } from './data/foundation-dialogues.mjs';
 import { reviewChoices, Rating, intervalText, dayKey, retrievability } from './schedule.mjs';
 import { foundationMethod } from './data/foundation-method.mjs';
@@ -70,6 +70,21 @@ function dayEntry(now) {
   const k = dayKey(now);
   if (!saved.days[k]) saved.days[k] = { remember: 0, active: 0 };
   return saved.days[k];
+}
+
+function rollTouchForNewDay(now) {
+  let changed = false;
+  const today = dayKey(now);
+  for (const m of ['remember', 'active']) {
+    const cc = saved.cards[m] || {};
+    for (const c of Object.values(cc)) {
+      if (c && c.touch && c.last_review && dayKey(new Date(c.last_review)) !== today) {
+        c.touch = 1;
+        changed = true;
+      }
+    }
+  }
+  if (changed) persist();
 }
 
 function buildSchedule(mode, now) {
@@ -292,6 +307,7 @@ const limitSel = document.getElementById('new-limit');
   }
 
   const now = new Date();
+  rollTouchForNewDay(now);
   const mode = saved.mode;
   const store = saved.cards[mode];
   const sch = buildSchedule(mode, now);
@@ -483,6 +499,7 @@ const limitSel = document.getElementById('new-limit');
     const m = saved.mode;
     const st = saved.cards[m];
     const t = new Date();
+    rollTouchForNewDay(t);
     if (value === 'exclude') {
       saved.excluded[m][item.id] = true;
       lastInterval = { word: item.word, label: 'Исключено', text: 'не планируется' };

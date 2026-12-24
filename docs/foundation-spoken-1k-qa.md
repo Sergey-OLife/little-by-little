@@ -143,3 +143,7 @@ top: «к повторению X из Y» — X = карточки с due до �
 ## Компактные отступы и озвучка на лице (23.12.2026)
 
 @max-height:900px: halved vertical gaps (wrap 6, card 11/11, illus 4/6, answer 9/9, exblock 8, ex-ipa 2, spoiler-row 7, spoiler-panel 5, spoiler-body 5 top +8/8 padding, actions 8, study-top 5, study-bottom 3, wordinfo 4 top + 8/8 padding, hint 3, prompt 2/2; u-row 4, e-def 3, e-exs 2, e-en 4, u-trap/u-con 5). После: 1366×650 img 131 (было 0), 1366×768 249, 1280×600 81, 771×705 186, 715×834 315; scrollHeight==innerHeight everywhere. Front remember: <div class=wordline><span class=prompt>word</span> audioButton(audioWord)</div> — 🔊 до раскрытия; active front без звука. Версия 20261223k.
+
+## Сброс лестницы на новый день (24.12.2026)
+
+rollTouchForNewDay(now): для всех карточек обоих режимов, если c.touch и dayKey(new Date(c.last_review)) !== dayKey(now) → c.touch = 1 (persist). Вызывается в render перед buildSchedule и в grade после t=new Date(). Так незавершённая вчера лестница (1/2/3) сегодня начинается с 1 из 3; в тот же день touch сохраняется. Проверено jsdom: yesterday touch2 → label «Повтор · 1 из 3», после «Помню» touch2 due +8 мин, далее touch3 +19; same-day touch2 → «Повтор · 2 из 3». Версия 20261224a.
